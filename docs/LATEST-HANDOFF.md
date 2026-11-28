@@ -1,3 +1,7 @@
+## Nov 28 — player-first Leonida HQ candidate (independent of #326)
+- Goal: GTAE unification/player journey, direct VI Story entry points; baseline development b4270480239cc2d53ed479142647b0554bef3ba0, #326 merged and 26 returned exact-head workflows successful. New HQ card links to canonical journal, Discovery, activities, personal VI profile and guest backup. No invented mission order, source claims, progress migration or new storage namespace. Existing art, map modes and source sections retained.
+- My Crew supports a validated world query for initial read-only selection; switching manually clears the query. Navigation must not write guest records, and existing Story/Online data remain intact. Added phone/desktop browser assertions to existing journey and crew suites. Exact-head CI pending; visual/native acceptance not claimed. Rollback: revert isolated PR. Next: source-backed named objectives and story prerequisites only where independently corroborated. Production and rotation feed unchanged.
+
 ## Nov 28 — #323 verified development and explicit Discovery navigation candidate
 
 - #323 exact `86a50d830662915031fde5a132fe35bce5f15cf8`: six successful workflows; real journey browser regression [46176325854](https://github.com/jyates0125/gtae-atlas/actions/runs/46176325854), source/package [46176325866](https://github.com/jyates0125/gtae-atlas/actions/runs/46176325866). Integrated under lease as `9c17f23d9b342da40f1d4ad201194f9f458c9386`; comparison reported zero file differences with tested head. Lease released; recheck before next shared write.

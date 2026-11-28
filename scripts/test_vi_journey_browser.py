@@ -15,7 +15,14 @@ with ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=str(ROOT/'publi
   for width in (390,1440):
    ctx=browser.new_context(viewport={'width':width,'height':844})
    ctx.route('https://**/*',lambda r:r.abort())
-   p=ctx.new_page();p.goto(base+'atlas-activities.html?mode=vi')
+   p=ctx.new_page();p.goto(base+'leonida-hq.html')
+   expect(p.locator('#viPlay')).to_be_visible()
+   for target in ('atlas-activities.html?mode=vi#viJourney','atlas-collectibles.html?game=vi','atlas-activities.html?mode=vi','my-crew.html?world=vi','atlas-account.html'):
+    expect(p.locator('#viPlay a[href="./'+target+'"]')).to_be_visible()
+   assert p.evaluate('document.documentElement.scrollWidth<=innerWidth+2')
+   assert p.evaluate('(k)=>localStorage.getItem(k)',KEY) is None
+   p.locator('#viPlay a[href="./atlas-activities.html?mode=vi#viJourney"]').click()
+   expect(p).to_have_url(base+'atlas-activities.html?mode=vi#viJourney')
    expect(p.locator('#viJourney')).to_be_visible()
    p.locator('#vj-new').fill('First');p.locator('#vj-add').click()
    expect(p.locator('#vj-name')).to_have_value('First')
