@@ -1,8 +1,8 @@
 {
   "schema": "team-jura-objectives-v1",
   "scope": "vi-story",
-  "revision": 2,
-  "notice": "Starter discovery directory: 12 venues, four games and 24 named Vice City Flamingos trading cards. Card identities cross-checked against two published guides; broad areas reported by PowerPyx, Charlie Spears location disputed. No exact pins, gameplay verification, or full 100% tracker. Cards are distinct from Cocaine Flamingos. Internal aliases, not publisher IDs.",
+  "revision": 3,
+  "notice": "Starter discovery directory: 12 venues, four games and 24 named Vice City Flamingos trading cards. Card identities cross-checked against two published guides; broad areas reported by PowerPyx, Charlie Spears location disputed. No exact pins, gameplay verification, or full 100% tracker. Cards are distinct from Cocaine Flamingos. Internal aliases, not publisher IDs. Five named playlist poster scans cross-checked against three guides; no exhaustive count, exact locations or story unlock claims.",
   "rows": [
     {
       "id": "vi-o-7d4b983e21a6",
@@ -666,6 +666,96 @@
         "https://www.powerpyx.com/gta-6-vice-city-flamingos-collectible-card-set-locations"
       ],
       "evidence": "cross-checked-card-identity-area-guide-reported",
+      "mapPosition": null
+    },
+    {
+      "id": "vi-o-b36c2487f9a0",
+      "action": "collect",
+      "name": "The Sniper of La Perle · Aunt Zola's Soul Food",
+      "area": "La Perle",
+      "category": "playlist-posters",
+      "status": "active",
+      "aliases": [
+        "atlas-playlist-aunt-zolas"
+      ],
+      "sources": [
+        "https://www.pcgamer.com/games/grand-theft-auto/gta-6-unique-playlists/",
+        "https://gta.exputer.com/gta-6/collectibles/unique-playlist-posters/",
+        "https://www.dexerto.com/wikis/gta-6/unique-playlist-locations/"
+      ],
+      "evidence": "cross-checked-playlist-poster",
+      "mapPosition": null
+    },
+    {
+      "id": "vi-o-9da482fb0e67",
+      "action": "collect",
+      "name": "The Sniper of La Perle · TWA Ponya Tattoo",
+      "area": "La Perle",
+      "category": "playlist-posters",
+      "status": "active",
+      "aliases": [
+        "atlas-playlist-twa-ponya"
+      ],
+      "sources": [
+        "https://www.pcgamer.com/games/grand-theft-auto/gta-6-unique-playlists/",
+        "https://gta.exputer.com/gta-6/collectibles/unique-playlist-posters/",
+        "https://www.dexerto.com/wikis/gta-6/unique-playlist-locations/"
+      ],
+      "evidence": "cross-checked-playlist-poster",
+      "mapPosition": null
+    },
+    {
+      "id": "vi-o-c58e93b1472d",
+      "action": "collect",
+      "name": "The Sniper of La Perle · Drip Drops",
+      "area": "La Perle",
+      "category": "playlist-posters",
+      "status": "active",
+      "aliases": [
+        "atlas-playlist-drip-drops"
+      ],
+      "sources": [
+        "https://www.pcgamer.com/games/grand-theft-auto/gta-6-unique-playlists/",
+        "https://gta.exputer.com/gta-6/collectibles/unique-playlist-posters/",
+        "https://www.dexerto.com/wikis/gta-6/unique-playlist-locations/"
+      ],
+      "evidence": "cross-checked-playlist-poster",
+      "mapPosition": null
+    },
+    {
+      "id": "vi-o-0bd72cae8691",
+      "action": "collect",
+      "name": "The Sniper of La Perle · Jack of Hearts",
+      "area": "Crosstown",
+      "category": "playlist-posters",
+      "status": "active",
+      "aliases": [
+        "atlas-playlist-jack-of-hearts"
+      ],
+      "sources": [
+        "https://www.pcgamer.com/games/grand-theft-auto/gta-6-unique-playlists/",
+        "https://gta.exputer.com/gta-6/collectibles/unique-playlist-posters/",
+        "https://www.dexerto.com/wikis/gta-6/unique-playlist-locations/"
+      ],
+      "evidence": "cross-checked-playlist-poster",
+      "mapPosition": null
+    },
+    {
+      "id": "vi-o-e5714a9cf083",
+      "action": "collect",
+      "name": "The Vault Radio · The Vault nightclub",
+      "area": "Downtown",
+      "category": "playlist-posters",
+      "status": "active",
+      "aliases": [
+        "atlas-playlist-vault-radio"
+      ],
+      "sources": [
+        "https://www.pcgamer.com/games/grand-theft-auto/gta-6-unique-playlists/",
+        "https://gta.exputer.com/gta-6/collectibles/unique-playlist-posters/",
+        "https://www.dexerto.com/wikis/gta-6/unique-playlist-locations/"
+      ],
+      "evidence": "cross-checked-playlist-poster",
       "mapPosition": null
     }
   ]
