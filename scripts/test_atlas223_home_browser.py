@@ -44,6 +44,7 @@ try:
    page.on('pageerror',lambda ex:errors.append(str(ex)))
    page.goto(base+'atlas-dashboard.html',wait_until='domcontentloaded',timeout=60000)
    expect(page.locator('.j223-world-card')).to_have_count(7,timeout=20000)
+   expect(page.get_by_label('Search games, characters, activities & tools',exact=True)).to_have_attribute('placeholder',re.compile('Gun Van.*Lucia'))
    expect(page.locator('.j223-shortcuts a')).to_have_count(13)
    if width==390:
     first_cast=page.locator('#j223-cast-rail a').first
