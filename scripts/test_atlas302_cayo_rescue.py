@@ -10,7 +10,7 @@ js=(r/'atlas302-cayo-legacy-rescue.js').read_text(encoding='utf-8')
 css=(r/'atlas302-cayo-legacy-rescue.css').read_text(encoding='utf-8')
 assert html.count('atlas302-cayo-legacy-rescue.js?v=302')==1
 assert html.count('atlas302-cayo-legacy-rescue.css?v=302')==1
-assert 'heist-pages.js?v=4744' in html
+assert 'heist-pages.js?v=4745' in html
 assert 'atlas220-cayo-recovery.js?v=4743' in html
 # Verify exactly one versioned loader for each asset, independently of its
 # cache revision. Both assets must use the same compatible revision.

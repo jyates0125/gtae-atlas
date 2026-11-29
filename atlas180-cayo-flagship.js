@@ -277,11 +277,15 @@ function renderDaily(){
    const chestToggle=legendRows.querySelector('[data-cat="chest"]');
    if(chestToggle?.getAttribute('aria-pressed')==='false')chestToggle.click();
    disabled.delete('chest');repaintLegend();
-   mapArea.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
-   requestAnimationFrame(()=>{
+   // Finish the explicit jump before opening details. A smooth scroll from
+   // the daily list can otherwise trigger the off-map card dismissal handler.
+   mapFrame.scrollIntoView({block:'start',behavior:'instant'});
+   requestAnimationFrame(()=>requestAnimationFrame(()=>{
     const pin=chestLayer.querySelector('[data-chest="'+s.id+'"]');
-    if(pin&&!pin.hidden&&pin.getClientRects().length){pin.focus({preventScroll:true});pin.click()}
-   });
+    if(pin&&!pin.hidden&&pin.getClientRects().length){
+     pin.focus({preventScroll:true});pin.click();
+    }
+   }));
   });
   row.append(el('span','j180-chest-dot'+(activeIds.includes(s.id)?' is-active':''),'●'),
              el('span','', '#'+s.id+' · '+s.landmark),

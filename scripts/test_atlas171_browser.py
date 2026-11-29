@@ -180,11 +180,19 @@ try:
         selected.click()
         # Existing polish deliberately transfers marker focus to its accessible
         # detail panel on the following frame. Require the exact chosen chest.
-        page.wait_for_function("""id=>{
-          const panel=document.querySelector('.j180-pin-info');
-          return panel&&!panel.hidden&&document.activeElement===panel&&
-            panel.querySelector('strong')?.textContent.startsWith('Treasure chest #'+id+' ·');
-        }""",arg=selected_id)
+        try:
+            page.wait_for_function("""id=>{
+              const panel=document.querySelector('.j180-pin-info');
+              return panel&&!panel.hidden&&document.activeElement===panel&&
+                panel.querySelector('strong')?.textContent.startsWith('Treasure chest #'+id+' ·');
+            }""",arg=selected_id,timeout=12000)
+        except Exception:
+            print('CAYO selection diagnostics',page.evaluate("""id=>{
+              const panel=document.querySelector('.j180-pin-info'),pin=document.querySelector('[data-chest="'+id+'"]'),frame=document.querySelector('.j180-map-frame');
+              const rect=n=>n?{top:n.getBoundingClientRect().top,bottom:n.getBoundingClientRect().bottom}:null;
+              return {id,title:panel?.querySelector('strong')?.textContent,hidden:panel?.hidden,focus:document.activeElement?.className,pinHidden:pin?.hidden,pinRect:rect(pin),frame:rect(frame),scrollY,innerHeight,polish:!!document.querySelector('#j185-polish')};
+            }""",selected_id),flush=True)
+            raise
         assert chest_toggle.get_attribute('aria-pressed')=='true'
         assert page.locator('.j180-chest:visible').count()==2
         assert page.locator('.j180-chest-active[data-chest="'+selected_id+'"]').is_visible()
