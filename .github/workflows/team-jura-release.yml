@@ -455,6 +455,10 @@ jobs:
         run: python scripts/test_atlas4732_player_map_browser.py
       - name: Verify local profiles and guest backup recovery
         run: python scripts/test_atlas140_crew_profiles_browser.py
+      - name: Verify Leonida hunt, scoped progress and journal draft recovery
+        run: |
+          python scripts/test_leonida_discovery_browser.py
+          python scripts/test_leonida_journey_draft_browser.py
   validated-zip:
     if: github.event_name == 'workflow_dispatch' || startsWith(github.head_ref, 'release/')
     needs: [chromium-and-static, microsoft-edge, atlas22-focus-chromium, atlas22-focus-edge, player-workspaces]

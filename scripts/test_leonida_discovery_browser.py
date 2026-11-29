@@ -1,4 +1,4 @@
-import json,threading
+import json,os,threading
 from pathlib import Path
 from functools import partial
 from http.server import SimpleHTTPRequestHandler,ThreadingHTTPServer
@@ -12,7 +12,7 @@ with ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=str(ROOT/'publi
  threading.Thread(target=server.serve_forever,daemon=True).start()
  base=f'http://127.0.0.1:{server.server_port}/'
  with sync_playwright() as pw:
-  browser=pw.chromium.launch()
+  browser=pw.chromium.launch(channel='msedge' if os.getenv('ATLAS_BROWSER')=='msedge' else None)
   for width in (390,1440):
    ctx=browser.new_context(viewport={'width':width,'height':844},accept_downloads=True)
    ctx.route('https://**/*',lambda route:route.abort())
