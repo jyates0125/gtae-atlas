@@ -209,8 +209,14 @@ function project(spawn){
  const y=Math.max(2,Math.min(98, (38+(-4293-spawn.worldY)*.69)/1262*100));
  return [x,y];
 }
-function paintStashes(){
- const C=window.JuraConditions,now=Date.now(),rows=C?.safeCayoStashCatalog?.(reviewedDaily.islandCatalog)||[],feed=C?.rotationFeed(reviewedDaily,'cayo-stashes',now),active=feed?.active||new Set();
+let lastStashView=null,lastChestView=null;
+function stashView(now=Date.now()){
+ const C=window.JuraConditions,rows=C?.safeCayoStashCatalog?.(reviewedDaily.islandCatalog)||[],feed=C?.rotationFeed(reviewedDaily,'cayo-stashes',now);
+ return {rows,feed,active:feed?.active||new Set()};
+}
+function paintStashes(view=stashView()){
+ const {rows,feed,active}=view;
+ lastStashView=JSON.stringify([rows,[...active].sort(),feed?.validUntilUtc||null]);
  stashToggle.setAttribute('aria-pressed',String(stashShown));
  stashMode.setAttribute('aria-pressed',String(stashAll));stashMode.textContent=stashAll?'Show today’s selections':'Show all known search areas';stashMode.disabled=!feed;
  stashStatus.textContent=feed?'2 current source-reported search areas highlighted in gold; other known areas dimmed and not active. Not gameplay verified.':'No current dated stash selection. Known areas are reference only; no active pins.';
@@ -244,7 +250,12 @@ function updateActive(){
   activeIds=[personal.land,personal.underwater];activeLabel='player-selected / not verified';}
  todayOnly=activeIds.length===2&&preference==='today';
  allBtn.setAttribute('aria-pressed',String(!todayOnly));todayBtn.setAttribute('aria-pressed',String(todayOnly));
- paintChests();renderDaily();paintStashes();
+ // Preserve actual DOM nodes, keyboard focus and player-selected messages when
+ // a routine refresh returns equivalent data. Still recalculate expiry on every tick.
+ const chestView=JSON.stringify([!!chestData,key,activeIds,activeLabel,todayOnly]);
+ if(chestView!==lastChestView){lastChestView=chestView;paintChests();renderDaily()}
+ const view=stashView(now.getTime()),stashKey=JSON.stringify([view.rows,[...view.active].sort(),view.feed?.validUntilUtc||null]);
+ if(stashKey!==lastStashView)paintStashes(view);
 }
 function renderDaily(){
  const now=new Date();dailyList.replaceChildren();

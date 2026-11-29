@@ -102,6 +102,15 @@ try:
         page.get_by_role('button',name='All 19 possible',exact=True).click()
         assert page.locator('.j180-chest:visible').count()==19,'All possible chest references remain accessible'
         assert page.locator('.j180-chest-row.j393-inactive').count()==17,'Reference mode retains inactive markings'
+        # Visibility refresh must not replace unchanged daily controls or lose focus.
+        row=page.locator('.j180-chest-row[data-availability="active"]').first
+        row.focus()
+        assert page.evaluate("""() => {
+          const row=document.activeElement, chest=document.querySelector('.j180-chest-active');
+          const stash=document.querySelector('.j4740-stash-pin.is-current');
+          document.dispatchEvent(new Event('visibilitychange'));
+          return row===document.activeElement && row.isConnected && chest.isConnected && stash.isConnected;
+        }"""),'Equivalent daily refresh destroyed controls or focus'
 
         assert page.locator('.j180-legend-row').count()==14,'All 14 interactive marker legend rows render'
         page.locator('#j181-hotspots').wait_for(state='attached',timeout=10000)
@@ -245,6 +254,13 @@ try:
             assert backup.locator('.j181-hotspot .j183-svg').count()>=50,'Offline map retains the same clickable colored icons'
             assert backup.locator('.j180-chest').count()==19,'Offline fallback retains all 19 chest references'
             backup.close()
+        # A real UTC reset must invalidate active markers without deleting the reference pool.
+        page.clock.set_fixed_time(datetime(2026,11,25,6,tzinfo=timezone.utc))
+        page.evaluate("document.dispatchEvent(new Event('visibilitychange'))")
+        page.wait_for_function("document.querySelectorAll('.j180-chest-active').length===0")
+        assert page.locator('.j180-chest').count()==19
+        assert page.locator('.j4740-stash-pin.is-current').count()==0
+        assert 'No current dated chest selection' in page.locator('.j180-daily-status').inner_text()
         context.close();browser.close()
     print('Cayo 18.5 desktop and mobile interactions, map pan, filters, popup, backup and art PASS on '+engine)
 finally:
