@@ -169,3 +169,6 @@ body.j180-cayo.j181-map-hotspots .j180-map-area .j180-chest.j4740-chest-inactive
 body.j180-cayo :is(.j4740-stash-pin.is-inactive,.j180-chest.j4740-chest-inactive):focus-visible{opacity:1!important}
 body.j180-cayo .j4740-stash-row[data-availability="active"]{border-color:#ffe277!important}
 @media(max-width:700px){body.j180-cayo.j185-cayo-polished .j180-legend:not(.j185-open) .j4740-stash-toggle{display:none!important}}
+
+/* Use explicit state and named label rather than child-order assumptions. */
+body.j180-cayo .j4740-stash-row[data-availability="inactive"]>.j4740-stash-name{color:#c3b2c9;text-decoration-line:line-through}

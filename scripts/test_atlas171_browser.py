@@ -63,7 +63,8 @@ try:
         assert 'Metal Detector' in page.locator('#j4740-stashes').inner_text()
         stash_inactive=page.locator('#j4740-stashes .j4740-stash-row[data-availability="inactive"]')
         assert stash_inactive.count()==1
-        assert stash_inactive.locator('span').evaluate("(e)=>getComputedStyle(e).textDecorationLine.includes('line-through')")
+        assert stash_inactive.locator('.j4740-stash-name').evaluate("(e)=>getComputedStyle(e).textDecorationLine.includes('line-through')")
+        assert page.locator('#j4740-stashes .j4740-stash-row[data-availability="active"] .j4740-stash-name').evaluate_all("nodes=>nodes.length===2&&nodes.every(e=>getComputedStyle(e).textDecorationLine==='none')")
         page.get_by_role('button',name='Show today’s selections').click()
         assert page.locator('.j4740-stash-pin:not([hidden])').count()==2
         stash_inactive.click()
@@ -294,6 +295,8 @@ try:
         page.wait_for_function("document.querySelectorAll('.j180-chest-active').length===0")
         assert page.locator('.j180-chest').count()==19
         assert page.locator('.j4740-stash-pin.is-current').count()==0
+        assert page.locator('#j4740-stashes .j4740-stash-row[data-availability="inactive"]').count()==0
+        assert page.locator('#j4740-stashes .j4740-stash-name').evaluate_all("nodes=>nodes.every(e=>getComputedStyle(e).textDecorationLine==='none')")
         assert 'No current dated chest selection' in page.locator('.j180-daily-status').inner_text()
         context.close();browser.close()
     print('Cayo 18.5 desktop and mobile interactions, map pan, filters, popup, backup and art PASS on '+engine)
