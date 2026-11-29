@@ -459,6 +459,10 @@ jobs:
         run: |
           python scripts/test_leonida_discovery_browser.py
           python scripts/test_leonida_journey_draft_browser.py
+      - name: Verify VI chapter discovery and modern crew navigation
+        run: python scripts/test_vi_story_crew_browser.py
+      - name: Verify Garage ownership, Workshop designs and Showroom navigation
+        run: python scripts/test_forge_garage_entry_browser.py
   validated-zip:
     if: github.event_name == 'workflow_dispatch' || startsWith(github.head_ref, 'release/')
     needs: [chromium-and-static, microsoft-edge, atlas22-focus-chromium, atlas22-focus-edge, player-workspaces]
