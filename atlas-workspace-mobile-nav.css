@@ -1,0 +1,10 @@
+/* Scoped phone navigation: preserve desktop and static fallback routes. */
+@media(max-width:820px){
+ body[data-atlas-kind="character"]:has(.j391-inline #j132-nav-toggle) > header.u-header > nav.u-topnav,
+ body.j112-activities:has(.j391-inline #j132-nav-toggle) > header > nav[aria-label="Activity workspace navigation"]{
+  display:none!important;
+ }
+ body.j112-activities:has(.j391-inline #j132-nav-toggle) > header{
+  position:relative!important;top:auto!important;
+ }
+}

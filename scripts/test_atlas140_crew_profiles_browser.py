@@ -22,7 +22,21 @@ with ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=str(ROOT/'publi
    expect(page.locator('#crewName')).to_have_value('Legacy Story')
    expect(page.locator('#crewSwitcher')).to_be_hidden()
    expect(page.get_by_role('checkbox',name='Completed: Old goal')).to_be_checked()
+   # A direct VI profile link must not migrate or overwrite a saved Story profile.
+   initial=page.evaluate("localStorage.getItem('team-jura-world-profiles-v2')")
+   legacy_raw=page.evaluate("localStorage.getItem('team-jura-my-crew-v1')")
+   page.goto(url+'?world=vi')
+   expect(page.locator('#crewGame')).to_have_value('vi')
+   expect(page.locator('#crewName')).to_have_value('')
+   expect(page.locator('#rosterSection')).to_be_hidden()
+   assert page.evaluate("localStorage.getItem('team-jura-world-profiles-v2')")==initial
+   assert page.evaluate("localStorage.getItem('team-jura-my-crew-v1')")==legacy_raw
+   page.goto(url+'?world=unknown')
+   expect(page.locator('#crewName')).to_have_value('Legacy Story')
+   page.goto(url+'?world=vi')
    page.locator('#crewGame').select_option('online')
+   expect(page).to_have_url(url)
+   expect(page.locator('#crewSwitcher')).to_be_visible()
    page.locator('#crewName').fill('First Crew')
    page.locator('#crewForm button[type=submit]').click()
    page.locator('#taskInput').fill('First plan');page.locator('#taskForm button').click()

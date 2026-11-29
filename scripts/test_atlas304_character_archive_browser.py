@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Atlas 30.4 — character coverage and mobile-safe next/previous browser acceptance."""
 import json
+import os
 from pathlib import Path
 from threading import Thread
 from functools import partial
@@ -20,11 +21,13 @@ class Server(ThreadingHTTPServer):
 server=Server(('127.0.0.1',0),partial(Quiet,directory=str(public)))
 Thread(target=server.serve_forever,daemon=True).start()
 url=f'http://127.0.0.1:{server.server_port}/atlas-characters.html'
-out=root/'qa-evidence'/'chromium'
+engine=os.environ.get('ATLAS_BROWSER','chromium')
+assert engine in ('chromium','msedge'),engine
+out=root/'qa-evidence'/engine
 out.mkdir(parents=True,exist_ok=True)
 try:
  with sync_playwright() as pw:
-  browser=pw.chromium.launch(headless=True)
+  browser=pw.chromium.launch(headless=True,channel='msedge' if engine=='msedge' else None)
   for width,height in [(375,667),(390,844),(844,390),(1440,900)]:
    context=browser.new_context(viewport={'width':width,'height':height},reduced_motion='reduce')
    page=context.new_page()
@@ -64,8 +67,22 @@ try:
    if height<=540:
     bounds=dialog.bounding_box()
     assert bounds and bounds['y']>=-2 and bounds['y']+bounds['height']<=height+2,(width,height,bounds)
+   # A modal opening is not proof that its asynchronous portrait has painted.
+   # Validate the actual bundled image at every viewport before capturing evidence.
+   portrait=dialog.locator('.j222-profile-media img.jura-concept-portrait')
+   expect(portrait).to_have_count(1)
+   portrait.evaluate("""async img=>{
+    await img.decode();
+    if(!img.complete||!img.naturalWidth||!img.naturalHeight)throw Error('Portrait not decoded');
+    await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+   }""")
+   expect(portrait).to_be_visible()
+   assert portrait.evaluate("""img=>{
+    const r=img.getBoundingClientRect(),s=getComputedStyle(img);
+    return r.width>0&&r.height>0&&s.visibility==='visible'&&s.opacity!=='0'&&img.currentSrc.includes('/art/');
+   }"""),(width,height,'Portrait not visibly rendered')
    if width in (390,844):
-    page.screenshot(path=str(out/f'atlas304-characters-{width}x{height}.png'),full_page=False)
+    page.screenshot(path=str(out/f'atlas304-characters-{width}x{height}.png'),full_page=False,animations='disabled')
    dialog.get_by_role('button',name='Close character profile').click()
    expect(dialog).to_be_hidden()
    page.wait_for_function("() => !new URL(location.href).searchParams.has('profile')")

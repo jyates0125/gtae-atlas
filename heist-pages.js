@@ -152,15 +152,15 @@ if(document.body.classList.contains('j120-heist-page')){
  // Atlas 29.8 phases coexist with the independent Atlas 29.9 complete backup.
  // The Cayo flagship keeps its own island-view workflow and is intentionally excluded.
  if(heistId!=='cayo-perico'){
-  const phasesStyle=document.createElement('link');phasesStyle.rel='stylesheet';phasesStyle.href='./atlas298-heist-map-kit.css?v=298';document.head.append(phasesStyle);
-  const phases=document.createElement('script');phases.async=false;phases.src='./atlas298-heist-map-kit.js?v=298';document.body.append(phases);
+  const phasesStyle=document.createElement('link');phasesStyle.rel='stylesheet';phasesStyle.href='./atlas298-heist-map-kit.css?v=298-player1';document.head.append(phasesStyle);
+  const phases=document.createElement('script');phases.async=false;phases.src='./atlas298-heist-map-kit.js?v=298-player1';document.body.append(phases);
  }
  if(heistId==='cayo-perico'){
   const cayoStyle=document.createElement('link');cayoStyle.rel='stylesheet';cayoStyle.href='./atlas171-cayo-board.css?v=171';document.head.append(cayoStyle);
   const cayo=document.createElement('script');cayo.async=false;cayo.src='./atlas171-cayo-board.js?v=171';document.body.append(cayo);
   // Nov 20 owner-approved Cayo flagship: map-first purple/gold layout with dated chests.
   const flagshipStyle=document.createElement('link');flagshipStyle.rel='stylesheet';flagshipStyle.href='./atlas180-cayo-flagship.css?v=4740';document.head.append(flagshipStyle);
-  const flagship=document.createElement('script');flagship.async=false;flagship.src='./atlas180-cayo-flagship.js?v=4742';document.body.append(flagship);
+  const flagship=document.createElement('script');flagship.async=false;flagship.src='./atlas180-cayo-flagship.js?v=4745';document.body.append(flagship);
   const iconsStyle=document.createElement('link');iconsStyle.rel='stylesheet';iconsStyle.href='./atlas181-cayo-hotspots.css?v=202';document.head.append(iconsStyle);
   const icons=document.createElement('script');icons.async=false;icons.src='./atlas181-cayo-hotspots.js?v=191';document.body.append(icons);
   // The Cayo page loads its map geometry before deferred scripts initialize.

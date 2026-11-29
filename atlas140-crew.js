@@ -75,6 +75,9 @@ if(typeof document==='undefined'||!document.getElementById('crewForm'))return;
 const $=id=>document.getElementById(id);
 const ids={name:'crewName',tag:'crewTag',motto:'crewMotto',bio:'crewBio'};
 let base;try{base=read(localStorage)}catch{base={state:fresh(),raw:null,legacy:null,blocked:true,error:'Storage unavailable'}}
+// A valid world deep link selects a view only; no storage write until a user action.
+const requestedWorld=new URLSearchParams(root.location.search).get('world');
+if(!base.blocked&&Object.hasOwn(worlds,requestedWorld))base={...base,state:{...base.state,world:requestedWorld}};
 const status=msg=>{$('crewStatus').textContent=msg};
 function draft(){const next=normalize(base.state),p=current(next);for(const [k,id] of Object.entries(ids))p[k]=str($(id).value,fields[k]);return next}
 function commit(next,msg='Saved locally on this device.'){try{base=write(localStorage,base,next);draw();status(msg);return true}catch(error){status(error.message);return false}}
@@ -105,7 +108,7 @@ function draw(){
  if(base.blocked){status('Existing profile storage cannot be read. Your original data was not changed.');$('crewForm').querySelector('button[type=submit]').disabled=true;$('crewGame').disabled=true;$('crewSelect').disabled=true;$('resetCrew').disabled=true;$('importCrew').disabled=true;$('taskForm').querySelector('button').disabled=true;$('rosterForm').querySelector('button').disabled=true;}
 }
 $('crewForm').onsubmit=e=>{e.preventDefault();commit(draft())};
-$('crewGame').onchange=e=>{const next=draft();next.world=e.target.value;if(!commit(next))$('crewGame').value=base.state.world};
+$('crewGame').onchange=e=>{const next=draft();next.world=e.target.value;if(!commit(next))$('crewGame').value=base.state.world;else{const url=new URL(root.location.href);if(url.searchParams.has('world')){url.searchParams.delete('world');root.history.replaceState(root.history.state,'',url)}}};
 $('crewSelect').onchange=e=>{const next=draft();next.activeCrew=Number(e.target.value);if(!commit(next))$('crewSelect').value=String(base.state.activeCrew)};
 $('newCrew').onclick=()=>{if(base.state.crews.length>=20)return;const next=draft();next.crews.push(blank());next.activeCrew=next.crews.length-1;if(commit(next))$('crewName').focus()};
 $('deleteCrew').onclick=()=>{if(base.state.crews.length<2||!confirm('Delete only this Online crew and its local plans?'))return;const next=normalize(base.state);next.crews.splice(next.activeCrew,1);next.activeCrew=Math.min(next.activeCrew,next.crews.length-1);commit(next,'Selected Online crew deleted. Other profiles preserved.')};

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """GTAE 22.3 browser QA: real desktop/phone navigation, search and mobile overflow."""
-import os,threading
+import os,threading,re
 from pathlib import Path
 from functools import partial
 from http.server import SimpleHTTPRequestHandler,ThreadingHTTPServer
@@ -44,6 +44,7 @@ try:
    page.on('pageerror',lambda ex:errors.append(str(ex)))
    page.goto(base+'atlas-dashboard.html',wait_until='domcontentloaded',timeout=60000)
    expect(page.locator('.j223-world-card')).to_have_count(7,timeout=20000)
+   expect(page.get_by_label('Search games, characters, activities & tools',exact=True)).to_have_attribute('placeholder',re.compile('Gun Van.*Lucia'))
    expect(page.locator('.j223-shortcuts a')).to_have_count(13)
    if width==390:
     first_cast=page.locator('#j223-cast-rail a').first
@@ -155,6 +156,38 @@ try:
    expect(page.locator('#j223-search-results a[href*="event=hidden-caches"]')).to_contain_text('Los Santos underwater')
    page.locator('#j223-search-input').fill('Gun Van')
    expect(page.locator('#j223-search-results a[href="./atlas-online.html?event=gun-van#j393-online-activity-slot"]')).to_have_count(1)
+   # Canonical direct routes for all previously missing classic worlds and VI tools.
+   for term,href in [
+    ('GTA 5','./atlas.html'),('GTA 5 Online','./atlas-online.html'),
+    ('GTA 6','./atlas-vi.html'),('GTA 4','./atlas-iv.html'),
+    ('GTA SA','./atlas-sa.html'),('GTA 3','./map-hub.html?game=iii'),
+    ('GTA VC','./map-hub.html?game=vc'),('VCS','./map-hub.html?game=vcs'),
+    ('LCS','./map-hub.html?game=lcs'),('CTW','./map-hub.html?game=ctw'),
+    ('TLAD','./atlas-iv.html?scope=tlad'),('TBOGT','./atlas-iv.html?scope=tbogt'),
+    ('GTA 6 HQ','./leonida-hq.html'),('playthrough journal','./atlas-activities.html?mode=vi'),
+    ('VI collectibles','./atlas-collectibles.html?game=vi#leonidaDiscovery')]:
+    page.locator('#j223-search-input').fill(term)
+    expect(page.locator('#j223-search-results a').first).to_have_attribute('href',href)
+    if width==1440:
+     assert page.request.get(base+href.removeprefix('./'),timeout=15000).status==200
+   # Existing heist workspaces must be reachable directly, not via generic HQ.
+   for term,href in [
+    ('Cayo','heist-cayo-perico.html'),('Casino heist','heist-diamond-casino.html'),
+    ('Act 1','heist-doomsday-act-1.html'),('Bogdan Problem','heist-doomsday-act-2.html'),
+    ('Doomsday Act 3','heist-doomsday-act-3.html'),('Fleeca','heist-fleeca.html'),
+    ('Prison Break','heist-prison-break.html'),('Humane Labs','heist-humane-labs.html'),
+    ('Series A','heist-series-a.html'),('Pacific Standard','heist-pacific-standard.html'),
+    ('Cluckin Bell','heist-cluckin-bell.html'),('Salvage Yard','heist-salvage-yard.html'),
+    ('Auto Shop','heist-auto-shop.html'),('VIP Contract','heist-agency-vip.html'),
+    ('Kortz Center research','heist-kortz-center.html'),
+    ('GTA 5 Story cars','atlas90-vehicles5.html?world=story'),
+    ('GTA Online cars','atlas90-vehicles5.html?world=online'),
+    ('GTA 5 Story guns','atlas90-weapons.html?world=story'),
+    ('GTA Online guns','atlas90-weapons.html')]:
+    page.locator('#j223-search-input').fill(term)
+    expect(page.locator('#j223-search-results a').first).to_have_attribute('href','./'+href)
+    if width==1440:
+     assert page.request.get(base+href,timeout=15000).status==200
    page.locator('#j223-search-input').fill('online')
    suggest=page.locator('#j223-search-results a')
    expect(suggest.first).to_be_visible(timeout=15000)
@@ -194,6 +227,37 @@ try:
    page.screenshot(path=str(out/('atlas223-home-'+str(width)+'.png')),full_page=False,animations='disabled',timeout=20000)
    print('PASS GTAE 22.3 '+engine+' '+str(width)+': seven worlds, thirteen shortcuts, searchable characters, source links and no overflow',flush=True)
    ctx.close()
+  # Explicit recovery path: all essential navigation, search, and progress survive with no cinematic downloads.
+  ctx=browser.new_context(viewport={'width':390,'height':844},reduced_motion='reduce')
+  page=ctx.new_page();art=[]
+  page.on('request',lambda req:art.append(req.url) if '/art/' in req.url and '.webp' in req.url else None)
+  page.goto(base+'atlas-dashboard.html?lite=1',wait_until='domcontentloaded',timeout=60000)
+  expect(page.locator('html')).to_have_attribute('data-j4750-mode','lite')
+  expect(page.locator('.j223-world-card')).to_have_count(7)
+  expect(page.locator('#featuredGrid .world-card')).to_have_count(4)
+  expect(page.locator('#j223-cast-rail a')).to_have_count(5)
+  expect(page.locator('#j132-nav-toggle')).to_be_visible()
+  assert page.locator('img[data-j4750-src][src]').count()==0
+  assert page.locator('#featuredGrid img,#j223-cast-rail img').count()==0
+  assert 'url(' not in page.locator('.j223-hero').evaluate('(el)=>getComputedStyle(el).backgroundImage')
+  page.locator('#j223-search-input').fill('Gun Van')
+  expect(page.locator('#j223-search-results a[href="./atlas-online.html?event=gun-van#j393-online-activity-slot"]')).to_have_count(1)
+  page.locator('#j223-search-input').fill('Lucia')
+  expect(page.locator('#j223-search-results a').first).to_be_visible()
+  page.evaluate("localStorage.setItem('team-jura-atlas81-hq-v1',JSON.stringify({items:{test:{done:true}}}))")
+  page.reload(wait_until='domcontentloaded')
+  expect(page.locator('#progressCollections')).to_have_text('1')
+  assert page.evaluate("JSON.parse(localStorage.getItem('team-jura-atlas81-hq-v1')).items.test.done")
+  for card in page.locator('.j223-world-card,#featuredGrid .world-card,.j158-nine-card').all():
+   card.scroll_into_view_if_needed()
+  page.wait_for_load_state('networkidle')
+  assert not art,art
+  assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
+  expect(page.locator('#j4750-mode-link')).to_have_attribute('href','./atlas-dashboard.html')
+  page.locator('#j4750-mode-link').click()
+  expect(page.locator('html')).to_have_attribute('data-j4750-mode','full')
+  expect(page.locator('.j223-world-card img').first).to_have_attribute('src',re.compile(r'\.webp$'))
+  ctx.close()
   browser.close()
 finally:
  server.shutdown()
