@@ -3,14 +3,14 @@
   "rotations": {
     "gun-van": {
       "activeIds": [
-        "gun-van-thomson-scrapyard-2340-3054"
+        "gun-van-paleto-forest-790-5401"
       ],
-      "checkedAtUtc": "2026-11-28T13:30:00.000Z",
-      "validUntilUtc": "2026-11-29T06:00:00.000Z",
-      "source": "https://gtamap.io/gta-online/daily/gun-van/",
+      "checkedAtUtc": "2026-11-29T06:00:00.000Z",
+      "validUntilUtc": "2026-11-30T06:00:00.000Z",
+      "source": "https://gtamap.io/gta-online/daily/",
       "comparisonSource": "https://www.gtaboss.gg/gta-5-online/gun-van",
       "confidence": "calculated_unconfirmed_in_game",
-      "sourceObservation": "Nov 28 GTAMap.io #4 and GTA Boss #11 agree Thomson Scrapyard; GTAMap.io exact XY. Not gameplay verified."
+      "sourceObservation": "Nov 29 GTAMap.io #10 and GTA Boss #7 agree Paleto Forest; exact XY from GTAMap.io. Not gameplay verified."
     },
     "shipwreck": {
       "activeIds": [
@@ -101,9 +101,9 @@
       "sourceObservation": "GTA Boss dated Nov 28 active numbers; GTAMap.io permanent pool matched by number sequence and district, approximate crosswalk, not independent confirmation of daily selection."
     }
   },
-  "checkedAtUtc": "2026-11-28T13:30:00.000Z",
+  "checkedAtUtc": "2026-11-29T06:00:00.000Z",
   "status": "partially-populated-calculated-not-gameplay-verified",
-  "notes": "Nov 28: Gun Van, Shipwreck, Street Dealers and Cayo refreshed. Other groups retain original expiry pending exact matching. Calculated, not gameplay verified.",
+  "notes": "Nov 29: Gun Van refreshed; remaining groups retain original expiry pending reconciliation.",
   "supportedGroups": [
     "cayo-chests",
     "gun-van",
@@ -614,6 +614,16 @@
       "y": -1224.9,
       "sourceUrl": "https://gtamap.io/gta-online/daily/smoke-on-the-water/",
       "confidence": "approximate"
+    },
+    {
+      "id": "gun-van-paleto-forest-790-5401",
+      "activityId": "gun-van",
+      "name": "Gun Van · Paleto Forest Lumber Yard",
+      "x": -789.7,
+      "y": 5400.9,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/",
+      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/gun-van",
+      "confidence": "source-crosschecked"
     }
   ]
 }
