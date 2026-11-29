@@ -14,27 +14,27 @@
     },
     "shipwreck": {
       "activeIds": [
-        "shipwreck-tataviam-truckstop-2784-83"
+        "shipwreck-el-burro-1818-2718"
       ],
-      "checkedAtUtc": "2026-11-28T13:30:00.000Z",
-      "validUntilUtc": "2026-11-29T06:00:00.000Z",
+      "checkedAtUtc": "2026-11-29T06:00:00.000Z",
+      "validUntilUtc": "2026-11-30T06:00:00.000Z",
       "source": "https://gtamap.io/gta-online/daily/shipwreck/",
-      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/shipwreck",
+      "comparisonSource": "https://gtadb.net/gta-online-map/interactive/",
       "confidence": "calculated_unconfirmed_in_game",
-      "sourceObservation": "Nov 28 Both sources #26 Tataviam Mountains South; GTAMap.io XY. Not gameplay verified."
+      "sourceObservation": "Nov 29 dated selection; source comparison by coordinates for dealers and spot 29 for shipwreck."
     },
     "street-dealers": {
       "activeIds": [
-        "street-dealers-del-perro-pier-1667-1080",
-        "street-dealers-rockford-hills-760-208",
-        "street-dealers-north-chumash-2177-4276"
+        "street-dealers-mirror-park-1173-388",
+        "street-dealers-cape-catfish-3729-4525",
+        "street-dealers-lago-zancudo-2521-2312"
       ],
-      "checkedAtUtc": "2026-11-28T13:30:00.000Z",
-      "validUntilUtc": "2026-11-29T07:00:00.000Z",
+      "checkedAtUtc": "2026-11-29T07:00:00.000Z",
+      "validUntilUtc": "2026-11-30T07:00:00.000Z",
       "source": "https://gtamap.io/gta-online/daily/street-dealers/",
-      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/dailies",
+      "comparisonSource": "https://gtamap.net/gta-online/daily/street-dealers",
       "confidence": "calculated_unconfirmed_in_game",
-      "sourceObservation": "Nov 28 GTAMap.io #19/#15/#44 and GTA Boss #05/#40/#24 agree Pleasure Pier/Del Perro Beach, Rockford Hills and North Chumash. GTAMap.io exact XY. Not gameplay verified."
+      "sourceObservation": "Nov 29 dated selection; source comparison by coordinates for dealers and spot 29 for shipwreck."
     },
     "ls-tags": {
       "activeIds": [
@@ -105,7 +105,7 @@
   },
   "checkedAtUtc": "2026-11-29T06:00:00.000Z",
   "status": "partially-populated-calculated-not-gameplay-verified",
-  "notes": "Nov 29 refreshed Gun Van and ls-tags, cayo-chests; other groups retain original expiry.",
+  "notes": "Nov 29 refreshed five groups; other groups preserve original expiry.",
   "supportedGroups": [
     "cayo-chests",
     "gun-van",
@@ -675,6 +675,46 @@
       "y": 141.5,
       "sourceUrl": "https://gtamap.io/gta-online/daily/ls-tags/",
       "comparisonSource": "https://www.gtaboss.gg/gta-5-online/collectibles",
+      "confidence": "source-crosschecked"
+    },
+    {
+      "id": "shipwreck-el-burro-1818-2718",
+      "activityId": "shipwreck",
+      "name": "El Burro Heights",
+      "x": 1818.4,
+      "y": -2718.4,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/shipwreck/",
+      "comparisonSource": "https://gtadb.net/gta-online-map/interactive/",
+      "confidence": "source-crosschecked"
+    },
+    {
+      "id": "street-dealers-mirror-park-1173-388",
+      "activityId": "street-dealers",
+      "name": "Mirror Park",
+      "x": 1173.1,
+      "y": -388.3,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/street-dealers/",
+      "comparisonSource": "https://gtamap.net/gta-online/daily/street-dealers",
+      "confidence": "source-crosschecked"
+    },
+    {
+      "id": "street-dealers-cape-catfish-3729-4525",
+      "activityId": "street-dealers",
+      "name": "Cape Catfish",
+      "x": 3729.3,
+      "y": 4524.9,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/street-dealers/",
+      "comparisonSource": "https://gtamap.net/gta-online/daily/street-dealers",
+      "confidence": "source-crosschecked"
+    },
+    {
+      "id": "street-dealers-lago-zancudo-2521-2312",
+      "activityId": "street-dealers",
+      "name": "Lago Zancudo",
+      "x": -2521.2,
+      "y": 2311.8,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/street-dealers/",
+      "comparisonSource": "https://gtamap.net/gta-online/daily/street-dealers",
       "confidence": "source-crosschecked"
     }
   ]
