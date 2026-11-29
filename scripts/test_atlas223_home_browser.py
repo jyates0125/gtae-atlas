@@ -44,6 +44,7 @@ try:
    page.on('pageerror',lambda ex:errors.append(str(ex)))
    page.goto(base+'atlas-dashboard.html',wait_until='domcontentloaded',timeout=60000)
    expect(page.locator('.j223-world-card')).to_have_count(7,timeout=20000)
+   expect(page.get_by_label('Search games, characters, activities & tools',exact=True)).to_have_attribute('placeholder',re.compile('Gun Van.*Lucia'))
    expect(page.locator('.j223-shortcuts a')).to_have_count(13)
    if width==390:
     first_cast=page.locator('#j223-cast-rail a').first
@@ -155,6 +156,20 @@ try:
    expect(page.locator('#j223-search-results a[href*="event=hidden-caches"]')).to_contain_text('Los Santos underwater')
    page.locator('#j223-search-input').fill('Gun Van')
    expect(page.locator('#j223-search-results a[href="./atlas-online.html?event=gun-van#j393-online-activity-slot"]')).to_have_count(1)
+   # Canonical direct routes for all previously missing classic worlds and VI tools.
+   for term,href in [
+    ('GTA 5','./atlas.html'),('GTA 5 Online','./atlas-online.html'),
+    ('GTA 6','./atlas-vi.html'),('GTA 4','./atlas-iv.html'),
+    ('GTA SA','./atlas-sa.html'),('GTA 3','./map-hub.html?game=iii'),
+    ('GTA VC','./map-hub.html?game=vc'),('VCS','./map-hub.html?game=vcs'),
+    ('LCS','./map-hub.html?game=lcs'),('CTW','./map-hub.html?game=ctw'),
+    ('TLAD','./atlas-iv.html?scope=tlad'),('TBOGT','./atlas-iv.html?scope=tbogt'),
+    ('GTA 6 HQ','./leonida-hq.html'),('playthrough journal','./atlas-activities.html?mode=vi'),
+    ('VI collectibles','./atlas-collectibles.html?game=vi#leonidaDiscovery')]:
+    page.locator('#j223-search-input').fill(term)
+    expect(page.locator('#j223-search-results a').first).to_have_attribute('href',href)
+    if width==1440:
+     assert page.request.get(base+href.removeprefix('./'),timeout=15000).status==200
    page.locator('#j223-search-input').fill('online')
    suggest=page.locator('#j223-search-results a')
    expect(suggest.first).to_be_visible(timeout=15000)
