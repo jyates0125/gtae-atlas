@@ -122,6 +122,19 @@ try:
                 expect(drawer).to_be_hidden()
                 expect(menu).to_be_focused()
                 assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+2"),path
+            # HQ should offer a direct, world-specific path without another menu.
+            page.goto(base+"leonida-hq.html",wait_until="domcontentloaded",timeout=50000)
+            page.locator('.leonida-hero a[href="#viGear"]').click()
+            expect(page.locator("#viGearTitle")).to_be_visible()
+            gear=page.locator("#viGear")
+            for label,destination in [("characters","atlas-characters.html?game=vi"),("vehicles","atlas90-vehicles6.html"),("weapons","atlas90-weapons6.html")]:
+                link=gear.get_by_role("link",name=f"Browse GTA VI {label} ↗",exact=True)
+                expect(link).to_be_visible()
+                expect(link).to_have_attribute("href","./"+destination)
+                assert ctx.request.get(base+destination).ok,(width,destination)
+            gear.get_by_role("link",name="Browse GTA VI characters ↗",exact=True).click()
+            expect(page).to_have_url(base+"atlas-characters.html?game=vi")
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+2")
             ctx.close()
             # Deliberately fail the initial local menu script, not the retry.
             # Require the actual recovered menu to open, search and close.
