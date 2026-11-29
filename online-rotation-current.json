@@ -84,28 +84,28 @@
     },
     "smoke-products": {
       "activeIds": [
-        "smoke-products-procopio-truck-stop",
+        "smoke-products-gtamap-2",
+        "smoke-products-gtamap-5",
         "smoke-products-gtamap-6",
-        "smoke-products-gtamap-10",
-        "smoke-products-vinewood-bowl",
-        "smoke-products-gtamap-19",
-        "smoke-products-gtamap-21",
-        "smoke-products-gtamap-25",
+        "smoke-products-gtamap-9",
+        "smoke-products-gtamap-17",
+        "smoke-products-gentry-manor",
+        "smoke-products-rockford-tennis",
+        "smoke-products-gtamap-24",
         "smoke-products-cockingend-drive",
-        "smoke-products-elysian-security-booth",
-        "smoke-products-gtamap-29"
+        "smoke-products-elysian-security-booth"
       ],
-      "checkedAtUtc": "2026-11-28T06:00:00.000Z",
-      "validUntilUtc": "2026-11-29T06:00:00.000Z",
+      "checkedAtUtc": "2026-11-29T06:00:00.000Z",
+      "validUntilUtc": "2026-11-30T06:00:00.000Z",
       "source": "https://www.gtaboss.gg/gta-5-online/collectibles",
       "comparisonSource": "https://gtamap.io/gta-online/daily/smoke-on-the-water/",
       "confidence": "calculated_unconfirmed_in_game",
-      "sourceObservation": "GTA Boss dated Nov 28 active numbers; GTAMap.io permanent pool matched by number sequence and district, approximate crosswalk, not independent confirmation of daily selection."
+      "sourceObservation": "GTA Boss Nov 29 daily numbers matched GTAMap.io permanent pool by number and district; independent daily selection not confirmed."
     }
   },
   "checkedAtUtc": "2026-11-29T06:00:00.000Z",
   "status": "partially-populated-calculated-not-gameplay-verified",
-  "notes": "Nov 29 six groups refreshed; remaining groups retain original expiry.",
+  "notes": "Nov 29 seven groups refreshed; Smoke selection mapped from dated GTA Boss and permanent GTAMap pool.",
   "supportedGroups": [
     "cayo-chests",
     "gun-van",
@@ -805,6 +805,56 @@
       "x": 3373.4,
       "y": 323.8,
       "sourceUrl": "https://gtamap.io/gta-online/daily/hidden-caches/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "smoke-products-gtamap-2",
+      "activityId": "smoke-products",
+      "name": "Smoke Product · Paleto Forest",
+      "x": -778.3,
+      "y": 5594.4,
+      "sourceUrl": "https://www.gtaboss.gg/gta-5-online/collectibles",
+      "comparisonSource": "https://gtamap.io/gta-online/daily/smoke-on-the-water/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "smoke-products-gtamap-5",
+      "activityId": "smoke-products",
+      "name": "Smoke Product · RON Wind Farm",
+      "x": 2339.1,
+      "y": 2548.2,
+      "sourceUrl": "https://www.gtaboss.gg/gta-5-online/collectibles",
+      "comparisonSource": "https://gtamap.io/gta-online/daily/smoke-on-the-water/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "smoke-products-gtamap-9",
+      "activityId": "smoke-products",
+      "name": "Smoke Product · Tataviam Truckstop",
+      "x": 2557,
+      "y": 380.1,
+      "sourceUrl": "https://www.gtaboss.gg/gta-5-online/collectibles",
+      "comparisonSource": "https://gtamap.io/gta-online/daily/smoke-on-the-water/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "smoke-products-gtamap-17",
+      "activityId": "smoke-products",
+      "name": "Smoke Product · Raven Slaughterhouse",
+      "x": 955.2,
+      "y": -2252.7,
+      "sourceUrl": "https://www.gtaboss.gg/gta-5-online/collectibles",
+      "comparisonSource": "https://gtamap.io/gta-online/daily/smoke-on-the-water/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "smoke-products-gtamap-24",
+      "activityId": "smoke-products",
+      "name": "Smoke Product · Pillbox Hill",
+      "x": 101.6,
+      "y": -1074.4,
+      "sourceUrl": "https://www.gtaboss.gg/gta-5-online/collectibles",
+      "comparisonSource": "https://gtamap.io/gta-online/daily/smoke-on-the-water/",
       "confidence": "approximate"
     }
   ]
