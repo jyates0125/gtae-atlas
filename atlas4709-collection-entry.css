@@ -26,3 +26,6 @@ body.j130-home #featuredGrid .world-art-frame{width:100%;max-width:100%;min-widt
 body.j130-home #featuredGrid .world-art-frame img{max-width:100%}
 body.j130-home #featuredGrid .world-copy{min-width:0;max-width:100%;overflow-wrap:anywhere;grid-template-columns:minmax(0,1fr)}
 @media(max-width:700px){body.j130-home #featuredGrid{grid-template-columns:repeat(2,minmax(0,1fr))}body.j130-home .j130-feature{min-width:0;max-width:100%;overflow:hidden}}
+
+/* Scoped owner-approved Garage / Workshop / Showroom entry cards. */
+.fc-journey-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.fc-journey-grid>article{display:grid;align-content:start;gap:8px;min-width:0;padding:16px;background:linear-gradient(145deg,#412657,#20132d);border:1px solid #a880b1;border-radius:12px;overflow-wrap:anywhere}.fc-journey-grid h3,.fc-journey-grid p{margin:0}.fc-journey-grid a{display:flex;align-items:center;min-height:44px;padding:8px 10px;border:1px solid #ac82af;border-radius:8px;color:#ffe2ae;font-weight:750;text-decoration:none}.fc-journey-grid a:first-of-type{background:#f1c38a;color:#281637;border-color:#f1c38a}.fc-journey-grid a:focus-visible{outline:3px solid #ffe3a6;outline-offset:3px}@media(max-width:760px){.fc-journey-grid{grid-template-columns:1fr}}
