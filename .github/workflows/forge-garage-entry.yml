@@ -7,6 +7,8 @@ on:
       - 'atlas-vehicle-configurator.html'
       - 'atlas101-configurator.js'
       - 'atlas101-configurator.css'
+      - 'atlas99-garage3d.js'
+      - 'atlas93-garage.html'
       - 'atlas263-forge-collections.js'
       - 'atlas4709-collection-entry.css'
       - 'scripts/test_forge_garage_entry_browser.py'
