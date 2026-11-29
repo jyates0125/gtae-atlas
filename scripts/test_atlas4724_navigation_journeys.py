@@ -122,6 +122,29 @@ try:
                 expect(drawer).to_be_hidden()
                 expect(menu).to_be_focused()
                 assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+2"),path
+            # Compact only the redundant site-level links, never the game scope controls.
+            for route,oldnav,scope_control,queries in [
+                ("atlas-characters.html?game=vi","header.u-header > nav.u-topnav",".j222-tabs",[("Maps","./maps.html"),("My Garage","./atlas-forge-collections.html"),("Tracker","./atlas81-hq.html")]),
+                ("atlas-activities.html?mode=vi","header > nav[aria-label='Activity workspace navigation']",".pills",[("GTA V Story","./atlas.html"),("GTA Online","./atlas-online.html"),("Cayo Perico","./heist-cayo-perico.html"),("Credits","./atlas-credits.html")])]:
+                page.goto(base+route,wait_until="domcontentloaded",timeout=50000)
+                menu=page.locator("#j132-nav-toggle")
+                expect(menu).to_be_visible()
+                expect(page.locator(scope_control)).to_be_visible()
+                if width<=820:
+                    expect(page.locator(oldnav)).to_be_hidden()
+                    if route.startswith("atlas-activities"):
+                        assert page.locator("body > header").evaluate("(e)=>getComputedStyle(e).position")=="relative"
+                else:
+                    expect(page.locator(oldnav)).to_be_visible()
+                menu.click()
+                drawer=page.locator("#j132-nav-drawer")
+                expect(drawer).to_be_visible()
+                for query,href in queries:
+                    drawer.locator("#j132-search").fill(query)
+                    expect(drawer.locator(f'a[href="{href}"]')).to_have_count(1)
+                drawer.locator(".j132-close").click()
+                expect(menu).to_be_focused()
+                assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+2"),route
             # HQ should offer a direct, world-specific path without another menu.
             page.goto(base+"leonida-hq.html",wait_until="domcontentloaded",timeout=50000)
             page.locator('.leonida-hero a[href="#viGear"]').click()
@@ -156,6 +179,20 @@ try:
             expect(recovery_menu).to_be_focused()
             expect(recovery_menu).to_have_count(1)
             recovery_ctx.close()
+            # Without the shared navigation script, original page links must survive.
+            if width<=820:
+                fallback_ctx=browser.new_context(viewport={"width":width,"height":height})
+                fallback_ctx.route("https://**/*",lambda r:r.abort())
+                fallback_ctx.route("**/atlas132-nav.js*",lambda r:r.abort())
+                fallback_page=fallback_ctx.new_page()
+                for route,oldnav in [
+                    ("atlas-characters.html?game=vi","header.u-header > nav.u-topnav"),
+                    ("atlas-activities.html?mode=vi","header > nav[aria-label='Activity workspace navigation']")]:
+                    fallback_page.goto(base+route,wait_until="load",timeout=50000)
+                    expect(fallback_page.locator("#j132-nav-toggle")).to_have_count(0)
+                    expect(fallback_page.locator(oldnav)).to_be_visible()
+                    expect(fallback_page.locator(oldnav+" a").first).to_be_visible()
+                fallback_ctx.close()
             # A fresh guest context prevents prior empty-feed cache throttling.
             ctx=browser.new_context(viewport={"width":width,"height":height})
             ctx.route("https://**/*",lambda r:r.abort())
