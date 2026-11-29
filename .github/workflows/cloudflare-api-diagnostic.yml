@@ -51,6 +51,25 @@ jobs:
           if p.get('production_branch')!='main':
               raise SystemExit('Unexpected production branch')
           from urllib.parse import quote
+          # Read only: determine whether the existing preview policy and
+          # deployment records permit an exact-candidate device review.
+          # Do not print credentials, project configuration secrets or env vars.
+          expected_candidate='89e8f74d5e5e87815d100b02ce576bc2b0a61907'
+          print('Preview policy:',json.dumps({k:(p.get('source') or {}).get('config',{}).get(k) for k in ('preview_deployment_setting','preview_branch_includes','preview_branch_excludes','production_branch','deployments_enabled')}),flush=True)
+          previews=get('/pages/projects/'+quote(p['name'],safe='')+'/deployments?env=preview&per_page=25')['result']
+          from urllib.parse import urlparse
+          matches=[]
+          for d in previews:
+              meta=d.get('deployment_trigger',{}).get('metadata',{})
+              if meta.get('commit_hash')!=expected_candidate:
+                  continue
+              url=d.get('url') or ''
+              host=urlparse(url).hostname or ''
+              safe_url=url if urlparse(url).scheme=='https' and host.endswith('.gtae-online.pages.dev') else None
+              matches.append({'commit':meta.get('commit_hash'),'branch':meta.get('branch'),'environment':d.get('environment'),'stage':d.get('latest_stage',{}).get('status'),'url':safe_url})
+          print('Exact candidate preview records:',json.dumps(matches),flush=True)
+          # This probe deliberately does not create a deployment, modify branch
+          # policies or bypass Cloudflare Access. Native acceptance is separate.
           deployments=get('/pages/projects/'+quote(p['name'],safe='')+'/deployments?env=production')['result']
           if not deployments:
               raise SystemExit('No production deployment records')
