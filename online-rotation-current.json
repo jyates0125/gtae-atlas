@@ -65,22 +65,22 @@
     },
     "hidden-caches": {
       "activeIds": [
-        "hidden-caches-gtamap-51",
-        "hidden-caches-gtamap-53",
-        "hidden-caches-gtamap-54",
-        "hidden-caches-gtamap-57",
-        "hidden-caches-gtamap-58",
-        "hidden-caches-gtamap-59",
-        "hidden-caches-gtamap-60",
-        "hidden-caches-gtamap-61",
-        "hidden-caches-gtamap-62",
-        "hidden-caches-gtamap-63"
+        "hidden-caches-gtamap-64",
+        "hidden-caches-gtamap-65",
+        "hidden-caches-gtamap-71",
+        "hidden-caches-gtamap-72",
+        "hidden-caches-gtamap-73",
+        "hidden-caches-gtamap-74",
+        "hidden-caches-gtamap-75",
+        "hidden-caches-gtamap-77",
+        "hidden-caches-gtamap-80",
+        "hidden-caches-gtamap-83"
       ],
-      "checkedAtUtc": "2026-11-28T06:00:00.000Z",
-      "validUntilUtc": "2026-11-29T06:00:00.000Z",
+      "checkedAtUtc": "2026-11-29T06:00:00.000Z",
+      "validUntilUtc": "2026-11-30T06:00:00.000Z",
       "source": "https://gtamap.io/gta-online/daily/hidden-caches/",
       "confidence": "calculated_unconfirmed_in_game",
-      "sourceObservation": "Dated November 28 GTAMap.io selection; new coordinates approximate pending independent confirmation."
+      "sourceObservation": "Dated Nov 29 GTAMap.io selection with exact source XY; independent confirmation pending, approximate catalog status."
     },
     "smoke-products": {
       "activeIds": [
@@ -105,7 +105,7 @@
   },
   "checkedAtUtc": "2026-11-29T06:00:00.000Z",
   "status": "partially-populated-calculated-not-gameplay-verified",
-  "notes": "Nov 29 refreshed five groups; other groups preserve original expiry.",
+  "notes": "Nov 29 six groups refreshed; remaining groups retain original expiry.",
   "supportedGroups": [
     "cayo-chests",
     "gun-van",
@@ -716,6 +716,96 @@
       "sourceUrl": "https://gtamap.io/gta-online/daily/street-dealers/",
       "comparisonSource": "https://gtamap.net/gta-online/daily/street-dealers",
       "confidence": "source-crosschecked"
+    },
+    {
+      "id": "hidden-caches-gtamap-64",
+      "activityId": "hidden-caches",
+      "name": "Hidden Cache 64 · Mount Gordo",
+      "x": 3770.5,
+      "y": 5838.5,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/hidden-caches/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "hidden-caches-gtamap-65",
+      "activityId": "hidden-caches",
+      "name": "Hidden Cache 65 · Mount Gordo",
+      "x": 3625,
+      "y": 5543.2,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/hidden-caches/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "hidden-caches-gtamap-71",
+      "activityId": "hidden-caches",
+      "name": "Hidden Cache 71 · San Chianski",
+      "x": 3986.1,
+      "y": 3867.6,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/hidden-caches/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "hidden-caches-gtamap-72",
+      "activityId": "hidden-caches",
+      "name": "Hidden Cache 72 · Humane Labs",
+      "x": 3846,
+      "y": 3683.5,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/hidden-caches/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "hidden-caches-gtamap-73",
+      "activityId": "hidden-caches",
+      "name": "Hidden Cache 73 · San Chianski",
+      "x": 4130.3,
+      "y": 3530.8,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/hidden-caches/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "hidden-caches-gtamap-74",
+      "activityId": "hidden-caches",
+      "name": "Hidden Cache 74 · Humane Labs",
+      "x": 3897.8,
+      "y": 3050.8,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/hidden-caches/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "hidden-caches-gtamap-75",
+      "activityId": "hidden-caches",
+      "name": "Hidden Cache 75 · Ron Alternates Wind Farm",
+      "x": 3751,
+      "y": 2672.4,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/hidden-caches/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "hidden-caches-gtamap-77",
+      "activityId": "hidden-caches",
+      "name": "Hidden Cache 77 · Ron Alternates Wind Farm",
+      "x": 3559.2,
+      "y": 2070.1,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/hidden-caches/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "hidden-caches-gtamap-80",
+      "activityId": "hidden-caches",
+      "name": "Hidden Cache 80 · Tataviam Mountains",
+      "x": 3410.8,
+      "y": 1225.3,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/hidden-caches/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "hidden-caches-gtamap-83",
+      "activityId": "hidden-caches",
+      "name": "Hidden Cache 83 · Tataviam Mountains",
+      "x": 3373.4,
+      "y": 323.8,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/hidden-caches/",
+      "confidence": "approximate"
     }
   ]
 }
