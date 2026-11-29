@@ -259,7 +259,7 @@ function repaint(){
  hint.textContent='Existing vehicle identity is fixed. Only documented model-specific modifications are offered. Legacy body settings are preserved in backups, not applied.';
  if(/Aircraft|Watercraft|Helicopter/.test(type)&&craft){hint.textContent+=' '+craft.label+'.';const ref=document.createElement('a');ref.href='./atlas-credits.html#forge-craft-customization';ref.textContent=' Sources';hint.append(ref)}
  if(!window.TeamJuraGarage3D?.mountReference){stage.textContent='Workshop preview unavailable; vehicle reference and notes remain usable.';return}
- window.TeamJuraGarage3D.mountReference(stage,{name:title(current||'vehicle'),model:current,type,paint,design,onDesign:value=>{design=value}});
+ window.TeamJuraGarage3D.mountReference(stage,{name:title(current||'vehicle'),model:current,type,paint,design,onDesign:value=>{design=window.JuraForge?.normalize({...design,workshopOptions:value.workshopOptions,workshopLivery:value.workshopLivery},current)||{};syncPalette()}});
 }
 const GARAGE_PAINTS={'Midnight':'#121727','Pearl White':'#eaeef2','Metallic Orange':'#f58b26','Sunburst Yellow':'#ffce38','Racing Red':'#e44145','Electric Blue':'#249de5','Emerald':'#36a06a','Neon Purple':'#8b40e9','Hot Pink':'#df4c9b','Graphite':'#5b6270'};
 function garagePreset(){if(VI)return null;try{const v=JSON.parse(localStorage.getItem('team-jura-atlas93-garage-v1')||'null')?.vehicles?.[current];return v&&typeof v==='object'?{paint:typeof v.paint==='string'&&/^#[0-9a-f]{6}$/i.test(v.paint)?v.paint:GARAGE_PAINTS[v.paint]||DEFAULT,name:v.studioName||v.plate||'',note:v.note||'',body:['auto','sports','truck','standard'].includes(v.studioBody)?v.studioBody:'auto',design:v.studioDesign||{}}:null}catch{return null}}
