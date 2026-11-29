@@ -64,8 +64,22 @@ try:
    if height<=540:
     bounds=dialog.bounding_box()
     assert bounds and bounds['y']>=-2 and bounds['y']+bounds['height']<=height+2,(width,height,bounds)
+   # A modal opening is not proof that its asynchronous portrait has painted.
+   # Validate the actual bundled image at every viewport before capturing evidence.
+   portrait=dialog.locator('.j222-profile-media img.jura-concept-portrait')
+   expect(portrait).to_have_count(1)
+   portrait.evaluate("""async img=>{
+    await img.decode();
+    if(!img.complete||!img.naturalWidth||!img.naturalHeight)throw Error('Portrait not decoded');
+    await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+   }""")
+   expect(portrait).to_be_visible()
+   assert portrait.evaluate("""img=>{
+    const r=img.getBoundingClientRect(),s=getComputedStyle(img);
+    return r.width>0&&r.height>0&&s.visibility==='visible'&&s.opacity!=='0'&&img.currentSrc.includes('/art/');
+   }"""),(width,height,'Portrait not visibly rendered')
    if width in (390,844):
-    page.screenshot(path=str(out/f'atlas304-characters-{width}x{height}.png'),full_page=False)
+    page.screenshot(path=str(out/f'atlas304-characters-{width}x{height}.png'),full_page=False,animations='disabled')
    dialog.get_by_role('button',name='Close character profile').click()
    expect(dialog).to_be_hidden()
    page.wait_for_function("() => !new URL(location.href).searchParams.has('profile')")
