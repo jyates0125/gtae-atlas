@@ -1,14 +1,14 @@
 {
   "schema": 1,
   "resource": "public GTAE shared integration",
-  "state": "held",
-  "owner": "Manual Aura",
-  "token": "manual-360-workshop-integration-20261129",
-  "acquiredAtUtc": "2026-11-29T23:06:04.346Z",
-  "reviewAfterUtc": "2026-11-29T23:16:04.346Z",
+  "state": "free",
+  "owner": null,
+  "token": null,
+  "acquiredAtUtc": null,
+  "reviewAfterUtc": null,
   "notes": "Coordination ref only. Never merge into product branches. Acquire with a non-forced expected-head update to a direct child; reread token. Release only own token. Review-after is a stale-warning, not permission to steal.",
-  "previousToken": "manual-unified-release-freeze-20261129",
-  "lastReleaseUtc": "2026-11-29T22:39:07.686Z",
+  "previousToken": "manual-360-workshop-integration-20261129",
+  "lastReleaseUtc": "2026-11-29T23:06:30.286Z",
   "lastProbe": "competing update rejected",
-  "lastReleaseReceipt": "draft #359 frozen 945fb24d76b4af9af1fd930a1abe8244ad95cfc7"
+  "lastReleaseReceipt": "02851bca03ea7eced6be230ae38759d073a91206"
 }
