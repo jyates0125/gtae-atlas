@@ -44,8 +44,8 @@ jobs:
           canonical=p.get('canonical_deployment') or {}
           meta=(canonical.get('deployment_trigger') or {}).get('metadata') or {}
           sha=meta.get('commit_hash')
-          print('PROJECT',json.dumps({'name':p['name'],'production_branch':p['production_branch'],'canonical_sha':sha if isinstance(sha,str) and re.fullmatch('[a-fA-F0-9]{40}',sha) else None,'canonical_status':(canonical.get('latest_stage') or {}).get('status'),'preview_policy':config.get('preview_deployment_setting'),'preview_includes_candidate': 'release/unified-garage-20261129' in (config.get('preview_branch_includes') or []),'preview_excludes_candidate': 'release/unified-garage-20261129' in (config.get('preview_branch_excludes') or [])}),flush=True)
-          candidate='945fb24d76b4af9af1fd930a1abe8244ad95cfc7'
+          print('PROJECT',json.dumps({'name':p['name'],'production_branch':p['production_branch'],'canonical_sha':sha if isinstance(sha,str) and re.fullmatch('[a-fA-F0-9]{40}',sha) else None,'canonical_status':(canonical.get('latest_stage') or {}).get('status'),'preview_policy':config.get('preview_deployment_setting'),'preview_includes_candidate': 'release/shared-workshop-20261129' in (config.get('preview_branch_includes') or []),'preview_excludes_candidate': 'release/shared-workshop-20261129' in (config.get('preview_branch_excludes') or [])}),flush=True)
+          candidate='02851bca03ea7eced6be230ae38759d073a91206'
           records=get('/deployments?env=preview&per_page=25')
           from urllib.parse import urlparse
           def safe_url(value):
