@@ -70,5 +70,40 @@ jobs:
               print('ANONYMOUS_PREVIEW',json.dumps(result),flush=True)
           # Deployment URLs only; never log access tokens or signed URLs.
           print('EXACT_PREVIEW_RECORDS',json.dumps(matches),flush=True)
+          # The correct alias came from the Pages API, not a guessed name.
+          # Classify denied responses without dumping headers, tokens or HTML.
+          origins=sorted({u for m in matches for u in ([m['url']] if m['url'] else [])+m['aliases']})
+          for origin in origins+['https://gtae-online.pages.dev']:
+              result={'origin':origin}
+              try:
+                  with opener.open(urllib.request.Request(origin+'/atlas-build-identity.json',headers={'User-Agent':'GTAE-release-verifier/1','Cache-Control':'no-cache'}),timeout=15) as response:
+                      payload=json.loads(response.read(8192))
+                      result.update(status=response.status,revision=payload.get('revision'))
+              except urllib.error.HTTPError as error:
+                  raw=error.read(16384).decode('utf-8','replace').lower()
+                  location=error.headers.get('Location','')
+                  result.update(status=error.code,access_login_hint='cloudflareaccess.com' in location.lower() or 'cloudflare access' in raw or '/cdn-cgi/access/' in raw,challenge_hint=error.headers.get('cf-mitigated','').lower()=='challenge',cloudflare_error_1020='error 1020' in raw)
+              except (OSError,ValueError,TypeError,AttributeError) as error:
+                  result.update(error=type(error).__name__)
+              print('DELIVERY_CLASSIFICATION',json.dumps(result),flush=True)
+          # Account Access applications: read-only and limited to this Pages host.
+          # A denied API call is reported, never interpreted as absence of Access.
+          try:
+              req=urllib.request.Request('https://api.cloudflare.com/client/v4/accounts/'+account+'/access/apps?per_page=100',headers={'Authorization':'Bearer '+token,'Accept':'application/json'},method='GET')
+              with opener.open(req,timeout=20) as response:
+                  access=json.loads(response.read(4000000))
+              if not access.get('success'): raise ValueError('unsuccessful response')
+              matched=[]
+              for app in access.get('result',[]):
+                  domain=app.get('domain') or ''
+                  if domain=='gtae-online.pages.dev' or domain.endswith('.gtae-online.pages.dev'):
+                      matched.append({'domain':domain,'type':app.get('type')})
+              print('PROJECT_ACCESS_MATCHES',json.dumps({'matches':matched,'page':(access.get('result_info') or {}).get('page'),'total_pages':(access.get('result_info') or {}).get('total_pages')}),flush=True)
+          except urllib.error.HTTPError as error:
+              print('PROJECT_ACCESS_API_STATUS',error.code,flush=True)
+          except (OSError,ValueError,TypeError,AttributeError) as error:
+              print('PROJECT_ACCESS_API_UNAVAILABLE',type(error).__name__,flush=True)
+          # No Access policy, service token, deployment, or DNS writes.
+
           print('Read-only inspection complete. No deployment or policy mutation.',flush=True)
           PY
