@@ -176,7 +176,8 @@ chestMode.value=state.chestMode;chestMode.addEventListener('change',()=>{
 });chestLabel.append(chestMode);controls.append(chestLabel);
 const stashLabel=el('label','j186-select-label','Daily buried stash search areas');
 const stashOption=el('input');stashOption.type='checkbox';stashOption.checked=state.includeStashes;stashOption.setAttribute('aria-label','Include today’s buried stashes');
-stashOption.addEventListener('change',()=>{state.includeStashes=stashOption.checked;persist();if(state.start&&state.mode==='nearest')autoRoute();else render()});
+function syncStashReadiness(){const pending=!focus.dataset.mapSource||focus.dataset.mapSource==='loading';stashOption.disabled=pending;stashOption.title=pending?'Wait for the island map to finish loading.':'';}
+stashOption.addEventListener('change',()=>{if(stashOption.disabled){stashOption.checked=state.includeStashes;return}state.includeStashes=stashOption.checked;persist();if(state.start&&state.mode==='nearest')autoRoute();else render()});
 stashLabel.append(stashOption,el('span','','Include current visible search areas (Gather Intel / Metal Detector)'));controls.append(stashLabel);
 panel.append(controls);
 const destination=el('p','j186-destination','Optional: tap a marker and choose “Finish route here” to set your final stop.');
@@ -404,7 +405,8 @@ const watcher=new MutationObserver(()=>{
  if(state.order.some(id=>id.startsWith('chest-'))||state.start?.startsWith('chest-')||state.finish?.startsWith('chest-'))render();
 });
 watcher.observe(chests,{childList:true});
-new MutationObserver(()=>{if(state.includeStashes||state.order.some(validStashId))render()}).observe(stashes,{childList:true,attributes:true,attributeFilter:['hidden']});
+new MutationObserver(()=>{syncStashReadiness();if(state.includeStashes||state.order.some(validStashId))render()}).observe(stashes,{childList:true,attributes:true,attributeFilter:['hidden']});
+new MutationObserver(syncStashReadiness).observe(focus,{attributes:true,attributeFilter:['data-map-source']});syncStashReadiness();
 const manualStart=()=>{panel.scrollIntoView({block:'nearest',behavior:'smooth'})};
 const jump=button('Build a route','j186-map-jump',manualStart);
 // Keep the tested DOM hook for compatibility, but remove duplicated header route buttons.

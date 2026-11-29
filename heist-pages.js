@@ -173,7 +173,7 @@ if(document.body.classList.contains('j120-heist-page')){
   }
   const polish=document.createElement('script');polish.async=false;polish.src='./atlas185-cayo-polish.js?v=4742';document.body.append(polish);
   const routeStyle=document.createElement('link');routeStyle.rel='stylesheet';routeStyle.href='./atlas186-cayo-route.css?v=187';document.head.append(routeStyle);
-  const routePlanner=document.createElement('script');routePlanner.async=false;routePlanner.src='./atlas186-cayo-route.js?v=4742';document.body.append(routePlanner);
+  const routePlanner=document.createElement('script');routePlanner.async=false;routePlanner.src='./atlas186-cayo-route.js?v=4747';document.body.append(routePlanner);
   // Atlas 18.8: one user-facing filter selection shared by Cayo icons + personal route.
   const quickStyle=document.createElement('link');quickStyle.rel='stylesheet';quickStyle.href='./atlas188-cayo-flow.css?v=1882';document.head.append(quickStyle);
   const quick=document.createElement('script');quick.async=false;quick.src='./atlas188-cayo-flow.js?v=4741';document.body.append(quick);
