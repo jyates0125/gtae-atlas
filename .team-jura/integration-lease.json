@@ -1,14 +1,14 @@
 {
   "schema": 1,
   "resource": "public GTAE shared integration",
-  "state": "held",
-  "owner": "manual-aura",
-  "token": "reconcile-main-355-20261129",
-  "acquiredAtUtc": "2026-11-29T22:01:28.897Z",
-  "reviewAfterUtc": "2026-11-29T22:06:28.897Z",
+  "state": "free",
+  "owner": null,
+  "token": null,
+  "acquiredAtUtc": null,
+  "reviewAfterUtc": null,
   "notes": "Coordination ref only. Never merge into product branches. Acquire with a non-forced expected-head update to a direct child; reread token. Release only own token. Review-after is a stale-warning, not permission to steal.",
-  "previousToken": "release-352-1de5ac8-20261129",
-  "lastReleaseUtc": "2026-11-29T21:45:15.682Z",
+  "previousToken": "reconcile-main-355-20261129",
+  "lastReleaseUtc": "2026-11-29T22:01:58.817Z",
   "lastProbe": "competing update rejected",
-  "lastReleaseReceipt": "9bfda3c09b55a106d4afb622a9b99edb53db0801"
+  "lastReleaseReceipt": "9c825e64f86332c8cbf9b7057fdb43fab571ffec"
 }
