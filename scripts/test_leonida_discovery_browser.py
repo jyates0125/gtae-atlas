@@ -93,7 +93,7 @@ with ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=str(ROOT/'publi
    expect(p.locator('.jo-card')).to_have_count(0)
    with p.expect_download() as drafts_download:p.locator('#jo-draft-download').click()
    rescue=json.loads(Path(drafts_download.value.path()).read_text())
-   assert rescue=={'kind':'leonida-unsaved-notes-recovery','scope':'vi-story','profile':journey2,'notes':[{'id':'vi-o-7d4b983e21a6','name':'King Gator','note':'Unsaved second run'}]}
+   assert rescue=={'kind':'leonida-unsaved-notes-recovery','scope':'vi-story','profile':journey2,'notes':[{'id':'vi-o-7d4b983e21a6','name':'King Gator Adventure Golf','note':'Unsaved second run'}]}, rescue
    p.locator('#jo-draft-show').click()
    expect(p.locator('#jo-filter')).to_have_value('drafts')
    expect(p.locator('.jo-card textarea')).to_have_value('Unsaved second run')
