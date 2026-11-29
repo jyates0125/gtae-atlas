@@ -15,6 +15,8 @@ jobs:
         env:
           CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CF_ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          ACCESS_ID: ${{ secrets.CF_ACCESS_CLIENT_ID }}
+          ACCESS_SECRET: ${{ secrets.CF_ACCESS_CLIENT_SECRET }}
         run: |
           python - <<'PY'
           import json, os, re, urllib.request, urllib.error
@@ -103,6 +105,33 @@ jobs:
               print('PROJECT_ACCESS_API_STATUS',error.code,flush=True)
           except (OSError,ValueError,TypeError,AttributeError) as error:
               print('PROJECT_ACCESS_API_UNAVAILABLE',type(error).__name__,flush=True)
+          # Optional existing service credentials; management API token is not
+          # a preview credential. Send the pair only to verified exact preview
+          # origins from Pages API records, never a redirect or production.
+          access_id=os.environ.get('ACCESS_ID','').strip()
+          access_secret=os.environ.get('ACCESS_SECRET','').strip()
+          if not access_id or not access_secret:
+              print('SERVICE_AUTH: existing preview credential pair unavailable',flush=True)
+          else:
+              verified=False
+              for m in matches:
+                  if m['status']!='success' or not m['url']: continue
+                  result={'origin':m['url'],'verified':False}
+                  try:
+                      req=urllib.request.Request(m['url']+'/atlas-build-identity.json',headers={'CF-Access-Client-Id':access_id,'CF-Access-Client-Secret':access_secret,'User-Agent':'GTAE-release-verifier/1','Cache-Control':'no-cache'})
+                      with opener.open(req,timeout=15) as response:
+                          payload=json.loads(response.read(8192))
+                          result.update(status=response.status,revision=payload.get('revision'))
+                          result['verified']=response.status==200 and payload.get('schema')==1 and payload.get('revision')==candidate
+                  except urllib.error.HTTPError as error:
+                      result.update(status=error.code)
+                  except (OSError,ValueError,TypeError,AttributeError) as error:
+                      result.update(error=type(error).__name__)
+                  print('SERVICE_AUTH_RESULT',json.dumps(result),flush=True)
+                  if result['verified']:
+                      verified=True
+                      break
+              print('SERVICE_AUTH_VERIFIED',verified,flush=True)
           # No Access policy, service token, deployment, or DNS writes.
 
           print('Read-only inspection complete. No deployment or policy mutation.',flush=True)
