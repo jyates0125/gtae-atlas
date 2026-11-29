@@ -176,11 +176,18 @@ try:
         assert chest_toggle.get_attribute('aria-pressed')=='false','Inactive Today-only row must not reenable pins'
         assert page.locator('.j180-chest:visible').count()==0
         selected=page.locator('.j180-chest-row[data-availability="active"]').first
+        selected_id=selected.locator('span').nth(1).inner_text().split(' · ')[0].removeprefix('#')
         selected.click()
-        page.wait_for_function("document.querySelector('.j180-pin-info')?.textContent.includes('Treasure chest #')")
+        # Existing polish deliberately transfers marker focus to its accessible
+        # detail panel on the following frame. Require the exact chosen chest.
+        page.wait_for_function("""id=>{
+          const panel=document.querySelector('.j180-pin-info');
+          return panel&&!panel.hidden&&document.activeElement===panel&&
+            panel.querySelector('strong')?.textContent.startsWith('Treasure chest #'+id+' ·');
+        }""",arg=selected_id)
         assert chest_toggle.get_attribute('aria-pressed')=='true'
         assert page.locator('.j180-chest:visible').count()==2
-        assert page.locator('.j180-chest-active:focus').count()==1
+        assert page.locator('.j180-chest-active[data-chest="'+selected_id+'"]').is_visible()
         assert page.locator('.j181-hotspot[data-category="grapple"]:visible').count()==0
         page.get_by_role('button',name='All 19 possible',exact=True).click()
         assert page.locator('.j180-chest:visible').count()==19
