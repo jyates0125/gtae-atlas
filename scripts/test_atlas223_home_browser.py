@@ -170,6 +170,24 @@ try:
     expect(page.locator('#j223-search-results a').first).to_have_attribute('href',href)
     if width==1440:
      assert page.request.get(base+href.removeprefix('./'),timeout=15000).status==200
+   # Existing heist workspaces must be reachable directly, not via generic HQ.
+   for term,href in [
+    ('Cayo','heist-cayo-perico.html'),('Casino heist','heist-diamond-casino.html'),
+    ('Act 1','heist-doomsday-act-1.html'),('Bogdan Problem','heist-doomsday-act-2.html'),
+    ('Doomsday Act 3','heist-doomsday-act-3.html'),('Fleeca','heist-fleeca.html'),
+    ('Prison Break','heist-prison-break.html'),('Humane Labs','heist-humane-labs.html'),
+    ('Series A','heist-series-a.html'),('Pacific Standard','heist-pacific-standard.html'),
+    ('Cluckin Bell','heist-cluckin-bell.html'),('Salvage Yard','heist-salvage-yard.html'),
+    ('Auto Shop','heist-auto-shop.html'),('VIP Contract','heist-agency-vip.html'),
+    ('Kortz Center research','heist-kortz-center.html'),
+    ('GTA 5 Story cars','atlas90-vehicles5.html?world=story'),
+    ('GTA Online cars','atlas90-vehicles5.html?world=online'),
+    ('GTA 5 Story guns','atlas90-weapons.html?world=story'),
+    ('GTA Online guns','atlas90-weapons.html')]:
+    page.locator('#j223-search-input').fill(term)
+    expect(page.locator('#j223-search-results a').first).to_have_attribute('href','./'+href)
+    if width==1440:
+     assert page.request.get(base+href,timeout=15000).status==200
    page.locator('#j223-search-input').fill('online')
    suggest=page.locator('#j223-search-results a')
    expect(suggest.first).to_be_visible(timeout=15000)
