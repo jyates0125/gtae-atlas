@@ -1,0 +1,3 @@
+# Leonida journal draft recovery
+
+Preserve unsaved journal edits using a beforeunload guard only while dirty and an explicitly labeled draft download that includes private notes. No autosave, no new localStorage key, no import format change, no profile transfer. Existing saved-version reload, conflict protection and hidden-by-default notes remain. Both widths and Chromium/Edge test synthetic guest data and verify no storage mutation from draft export. #349 independently edits Discovery and shares one HTML cache line; reconcile that overlap before merging either successor. Frozen release #343 unchanged. Exact CI pending.
