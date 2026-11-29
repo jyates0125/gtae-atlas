@@ -30,8 +30,8 @@ for key in ('j180-shell','j180-legend','j180-drawer','j180-map-frame','j180-ches
  assert key in script or key in style,key
 assert 'body.j180-cayo' in style
 assert "jura159-heist-cayo-perico.webp" in style
-assert "atlas180-cayo-flagship.css?v=4740" in loader
-assert "atlas180-cayo-flagship.js?v=4745" in loader
+assert "atlas180-cayo-flagship.css?v=4746" in loader
+assert "atlas180-cayo-flagship.js?v=4746" in loader
 assert "if(heistId==='cayo-perico')" in loader
 assert style.count('{')==style.count('}')
 assert style.count('(')>=style.count(')')
@@ -60,3 +60,6 @@ assert ".j180-chest::before" in hotspot_css
 assert ".j180-chest.j180-chest-active::before" in hotspot_css
 assert 'atlas181-cayo-hotspots.js?v=191' in loader and 'atlas181-cayo-hotspots.css?v=202' in loader
 print('PASS Atlas 18.2: local island fallback, visible marker symbols and chest-dot status integrity')
+
+assert "name.style.textDecorationLine=inactive?'line-through':'none'" in script
+assert '.j4740-stash-row[data-availability="inactive"]>.j4740-stash-name' in style

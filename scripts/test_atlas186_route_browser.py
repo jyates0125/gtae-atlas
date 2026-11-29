@@ -242,6 +242,10 @@ try:
   page.clock.set_fixed_time(datetime(2026,11,27,18,tzinfo=timezone.utc))
   fixture={'schema':1,'islandCatalog':[{'id':'cayo-stash-'+str(n),'activityId':'cayo-stashes','name':'QA stash '+str(n),'x':x,'y':y,'sourceUrl':'https://gtamap.io/gta-online/daily/buried-stashes/','comparisonSource':'https://www.gtaboss.gg/gta-5-online/dailies','confidence':'source-crosschecked'} for n,x,y in [(18,4348.8,-4311.3),(19,4235.7,-4552.1),(20,4500,-4650)]],'rotations':{'cayo-stashes':{'activeIds':['cayo-stash-18','cayo-stash-19'],'checkedAtUtc':'2026-11-27T06:00:00Z','validUntilUtc':'2026-11-28T06:00:00Z','source':'Synthetic regression fixture'}}}
   ctx.route('**/online-rotation-current.json*',lambda r:r.fulfill(json=fixture,headers={'Access-Control-Allow-Origin':'*'}))
+  # Hold the actual local fallback image, after forcing the remote map to fail.
+  held=[]
+  ctx.route('**/3a038f45d60d9b4ebb65f4f0260b3ff7.webp',lambda r:r.abort())
+  ctx.route('**/jura182-cayo-local-road-plan.svg*',lambda r:held.append(r))
   page.goto(url,wait_until='domcontentloaded',timeout=50000)
   page.locator('#j186-route').wait_for(state='visible',timeout=30000)
   page.wait_for_function("document.querySelectorAll('.j4740-stash-pin.is-current').length===2",timeout=25000)
@@ -249,7 +253,14 @@ try:
   page.evaluate("window.teamJuraCayoPinRoute.setCategories([]);window.teamJuraCayoPinRoute.startFrom('entry-0')")
   assert page.evaluate("window.teamJuraCayoPinRoute.getStops()")==['entry-0']
   page.locator('#j188-advanced > summary').click()
-  page.get_by_role('checkbox',name='Include today’s buried stashes').check()
+  opt=page.get_by_role('checkbox',name='Include today’s buried stashes')
+  assert page.locator('#j167-heist-map').get_attribute('data-map-source')=='loading'
+  assert opt.is_disabled(), 'Do not allow a visible-area route before map readiness'
+  assert held, 'Actual fallback request must be held'
+  ctx.unroute('**/jura182-cayo-local-road-plan.svg*')
+  for request in held:request.fulfill(path=str(OUT/'art/jura182-cayo-local-road-plan.svg'),content_type='image/svg+xml')
+  page.wait_for_function("document.querySelector('#j167-heist-map').dataset.mapSource==='original'&&!document.querySelector('.j4740-stash-layer').hidden",timeout=20000)
+  opt.check()
   state=page.evaluate("window.teamJuraCayoPinRoute.getState()")
   assert state['order'][0]=='entry-0' and set(state['order'][1:])=={'cayo-stash-18','cayo-stash-19'},state
   assert page.evaluate("window.teamJuraCayoPinRoute.addStop('cayo-stash-20')") is False
