@@ -1,6 +1,7 @@
 import json,os,threading
 from pathlib import Path
 from functools import partial
+from contextlib import contextmanager
 from http.server import SimpleHTTPRequestHandler,ThreadingHTTPServer
 from playwright.sync_api import sync_playwright,expect
 ROOT=Path(__file__).resolve().parents[1]
@@ -8,8 +9,29 @@ KEY='team-jura-objective-progress-v1:vi-story'
 LEGACY='team-jura-vi-activity-counts-v1'
 class Quiet(SimpleHTTPRequestHandler):
  def log_message(self,*args): pass
-with ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=str(ROOT/'public'))) as server:
- threading.Thread(target=server.serve_forever,daemon=True).start()
+class BrowserTestServer(ThreadingHTTPServer):
+    """Local fixture with an orderly shutdown before Python finalization."""
+    daemon_threads = False
+    block_on_close = True
+    request_queue_size = 128
+
+    def get_request(self):
+        conn, addr = super().get_request()
+        conn.settimeout(15)
+        return conn, addr
+
+@contextmanager
+def running_server(handler):
+    with BrowserTestServer(('127.0.0.1', 0), handler) as server:
+        worker = threading.Thread(target=server.serve_forever, name='leonida-fixture')
+        worker.start()
+        try:
+            yield server
+        finally:
+            server.shutdown()
+            worker.join()
+
+with running_server(partial(Quiet,directory=str(ROOT/'public'))) as server:
  base=f'http://127.0.0.1:{server.server_port}/'
  with sync_playwright() as pw:
   browser=pw.chromium.launch(channel='msedge' if os.getenv('ATLAS_BROWSER')=='msedge' else None)
