@@ -47,7 +47,28 @@ jobs:
           print('PROJECT',json.dumps({'name':p['name'],'production_branch':p['production_branch'],'canonical_sha':sha if isinstance(sha,str) and re.fullmatch('[a-fA-F0-9]{40}',sha) else None,'canonical_status':(canonical.get('latest_stage') or {}).get('status'),'preview_policy':config.get('preview_deployment_setting'),'preview_includes_candidate': 'release/atlas-consolidated-player-review-20261129' in (config.get('preview_branch_includes') or []),'preview_excludes_candidate': 'release/atlas-consolidated-player-review-20261129' in (config.get('preview_branch_excludes') or [])}),flush=True)
           candidate='89e8f74d5e5e87815d100b02ce576bc2b0a61907'
           records=get('/deployments?env=preview&per_page=25')
-          matches=[{'environment':r.get('environment'),'status':(r.get('latest_stage') or {}).get('status'),'exact_sha':candidate} for r in records if ((r.get('deployment_trigger') or {}).get('metadata') or {}).get('commit_hash')==candidate]
+          from urllib.parse import urlparse
+          def safe_url(value):
+              if not isinstance(value,str): return None
+              u=urlparse(value)
+              if u.scheme!='https' or not u.hostname or not u.hostname.endswith('.gtae-online.pages.dev') or u.username or u.password or u.port or u.query or u.fragment or u.path not in ('','/'): return None
+              return 'https://'+u.hostname
+          matches=[{'environment':r.get('environment'),'status':(r.get('latest_stage') or {}).get('status'),'exact_sha':candidate,'url':safe_url(r.get('url')),'aliases':[u for v in (r.get('aliases') or []) if (u:=safe_url(v))]} for r in records if ((r.get('deployment_trigger') or {}).get('metadata') or {}).get('commit_hash')==candidate]
+          # Verify the exact immutable preview URLs without credentials. Do not
+          # follow redirects, forward Cloudflare credentials, or bypass Access.
+          for m in matches:
+              if m['status']!='success' or not m['url']: continue
+              result={'url':m['url'],'verified':False}
+              try:
+                  req=urllib.request.Request(m['url']+'/atlas-build-identity.json?review='+candidate,headers={'Cache-Control':'no-cache'})
+                  with opener.open(req,timeout=15) as response:
+                      data=json.loads(response.read(8192))
+                      result.update(status=response.status,revision=data.get('revision'))
+                      result['verified']=response.status==200 and data.get('schema')==1 and data.get('revision')==candidate
+              except (OSError,ValueError,TypeError,AttributeError) as error:
+                  result.update(error=type(error).__name__,status=getattr(error,'code',None))
+              print('ANONYMOUS_PREVIEW',json.dumps(result),flush=True)
+          # Deployment URLs only; never log access tokens or signed URLs.
           print('EXACT_PREVIEW_RECORDS',json.dumps(matches),flush=True)
           print('Read-only inspection complete. No deployment or policy mutation.',flush=True)
           PY
