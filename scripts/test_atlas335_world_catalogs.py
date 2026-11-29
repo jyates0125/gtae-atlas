@@ -16,12 +16,34 @@ worlds = [
 ]
 
 
-def check_catalog(page, scope, armory, vehicles):
-    links = page.get_by_role('navigation', name='Current world catalogs').get_by_role('link')
+def check_catalog(page, scope, armory, vehicles, *, follow=False):
+    # The accepted compact V/Online map header hides these redundant links
+    # once the canonical searchable menu is mounted. Preserve exact legacy
+    # destination assertions even when the row is not exposed to accessibility.
+    row = page.locator('#atlas90-catalog-shortcuts[aria-label="Current world catalogs"]')
+    links = row.locator('a')
     expect(links).to_have_count(3)
     for link, path in zip(links.all(), [f'atlas-characters.html?game={scope}#mainCharacterEra', armory, vehicles]):
         expect(link).to_have_attribute('href', './' + path)
-    return links.first
+    if not follow:
+        return links.first
+    menu = page.locator('#j132-nav-toggle')
+    expect(menu).to_be_visible()
+    compact = page.evaluate("""() => matchMedia('(max-width:820px)').matches &&
+      document.body.classList.contains('j128-map-chrome') &&
+      document.body.dataset.startWorld!=='6' && getComputedStyle(document.querySelector('#atlas90-catalog-shortcuts')).display==='none'""")
+    if not compact:
+        expect(links.first).to_be_visible()
+        return links.first
+    expect(row).to_be_hidden()
+    menu.click()
+    primary = page.locator('#j132-nav-drawer .j4724-primary')
+    cast = primary.locator(f'a[href="./atlas-characters.html?game={scope}"]')
+    expect(cast).to_be_visible()
+    expect(primary.locator(f'a[href="./{armory}"]')).to_be_visible()
+    gallery = 'atlas90-vehicles5.html?world=online' if scope == 'online' else vehicles
+    expect(primary.locator(f'a[href="./{gallery}"]')).to_be_visible()
+    return cast
 
 
 with ThreadingHTTPServer(('127.0.0.1', 0), partial(SimpleHTTPRequestHandler, directory=str(public))) as server:
@@ -34,7 +56,7 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(SimpleHTTPRequestHandler, dir
             page.route('https://**/*', lambda route: route.abort())
             for path, scope, _, armory, vehicles in worlds:
                 page.goto(origin + path, wait_until='domcontentloaded')
-                cast = check_catalog(page, scope, armory, vehicles)
+                cast = check_catalog(page, scope, armory, vehicles, follow=True)
                 cast.click()
                 expect(page.locator(f'[data-j222-scope="{scope}"]')).to_have_attribute('aria-pressed', 'true')
                 cards = page.locator('#j222-character-grid .j222-character-card')
