@@ -165,6 +165,25 @@ try:
         assert legend.count()==1,'Grappling category must match the legend'
         legend.click()
         assert page.locator('.j181-hotspot[data-category="grapple"]:visible').count()==0,'Legend hides only grappling hotspots'
+        # Selecting an available chest from the list must reveal its category,
+        # even when the replacement hotspot legend hid it. Keep other layers.
+        chest_toggle=page.locator('.j180-legend-row[data-cat="chest"]')
+        chest_toggle.click()
+        assert chest_toggle.get_attribute('aria-pressed')=='false'
+        assert page.locator('.j180-chest:visible').count()==0
+        page.get_by_role('button',name='Today’s two',exact=True).click()
+        page.locator('.j180-chest-row[data-availability="inactive"]').first.click()
+        assert chest_toggle.get_attribute('aria-pressed')=='false','Inactive Today-only row must not reenable pins'
+        assert page.locator('.j180-chest:visible').count()==0
+        selected=page.locator('.j180-chest-row[data-availability="active"]').first
+        selected.click()
+        page.wait_for_function("document.querySelector('.j180-pin-info')?.textContent.includes('Treasure chest #')")
+        assert chest_toggle.get_attribute('aria-pressed')=='true'
+        assert page.locator('.j180-chest:visible').count()==2
+        assert page.locator('.j180-chest-active:focus').count()==1
+        assert page.locator('.j181-hotspot[data-category="grapple"]:visible').count()==0
+        page.get_by_role('button',name='All 19 possible',exact=True).click()
+        assert page.locator('.j180-chest:visible').count()==19
         legend.click()
         assert page.locator('.j181-hotspot[data-category="grapple"]:visible').count()>0,'Legend restores grappling hotspots'
         # These colorful reference icons are legitimately clustered at the

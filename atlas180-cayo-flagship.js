@@ -272,9 +272,16 @@ function renderDaily(){
   const row=btn('','j180-chest-row',()=>{
    if(inactive&&todayOnly){dailyStatus.textContent='Chest #'+s.id+' · '+s.landmark+' is not selected this cycle. It may return on a later daily reset at 06:00 UTC. All 19 possible opens reference positions; today’s two remain highlighted.';return;}
    if(focus.dataset.mapSource!=='original')activate('original');
-   const pin=chestLayer.querySelector('[data-chest="'+s.id+'"]');
-   pin?.focus({preventScroll:true});pin?.click();
-   mapArea.scrollIntoView({block:'center',behavior:'smooth'});
+   // Explicit location selection restores only the chest category. The
+   // replacement hotspot legend owns its own visibility state.
+   const chestToggle=legendRows.querySelector('[data-cat="chest"]');
+   if(chestToggle?.getAttribute('aria-pressed')==='false')chestToggle.click();
+   disabled.delete('chest');repaintLegend();
+   mapArea.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+   requestAnimationFrame(()=>{
+    const pin=chestLayer.querySelector('[data-chest="'+s.id+'"]');
+    if(pin&&!pin.hidden&&pin.getClientRects().length){pin.focus({preventScroll:true});pin.click()}
+   });
   });
   row.append(el('span','j180-chest-dot'+(activeIds.includes(s.id)?' is-active':''),'●'),
              el('span','', '#'+s.id+' · '+s.landmark),
