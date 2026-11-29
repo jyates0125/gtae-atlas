@@ -1,0 +1,3 @@
+# Leonida Discovery — quick hunt and filter recovery
+
+Based on development 77e26be. Preserve the 45 named records, every saved key, playthrough isolation, draft recovery, Cayo and all existing maps. Add explicit one-tap access to the current profile's unfinished hunt queue independent of active search/category filters, clear discovery filters to remaining, and browse all from empty results. These controls are view-only, keep unsaved drafts and never import, transfer or write progress. Existing blocked scope protection remains. Extend existing 390/1440 browser journeys, including empty queue, mismatched filters, persisted queue bytes, drafts and blocked state; CI pending. No map positions, source facts, assets, production or Cloudflare changes.
