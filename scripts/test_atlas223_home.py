@@ -16,7 +16,7 @@ class Parser(HTMLParser):
   if t=='img': self.images.append(d.get('data-j4750-src',d.get('src','')))
   if t in ('form','a','button'):self.anchors.append(d)
 p=Parser();p.feed(page)
-assert 'atlas223-home.css?v=223' in page and 'atlas223-home.js?v=4753' in page
+assert 'atlas223-home.css?v=223' in page and 'atlas223-home.js?v=4754' in page
 assert '<main id="main"' in page and 'id="heroTitle"' in page
 assert len([c for h,c in p.links if 'j223-world-card' in c])==7
 assert len([c for h,c in p.links if h and 'j223-shortcuts' in c])==0 # links belong to nav, not class
@@ -43,7 +43,7 @@ assert len(set(shortcuts.hrefs))==len(shortcuts.hrefs), 'duplicate shortcut dest
 assert all(h.startswith('./') for h in shortcuts.hrefs), 'shortcuts must remain local Atlas links'
 assert 'j223-search-results' in page and 'role="search"' in page
 assert 'Search games, characters, activities &amp; tools' in page
-assert 'Try Gun Van, Cayo chests, Lucia, GTA VI' in page
+assert 'Try Chapter 2, Gun Van, Cayo chests, Lucia' in page
 assert 'No download or account is required' in welcome and 'href="./atlas-dashboard.html">Continue as Guest' in welcome
 assert 'id="featuredGrid"' not in welcome and 'class="j223-worlds"' in page
 assert 'jura155-vi.webp' in css and 'j223-hero' in css
@@ -73,3 +73,5 @@ assert js.index('indexCharacters(featuredFallback);') < js.index('loadCharacterI
 assert 'atlas4750-dashboard-budget.js?v=2' in page and 'atlas4750-dashboard-budget.css?v=2' in page
 assert 'href="./atlas-dashboard.html?lite=1"' in welcome
 assert page.count('data-j4750-src=')==23
+
+assert 'guides.html#vi-story-guides' in page and 'guides.html#vi-chapter-2' in js, 'Chapter routes must remain accessible from dashboard and search'

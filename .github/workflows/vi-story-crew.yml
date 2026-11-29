@@ -1,0 +1,50 @@
+name: VI story guides and crew experience
+on:
+  pull_request:
+    branches: [development]
+    paths:
+      - 'guides.html'
+      - 'leonida-hq.html'
+      - 'my-crew.html'
+      - 'atlas140-crew.*'
+      - 'atlas223-home.js'
+      - 'atlas132-nav.js'
+      - 'atlas-vi-story-guide.css'
+      - 'scripts/test_vi_story_crew_browser.py'
+      - '.github/workflows/vi-story-crew.yml'
+permissions:
+  contents: read
+jobs:
+  player:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-24.04
+            browser: chromium
+          - os: windows-latest
+            browser: msedge
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: node scripts/build-cloudflare.cjs
+      - run: python scripts/audit_published.py
+      - run: python -m pip install playwright==1.58.0
+      - if: matrix.browser == 'chromium'
+        run: python -m playwright install --with-deps chromium
+      - if: matrix.browser == 'msedge'
+        run: python -m playwright install msedge
+      - name: Verify player discovery and current crew design
+        env:
+          ATLAS_BROWSER: ${{ matrix.browser }}
+        run: python scripts/test_vi_story_crew_browser.py
