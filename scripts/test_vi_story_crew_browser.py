@@ -1,0 +1,69 @@
+import os,json,threading
+from pathlib import Path
+from functools import partial
+from http.server import SimpleHTTPRequestHandler,ThreadingHTTPServer
+from playwright.sync_api import sync_playwright,expect
+ROOT=Path(__file__).resolve().parents[1]
+class Quiet(SimpleHTTPRequestHandler):
+    def log_message(self,*args): pass
+class Server(ThreadingHTTPServer):
+    daemon_threads=False
+    block_on_close=True
+    request_queue_size=128
+    def get_request(self):
+        conn,addr=super().get_request()
+        conn.settimeout(15)
+        return conn,addr
+with Server(('127.0.0.1',0),partial(Quiet,directory=str(ROOT/'public'))) as server:
+    worker=threading.Thread(target=server.serve_forever)
+    worker.start()
+    try:
+        with sync_playwright() as pw:
+            browser=pw.chromium.launch(channel='msedge' if os.getenv('ATLAS_BROWSER')=='msedge' else None)
+            base=f'http://127.0.0.1:{server.server_port}/'
+            for width in (390,1440):
+                ctx=browser.new_context(viewport={'width':width,'height':844})
+                ctx.route('https://**/*',lambda r:r.abort())
+                p=ctx.new_page()
+                p.goto(base+'atlas-dashboard.html')
+                search=p.locator('#j223-search-input')
+                for query,fragment in [('chapters','vi-story-guides'),('GTA 6 Chapter 2','vi-chapter-2'),('Coffee Break','vi-chapter-2'),('my crews',None)]:
+                    search.fill(query)
+                    first=p.locator('#j223-search-results a').first
+                    expect(first).to_have_attribute('href','./guides.html#'+fragment if fragment else './my-crew.html')
+                search.fill('Chapter 3')
+                p.locator('#j223-search-results a').first.click()
+                expect(p).to_have_url(base+'guides.html#vi-chapter-3')
+                expect(p.locator('#vi-story-guides .gvi-chapter')).to_have_count(6)
+                expect(p.locator('#vi-chapter-3 details')).not_to_have_attribute('open','')
+                p.locator('#vi-chapter-3 summary').click()
+                expect(p.locator('#vi-chapter-3 h4')).to_be_visible()
+                expect(p.locator('#vi-chapter-3 a[href="https://www.powerpyx.com/gta-6-the-cartel-heist-walkthrough/"]')).to_be_visible()
+                assert p.evaluate('document.documentElement.scrollWidth<=innerWidth+2')
+                p.goto(base+'atlas-vi.html')
+                p.locator('#j132-nav-toggle').click()
+                expect(p.locator('#j132-nav-drawer a[href="./guides.html#vi-story-guides"]')).to_be_visible()
+                p.locator('#j132-search').fill('GTA 6 Chapter 2')
+                expect(p.locator('#j132-nav-drawer a[href="./guides.html#vi-chapter-2"]')).to_have_count(1)
+                p.goto(base+'my-crew.html?world=vi')
+                expect(p.locator('#crewGame')).to_have_value('vi')
+                expect(p.locator('#crewHeroArt')).to_have_attribute('src','./art/jura155-vi.webp')
+                p.locator('#crewHeroArt').evaluate('async img=>{await img.decode();if(!img.naturalWidth)throw Error("missing art")}')
+                expect(p.locator('#rosterSection')).to_be_hidden()
+                expect(p.locator('#crewWorldTools a[href="./guides.html#vi-story-guides"]')).to_be_visible()
+                assert p.evaluate("localStorage.getItem('team-jura-world-profiles-v2')") is None
+                p.locator('#crewName').fill('Leonida HQ')
+                p.locator('#crewForm button[type=submit]').click()
+                before=p.evaluate("localStorage.getItem('team-jura-world-profiles-v2')")
+                p.locator('[data-crew-world-link="online"]').click()
+                expect(p.locator('#crewGame')).to_have_value('online')
+                expect(p.locator('#crewHeroArt')).to_have_attribute('src','./art/jura155-online.webp')
+                expect(p.locator('#crewSwitcher')).to_be_visible()
+                assert p.evaluate("localStorage.getItem('team-jura-world-profiles-v2')")==before
+                assert p.evaluate('document.documentElement.scrollWidth<=innerWidth+2')
+                ctx.close()
+            browser.close()
+    finally:
+        server.shutdown()
+        worker.join()
+print('PASS VI chapters, dashboard and menu search, spoiler control, modern crew world navigation and storage preservation')
