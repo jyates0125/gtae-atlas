@@ -45,6 +45,24 @@ $('jo-discard').onclick=()=>{if(drafts.size&&confirm('Discard unsaved discovery 
 $('jo-export').onclick=()=>{if(refresh())download(JSON.stringify(state,null,2),'gtae-leonida-discovery'+(profile?'-'+profile:'')+'.json');render()};
 $('jo-raw').onclick=()=>{if(rawRecovery!==null)download(rawRecovery,'gtae-leonida-original-progress.txt','text/plain')};
 $('jo-import').onchange=e=>{const file=e.target.files?.[0];e.target.value='';if(!file||blocked||busy)return;if(drafts.size){message('Save or discard unsaved notes before importing a backup.');return}mutate((selected,data)=>api.merge(localStorage,data,selected),null,null,null,async()=>{if(file.size>2000000)throw Error('Backup too large');return JSON.parse(await file.text())})};
-window.addEventListener('storage',e=>{if(!index||busy)return;if(e.key===window.JuraVIJourney?.KEY||e.key===null){refreshProfiles();refresh();render()}else if(e.key===api.key(profile)){refresh();render()}});
+window.addEventListener('storage',event=>{
+ if(!index||busy)return;
+ const directoryChanged=event.key===window.JuraVIJourney?.KEY||event.key===null;
+ if(!directoryChanged&&event.key!==api.key(profile))return;
+ const editor=document.activeElement;
+ const editing=editor?.matches('#jo-cards textarea');
+ const objective=editing?editor.closest('[data-objective]').dataset.objective:null;
+ const selection=editing?[editor.selectionStart,editor.selectionEnd,editor.selectionDirection]:null;
+ if(directoryChanged)refreshProfiles();
+ refresh();
+ render();
+ if(!editing||blocked)return;
+ const card=[...$('jo-cards').children].find(row=>row.dataset.objective===objective);
+ if(!card){$('jo-filter').focus();return}
+ card.querySelector('details').open=true;
+ const next=card.querySelector('textarea');
+ next.focus({preventScroll:true});
+ next.setSelectionRange(...selection);
+});
 new MutationObserver(scope).observe(document.body,{attributes:true,attributeFilter:['data-active-world','data-active-kind']});scope();
 })();
