@@ -3,6 +3,8 @@ on:
   pull_request:
     branches: [development, feature/atlas4708-vi-official-weapon-media]
     paths:
+      - 'atlas259-forge-armory.*'
+      - 'atlas90-weapons.html'
       - 'atlas192-weapons6.*'
       - 'atlas90-weapons6.html'
       - 'atlas-credits.html'
@@ -35,6 +37,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: |
+          node --check atlas259-forge-armory.js
           node --check atlas192-weapons6.js
           node --check atlas4712-armory-credits.js
           python scripts/test_atlas192_world_completion.py
