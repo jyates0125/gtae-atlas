@@ -50,6 +50,22 @@ with Server(('127.0.0.1',0),partial(Quiet,directory=str(ROOT/'public'))) as serv
                 expect(p.locator('#modelSelect')).to_have_value('cheetah')
                 expect(p.locator('#buildName')).to_have_value('Workshop idea')
                 expect(p.locator('#paintColor')).to_have_value('#aa8844')
+                p.locator('#designAccent').evaluate("e=>{e.value='#c49145';e.dispatchEvent(new Event('input'))}")
+                p.locator('#designFinish').select_option('satin')
+                p.locator('#buildNote').fill('Keep this working draft')
+                next_button=p.locator('[data-model-step="1"]').first
+                expect(next_button).to_be_enabled()
+                next_button.click()
+                assert p.locator('#modelSelect').input_value()!='cheetah'
+                p.locator('[data-model-step="-1"]').first.click()
+                expect(p.locator('#modelSelect')).to_have_value('cheetah')
+                expect(p.locator('#designAccent')).to_have_value('#c49145')
+                expect(p.locator('#designFinish')).to_have_value('satin')
+                expect(p.locator('#buildNote')).to_have_value('Keep this working draft')
+                p.locator('#modelSearch').fill('zzzz_no_matching_vehicle')
+                assert all(b.is_disabled() for b in p.locator('[data-model-step]').all())
+                p.locator('#modelSearch').fill('cheetah')
+                assert 'cheetah' in p.locator('#modelSelect').input_value()
                 assert p.evaluate('()=>JSON.stringify(Object.fromEntries(Object.keys(localStorage).sort().map(k=>[k,localStorage.getItem(k)])))')==before
                 p.goto(f'http://127.0.0.1:{server.server_port}/atlas-vehicle-configurator.html?world=vi&model=vi_stanier55')
                 expect(p.locator('#forgeAssetStatus')).to_have_text('ELARIO RECONSTRUCTION · REVIEW PENDING',timeout=20000)
