@@ -43,6 +43,21 @@ with Server(('127.0.0.1',0),partial(Quiet,directory=str(ROOT/'public'))) as serv
                 expect(rows).to_have_count(5)
                 assert p.evaluate('()=>JSON.stringify(Object.fromEntries(Object.keys(localStorage).sort().map(k=>[k,localStorage.getItem(k)])))')==before
                 assert p.evaluate('document.documentElement.scrollWidth<=innerWidth+2')
+                p.goto(f'http://127.0.0.1:{server.server_port}/atlas-vehicle-configurator.html?model=adder')
+                expect(p.locator('#forgeSavedAcross option')).to_have_count(2,timeout=20000)
+                p.locator('#forgeSavedAcross').select_option(index=1)
+                p.locator('#forgeOpenSavedAcross').click()
+                expect(p.locator('#modelSelect')).to_have_value('cheetah')
+                expect(p.locator('#buildName')).to_have_value('Workshop idea')
+                expect(p.locator('#paintColor')).to_have_value('#aa8844')
+                assert p.evaluate('()=>JSON.stringify(Object.fromEntries(Object.keys(localStorage).sort().map(k=>[k,localStorage.getItem(k)])))')==before
+                p.goto(f'http://127.0.0.1:{server.server_port}/atlas-vehicle-configurator.html?world=vi&model=vi_stanier55')
+                expect(p.locator('#forgeAssetStatus')).to_have_text('ELARIO RECONSTRUCTION · REVIEW PENDING',timeout=20000)
+                expect(p.locator('#forgeSavedAcross option')).to_have_count(1)
+                expect(p.locator('#concept3d')).to_have_attribute('data-forge-status','reference')
+                if width==390:
+                    assert p.locator('#vehicle-picker').bounding_box()['y']<p.locator('#vehicle-showroom').bounding_box()['y']<p.locator('#build-controls').bounding_box()['y']
+                assert p.evaluate('document.documentElement.scrollWidth<=innerWidth+2')
                 ctx.close()
             browser.close()
     finally:
