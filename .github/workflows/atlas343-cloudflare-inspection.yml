@@ -1,4 +1,4 @@
-name: Atlas 343 - authenticated Pages inspection
+name: Atlas exact candidate - authenticated Pages inspection
 on:
   pull_request:
     branches: [development]
@@ -15,8 +15,6 @@ jobs:
         env:
           CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CF_ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          ACCESS_ID: ${{ secrets.CF_ACCESS_CLIENT_ID }}
-          ACCESS_SECRET: ${{ secrets.CF_ACCESS_CLIENT_SECRET }}
         run: |
           python - <<'PY'
           import json, os, re, urllib.request, urllib.error
@@ -46,8 +44,8 @@ jobs:
           canonical=p.get('canonical_deployment') or {}
           meta=(canonical.get('deployment_trigger') or {}).get('metadata') or {}
           sha=meta.get('commit_hash')
-          print('PROJECT',json.dumps({'name':p['name'],'production_branch':p['production_branch'],'canonical_sha':sha if isinstance(sha,str) and re.fullmatch('[a-fA-F0-9]{40}',sha) else None,'canonical_status':(canonical.get('latest_stage') or {}).get('status'),'preview_policy':config.get('preview_deployment_setting'),'preview_includes_candidate': 'release/atlas-consolidated-player-review-20261129' in (config.get('preview_branch_includes') or []),'preview_excludes_candidate': 'release/atlas-consolidated-player-review-20261129' in (config.get('preview_branch_excludes') or [])}),flush=True)
-          candidate='89e8f74d5e5e87815d100b02ce576bc2b0a61907'
+          print('PROJECT',json.dumps({'name':p['name'],'production_branch':p['production_branch'],'canonical_sha':sha if isinstance(sha,str) and re.fullmatch('[a-fA-F0-9]{40}',sha) else None,'canonical_status':(canonical.get('latest_stage') or {}).get('status'),'preview_policy':config.get('preview_deployment_setting'),'preview_includes_candidate': 'release/atlas-consolidated-leonida-player-20261129' in (config.get('preview_branch_includes') or []),'preview_excludes_candidate': 'release/atlas-consolidated-leonida-player-20261129' in (config.get('preview_branch_excludes') or [])}),flush=True)
+          candidate='1de5ac8cfcdbd1fe138267216a3d5f18718f1b77'
           records=get('/deployments?env=preview&per_page=25')
           from urllib.parse import urlparse
           def safe_url(value):
@@ -88,51 +86,5 @@ jobs:
               except (OSError,ValueError,TypeError,AttributeError) as error:
                   result.update(error=type(error).__name__)
               print('DELIVERY_CLASSIFICATION',json.dumps(result),flush=True)
-          # Account Access applications: read-only and limited to this Pages host.
-          # A denied API call is reported, never interpreted as absence of Access.
-          try:
-              req=urllib.request.Request('https://api.cloudflare.com/client/v4/accounts/'+account+'/access/apps?per_page=100',headers={'Authorization':'Bearer '+token,'Accept':'application/json'},method='GET')
-              with opener.open(req,timeout=20) as response:
-                  access=json.loads(response.read(4000000))
-              if not access.get('success'): raise ValueError('unsuccessful response')
-              matched=[]
-              for app in access.get('result',[]):
-                  domain=app.get('domain') or ''
-                  if domain=='gtae-online.pages.dev' or domain.endswith('.gtae-online.pages.dev'):
-                      matched.append({'domain':domain,'type':app.get('type')})
-              print('PROJECT_ACCESS_MATCHES',json.dumps({'matches':matched,'page':(access.get('result_info') or {}).get('page'),'total_pages':(access.get('result_info') or {}).get('total_pages')}),flush=True)
-          except urllib.error.HTTPError as error:
-              print('PROJECT_ACCESS_API_STATUS',error.code,flush=True)
-          except (OSError,ValueError,TypeError,AttributeError) as error:
-              print('PROJECT_ACCESS_API_UNAVAILABLE',type(error).__name__,flush=True)
-          # Optional existing service credentials; management API token is not
-          # a preview credential. Send the pair only to verified exact preview
-          # origins from Pages API records, never a redirect or production.
-          access_id=os.environ.get('ACCESS_ID','').strip()
-          access_secret=os.environ.get('ACCESS_SECRET','').strip()
-          if not access_id or not access_secret:
-              print('SERVICE_AUTH: existing preview credential pair unavailable',flush=True)
-          else:
-              verified=False
-              for m in matches:
-                  if m['status']!='success' or not m['url']: continue
-                  result={'origin':m['url'],'verified':False}
-                  try:
-                      req=urllib.request.Request(m['url']+'/atlas-build-identity.json',headers={'CF-Access-Client-Id':access_id,'CF-Access-Client-Secret':access_secret,'User-Agent':'GTAE-release-verifier/1','Cache-Control':'no-cache'})
-                      with opener.open(req,timeout=15) as response:
-                          payload=json.loads(response.read(8192))
-                          result.update(status=response.status,revision=payload.get('revision'))
-                          result['verified']=response.status==200 and payload.get('schema')==1 and payload.get('revision')==candidate
-                  except urllib.error.HTTPError as error:
-                      result.update(status=error.code)
-                  except (OSError,ValueError,TypeError,AttributeError) as error:
-                      result.update(error=type(error).__name__)
-                  print('SERVICE_AUTH_RESULT',json.dumps(result),flush=True)
-                  if result['verified']:
-                      verified=True
-                      break
-              print('SERVICE_AUTH_VERIFIED',verified,flush=True)
-          # No Access policy, service token, deployment, or DNS writes.
-
           print('Read-only inspection complete. No deployment or policy mutation.',flush=True)
           PY
