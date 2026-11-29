@@ -225,10 +225,10 @@ function openUnifiedBuild(){
  $('vehicle-showroom').scrollIntoView({block:'start',behavior:'auto'});
 }
 function selectedPresetFor(id){const entry=storage.builds[id];return plain(entry)&&entry.model===id&&/^#[0-9a-f]{6}$/i.test(entry.paint||'')?entry:null}
-const reconstructionCandidates=Object.freeze({vi_ganado70:'Ganado pickup',vi_cheetah95:'Cheetah coupe',vi_stanier55:'Stanier sedan',vi_venturas_blvd_elegy90:'Elegy coupe',vi_dominator67_buggy:'Dominator buggy'});
+const reconstructionCandidates=Object.freeze({vi_ganado_retro:'Ganado Retro pickup',vi_cheetah95:'Cheetah coupe',vi_stanier55:'Stanier sedan',vi_venturas_blvd_elegy90:'Elegy coupe',vi_dominator67_buggy:'Dominator buggy'});
 function showAssetAvailability(){
  const badge=$('forgeAssetStatus'),note=$('forgeAssetAvailability');if(!badge||!note)return;
- const candidate=VI&&reconstructionCandidates[current];
+ const candidate=VI&&Object.hasOwn(reconstructionCandidates,current)&&reconstructionCandidates[current];
  badge.textContent=candidate?'ELARIO RECONSTRUCTION · REVIEW PENDING':'REFERENCE · INTERACTIVE MODEL PENDING';
  note.textContent=candidate?'Elario '+candidate+' reconstruction is in development or review. The detailed editable asset is not yet published. Use the reference, documented workshop choices and saved builds here.':'A matching editable Elario model is not yet published. Reference and documented workshop planning remain available here.';
 }

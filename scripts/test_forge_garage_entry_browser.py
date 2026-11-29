@@ -55,6 +55,10 @@ with Server(('127.0.0.1',0),partial(Quiet,directory=str(ROOT/'public'))) as serv
                 expect(p.locator('#forgeAssetStatus')).to_have_text('ELARIO RECONSTRUCTION · REVIEW PENDING',timeout=20000)
                 expect(p.locator('#forgeSavedAcross option')).to_have_count(1)
                 expect(p.locator('#concept3d')).to_have_attribute('data-forge-status','reference')
+                p.goto(f'http://127.0.0.1:{server.server_port}/atlas-vehicle-configurator.html?world=vi&model=vi_ganado70')
+                expect(p.locator('#forgeAssetStatus')).to_have_text('REFERENCE · INTERACTIVE MODEL PENDING',timeout=20000)
+                p.goto(f'http://127.0.0.1:{server.server_port}/atlas-vehicle-configurator.html?world=vi&model=vi_ganado_retro')
+                expect(p.locator('#forgeAssetStatus')).to_have_text('ELARIO RECONSTRUCTION · REVIEW PENDING',timeout=20000)
                 if width==390:
                     assert p.locator('#vehicle-picker').bounding_box()['y']<p.locator('#vehicle-showroom').bounding_box()['y']<p.locator('#build-controls').bounding_box()['y']
                 assert p.evaluate('document.documentElement.scrollWidth<=innerWidth+2')
