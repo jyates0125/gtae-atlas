@@ -15,9 +15,15 @@ class Quiet(SimpleHTTPRequestHandler):
 # Avoid the platform default listen backlog during asset-heavy map navigation.
 class JourneyServer(ThreadingHTTPServer):
     request_queue_size=128
-    daemon_threads=True
+    daemon_threads=False
+    block_on_close=True
+    def get_request(self):
+        conn,addr=super().get_request()
+        conn.settimeout(15)
+        return conn,addr
 server=JourneyServer(("127.0.0.1",0),partial(Quiet,directory=str(ROOT/"public")))
-Thread(target=server.serve_forever,daemon=True).start()
+worker=Thread(target=server.serve_forever,name='navigation-fixture')
+worker.start()
 base=f"http://127.0.0.1:{server.server_port}/"
 try:
     with urlopen(base+"index.html",timeout=10) as ready:
@@ -157,7 +163,16 @@ try:
                 assert ctx.request.get(base+destination).ok,(width,destination)
             gear.get_by_role("link",name="Browse GTA VI characters ↗",exact=True).click()
             expect(page).to_have_url(base+"atlas-characters.html?game=vi")
-            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+2")
+            # A URL match can precede deferred gallery initialization and layout.
+            # Require the actual destination to initialize before measuring.
+            # Keep the same overflow threshold and fail with concrete geometry.
+            expect(page.locator('[data-j222-scope="vi"]')).to_have_attribute("aria-pressed","true",timeout=20000)
+            expect(page.locator('#j222-character-grid .j222-character-card').first).to_be_visible(timeout=20000)
+            page.evaluate("async()=>{await document.fonts.ready;await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))}")
+            dimensions=page.evaluate("""()=>({width:innerWidth,scrollWidth:document.documentElement.scrollWidth,
+                offenders:[...document.querySelectorAll('body *')].filter(e=>{const r=e.getBoundingClientRect();return r.width>0&&r.right>innerWidth+2&&getComputedStyle(e).visibility!=='hidden'}).slice(0,20).map(e=>({tag:e.tagName,id:e.id,cls:String(e.className).slice(0,120),right:e.getBoundingClientRect().right})),
+                scope:document.querySelector('[data-j222-scope="vi"]')?.getAttribute('aria-pressed')})""")
+            assert dimensions["scrollWidth"]<=dimensions["width"]+2,(width,"HQ to characters",dimensions,page_errors,local_failures)
             ctx.close()
             # Deliberately fail the initial local menu script, not the retry.
             # Require the actual recovered menu to open, search and close.
@@ -224,4 +239,5 @@ try:
         browser.close()
 finally:
     server.shutdown()
+    worker.join()
     server.server_close()

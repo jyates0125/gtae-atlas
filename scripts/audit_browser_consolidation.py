@@ -67,6 +67,11 @@ def main():
         )
         assert expected.count(anchor) == 1
         expected = expected.replace(anchor, anchor + extra)
+    # Exact additive consolidated Leonida gate in both player-workspace engines.
+    anchor = "      - name: Verify local profiles and guest backup recovery\n        run: python scripts/test_atlas140_crew_profiles_browser.py\n"
+    extra = "      - name: Verify Leonida hunt, scoped progress and journal draft recovery\n        run: |\n          python scripts/test_leonida_discovery_browser.py\n          python scripts/test_leonida_journey_draft_browser.py\n"
+    assert expected.count(anchor) == 1
+    expected = expected.replace(anchor, anchor + extra)
     upload = (
         "      - uses: actions/upload-artifact@v4\n"
         "        with:\n"
@@ -88,7 +93,7 @@ def main():
     assert after.count(NEW_NEEDS) == 1
     print("PASS: both decoded portrait browser checks mandatory; artwork gate precedes validated artifact upload")
     print("PASS: exactly six duplicate invocations removed; all six distinct browser/feature checks preserved")
-    print("PASS: exact additive Chromium/Edge player gate and mandatory packaging dependency; all other commands, gates and permissions identical except the exact portrait additions and artwork-before-upload ordering")
+    print("PASS: exact additive Chromium/Edge player gate and mandatory packaging dependency; all other commands, gates and permissions identical except the exact portrait, Leonida and artwork-before-upload additions")
 
 if __name__ == "__main__":
     main()
