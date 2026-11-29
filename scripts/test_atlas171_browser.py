@@ -165,6 +165,40 @@ try:
         assert legend.count()==1,'Grappling category must match the legend'
         legend.click()
         assert page.locator('.j181-hotspot[data-category="grapple"]:visible').count()==0,'Legend hides only grappling hotspots'
+        # Selecting an available chest from the list must reveal its category,
+        # even when the replacement hotspot legend hid it. Keep other layers.
+        chest_toggle=page.locator('.j180-legend-row[data-cat="chest"]')
+        chest_toggle.click()
+        assert chest_toggle.get_attribute('aria-pressed')=='false'
+        assert page.locator('.j180-chest:visible').count()==0
+        page.get_by_role('button',name='Today’s two',exact=True).click()
+        page.locator('.j180-chest-row[data-availability="inactive"]').first.click()
+        assert chest_toggle.get_attribute('aria-pressed')=='false','Inactive Today-only row must not reenable pins'
+        assert page.locator('.j180-chest:visible').count()==0
+        selected=page.locator('.j180-chest-row[data-availability="active"]').first
+        selected_id=selected.locator('span').nth(1).inner_text().split(' · ')[0].removeprefix('#')
+        selected.click()
+        # Existing polish deliberately transfers marker focus to its accessible
+        # detail panel on the following frame. Require the exact chosen chest.
+        try:
+            page.wait_for_function("""id=>{
+              const panel=document.querySelector('.j180-pin-info');
+              return panel&&!panel.hidden&&document.activeElement===panel&&
+                panel.querySelector('strong')?.textContent.startsWith('Treasure chest #'+id+' ·');
+            }""",arg=selected_id,timeout=12000)
+        except Exception:
+            print('CAYO selection diagnostics',page.evaluate("""id=>{
+              const panel=document.querySelector('.j180-pin-info'),pin=document.querySelector('[data-chest="'+id+'"]'),frame=document.querySelector('.j180-map-frame');
+              const rect=n=>n?{top:n.getBoundingClientRect().top,bottom:n.getBoundingClientRect().bottom}:null;
+              return {id,title:panel?.querySelector('strong')?.textContent,hidden:panel?.hidden,focus:document.activeElement?.className,pinHidden:pin?.hidden,pinRect:rect(pin),frame:rect(frame),scrollY,innerHeight,polish:!!document.querySelector('#j185-polish')};
+            }""",selected_id),flush=True)
+            raise
+        assert chest_toggle.get_attribute('aria-pressed')=='true'
+        assert page.locator('.j180-chest:visible').count()==2
+        assert page.locator('.j180-chest-active[data-chest="'+selected_id+'"]').is_visible()
+        assert page.locator('.j181-hotspot[data-category="grapple"]:visible').count()==0
+        page.get_by_role('button',name='All 19 possible',exact=True).click()
+        assert page.locator('.j180-chest:visible').count()==19
         legend.click()
         assert page.locator('.j181-hotspot[data-category="grapple"]:visible').count()>0,'Legend restores grappling hotspots'
         # These colorful reference icons are legitimately clustered at the
