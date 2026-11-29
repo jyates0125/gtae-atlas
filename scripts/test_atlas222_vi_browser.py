@@ -10,7 +10,10 @@ P=R/'public'
 assert (P/'atlas222-characters.js').is_file() and (P/'data/atlas222-vi-release-index.json').is_file()
 class Quiet(SimpleHTTPRequestHandler):
  def log_message(self,*args):pass
-s=ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=str(P)))
+class Server(ThreadingHTTPServer):
+ daemon_threads=True
+ request_queue_size=64
+s=Server(('127.0.0.1',0),partial(Quiet,directory=str(P)))
 threading.Thread(target=s.serve_forever,daemon=True).start()
 base='http://127.0.0.1:%d/'%s.server_port
 engine=os.environ.get('ATLAS_BROWSER','chromium')
@@ -24,6 +27,12 @@ try:
    page=context.new_page()
    issues=[]
    page.on('pageerror',lambda ex:issues.append(str(ex)))
+   local_failures=[]
+   def record_local(url,detail):
+    if url.startswith(base) and len(local_failures)<60:
+     local_failures.append((url.removeprefix(base),detail))
+   page.on('requestfailed',lambda req:record_local(req.url,req.failure))
+   page.on('response',lambda res:record_local(res.url,res.status) if res.status>=400 else None)
    page.goto(base+'atlas-characters.html?game=all',wait_until='domcontentloaded',timeout=60000)
    cards=page.locator('#j222-character-grid .j222-character-card')
    expect(cards.first).to_be_visible(timeout=25000)
@@ -132,7 +141,29 @@ try:
    hub=page.locator('#j217-vi-hub')
    summary=hub.locator('summary').first
    summary.scroll_into_view_if_needed()
-   page.wait_for_function('''()=>{const top=document.querySelector('.maptop'),button=document.querySelector('#j217-vi-hub>summary');if(!top||!button)return false;const t=top.getBoundingClientRect(),b=button.getBoundingClientRect();return b.top>=t.bottom-1}''',timeout=15000)
+   try:
+    page.wait_for_function('''()=>{const top=document.querySelector('.maptop'),button=document.querySelector('#j217-vi-hub>summary');if(!top||!button)return false;const t=top.getBoundingClientRect(),b=button.getBoundingClientRect();return b.top>=t.bottom-1}''',timeout=15000)
+   except Exception:
+    # Preserve the original failure. Capture actual geometry and local resource
+    # errors instead of guessing from a timeout or increasing its allowance.
+    try:
+     state=page.evaluate("""()=>{
+      const selectors=['main.map-wrap','.maptop','.jura-nav-bar','#j217-vi-hub','#j217-vi-hub>summary','#j368CoverageLegend'];
+      const elements=Object.fromEntries(selectors.map(sel=>{
+       const e=document.querySelector(sel);if(!e)return [sel,null];
+       const r=e.getBoundingClientRect(),c=getComputedStyle(e);
+       return [sel,{top:r.top,bottom:r.bottom,left:r.left,width:r.width,height:r.height,position:c.position,display:c.display,cssTop:c.top,visibility:c.visibility,offsetParent:e.offsetParent?.className||null}];
+      }));
+      const map=document.querySelector('main.map-wrap');
+      return {elements,bodyClass:document.body.className,scrollY,viewport:[innerWidth,innerHeight],readyState:document.readyState,
+       toolbarTop:map?.style.getPropertyValue('--j369-toolbar-top'),nextTop:map?.style.getPropertyValue('--j369-next-top'),
+       resources:performance.getEntriesByType('resource').filter(r=>/atlas369-map-controls|atlas217-vi-world|atlas220-vi-mobile/.test(r.name)).map(r=>({name:r.name.split('/').pop(),duration:r.duration,transferSize:r.transferSize}))};
+     }""")
+     print('LEONIDA GUIDE GEOMETRY FAILURE',json.dumps({'engine':engine,'width':width,'height':height,'state':state,'localFailures':local_failures,'pageErrors':issues}),flush=True)
+     page.screenshot(path=str(out/f'atlas222-vi-geometry-failure-{width}.png'),animations='disabled',timeout=10000)
+    except Exception as diagnostic_error:
+     print('Diagnostic capture error:',diagnostic_error,flush=True)
+    raise
    summary.click(timeout=15000)
    directory=page.locator('#j222-vi-release')
    directory.locator('summary').first.click(timeout=15000)
