@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Atlas 30.4 — character coverage and mobile-safe next/previous browser acceptance."""
 import json
+import os
 from pathlib import Path
 from threading import Thread
 from functools import partial
@@ -20,11 +21,13 @@ class Server(ThreadingHTTPServer):
 server=Server(('127.0.0.1',0),partial(Quiet,directory=str(public)))
 Thread(target=server.serve_forever,daemon=True).start()
 url=f'http://127.0.0.1:{server.server_port}/atlas-characters.html'
-out=root/'qa-evidence'/'chromium'
+engine=os.environ.get('ATLAS_BROWSER','chromium')
+assert engine in ('chromium','msedge'),engine
+out=root/'qa-evidence'/engine
 out.mkdir(parents=True,exist_ok=True)
 try:
  with sync_playwright() as pw:
-  browser=pw.chromium.launch(headless=True)
+  browser=pw.chromium.launch(headless=True,channel='msedge' if engine=='msedge' else None)
   for width,height in [(375,667),(390,844),(844,390),(1440,900)]:
    context=browser.new_context(viewport={'width':width,'height':height},reduced_motion='reduce')
    page=context.new_page()
