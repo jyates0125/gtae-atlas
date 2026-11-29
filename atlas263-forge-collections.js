@@ -72,15 +72,15 @@ function collect(stores,weaponNames={}){
   const isSaved=hasGarageBuild(meta);
   if(!isOwned&&!isSaved)continue;
   rows.push({world:'v',kind:'garage',model:id,
-   title:label(meta?.studioName,nice(id)),
+   owned:isOwned,savedDesign:isSaved,title:label(meta?.studioName,nice(id)),
    subtitle:label(meta?.garage,'Unassigned'),
    detail:isSaved?(isOwned?'Saved Garage build · marked owned':'Saved Garage build · not marked owned'):'Marked owned in My Garage',
    paint:color(meta?.paint),href:'./atlas93-garage.html?addModel='+encodeURIComponent(id)});
  }
  for(const [key,mark] of Object.entries(ownedMarks)){
   if(mark!==true)continue;
-  if(key.startsWith('vehicles5-story:')){const id=key.slice('vehicles5-story:'.length);if(!modelOK('v',id))continue;rows.push({world:'story',kind:'garage',model:id,title:nice(id),subtitle:'Story collection',detail:'Marked collected · Story',paint:color(null),href:'./atlas90-vehicles5.html?world=story&q='+encodeURIComponent(id)})}
-  else if(key.startsWith('vehicles6:')){const catalogId=key.slice('vehicles6:'.length);if(!safeId(catalogId))continue;const id=forge?.viModelFromOwnership?.(key);rows.push({world:'vi',kind:'garage',model:id||catalogId,title:id?viNames[id]:nice(catalogId),subtitle:'Leonida collection',detail:'Marked owned in My Garage VI',paint:color(null),href:id?vehicleLink('vi',id):'./atlas90-vehicles6.html?q='+encodeURIComponent(nice(catalogId))})}
+  if(key.startsWith('vehicles5-story:')){const id=key.slice('vehicles5-story:'.length);if(!modelOK('v',id))continue;rows.push({world:'story',kind:'garage',owned:true,savedDesign:false,model:id,title:nice(id),subtitle:'Story collection',detail:'Marked collected · Story',paint:color(null),href:'./atlas90-vehicles5.html?world=story&q='+encodeURIComponent(id)})}
+  else if(key.startsWith('vehicles6:')){const catalogId=key.slice('vehicles6:'.length);if(!safeId(catalogId))continue;const id=forge?.viModelFromOwnership?.(key);rows.push({world:'vi',kind:'garage',owned:true,savedDesign:false,model:id||catalogId,title:id?viNames[id]:nice(catalogId),subtitle:'Leonida collection',detail:'Marked owned in My Garage VI',paint:color(null),href:id?vehicleLink('vi',id):'./atlas90-vehicles6.html?q='+encodeURIComponent(nice(catalogId))})}
  }
  for(const [world,store] of [['story',stores.story],['online',stores.online],['vi',stores.viArmory]]){
   if(!object(store)||store.schema!==1||!Array.isArray(store.items))continue;
@@ -159,7 +159,7 @@ function start(w){const d=w.document;async function init(){
  }
  function render(){
   const term=search.value.trim().toLowerCase();
-  const matches=rows.filter(x=>(world.value==='all'||x.world===world.value)&&(kind.value==='all'||x.kind===kind.value)&&(!term||[x.title,x.subtitle,x.detail,x.model].join(' ').toLowerCase().includes(term)));
+  const matches=rows.filter(x=>(world.value==='all'||x.world===world.value)&&(kind.value==='all'||kind.value==='owned'&&x.kind==='garage'&&x.owned===true||kind.value==='designs'&&(x.kind==='vehicle'||x.kind==='garage'&&x.savedDesign===true)||x.kind===kind.value)&&(!term||[x.title,x.subtitle,x.detail,x.model].join(' ').toLowerCase().includes(term)));
   count.textContent=matches.length+' of '+rows.length+' saved entries'+(unavailable?' · Some local data unavailable':'');
   closePreview();root.replaceChildren();
   for(const row of matches){
@@ -206,6 +206,7 @@ function start(w){const d=w.document;async function init(){
  }
  function refresh(){unavailable=false;const stores={};for(const [name,key] of Object.entries(keys))stores[name]=read(key);rows=collect(stores,names);render()}
  compareClear.addEventListener('click',()=>{selected=[];render();compareStatus.textContent='Comparison cleared. Your stored designs were not changed.'});
+ for(const link of d.querySelectorAll('[data-fc-view]'))link.addEventListener('click',()=>{world.value='all';kind.value=link.dataset.fcView;search.value='';render();kind.focus({preventScroll:true})});
  search.addEventListener('input',render);world.addEventListener('change',render);kind.addEventListener('change',render);d.getElementById('forgeCollectionRefresh').addEventListener('click',refresh);w.addEventListener('storage',e=>{if(!e.key||Object.values(keys).includes(e.key))refresh()});w.addEventListener('pageshow',refresh);refresh();
  }if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',init,{once:true});else init()}
 return Object.freeze({collect,compareFields,vehicleLink,keys,start});

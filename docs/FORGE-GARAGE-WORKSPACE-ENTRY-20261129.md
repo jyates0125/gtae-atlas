@@ -1,0 +1,3 @@
+# Garage, Workshop and Showroom
+
+Owner-approved My Garage / FORGE Workshop / FORGE Showroom separation. Add three immediate entry cards and read-only filters for marked-owned vehicles vs saved designs, retaining existing mixed Garage filter and all existing links. Saved Garage metadata may overlap ownership, but designs never imply a purchase. No new keys, model assets, source rights, cloud sync, or game account access. Explicit mobile/desktop synthetic fixture test for all three views and storage byte equality. Frozen release #352 remains untouched and proceeds independently. New work requires exact CI and separate later review.
