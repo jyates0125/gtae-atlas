@@ -66,7 +66,7 @@ function install(){const home=$('sidebar')||document.querySelector('.j87-daily-m
   const st=statusFor(r),card=mk('article','j88-event-card'+(st.status==='closed'?' j393-closed':'')),top=mk('div','j88-event-top'),symbol=mk('span','j88-emoji',icon(r)),name=mk('strong','',r.name),badge=mk('span','j88-status j88-'+st.status,human(st.status));top.append(symbol,name,badge);card.append(top);
   card.dataset.eventId=r.id;
   const desc=mk('small','',st.status==='available-feed'?'Current dated selection · not gameplay verified':st.reason||'Status currently unavailable');card.append(desc);
-  if(r.kind==='rotation'&&st.status==='available-feed'){const feed=C.rotationFeed(rotationFeed(),r.id);const names=C.mainlandRotationReferences('online',reviewedFeed).filter(x=>feed?.active.has(x.rotationMarkerId)).map(x=>x.name.replace(/^[^·]+·\s*/,''));if(names.length)card.append(mk('p','j4723-current-locations',names.join(' · ')));}
+  if(r.kind==='rotation'){const feed=C.rotationFeed(rotationFeed(),r.id);const names=C.mainlandRotationReferences('online',reviewedFeed).filter(x=>feed?.active.has(x.rotationMarkerId)).map(x=>x.name.replace(/^[^·]+·\s*/,''));if(names.length)card.append(mk('p','j4723-current-locations',names.join(' · ')));}
   const details=mk('details','j395-guide');details.open=openGuideId===r.id;details.append(mk('summary','','How to play / requirements'),mk('p','',r.detail));
   const h=read('jura68-online-hour',null),steps=C.activityGuidance?.(r.id,{state:C.safeState(read('jura68-conditions-online',{})),hour:h===null||h===''?NaN:Number(h),slasherSession:window.JuraSlasherSession})||[];
   if(steps.length){const list=mk('ul','');for(const step of steps)list.append(mk('li','',(step.met?'✓ ':'○ ')+step.label));details.append(list)}
@@ -94,7 +94,7 @@ function install(){const home=$('sidebar')||document.querySelector('.j87-daily-m
   const tryFocus=()=>{
    if(search.value!==requestedRule.name||category!=='all'||document.hidden)return;
    const bridge=window.JuraAtlasEventLocations;
-   const dated=statusFor(requestedRule).status==='available-feed';
+   const dated=requestedRule.kind==='rotation'&&Boolean(C.rotationFeed(rotationFeed(),requestedRule.id));
    const ready=bridge&&bridge.count(requestedRule)>0&&(!dated||bridge.availableCount(requestedRule)>0);
    if(guideOnly||(++attempts>=40)||(reviewedReady&&ready)){locate(requestedRule);if(extra){extra.open=true;$('sidebar')?.classList.remove('mobile-collapsed')}return}
    setTimeout(tryFocus,500);

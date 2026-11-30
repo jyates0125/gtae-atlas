@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Read-only public browser verification: no fixture, interception, or account."""
+import argparse
 import json
 from datetime import datetime, timezone
 from playwright.sync_api import sync_playwright
@@ -13,6 +14,12 @@ def current_groups(data):
     return {k: v["activeIds"] for k, v in data["rotations"].items()
             if datetime.fromisoformat(v["checkedAtUtc"].replace("Z", "+00:00")) <= now
             < datetime.fromisoformat(v["validUntilUtc"].replace("Z", "+00:00"))}
+
+parser = argparse.ArgumentParser()
+parser.add_argument('--candidate', action='store_true', help='Use filtered local build; fetch actual remote rotation feed')
+args = parser.parse_args()
+if args.candidate:
+    ORIGIN = 'http://127.0.0.1:8765'
 
 with sync_playwright() as pw:
     browser = pw.chromium.launch()
@@ -32,9 +39,15 @@ with sync_playwright() as pw:
             if path.startswith("/atlas-online"):
                 wanted = {k: len(v) for k, v in groups.items() if k not in ISLAND}
                 assert wanted, "No current mainland groups"
-                page.wait_for_function("""wanted => Object.entries(wanted).every(([id, count]) =>
-                    window.JuraAtlasEventLocations?.availableCount(window.JuraConditions.BY_ID[id]) === count)""",
-                    arg=wanted, timeout=40000)
+                try:
+                    page.wait_for_function("""wanted => Object.entries(wanted).every(([id, count]) =>
+                        window.JuraAtlasEventLocations?.availableCount(window.JuraConditions.BY_ID[id]) === count)""",
+                        arg=wanted, timeout=40000)
+                except Exception:
+                    actual = page.evaluate("""wanted => Object.fromEntries(Object.keys(wanted).map(id =>
+                        [id, window.JuraAtlasEventLocations?.availableCount(window.JuraConditions?.BY_ID[id]) ?? null]))""", wanted)
+                    print(json.dumps({'origin': ORIGIN, 'path': path, 'width': width, 'feedStatus': response.status, 'expected': wanted, 'actual': actual}), flush=True)
+                    raise
                 actual = page.evaluate("""wanted => Object.fromEntries(Object.keys(wanted).map(id =>
                     [id, window.JuraAtlasEventLocations.availableCount(window.JuraConditions.BY_ID[id])]))""", wanted)
                 assert actual == wanted, (actual, wanted)
@@ -50,7 +63,7 @@ with sync_playwright() as pw:
                         arg=len(wanted["cayo-stashes"]), timeout=40000)
                 actual = {"chests": page.locator(".j180-chest-active").count(),
                           "stashes": page.locator(".j4740-stash-pin.is-current").count()}
-            print(json.dumps({"path": path, "width": width, "feedStatus": response.status,
+            print(json.dumps({"origin": ORIGIN, "path": path, "width": width, "feedStatus": response.status,
                               "expected": wanted, "actual": actual}), flush=True)
             context.close()
     browser.close()

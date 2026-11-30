@@ -266,6 +266,15 @@ function evaluate(id,ctx={}){
  function markerAvailability(id,ctx={}){
  const rule=BY_ID[id];if(!rule)return {status:'unknown',hide:false};
  const result=evaluate(id,ctx),feed=rule.kind==='rotation'?rotationFeed(ctx.snapshot,id,ctx.now??Date.now()):null;
+ // A dated world location exists independently of a player's progress or
+ // equipment. Keep personal eligibility separately; never invent a current pin.
+ if(rule.kind==='rotation'&&result.status!=='excluded'){
+  const selected=Boolean(feed&&ctx.markerId!=null&&feed.active.has(String(ctx.markerId)));
+  const inactive=Boolean(feed&&ctx.markerId!=null&&!selected);
+  return {...result,personalStatus:result.status,status:selected?'active':inactive?'possible':'unknown',
+   reason:selected?('Selected by dated snapshot, not independently verified live'+(['locked','complete'].includes(result.status)?' · '+result.reason:'')):inactive?'Known possible spot; not selected in current snapshot':'No current dated position for this marker',
+   hide:!selected,availability:selected?'available':inactive?'inactive':'unconfirmed'};
+ }
  const off=result.status==='closed'||result.status==='excluded'||(rule.kind==='clock'&&result.status==='possible')||Boolean(feed&&feed.active.size===rule.today&&ctx.markerId!=null&&!feed.active.has(String(ctx.markerId)));
  // On the mainland, time-limited pins need current evidence before display.
  // Unknown is NOT an assertion that the event has ended.

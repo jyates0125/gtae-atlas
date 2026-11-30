@@ -58,6 +58,20 @@ const fetcher=(a,b)=>async(url,options)=>{assert.equal(options.credentials,'omit
  assert.deepEqual(C.safeMainlandCatalog([{...nextRow,id:'cayo-stashes-forged',activityId:'cayo-stashes'}]),[]);
  assert.deepEqual(C.safeMainlandCatalog([{...nextRow,sourceUrl:'https://example.com/fake'}]),[]);
  assert.match(fs.readFileSync('atlas.js','utf8'),/mainlandRotationReferences/);
+ // A location's daily selection is independent of the player's spray can.
+ const posters=pack('ls-tags',['ls-tags-1','ls-tags-2','ls-tags-3','ls-tags-4','ls-tags-5']);
+ const poster={mode:'online',now,snapshot:posters,markerId:'ls-tags-1'};
+ assert.equal(C.evaluate('ls-tags',poster).status,'locked');
+ assert.equal(C.markerAvailability('ls-tags',poster).hide,false);
+ assert.equal(C.markerAvailability('ls-tags',poster).status,'active');
+ assert.equal(C.markerAvailability('ls-tags',poster).personalStatus,'locked');
+ assert.match(C.markerAvailability('ls-tags',poster).reason,/Requires: Collected a spray can/);
+ assert.equal(C.markerAvailability('ls-tags',{...poster,state:{flags:{'spray-can':true}}}).personalStatus,'active');
+ assert.equal(C.markerAvailability('ls-tags',{...poster,state:{completed:{'ls-tags':true}}}).personalStatus,'complete');
+ assert.equal(C.markerAvailability('ls-tags',{...poster,markerId:'ls-tags-6'}).availability,'inactive');
+ assert.equal(C.markerAvailability('ls-tags',{...poster,now:C.nextReset(now,6)}).availability,'unconfirmed');
+ assert.equal(C.markerAvailability('ls-tags',{...poster,mode:'story'}).hide,true);
+ assert.ok(C.activityGuidance('ls-tags',poster).some(step=>!step.met));
  const partial=pack('street-dealers',['a','b']);
  assert.equal(C.rotationFeed(partial,'street-dealers',now),null);
  assert.deepEqual(C.selectRotationSnapshot(partial,dealer,now).rotations['street-dealers'].activeIds,['a','b','c']);
