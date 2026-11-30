@@ -40,3 +40,10 @@ body.j128-map-chrome #j393-online-activity-slot .j4723-current-locations{color:#
  body[data-start-world="6"] .map-actions button{min-width:0!important;min-height:42px!important;white-space:normal!important;}
  body[data-start-world="6"] .map-actions button[hidden]{display:none!important;}
 }
+
+/* Cayo-style map-first mobile workspace: diagnostics below the map, never across Find/Filters/Today. */
+#j4750-map-health-dock[hidden]{display:none!important}
+@media(max-width:700px){
+ body.j128-map-chrome .shell>#j4750-map-health-dock:not([hidden]){order:1!important;display:block;flex:0 0 auto;min-width:0;padding:5px 10px;background:#21152e;border-top:1px solid #79558b}
+ body.j128-map-chrome #j4750-map-health-dock #tileHealth{position:static!important;inset:auto!important;transform:none!important;max-width:100%!important;width:auto!important;margin:0!important;padding:3px 0!important;border:0!important;border-radius:0!important;background:transparent!important;text-align:center;white-space:normal;overflow-wrap:anywhere;pointer-events:none}
+}
