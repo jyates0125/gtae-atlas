@@ -1,14 +1,14 @@
 {
   "schema": 1,
   "resource": "public GTAE shared integration",
-  "state": "held",
-  "owner": "manual Aura",
-  "token": "manual-nov30-research-contract-continuation",
-  "acquiredAtUtc": "2026-11-30T19:34:44.505Z",
-  "reviewAfterUtc": "2026-11-30T19:44:44.505Z",
+  "state": "free",
+  "owner": null,
+  "token": null,
+  "acquiredAtUtc": null,
+  "reviewAfterUtc": null,
   "notes": "Coordination ref only. Never merge into product branches. Acquire with a non-forced expected-head update to a direct child; reread token. Release only own token. Review-after is a stale-warning, not permission to steal.",
-  "previousToken": "manual-nov30-1324-map-integration",
-  "lastReleaseUtc": "2026-11-30T19:27:11.558Z",
+  "previousToken": "manual-nov30-research-contract-continuation",
+  "lastReleaseUtc": "2026-11-30T19:35:28.731Z",
   "lastProbe": "competing update rejected",
-  "lastReleaseReceipt": "#396 merged 8b61da3050e66b45c1c50a05533f428e3c9e5c98; 26/26 exact workflow results; tested tree delta zero. #395 successor 9b737f1fc519f1a3bdcd50fb89604293e6149649 test-only correction; fresh CI required."
+  "lastReleaseReceipt": "#395 exact 0693aa75fc44c7d7272db45fe3bee44efcbe66ae and #397 exact db89525937d254dd2b1513adadfe41d767cb5cf9 updated test-only for retired Research wording; fresh CI required. #398 independent Story navigation candidate saved."
 }
