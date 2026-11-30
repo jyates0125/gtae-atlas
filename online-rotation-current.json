@@ -3,14 +3,14 @@
   "rotations": {
     "gun-van": {
       "activeIds": [
-        "gun-van-paleto-forest-790-5401"
+        "gun-van-little-seoul-478-742"
       ],
-      "checkedAtUtc": "2026-11-29T06:00:00.000Z",
-      "validUntilUtc": "2026-11-30T06:00:00.000Z",
+      "checkedAtUtc": "2026-11-30T06:00:00.000Z",
+      "validUntilUtc": "2026-12-01T06:00:00.000Z",
       "source": "https://gtamap.io/gta-online/daily/",
-      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/gun-van",
+      "comparisonSource": "https://gtamap.net/gta-online/daily/gun-van",
       "confidence": "calculated_unconfirmed_in_game",
-      "sourceObservation": "Nov 29 GTAMap.io #10 and GTA Boss #7 agree Paleto Forest; exact XY from GTAMap.io. Not gameplay verified."
+      "sourceObservation": "Nov 30 GTAMap.io #16 and GTAMap.net #25 match XY; GTA Boss confirms Little Seoul."
     },
     "shipwreck": {
       "activeIds": [
@@ -103,9 +103,9 @@
       "sourceObservation": "GTA Boss Nov 29 daily numbers matched GTAMap.io permanent pool by number and district; independent daily selection not confirmed."
     }
   },
-  "checkedAtUtc": "2026-11-29T06:00:00.000Z",
+  "checkedAtUtc": "2026-11-30T06:00:00.000Z",
   "status": "partially-populated-calculated-not-gameplay-verified",
-  "notes": "Nov 29 seven groups refreshed; Smoke selection mapped from dated GTA Boss and permanent GTAMap pool.",
+  "notes": "Nov 30 Gun Van refreshed; other selections retain original expiry pending reconciliation.",
   "supportedGroups": [
     "cayo-chests",
     "gun-van",
@@ -856,6 +856,16 @@
       "sourceUrl": "https://www.gtaboss.gg/gta-5-online/collectibles",
       "comparisonSource": "https://gtamap.io/gta-online/daily/smoke-on-the-water/",
       "confidence": "approximate"
+    },
+    {
+      "id": "gun-van-little-seoul-478-742",
+      "activityId": "gun-van",
+      "name": "Gun Van · Little Seoul",
+      "x": -478,
+      "y": -741.5,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/",
+      "comparisonSource": "https://gtamap.net/gta-online/daily/gun-van",
+      "confidence": "source-crosschecked"
     }
   ]
 }
