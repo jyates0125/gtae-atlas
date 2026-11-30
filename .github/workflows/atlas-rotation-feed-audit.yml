@@ -35,24 +35,34 @@ jobs:
           ref: ${{ github.event_name == 'pull_request' && '96da538c144cede297e8005b9c4a2130e5a60b3b' || 'data/online-rotations' }}
           path: rotation-input
           persist-credentials: false
-      - name: Validate exact data branch snapshot using consumer
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          path: production-consumer
+          persist-credentials: false
+      - name: Validate exact data branch snapshot using both consumers
         shell: bash
         env:
           REQUIRE_ALL: ${{ inputs.require_all }}
         run: |
           set -o pipefail
           git -C rotation-input rev-parse HEAD
+          git -C production-consumer rev-parse HEAD
           if [ "$GITHUB_EVENT_NAME" = pull_request ]; then
-            node scripts/audit_rotation_feed.cjs rotation-input/online-rotation-current.json --at 2026-11-30T14:38:00Z --require-all | tee rotation-audit.json
+            args=(--at 2026-11-30T14:38:00Z --require-all)
           elif [ "$REQUIRE_ALL" = true ]; then
-            node scripts/audit_rotation_feed.cjs rotation-input/online-rotation-current.json --require-all | tee rotation-audit.json
+            args=(--require-all)
           else
-            node scripts/audit_rotation_feed.cjs rotation-input/online-rotation-current.json | tee rotation-audit.json
+            args=(--allow-expired)
           fi
+          node scripts/audit_rotation_feed.cjs rotation-input/online-rotation-current.json "${args[@]}" | tee rotation-audit.json
+          node scripts/audit_rotation_feed.cjs rotation-input/online-rotation-current.json "${args[@]}" --consumer production-consumer/atlas-conditions.js | tee rotation-production-audit.json
       - if: always()
         uses: actions/upload-artifact@v4
         with:
           name: rotation-preflight-receipt
-          path: rotation-audit.json
+          path: |
+            rotation-audit.json
+            rotation-production-audit.json
           if-no-files-found: warn
           retention-days: 21

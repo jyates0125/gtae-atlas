@@ -67,10 +67,10 @@ module.exports={audit};
 if(require.main===module){
  try{
   const args=process.argv.slice(2),file=args.shift();
-  if(!file)throw Error('Usage: node scripts/audit_rotation_feed.cjs FEED.json [--at ISO] [--require-all | --allow-expired]');
-  let now=Date.now(),requireAll=false,allowExpired=false;
-  while(args.length){const a=args.shift();if(a==='--at'&&args.length)now=Date.parse(args.shift());else if(a==='--require-all')requireAll=true;else if(a==='--allow-expired')allowExpired=true;else throw Error('Unknown argument '+a);}
+  if(!file)throw Error('Usage: node scripts/audit_rotation_feed.cjs FEED.json [--at ISO] [--require-all | --allow-expired] [--consumer PATH]');
+  let now=Date.now(),requireAll=false,allowExpired=false,engine=C;
+  while(args.length){const a=args.shift();if(a==='--at'&&args.length)now=Date.parse(args.shift());else if(a==='--consumer'&&args.length)engine=require(path.resolve(args.shift()));else if(a==='--require-all')requireAll=true;else if(a==='--allow-expired')allowExpired=true;else throw Error('Unknown argument '+a);}
   const raw=fs.readFileSync(path.resolve(file),'utf8');if(raw.length>100000)throw Error('Feed exceeds deployed size cap');
-  const report=audit(JSON.parse(raw),now,{requireAll,allowExpired});console.log(JSON.stringify(report,null,2));if(!report.valid)process.exitCode=1;
+  const report=audit(JSON.parse(raw),now,{requireAll,allowExpired,engine});console.log(JSON.stringify(report,null,2));if(!report.valid)process.exitCode=1;
  }catch(e){console.error(e.message);process.exitCode=1;}
 }

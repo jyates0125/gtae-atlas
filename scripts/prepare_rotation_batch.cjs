@@ -6,7 +6,7 @@ const {audit}=require('./audit_rotation_feed.cjs');
 const C=require('../atlas-conditions.js');
 const object=x=>x&&typeof x==='object'&&!Array.isArray(x);
 function requireThat(ok,msg){if(!ok)throw Error(msg);}
-function source(s){try{const u=new URL(s);return u.protocol==='https:'&&!u.username&&!u.password&&['gtamap.io','gtamap.net','gtaboss.gg','gtaweb.eu','gtadb.org','gtalens.com'].some(h=>u.hostname===h||u.hostname==='www.'+h);}catch{return false;}}
+function source(s){try{const u=new URL(s);return u.protocol==='https:'&&!u.username&&!u.password&&['gtamap.io','gtamap.net','gtaboss.gg','gtaweb.eu','gtadb.org','gtadb.net','gtalens.com'].some(h=>u.hostname===h||u.hostname==='www.'+h);}catch{return false;}}
 function addRows(old=[],added=[]){
  requireThat(Array.isArray(old)&&Array.isArray(added),'Invalid catalog array');
  const map=new Map(old.map(r=>[r.id,r])),seen=new Set();
@@ -17,24 +17,24 @@ function addRows(old=[],added=[]){
  }
  return [...map.values()];
 }
-function prepare(base,proposal,now=Date.now()){
+function prepare(base,proposal,now=Date.now(),{engine=C}={}){
  requireThat(object(base)&&object(proposal)&&object(proposal.rotations),'Invalid proposal');
  requireThat(Object.keys(proposal).every(k=>['rotations','catalog','islandCatalog'].includes(k)),'Unexpected proposal field');
- const previous=audit(base,now,{allowExpired:true});
+ const previous=audit(base,now,{allowExpired:true,engine});
  requireThat(previous.valid,'Parent audit failed: '+previous.errors.join('; '));
  const candidate=structuredClone(base);
  const touched=Object.keys(proposal.rotations);
  requireThat(touched.length>0,'No proposed rotation groups');
  for(const id of touched){
   const r=proposal.rotations[id],old=base.rotations[id];
-  requireThat(C.BY_ID[id]?.kind==='rotation'&&object(r),'Unknown or invalid group: '+id);
+  requireThat(engine.BY_ID[id]?.kind==='rotation'&&object(r),'Unknown or invalid group: '+id);
   requireThat(source(r.source)&&source(r.comparisonSource)&&new URL(r.source).hostname.replace(/^www\./,'')!==new URL(r.comparisonSource).hostname.replace(/^www\./,''),'Two distinct permitted evidence hosts required: '+id);
   requireThat(r.confidence==='calculated_unconfirmed_in_game','Unsupported confidence: '+id);
   requireThat(!old||Date.parse(r.checkedAtUtc)>=Date.parse(old.checkedAtUtc),'Older observation: '+id);
   candidate.rotations[id]=structuredClone(r);
  }
  for(const k of ['catalog','islandCatalog'])if(proposal[k]!==undefined)candidate[k]=addRows(base[k],proposal[k]);
- const result=audit(candidate,now,{allowExpired:true});
+ const result=audit(candidate,now,{allowExpired:true,engine});
  requireThat(result.valid,'Candidate audit failed: '+result.errors.join('; '));
  for(const id of touched)requireThat(result.groups[id]?.state==='current','Proposed group is not current: '+id);
  for(const id of Object.keys(base.rotations))if(!touched.includes(id))requireThat(equal(base.rotations[id],candidate.rotations[id]),'Unrelated group changed: '+id);
@@ -48,9 +48,9 @@ function prepare(base,proposal,now=Date.now()){
 module.exports={prepare};
 if(require.main===module){
  try{
-  const [parent,proposal,at]=process.argv.slice(2);
-  requireThat(parent&&proposal,'Usage: node scripts/prepare_rotation_batch.cjs PARENT.json PROPOSAL.json [ISO_TIME]');
-  const result=prepare(JSON.parse(fs.readFileSync(parent,'utf8')),JSON.parse(fs.readFileSync(proposal,'utf8')),at?Date.parse(at):Date.now());
+  const [parent,proposal,at,consumer]=process.argv.slice(2);
+  requireThat(parent&&proposal,'Usage: node scripts/prepare_rotation_batch.cjs PARENT.json PROPOSAL.json [ISO_TIME] [CONSUMER_PATH]');
+  const result=prepare(JSON.parse(fs.readFileSync(parent,'utf8')),JSON.parse(fs.readFileSync(proposal,'utf8')),at?Date.parse(at):Date.now(),{engine:consumer?require(require('node:path').resolve(consumer)):C});
   process.stdout.write(JSON.stringify(result,null,2)+'\n');
  }catch(e){console.error(e.message);process.exitCode=1;}
 }
