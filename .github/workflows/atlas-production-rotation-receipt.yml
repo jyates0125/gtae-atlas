@@ -16,6 +16,7 @@ jobs:
       fail-fast: false
       matrix:
         path: [atlas-online, heist-cayo-perico]
+        width: [390, 1440]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -42,15 +43,21 @@ jobs:
         shell: bash
         env:
           PROBE_PATH: /${{ matrix.path }}.html
-          PROBE_WIDTH: '390'
+          PROBE_WIDTH: ${{ matrix.width }}
         run: |
           set -o pipefail
           export PROBE_REVISION="$(git -C production-ref rev-parse HEAD)"
+          # Report legacy exclusions explicitly until the exact production ref includes the fix.
+          if grep -q 'function isApproximateRotationReference' production-ref/atlas.js; then
+            export PROBE_APPROXIMATE_POLICY=reference
+          else
+            export PROBE_APPROXIMATE_POLICY=excluded
+          fi
           python scripts/verify_live_rotations.py | tee live-rotation-receipt.jsonl
       - if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: production-rotation-receipt-${{ matrix.path }}
+          name: production-rotation-receipt-${{ matrix.path }}-${{ matrix.width }}
           path: |
             live-deployment-receipt.jsonl
             live-rotation-receipt.jsonl

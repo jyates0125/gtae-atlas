@@ -61,6 +61,37 @@ with sync_playwright() as pw:
                 actual = page.evaluate("""wanted => Object.fromEntries(Object.keys(wanted).map(id =>
                     [id, window.JuraAtlasEventLocations.availableCount(window.JuraConditions.BY_ID[id])]))""", wanted)
                 assert actual == wanted, (actual, wanted)
+                # Explicitly distinguish legacy production from the candidate.
+                # Never treat a bridge count as evidence of guest-visible results.
+                policy = os.environ.get("PROBE_APPROXIMATE_POLICY", "reference")
+                assert policy in {"reference", "excluded"}
+                refs = page.evaluate("""payload => {
+                    const rows = window.JuraConditions.mainlandRotationReferences('online', payload.data);
+                    const byId = new Map(rows.map(r => [r.rotationMarkerId, r]));
+                    return payload.ids.map(id => {
+                        const row = byId.get(id);
+                        return row ? {name: row.name, approximate: !!row.uncertain} : null;
+                    });
+                }""", {"data": payload, "ids": [i for k, ids in groups.items() if k not in ISLAND for i in ids]})
+                assert all(refs), ("unmapped current guest identities", refs)
+                expected_names = sorted(r["name"] for r in refs if policy == "reference" or not r["approximate"])
+                approximate_names = sorted(r["name"] for r in refs if r["approximate"])
+                assert len(expected_names) <= 40, "Update probe for paginated current results"
+                page.wait_for_function("""names => {
+                    const rows = [...document.querySelectorAll('#results .atlas-list-title')];
+                    return document.querySelector('#resultCount')?.textContent === names.length.toLocaleString('en-US') + ' locations'
+                        && JSON.stringify(rows.map(n => n.textContent.trim()).sort()) === JSON.stringify(names)
+                        && !document.querySelector('#results .j393-unavailable');
+                }""", arg=expected_names, timeout=40000)
+                if policy == "reference":
+                    observed_approximate = page.evaluate("""() => [...document.querySelectorAll('#results article.result')]
+                        .filter(r => r.querySelector('.j393-record-status')?.textContent === 'Approximate reference · calculated, not gameplay verified')
+                        .map(r => r.querySelector('.atlas-list-title').textContent.trim()).sort()""")
+                    assert observed_approximate == approximate_names, (observed_approximate, approximate_names)
+                print(json.dumps({"phase": "guest-list", "policy": policy, "path": path, "width": width,
+                    "expectedNames": expected_names, "approximateNames": approximate_names,
+                    "withheldApproximate": len(approximate_names) if policy == "excluded" else 0,
+                    "actualNames": sorted(page.locator("#results .atlas-list-title").all_text_contents())}), flush=True)
             else:
                 wanted = {k: sorted(v) for k, v in groups.items() if k in ISLAND}
                 assert wanted, "No current island groups"
