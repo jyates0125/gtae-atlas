@@ -1,0 +1,24 @@
+name: GTAE - rotation shadow forecast research
+on:
+  pull_request:
+    branches: [development]
+    paths:
+      - 'scripts/rotation_shadow_nov30.cjs'
+      - 'scripts/test_rotation_shadow_nov30.cjs'
+      - 'docs/rotation-research/**'
+      - '.github/workflows/rotation-shadow-nov30.yml'
+permissions:
+  contents: read
+jobs:
+  shadow-regression:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/test_rotation_shadow_nov30.cjs

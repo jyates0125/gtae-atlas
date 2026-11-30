@@ -1,0 +1,12 @@
+'use strict';
+// Research-only date-based forecasts. No network, DB writes, or publication.
+// Vendor RNG and seed behavior adapted from ShinyWasabi/GTAO-Bot 8394e090afa584938c8e9a63a55b22e2803a51e0 (ISC).
+const DAY=86400000, EPOCH=Date.UTC(2019,3,23,6), MASK=0xffffffffn;
+function time(value){if(!Number.isSafeInteger(value)||value<EPOCH)throw new RangeError('Expected UTC milliseconds at or after epoch');return value;}
+function objectiveDay(value){return Math.floor((time(value)-EPOCH)/DAY)%84;}
+function windowStart(value,hour){return Math.floor((time(value)-hour*3600000)/DAY)*DAY+hour*3600000;}
+function random(seed){let a=seed||1n,b=seed^(((seed<<16n)|(seed>>16n))&MASK);return n=>{if(!Number.isSafeInteger(n)||n<1)throw new RangeError('Invalid range');if(n===1)return 0;const v=1557985959n*a+b;a=v&MASK;b=v>>32n;return Number((v&0x7fffffffn)%BigInt(n));};}
+function vendors(value){const seed=BigInt(Math.floor((time(value)-6*3600000)/DAY));const gun=random(seed);let g;for(let i=0;i<1024;i++){g=gun(30)+1;if(g!==5)break;}if(g===5)throw new Error('Reroll exhausted');const dealers=Array.from({length:50},(_,i)=>i+1),next=random(seed);for(let i=49;i>0;i--){const j=next(i+1);[dealers[i],dealers[j]]=[dealers[j],dealers[i]];}return {'gun-van':[g],'street-dealers':dealers.slice(0,3)};}
+function resolve(activity,indices,provider,rows,catalog){const result=[];for(const n of indices){const matches=rows.filter(r=>r.activity===activity&&r.aliases[provider]===n);if(matches.length!==1)return null;const row=matches[0],pins=catalog.filter(p=>p.activityId===activity&&p.id===row.canonicalId&&Number.isFinite(p.x)&&Number.isFinite(p.y)&&Math.hypot(p.x-row.x,p.y-row.y)<=0.15);if(pins.length!==1||result.includes(row.canonicalId))return null;result.push(row.canonicalId);}return result;}
+function forecast(value,evidence,catalog){const out={schema:1,mode:'shadow-only',objectiveDay:objectiveDay(value),groups:{}};for(const activity of ['gun-van','street-dealers']){const start=windowStart(value,activity==='street-dealers'?7:6);const indices=vendors(start)[activity],ids=resolve(activity,indices,'gtamap.net',evidence.crosswalk,catalog);out.groups[activity]={indices,canonicalIds:ids,windowStartUtc:new Date(start).toISOString(),validUntilUtc:new Date(start+DAY).toISOString(),status:ids?'candidate-mapped':'unmapped',publishable:false};}return out;}
+module.exports={objectiveDay,windowStart,vendors,resolve,forecast};
