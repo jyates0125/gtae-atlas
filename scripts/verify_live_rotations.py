@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Read-only public browser verification: no fixture, interception, or account."""
 import json
+import os
 from datetime import datetime, timezone
 from playwright.sync_api import sync_playwright
 
@@ -17,7 +18,11 @@ def current_groups(data):
 with sync_playwright() as pw:
     browser = pw.chromium.launch()
     for width, height in [(390, 844), (1440, 900)]:
+        if os.environ.get('PROBE_WIDTH') and width != int(os.environ['PROBE_WIDTH']):
+            continue
         for path in ["/atlas-online.html", "/heist-cayo-perico.html"]:
+            if os.environ.get('PROBE_PATH') and path != os.environ['PROBE_PATH']:
+                continue
             context = browser.new_context(viewport={"width": width, "height": height}, reduced_motion="reduce")
             page = context.new_page()
             errors = []

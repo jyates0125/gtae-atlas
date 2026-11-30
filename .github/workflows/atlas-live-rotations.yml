@@ -15,6 +15,14 @@ jobs:
   public-browser-probe:
     runs-on: ubuntu-24.04
     timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        path: [atlas-online, heist-cayo-perico]
+        width: [390, 1440]
+    env:
+      PROBE_PATH: /${{ matrix.path }}.html
+      PROBE_WIDTH: ${{ matrix.width }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -33,7 +41,7 @@ jobs:
       - if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: live-rotation-evidence
+          name: live-rotation-evidence-${{ matrix.path }}-${{ matrix.width }}
           path: live-rotation-evidence.jsonl
           if-no-files-found: warn
           retention-days: 21
