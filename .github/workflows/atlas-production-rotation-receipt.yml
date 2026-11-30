@@ -1,0 +1,57 @@
+name: GTAE - anonymous production rotation receipt
+on:
+  pull_request:
+    branches: [development]
+    paths:
+      - '.github/workflows/atlas-production-rotation-receipt.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  live-readback:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        path: [atlas-online, heist-cayo-perico]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          path: production-ref
+          persist-credentials: false
+      - run: python scripts/test_rotation_identity_probe.py
+      - name: Capture exact production identity (anonymous)
+        shell: bash
+        run: |
+          set -o pipefail
+          git -C production-ref rev-parse HEAD
+          python scripts/verify_live_deployment.py "$(git -C production-ref rev-parse HEAD)" --attempts 2 | tee live-deployment-receipt.jsonl
+      - run: python -m pip install playwright==1.58.0
+      - run: python -m playwright install --with-deps chromium
+      - name: Observe actual deployed map and actual public feed
+        shell: bash
+        env:
+          PROBE_PATH: /${{ matrix.path }}.html
+          PROBE_WIDTH: '390'
+        run: |
+          set -o pipefail
+          export PROBE_REVISION="$(git -C production-ref rev-parse HEAD)"
+          python scripts/verify_live_rotations.py | tee live-rotation-receipt.jsonl
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: production-rotation-receipt-${{ matrix.path }}
+          path: |
+            live-deployment-receipt.jsonl
+            live-rotation-receipt.jsonl
+          if-no-files-found: warn
+          retention-days: 21
