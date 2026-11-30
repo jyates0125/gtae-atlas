@@ -136,7 +136,7 @@
   },
   "checkedAtUtc": "2026-11-30T06:00:00.000Z",
   "status": "all-nine-groups-calculated-not-gameplay-verified",
-  "notes": "Nov 30 eight groups refreshed; skydives pending exact start-point crosswalk. Nov 30: added ten calculated Junk Energy skydive activation selections; source identity and coordinates approximate, no gameplay verification.",
+  "notes": "Nov 30 nine groups / 44 calculated selections. Added four individually cross-matched permanent Cayo stash references (#2, #16, #18, #19); today's #1/#14 pair and all reset windows unchanged. Skydive crosswalk approximate; no gameplay verification. Catalog coverage remains partial.",
   "supportedGroups": [
     "cayo-chests",
     "gun-van",
@@ -1222,6 +1222,17 @@
       "confidence": "source-crosschecked"
     },
     {
+      "id": "cayo-stash-2",
+      "activityId": "cayo-stashes",
+      "name": "South landing area road turnaround",
+      "x": 5481.6,
+      "y": -5855.2,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/buried-stashes/",
+      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/collectibles/buried-stashes",
+      "confidence": "source-crosschecked",
+      "sourceObservation": "Individual factual XY reference matched to independently described physical landmark; not an independent coordinate survey or current selection."
+    },
+    {
       "id": "cayo-stash-14",
       "activityId": "cayo-stashes",
       "name": "Ruins between fishing jetty and North Dock",
@@ -1230,6 +1241,39 @@
       "sourceUrl": "https://gtamap.io/gta-online/daily/buried-stashes/",
       "comparisonSource": "https://www.gtaboss.gg/gta-5-online/dailies",
       "confidence": "source-crosschecked"
+    },
+    {
+      "id": "cayo-stash-16",
+      "activityId": "cayo-stashes",
+      "name": "Solar array eastern access road",
+      "x": 4522.9,
+      "y": -4649.6,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/buried-stashes/",
+      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/collectibles/buried-stashes",
+      "confidence": "source-crosschecked",
+      "sourceObservation": "Individual factual XY reference matched to independently described physical landmark; not an independent coordinate survey or current selection."
+    },
+    {
+      "id": "cayo-stash-18",
+      "activityId": "cayo-stashes",
+      "name": "Airstrip north shoreline",
+      "x": 4348.8,
+      "y": -4311.3,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/buried-stashes/",
+      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/collectibles/buried-stashes",
+      "confidence": "source-crosschecked",
+      "sourceObservation": "Individual factual XY reference matched to independently described physical landmark; not an independent coordinate survey or current selection."
+    },
+    {
+      "id": "cayo-stash-19",
+      "activityId": "cayo-stashes",
+      "name": "Airstrip north battery approach",
+      "x": 4235.7,
+      "y": -4552.1,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/buried-stashes/",
+      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/collectibles/buried-stashes",
+      "confidence": "source-crosschecked",
+      "sourceObservation": "Individual factual XY reference matched to independently described physical landmark; not an independent coordinate survey or current selection."
     }
   ]
 }
