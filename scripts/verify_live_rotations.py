@@ -2,10 +2,13 @@
 """Read-only public browser verification: no fixture, interception, or account."""
 import json
 import os
+import time
+import urllib.request
 from datetime import datetime, timezone
 from playwright.sync_api import sync_playwright
 
-ORIGIN = "https://gtae-online.pages.dev"
+ORIGIN = os.environ.get("PROBE_ORIGIN", "https://gtae-online.pages.dev")
+assert ORIGIN in {"https://gtae-online.pages.dev", "http://127.0.0.1:8765"}, "Unexpected probe target"
 FEED = "https://raw.githubusercontent.com/jyates0125/gtae-atlas/refs/heads/data/online-rotations/online-rotation-current.json"
 ISLAND = {"cayo-chests", "cayo-stashes"}
 
@@ -14,6 +17,21 @@ def current_groups(data):
     return {k: v["activeIds"] for k, v in data["rotations"].items()
             if datetime.fromisoformat(v["checkedAtUtc"].replace("Z", "+00:00")) <= now
             < datetime.fromisoformat(v["validUntilUtc"].replace("Z", "+00:00"))}
+
+expected_revision = os.environ.get("PROBE_REVISION")
+if expected_revision:
+    for attempt in range(60):
+        try:
+            with urllib.request.urlopen(ORIGIN + "/atlas-build-identity.json?rotation-probe=" + str(time.time_ns()), timeout=10) as reply:
+                identity = json.load(reply)
+            if identity.get("revision") == expected_revision:
+                print(json.dumps({"phase":"exact-build","origin":ORIGIN,"revision":expected_revision}), flush=True)
+                break
+        except (OSError, ValueError):
+            pass
+        time.sleep(5)
+    else:
+        raise AssertionError(f"Expected deployment revision not observed: {expected_revision}")
 
 with sync_playwright() as pw:
     browser = pw.chromium.launch()
