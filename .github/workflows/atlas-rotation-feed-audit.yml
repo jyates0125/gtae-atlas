@@ -5,6 +5,8 @@ on:
     paths:
       - 'scripts/audit_rotation_feed.cjs'
       - 'scripts/test_rotation_feed_audit.cjs'
+      - 'scripts/prepare_rotation_batch.cjs'
+      - 'scripts/test_prepare_rotation_batch.cjs'
       - '.github/workflows/atlas-rotation-feed-audit.yml'
   workflow_dispatch:
     inputs:
@@ -27,6 +29,7 @@ jobs:
         with:
           node-version: '22'
       - run: node scripts/test_rotation_feed_audit.cjs
+      - run: node scripts/test_prepare_rotation_batch.cjs
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.event_name == 'pull_request' && '96da538c144cede297e8005b9c4a2130e5a60b3b' || 'data/online-rotations' }}
