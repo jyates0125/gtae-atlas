@@ -1,14 +1,14 @@
 {
   "schema": 1,
   "resource": "public GTAE shared integration",
-  "state": "held",
-  "owner": "manual Aura",
-  "token": "manual-preflight-372-2026-11-30T14:47:08.301Z",
-  "acquiredAtUtc": "2026-11-30T14:47:08.301Z",
-  "reviewAfterUtc": "2026-11-30T15:02:08.301Z",
+  "state": "free",
+  "owner": null,
+  "token": null,
+  "acquiredAtUtc": null,
+  "reviewAfterUtc": null,
   "notes": "Coordination ref only. Never merge into product branches. Acquire with a non-forced expected-head update to a direct child; reread token. Release only own token. Review-after is a stale-warning, not permission to steal.",
-  "previousToken": "manual-rotation-release-freeze-2026-11-30T14:45:58.709Z",
-  "lastReleaseUtc": "2026-11-30T14:46:09.981Z",
+  "previousToken": "manual-preflight-372-2026-11-30T14:47:08.301Z",
+  "lastReleaseUtc": "2026-11-30T14:47:21.169Z",
   "lastProbe": "competing update rejected",
-  "lastReleaseReceipt": "Frozen release PR 373 at 3d97447e04ea55254ef3364a215108f6bb69ab26; protected main unchanged; full validation pending."
+  "lastReleaseReceipt": "PR #372 merged; merge 6550431aa2fd10452d6df89083d085435211a95e; compared file delta 0; frozen #373 unchanged"
 }
