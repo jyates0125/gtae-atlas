@@ -1,14 +1,14 @@
 {
   "schema": 1,
   "resource": "public GTAE shared integration",
-  "state": "held",
-  "owner": "manual Team Jura sprint",
-  "token": "manual-371-integration-20261130T1444Z",
-  "acquiredAtUtc": "2026-11-30T14:44:30Z",
-  "reviewAfterUtc": "2026-11-30T15:04:30Z",
+  "state": "free",
+  "owner": null,
+  "token": null,
+  "acquiredAtUtc": null,
+  "reviewAfterUtc": null,
   "notes": "Coordination ref only. Never merge into product branches. Acquire with a non-forced expected-head update to a direct child; reread token. Release only own token. Review-after is a stale-warning, not permission to steal.",
-  "previousToken": "manual-369-baseline-sync-20261130",
-  "lastReleaseUtc": "2026-11-30T00:23:09.545Z",
+  "previousToken": "manual-371-integration-20261130T1444Z",
+  "lastReleaseUtc": "2026-11-30T14:45:00Z",
   "lastProbe": "competing update rejected",
-  "lastReleaseReceipt": "41e347ee570885afb2975dc376ef81d05cdbad65 #369 baseline ancestry synced, identical files"
+  "lastReleaseReceipt": "3d97447e04ea55254ef3364a215108f6bb69ab26 #371 development merged; exact tested candidate has zero file delta; production main unchanged"
 }
