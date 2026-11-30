@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Atlas 21.8: actual Yanis V18 base tiles, mobile framing, interaction and saved pins."""
+"""Current Leonida research map: real day, Scaly and Loki imagery, fit and saved pins."""
 import os,threading
 from functools import partial
 from http.server import SimpleHTTPRequestHandler,ThreadingHTTPServer
@@ -32,7 +32,7 @@ try:
    assert state==page.evaluate('window.TeamJuraResearch95.overview()'),('Wrong initial overview',state)
    assert page.evaluate('''() => { const c=window.TeamJuraResearch95.camera(),r=document.querySelector('#map').getBoundingClientRect(),s=2**c.z/32; return 20000*s<=r.width-31 && 18900*s<=r.height-99; }'''),'Leonida extent cropped'
    assert page.locator('#map').evaluate('(e)=>e.getBoundingClientRect().width>200')
-   # All tiles are CC BY 4.0 sourced from GTADB: fail if the initial view
+   # GTADB-sourced map imagery retains its source-specific credits: fail if the initial view
    # never draws actual imagery. A blank canvas is not a usable map.
    page.wait_for_function("""() => /[1-9][0-9]* tiles loaded/.test(
       document.querySelector('#mapStatus')?.textContent||'')""",timeout=35000)
@@ -55,7 +55,7 @@ try:
     assert page.locator('#home').evaluate("""e => {
      const r=e.getBoundingClientRect(), t=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);
      return t===e || e.contains(t);
-    }"""),'Yanis toolbar intercepts Reset map button'
+    }"""),'Research toolbar intercepts Fit map button'
    page.locator('#home').click()
    assert page.evaluate('window.TeamJuraResearch95.camera()')==page.evaluate('window.TeamJuraResearch95.overview()')
    for style,credit in [('yanis,18','Yanis V18'),('dupzor,51','DUPZOR V51'),('day','In-game day imagery')]:
@@ -79,7 +79,7 @@ try:
    assert 'j172-full-map' not in page.locator('#maparea').get_attribute('class')
    if width==390:
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth+1'),'Mobile research page overflows phone'
-   print('PASS Atlas 21.8 '+engine+' '+str(width)+': Yanis V18 tiles, source framing, pin toggle/storage, zoom/fit, true-color switch, expand/Escape',flush=True)
+   print('PASS current research map '+engine+' '+str(width)+': day/Scaly/Loki imagery, responsive fit, pin toggle/storage, zoom, brightness, expand/Escape',flush=True)
    context.close()
   browser.close()
 finally:

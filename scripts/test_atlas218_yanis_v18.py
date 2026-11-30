@@ -37,6 +37,6 @@ assert "window.location.assign('./atlas-vi.html')" in ui
 assert "page.classList.contains('j172-full-map')" in ui
 assert "#j172-back" in css
 assert "localStorage" not in ui  # toggle reuses existing saved checkbox
-assert "atlas218" not in (r/'atlas.html').read_text()
-assert "atlas218" not in (r/'atlas-online.html').read_text()
+assert "atlas218" not in (r/'atlas.html').read_text(encoding='utf-8')
+assert "atlas218" not in (r/'atlas-online.html').read_text(encoding='utf-8')
 print("PASS research map: current native source bounds, retained community maps, responsive fit, save and world isolation")
