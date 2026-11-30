@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "updatedAtUtc": "2026-11-30T17:05:54.568Z",
-  "notes": "Reviewed per-marker aliases, not interchangeable source numbers. Preserve canonical IDs across resets; do not map by list order or ambiguous district alone. Smoke selected positions crossmatched Nov 27; #23 tennis and #26 Cockingend have different broad zone labels on GTAMap.io. Third landmark reference https://techwiser.com/gta-online-smoke-on-the-water-product-locations-and-rewards/. Source-reported selections, not gameplay verified. Skydives require independent disambiguation of Mount Chiliad and source numbering; Cayo stashes need island-specific map support. Nov 30: four existing Gun Van canonical locations reconciled between GTAMap.io and GTA Boss. Different ordinals are intentional. No daily selection, coordinate, or confidence changes.",
+  "updatedAtUtc": "2026-11-30T19:36:50.094Z",
+  "notes": "Reviewed per-marker aliases, not interchangeable source numbers. Preserve canonical IDs across resets; do not map by list order or ambiguous district alone. Smoke selected positions crossmatched Nov 27; #23 tennis and #26 Cockingend have different broad zone labels on GTAMap.io. Third landmark reference https://techwiser.com/gta-online-smoke-on-the-water-product-locations-and-rewards/. Source-reported selections, not gameplay verified. Skydives require independent disambiguation of Mount Chiliad and source numbering; Cayo stashes need island-specific map support. Nov 30: four existing Gun Van canonical locations reconciled between GTAMap.io and GTA Boss. Different ordinals are intentional. No daily selection, coordinate, or confidence changes. Nov 30: two Cayo permanent-reference aliases crossmatched by physical landmark, not by source numbering alone. No selection changed; revalidate Dec 1 at reset.",
   "entries": [
     {
       "activityId": "smoke-products",
@@ -202,6 +202,38 @@
         "gtaBoss": "Gun Van #25 Little Seoul"
       },
       "reviewNote": "Source numbering crossmatched by geographic landmark; existing catalog coordinates preserved; not independently gameplay verified."
+    },
+    {
+      "id": "cayo-stash-3",
+      "activityId": "cayo-stashes",
+      "name": "Cliff north of lighthouse",
+      "x": 5549.2,
+      "y": -5747.6,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/buried-stashes/",
+      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/collectibles/buried-stashes",
+      "confidence": "source-crosschecked",
+      "sourceObservation": "Reported XY from GTAMap.io; GTA Boss permanent landmark independently matches the cliff north of the lighthouse. Not gameplay-verified; approximate search area only.",
+      "aliases": {
+        "gtamapIo": "Buried Stash 3",
+        "gtaBoss": "#3 Lighthouse"
+      },
+      "reviewNote": "Matched by physical landmark, not ordinal alone. GTAMap.io Nov 30 shows these as tomorrow's prediction; GTA Boss dated daily selection is Nov 29 and cannot confirm Dec 1. No current or future activation authorized by this record."
+    },
+    {
+      "id": "cayo-stash-7",
+      "activityId": "cayo-stashes",
+      "name": "Water tower south of Main Dock",
+      "x": 4895.3,
+      "y": -5335.3,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/buried-stashes/",
+      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/collectibles/buried-stashes",
+      "confidence": "source-crosschecked",
+      "sourceObservation": "Reported XY from GTAMap.io; GTA Boss permanent landmark independently matches the west side of the water tower. Not gameplay-verified; approximate search area only.",
+      "aliases": {
+        "gtamapIo": "Buried Stash 7",
+        "gtaBoss": "#7 Main Dock"
+      },
+      "reviewNote": "Matched by physical landmark, not ordinal alone. GTAMap.io Nov 30 shows these as tomorrow's prediction; GTA Boss dated daily selection is Nov 29 and cannot confirm Dec 1. No current or future activation authorized by this record."
     }
   ]
 }
