@@ -112,11 +112,31 @@
       "source": "https://gtamap.io/gta-online/daily/buried-stashes/",
       "comparisonSource": "https://www.gtaboss.gg/gta-5-online/dailies",
       "confidence": "calculated_unconfirmed_in_game"
+    },
+    "junk-skydives": {
+      "activeIds": [
+        "junk-skydives-fib-headquarters",
+        "junk-skydives-rockford-hills",
+        "junk-skydives-mount-josiah",
+        "junk-skydives-mount-chiliad",
+        "junk-skydives-alamo-sea",
+        "junk-skydives-procopio-beach",
+        "junk-skydives-mckenzie-field",
+        "junk-skydives-palmer-taylor",
+        "junk-skydives-alta",
+        "junk-skydives-baytree-canyon"
+      ],
+      "checkedAtUtc": "2026-11-30T06:00:00.000Z",
+      "validUntilUtc": "2026-12-01T06:00:00.000Z",
+      "source": "https://www.gtaboss.gg/gta-5-online/dailies",
+      "comparisonSource": "https://gtamap.io/gta-online/daily/junk-energy-skydives/",
+      "confidence": "calculated_unconfirmed_in_game",
+      "sourceObservation": "GTA Boss dated Nov 30 ten selections. GTALens permanent identity #2 FIB and #1 Pillbox distinguished; multiple matching numbered identities; all three Mount Chiliad-area activation points selected. GTAMap.io coordinates are permanent references; Nov 29 selection is stale and excluded. Approximate crosswalk, not independent current-day confirmation."
     }
   },
   "checkedAtUtc": "2026-11-30T06:00:00.000Z",
-  "status": "partially-populated-calculated-not-gameplay-verified",
-  "notes": "Nov 30 eight groups refreshed; skydives pending exact start-point crosswalk.",
+  "status": "all-nine-groups-calculated-not-gameplay-verified",
+  "notes": "Nov 30 eight groups refreshed; skydives pending exact start-point crosswalk. Nov 30: added ten calculated Junk Energy skydive activation selections; source identity and coordinates approximate, no gameplay verification.",
   "supportedGroups": [
     "cayo-chests",
     "gun-van",
@@ -125,7 +145,8 @@
     "ls-tags",
     "hidden-caches",
     "smoke-products",
-    "cayo-stashes"
+    "cayo-stashes",
+    "junk-skydives"
   ],
   "catalog": [
     {
@@ -1077,6 +1098,116 @@
       "sourceUrl": "https://gtamap.io/gta-online/daily/shipwreck/",
       "comparisonSource": "https://www.gtaboss.gg/gta-5-online/collectibles",
       "confidence": "source-crosschecked"
+    },
+    {
+      "id": "junk-skydives-fib-headquarters",
+      "activityId": "junk-skydives",
+      "name": "Junk Energy Skydive · FIB Headquarters",
+      "x": 153.6,
+      "y": -721.1,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/junk-energy-skydives/",
+      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/dailies",
+      "confidence": "approximate",
+      "sourceObservation": "GTA Boss Nov 30 #2; GTAMap.io named activation coordinates; GTALens permanent identity crosswalk, not current activity confirmation."
+    },
+    {
+      "id": "junk-skydives-rockford-hills",
+      "activityId": "junk-skydives",
+      "name": "Junk Energy Skydive · Rockford Hills",
+      "x": -812.5,
+      "y": 299.8,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/junk-energy-skydives/",
+      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/dailies",
+      "confidence": "approximate",
+      "sourceObservation": "GTA Boss Nov 30 #3; GTAMap.io named activation coordinates; GTALens permanent identity crosswalk, not current activity confirmation."
+    },
+    {
+      "id": "junk-skydives-mount-josiah",
+      "activityId": "junk-skydives",
+      "name": "Junk Energy Skydive · Mount Josiah",
+      "x": -1223.3,
+      "y": 3856.4,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/junk-energy-skydives/",
+      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/dailies",
+      "confidence": "approximate",
+      "sourceObservation": "GTA Boss Nov 30 #4; GTAMap.io named activation coordinates; GTALens permanent identity crosswalk, not current activity confirmation."
+    },
+    {
+      "id": "junk-skydives-mount-chiliad",
+      "activityId": "junk-skydives",
+      "name": "Junk Energy Skydive · Mount Chiliad",
+      "x": 426.3,
+      "y": 5612.7,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/junk-energy-skydives/",
+      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/dailies",
+      "confidence": "approximate",
+      "sourceObservation": "GTA Boss Nov 30 #5; GTAMap.io named activation coordinates; GTALens permanent identity crosswalk, not current activity confirmation."
+    },
+    {
+      "id": "junk-skydives-alamo-sea",
+      "activityId": "junk-skydives",
+      "name": "Junk Energy Skydive · Alamo Sea",
+      "x": 503.8,
+      "y": 5506.4,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/junk-energy-skydives/",
+      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/dailies",
+      "confidence": "approximate",
+      "sourceObservation": "GTA Boss Nov 30 #6; GTAMap.io named activation coordinates; GTALens permanent identity crosswalk, not current activity confirmation."
+    },
+    {
+      "id": "junk-skydives-procopio-beach",
+      "activityId": "junk-skydives",
+      "name": "Junk Energy Skydive · Procopio Beach",
+      "x": 813.5,
+      "y": 5720.6,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/junk-energy-skydives/",
+      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/dailies",
+      "confidence": "approximate",
+      "sourceObservation": "GTA Boss Nov 30 #7; GTAMap.io named activation coordinates; GTALens permanent identity crosswalk, not current activity confirmation."
+    },
+    {
+      "id": "junk-skydives-mckenzie-field",
+      "activityId": "junk-skydives",
+      "name": "Junk Energy Skydive · McKenzie Field",
+      "x": 2033.5,
+      "y": 4733.4,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/junk-energy-skydives/",
+      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/dailies",
+      "confidence": "approximate",
+      "sourceObservation": "GTA Boss Nov 30 #10; GTAMap.io named activation coordinates; GTALens permanent identity crosswalk, not current activity confirmation."
+    },
+    {
+      "id": "junk-skydives-palmer-taylor",
+      "activityId": "junk-skydives",
+      "name": "Junk Energy Skydive · Palmer-Taylor Power Station",
+      "x": 2790.4,
+      "y": 1465.6,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/junk-energy-skydives/",
+      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/dailies",
+      "confidence": "approximate",
+      "sourceObservation": "GTA Boss Nov 30 #12; GTAMap.io named activation coordinates; GTALens permanent identity crosswalk, not current activity confirmation."
+    },
+    {
+      "id": "junk-skydives-alta",
+      "activityId": "junk-skydives",
+      "name": "Junk Energy Skydive · Alta",
+      "x": 261.6,
+      "y": -209.3,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/junk-energy-skydives/",
+      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/dailies",
+      "confidence": "approximate",
+      "sourceObservation": "GTA Boss Nov 30 #19; GTAMap.io named activation coordinates; GTALens permanent identity crosswalk, not current activity confirmation."
+    },
+    {
+      "id": "junk-skydives-baytree-canyon",
+      "activityId": "junk-skydives",
+      "name": "Junk Energy Skydive · Baytree Canyon",
+      "x": 736,
+      "y": 1303.2,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/junk-energy-skydives/",
+      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/dailies",
+      "confidence": "approximate",
+      "sourceObservation": "GTA Boss Nov 30 #22; GTAMap.io named activation coordinates; GTALens permanent identity crosswalk, not current activity confirmation."
     }
   ],
   "islandCatalog": [
