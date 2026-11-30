@@ -1,14 +1,14 @@
 {
   "schema": 1,
   "resource": "public GTAE shared integration",
-  "state": "held",
-  "owner": "manual automation test",
-  "token": "manual-369-baseline-sync-20261130",
-  "acquiredAtUtc": "2026-11-30T00:22:33Z",
-  "reviewAfterUtc": "2026-11-30T00:42:33Z",
+  "state": "free",
+  "owner": null,
+  "token": null,
+  "acquiredAtUtc": null,
+  "reviewAfterUtc": null,
   "notes": "Coordination ref only. Never merge into product branches. Acquire with a non-forced expected-head update to a direct child; reread token. Release only own token. Review-after is a stale-warning, not permission to steal.",
-  "previousToken": "manual-368-production-20261130",
-  "lastReleaseUtc": "2026-11-30T00:16:25.129Z",
+  "previousToken": "manual-369-baseline-sync-20261130",
+  "lastReleaseUtc": "2026-11-30T00:23:09.545Z",
   "lastProbe": "competing update rejected",
-  "lastReleaseReceipt": "80e78ffcd49ff3776618deacc7b0448739b5ce7a #368 merged; tree matches approved candidate"
+  "lastReleaseReceipt": "41e347ee570885afb2975dc376ef81d05cdbad65 #369 baseline ancestry synced, identical files"
 }
