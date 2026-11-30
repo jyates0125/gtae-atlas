@@ -79,8 +79,13 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(SimpleHTTPRequestHandler, dir
                     expect(page.locator('#j90Compare')).to_be_visible()
                 top_cast = page.locator('.j90-nav').get_by_role('link', name='Characters')
                 assert top_cast.evaluate("a => new URL(a.href).searchParams.get('game')") == scope
-                forge = showroom.get_by_role('link', name='Original 3D configurator')
-                expect(forge).to_have_attribute('href', './atlas-vehicle-configurator.html' + ('?world=vi' if scope == 'vi' else ''))
+                forge = showroom.locator('a[href*="atlas-vehicle-configurator.html"]')
+                if scope == 'story':
+                    expect(forge).to_have_count(0)
+                    expect(page.locator('.j90-nav a[href*="atlas90-weapons.html"]')).to_have_attribute('href', __import__('re').compile(r'world=story'))
+                else:
+                    expect(forge).to_have_count(1)
+                    expect(forge).to_have_attribute('href', './atlas-vehicle-configurator.html' + ('?world=vi' if scope == 'vi' else ''))
             page.goto(origin + 'atlas.html', wait_until='domcontentloaded')
             for _, scope, button, armory, vehicles in [worlds[1], worlds[2], worlds[0]]:
                 # Responsive layouts may hide the original controls behind the map menu.
