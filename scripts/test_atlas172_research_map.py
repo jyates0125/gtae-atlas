@@ -2,10 +2,10 @@
 """Atlas 17.2: accessible, full-height licensed GTA VI community map."""
 from pathlib import Path
 r=Path(__file__).resolve().parents[1]
-html=(r/'atlas-research.html').read_text()
-js=(r/'atlas172-research-map.js').read_text()
-css=(r/'atlas172-research-map.css').read_text()
-for part in ['atlas172-research-map.js?v=218','atlas172-research-map.css?v=218','id="maparea"','id="map"']:
+html=(r/'atlas-research.html').read_text(encoding='utf-8')
+js=(r/'atlas172-research-map.js').read_text(encoding='utf-8')
+css=(r/'atlas172-research-map.css').read_text(encoding='utf-8')
+for part in ['atlas172-research-map.js?v=218','atlas172-research-map.css?v=4749','id="maparea"','id="map"']:
  assert part in html,part
 for part in ['j172-research-tools','j172-expand','j172-bright','j172-pins','j172-full-map','requestAnimationFrame(onResize)','Escape']:
  assert part in js,part

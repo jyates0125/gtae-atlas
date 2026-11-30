@@ -32,7 +32,13 @@ for name,(class_name,required) in specs.items():
     assert not [p for p in parsed.urls if p and not (ROOT/p).is_file()],name
     for need in required:assert need in (parsed.ids if not need.endswith('.html') else raw),(name,need)
     if name=='atlas-research.html':
-        assert 'Coordinates are not gameplay-verified' in raw and 'UNVERIFIED PINS' in raw
+        assert 'researchConfidence' in parsed.ids
+        assert 'Community research pins · provisional, not gameplay verified' in raw
+        assert 'Research coordinates remain provisional on every view.' in raw
+        assert 'Pins provisional' in raw
+        js=(ROOT/'atlas-research.js').read_text(encoding='utf-8')
+        assert 'UNVERIFIED · map pin' in js and 'UNVERIFIED · search only' in js
+        assert 'Community placement, not gameplay-verified' in js
     if name=='atlas-iv.html':
         assert 'GTADB · CC BY 4.0' in raw
     if name=='heists.html':

@@ -1398,8 +1398,11 @@ async def smoke():
                                 expected={'heists.html':'j119-heists','atlas-iv.html':'j119-iv','atlas-research.html':'j119-research','atlas98-data-lab.html':'j119-lab'}[path]
                                 if await pg.locator('body.'+expected).count()!=1:
                                     failures.append('Current Elario workspace skin missing: '+expected)
-                                if await pg.locator('header img[src="./art/elario-crest.svg"]').count()!=1:
+                                crest_selector = ('header > a.brand > img[src="./art/elario-crest.svg"]' if path == 'atlas-research.html' else 'header img[src="./art/elario-crest.svg"]')
+                                if await pg.locator(crest_selector).count()!=1:
                                     failures.append('Original Elario crest missing from workspace header')
+                                elif path == 'atlas-research.html' and not await pg.locator(crest_selector).is_visible():
+                                    failures.append('Original Elario crest hidden from Research header')
                                 if path=='heists.html' and await pg.locator('.cards article.card').count()<10:
                                     failures.append('Heist HQ has fewer than 10 dedicated job links')
                                 if path=='atlas-research.html' and await pg.locator('#showResearchPins').count()!=1:

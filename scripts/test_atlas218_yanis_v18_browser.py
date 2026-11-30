@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Atlas 21.8: actual Yanis V18 base tiles, mobile framing, interaction and saved pins."""
+"""Current Leonida research map: real day, Scaly and Loki imagery, fit and saved pins."""
 import os,threading
 from functools import partial
 from http.server import SimpleHTTPRequestHandler,ThreadingHTTPServer
@@ -26,12 +26,20 @@ try:
    page=context.new_page()
    page.goto(base+'atlas-research.html',wait_until='domcontentloaded',timeout=45000)
    page.wait_for_function('window.TeamJuraResearch95 && document.getElementById("j172-pins")',timeout=25000)
-   expect(page.locator('.mapcredit')).to_contain_text('Yanis V18')
-   assert 'YANIS V18' in page.locator('.pill').first.inner_text()
+   expect(page.locator('.mapcredit')).to_contain_text('In-game day imagery')
+   assert page.locator('#researchMapStyle').input_value()=='day'
+   expect(page.locator('#researchConfidence')).to_contain_text('not gameplay verified')
+   assert page.locator('.j95-map-confidence').count()==0
    state=page.evaluate('window.TeamJuraResearch95.camera()')
-   assert state=={'x':-4000,'y':2000,'z':1},('Wrong Yanis V18 initial center',state)
+   assert state==page.evaluate('window.TeamJuraResearch95.overview()'),('Wrong initial overview',state)
+   assert page.evaluate('''() => { const c=window.TeamJuraResearch95.camera(),r=document.querySelector('#map').getBoundingClientRect(),s=2**c.z/32; return 20000*s<=r.width-31 && 18900*s<=r.height-99; }'''),'Leonida extent cropped'
    assert page.locator('#map').evaluate('(e)=>e.getBoundingClientRect().width>200')
-   # All tiles are CC BY 4.0 sourced from GTADB: fail if the initial view
+   if width==390:
+    assert page.locator('#maparea').evaluate('(e)=>e.getBoundingClientRect().top<200'),'Research map not first on mobile'
+    assert not page.locator('.j4749-research-details').get_attribute('open'),'Advanced source links should be collapsed'
+    for target in ('#researchMapStyle','#toggleRail','#home'):
+     assert page.locator(target).evaluate("""e => { const r=e.getBoundingClientRect(),t=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2); return t===e||e.contains(t); }"""),target+' blocked by another control'
+   # GTADB-sourced map imagery retains its source-specific credits: fail if the initial view
    # never draws actual imagery. A blank canvas is not a usable map.
    page.wait_for_function("""() => /[1-9][0-9]* tiles loaded/.test(
       document.querySelector('#mapStatus')?.textContent||'')""",timeout=35000)
@@ -47,16 +55,22 @@ try:
    assert page.locator('#j172-pins').get_attribute('aria-pressed')=='false'
    assert page.evaluate("localStorage.getItem('jura101-research-pins-visible')")=='false'
    page.locator('#zoomIn').click()
-   assert page.evaluate("window.TeamJuraResearch95.camera().z")>1
+   assert page.evaluate("window.TeamJuraResearch95.camera().z")>state['z']
    # Verify the phone toolbar never blocks native map controls.
    assert page.locator('#j172-back').is_visible()
    if width==390:
     assert page.locator('#home').evaluate("""e => {
      const r=e.getBoundingClientRect(), t=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);
      return t===e || e.contains(t);
-    }"""),'Yanis toolbar intercepts Reset map button'
+    }"""),'Research toolbar intercepts Fit map button'
    page.locator('#home').click()
-   assert page.evaluate('window.TeamJuraResearch95.camera()')=={'x':-4000,'y':2000,'z':1}
+   assert page.evaluate('window.TeamJuraResearch95.camera()')==page.evaluate('window.TeamJuraResearch95.overview()')
+   for style,credit in [('yanis,18','Yanis V18'),('dupzor,51','DUPZOR V51'),('day','In-game day imagery')]:
+    page.locator('#researchMapStyle').select_option(style)
+    expect(page.locator('.mapcredit')).to_contain_text(credit)
+    assert page.evaluate('window.TeamJuraResearch95.mapView()')==style
+    page.wait_for_function("""() => /[1-9][0-9]* tiles loaded/.test(document.querySelector('#mapStatus')?.textContent||'')""",timeout=35000)
+    assert page.evaluate('window.TeamJuraResearch95.camera()')==page.evaluate('window.TeamJuraResearch95.overview()')
    page.locator('#j172-bright').click()
    assert 'brightness(1.12)' in page.locator('#map').evaluate('(e)=>getComputedStyle(e).filter')
    page.locator('#j172-bright').click()
@@ -72,7 +86,7 @@ try:
    assert 'j172-full-map' not in page.locator('#maparea').get_attribute('class')
    if width==390:
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth+1'),'Mobile research page overflows phone'
-   print('PASS Atlas 21.8 '+engine+' '+str(width)+': Yanis V18 tiles, source framing, pin toggle/storage, zoom/fit, true-color switch, expand/Escape',flush=True)
+   print('PASS current research map '+engine+' '+str(width)+': day/Scaly/Loki imagery, responsive fit, pin toggle/storage, zoom, brightness, expand/Escape',flush=True)
    context.close()
   browser.close()
 finally:
