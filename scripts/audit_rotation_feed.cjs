@@ -45,23 +45,25 @@ function audit(data,now=Date.now(),{requireAll=false,allowExpired=false,engine=C
   }
   const end=engine.nextReset(Date.parse(v.checkedAtUtc),rule.reset??6);
   if(Date.parse(v.validUntilUtc)!==end)errors.push('Incorrect exact reset expiry '+id);
-  const ids=[...feed.active];let mapped=0,visible=null;
+  const ids=[...feed.active];let mapped=0,visible=null,approximateReferences=null,nonApproximateReferences=null;
   if(id==='cayo-chests')mapped=engine.cayoChestSelection(data,at)?ids.length:0;
   else if(id==='cayo-stashes')mapped=ids.filter(x=>island.some(r=>r.id===x)).length;
   else {
    mapped=ids.filter(x=>acceptedIds.get(x)?.activityId===id).length;
+   approximateReferences=ids.filter(x=>acceptedIds.get(x)?.activityId===id&&acceptedIds.get(x)?.uncertain===true).length;
+   nonApproximateReferences=mapped-approximateReferences;
    visible=ids.filter(x=>!engine.markerAvailability(id,{mode:'online',markerId:x,snapshot:data,now:at}).hide).length;
    if(visible!==ids.length)warnings.push({group:id,kind:'consumer-visibility-mismatch',expected:ids.length,visible});
   }
   if(mapped!==ids.length)errors.push('Unmapped or cross-group active ID '+id);
   if(expired){
-   groups[id]={state:'expired-retained',active:0,mapped:0,historicalMapped:mapped,guestVisible:0,validUntilUtc:v.validUntilUtc};
+   groups[id]={state:'expired-retained',active:0,mapped:0,historicalMapped:mapped,guestVisible:0,engineEligible:0,approximateReferences:ISLAND.has(id)?null:0,nonApproximateReferences:ISLAND.has(id)?null:0,validUntilUtc:v.validUntilUtc};
    warnings.push({group:id,kind:'awaiting-current-evidence'});continue;
   }
-  groups[id]={state:'current',active:ids.length,mapped,guestVisible:visible,validUntilUtc:v.validUntilUtc};
+  groups[id]={state:'current',active:ids.length,mapped,guestVisible:visible,engineEligible:visible,approximateReferences,nonApproximateReferences,validUntilUtc:v.validUntilUtc};
   selected+=ids.length;current++;
  }
- return {schema:1,atUtc:new Date(now).toISOString(),currentGroups:current,expectedGroups:rules.length,selected,groups,coverage,warnings,errors,valid:errors.length===0};
+ return {schema:1,visibilityEvidence:'conditions-engine-only; independent browser receipt required',atUtc:new Date(now).toISOString(),currentGroups:current,expectedGroups:rules.length,selected,groups,coverage,warnings,errors,valid:errors.length===0};
 }
 module.exports={audit};
 if(require.main===module){

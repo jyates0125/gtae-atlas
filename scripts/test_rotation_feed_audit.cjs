@@ -37,3 +37,18 @@ assert.equal(audit({...partial,rotations:{...partial.rotations,'cayo-chests':{..
 assert.throws(()=>audit(partial,next,{allowExpired:true,requireAll:true}));
 assert.equal(audit({...base,rotations:{'gun-van':rotation('gun-van',[row.id],'2026-12-02T06:00:00.000Z')}},next,{allowExpired:true}).valid,false);
 console.log('PASS partial publication: retain only contract-valid expired history, no active count or expiry extension');
+
+// The engine eligibility count is not a browser result; approximate coordinates remain distinct.
+assert.equal(good.visibilityEvidence,'conditions-engine-only; independent browser receipt required');
+assert.equal(good.groups['gun-van'].engineEligible,1);
+assert.equal(good.groups['gun-van'].approximateReferences,0);
+assert.equal(good.groups['gun-van'].nonApproximateReferences,1);
+const approx=audit({...base,catalog:[{...row,confidence:'approximate'}]},now);
+assert.equal(approx.valid,true);assert.equal(approx.groups['gun-van'].engineEligible,1);
+assert.equal(approx.groups['gun-van'].approximateReferences,1);assert.equal(approx.groups['gun-van'].nonApproximateReferences,0);
+assert.equal(partialResult.groups['cayo-chests'].engineEligible,0);
+assert.equal(partialResult.groups['cayo-stashes'].approximateReferences,null);
+const expiredApprox=audit({...base,catalog:[{...row,confidence:'approximate'}]},next,{allowExpired:true});
+assert.equal(expiredApprox.groups['gun-van'].approximateReferences,0);
+assert.equal(expiredApprox.groups['gun-van'].historicalMapped,1);
+console.log('PASS confidence-aware engine eligibility, distinct from browser evidence');
