@@ -85,28 +85,28 @@
     },
     "smoke-products": {
       "activeIds": [
-        "smoke-products-gtamap-2",
-        "smoke-products-gtamap-5",
-        "smoke-products-gtamap-6",
-        "smoke-products-gtamap-9",
+        "smoke-products-gtamap-4",
+        "smoke-products-kortz-center",
+        "smoke-products-gtamap-8",
+        "smoke-products-gtamap-15",
+        "smoke-products-gtamap-16",
         "smoke-products-gtamap-17",
-        "smoke-products-gentry-manor",
-        "smoke-products-rockford-tennis",
-        "smoke-products-gtamap-24",
+        "smoke-products-gtamap-21",
+        "smoke-products-gtamap-25",
         "smoke-products-cockingend-drive",
-        "smoke-products-elysian-security-booth"
+        "smoke-products-gtamap-29"
       ],
-      "checkedAtUtc": "2026-11-29T06:00:00.000Z",
-      "validUntilUtc": "2026-11-30T06:00:00.000Z",
+      "checkedAtUtc": "2026-11-30T06:00:00.000Z",
+      "validUntilUtc": "2026-12-01T06:00:00.000Z",
       "source": "https://www.gtaboss.gg/gta-5-online/collectibles",
       "comparisonSource": "https://gtamap.io/gta-online/daily/smoke-on-the-water/",
       "confidence": "calculated_unconfirmed_in_game",
-      "sourceObservation": "GTA Boss Nov 29 daily numbers matched GTAMap.io permanent pool by number and district; independent daily selection not confirmed."
+      "sourceObservation": "Nov 30 GTA Boss selection matched by number and district to permanent GTAMap.io pool; independently dated selection pending."
     }
   },
   "checkedAtUtc": "2026-11-30T06:00:00.000Z",
   "status": "partially-populated-calculated-not-gameplay-verified",
-  "notes": "Nov 30 five groups refreshed; remaining groups retain prior expiry.",
+  "notes": "Nov 30 six groups refreshed; shipwreck, skydives and Cayo stashes pending exact crosswalk.",
   "supportedGroups": [
     "cayo-chests",
     "gun-van",
@@ -1019,6 +1019,42 @@
       "x": 1824,
       "y": -2973.2,
       "sourceUrl": "https://gtamap.io/gta-online/daily/hidden-caches/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "smoke-products-gtamap-4",
+      "activityId": "smoke-products",
+      "name": "Smoke on the Water · Grand Senora Desert",
+      "x": 468.4,
+      "y": 3553.3,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/smoke-on-the-water/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "smoke-products-gtamap-8",
+      "activityId": "smoke-products",
+      "name": "Smoke on the Water · Harmony",
+      "x": 466.4,
+      "y": 2608.1,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/smoke-on-the-water/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "smoke-products-gtamap-15",
+      "activityId": "smoke-products",
+      "name": "Smoke on the Water · Vespucci Beach",
+      "x": -1107.3,
+      "y": -1699,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/smoke-on-the-water/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "smoke-products-gtamap-16",
+      "activityId": "smoke-products",
+      "name": "Smoke on the Water · Pacific Bluffs",
+      "x": -1908.9,
+      "y": -581,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/smoke-on-the-water/",
       "confidence": "approximate"
     }
   ]
