@@ -1,14 +1,14 @@
 {
   "schema": 1,
   "resource": "public GTAE shared integration",
-  "state": "held",
-  "owner": "manual Aura",
-  "token": "manual-rotation-385-2026-11-30T16:45Z",
-  "acquiredAtUtc": "2026-11-30T16:46:20.956Z",
-  "reviewAfterUtc": "2026-11-30T17:01:20.956Z",
+  "state": "free",
+  "owner": null,
+  "token": null,
+  "acquiredAtUtc": null,
+  "reviewAfterUtc": null,
   "notes": "Coordination ref only. Never merge into product branches. Acquire with a non-forced expected-head update to a direct child; reread token. Release only own token. Review-after is a stale-warning, not permission to steal.",
-  "previousToken": "manual-cayo-384-2026-11-30T16:37:45.455Z",
-  "lastReleaseUtc": "2026-11-30T16:38:17.541Z",
+  "previousToken": "manual-rotation-385-2026-11-30T16:45Z",
+  "lastReleaseUtc": "2026-11-30T16:46:37.271Z",
   "lastProbe": "competing update rejected",
-  "lastReleaseReceipt": "#384 merged development ef391aacaba2654ea56dcd4ff1366e8c7ea65e9f; 3/3 exact workflows passed, exact-tree delta zero; live chest and stash IDs match"
+  "lastReleaseReceipt": "#385 merge true; development 681acd2883de51beaf57bfb334153231305005e8; 2 exact workflows successful; tree file delta 0"
 }
