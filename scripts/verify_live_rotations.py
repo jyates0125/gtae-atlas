@@ -18,20 +18,11 @@ def current_groups(data):
             if datetime.fromisoformat(v["checkedAtUtc"].replace("Z", "+00:00")) <= now
             < datetime.fromisoformat(v["validUntilUtc"].replace("Z", "+00:00"))}
 
+from rotation_identity_probe import verify_identity
+
 expected_revision = os.environ.get("PROBE_REVISION")
 if expected_revision:
-    for attempt in range(60):
-        try:
-            with urllib.request.urlopen(ORIGIN + "/atlas-build-identity.json?rotation-probe=" + str(time.time_ns()), timeout=10) as reply:
-                identity = json.load(reply)
-            if identity.get("revision") == expected_revision:
-                print(json.dumps({"phase":"exact-build","origin":ORIGIN,"revision":expected_revision}), flush=True)
-                break
-        except (OSError, ValueError):
-            pass
-        time.sleep(5)
-    else:
-        raise AssertionError(f"Expected deployment revision not observed: {expected_revision}")
+    verify_identity(ORIGIN, expected_revision)
 
 with sync_playwright() as pw:
     browser = pw.chromium.launch()
@@ -70,6 +61,37 @@ with sync_playwright() as pw:
                 actual = page.evaluate("""wanted => Object.fromEntries(Object.keys(wanted).map(id =>
                     [id, window.JuraAtlasEventLocations.availableCount(window.JuraConditions.BY_ID[id])]))""", wanted)
                 assert actual == wanted, (actual, wanted)
+                # Explicitly distinguish legacy production from the candidate.
+                # Never treat a bridge count as evidence of guest-visible results.
+                policy = os.environ.get("PROBE_APPROXIMATE_POLICY", "reference")
+                assert policy in {"reference", "excluded"}
+                refs = page.evaluate("""payload => {
+                    const rows = window.JuraConditions.mainlandRotationReferences('online', payload.data);
+                    const byId = new Map(rows.map(r => [r.rotationMarkerId, r]));
+                    return payload.ids.map(id => {
+                        const row = byId.get(id);
+                        return row ? {name: row.name, approximate: !!row.uncertain} : null;
+                    });
+                }""", {"data": payload, "ids": [i for k, ids in groups.items() if k not in ISLAND for i in ids]})
+                assert all(refs), ("unmapped current guest identities", refs)
+                expected_names = sorted(r["name"] for r in refs if policy == "reference" or not r["approximate"])
+                approximate_names = sorted(r["name"] for r in refs if r["approximate"])
+                assert len(expected_names) <= 40, "Update probe for paginated current results"
+                page.wait_for_function("""names => {
+                    const rows = [...document.querySelectorAll('#results .atlas-list-title')];
+                    return document.querySelector('#resultCount')?.textContent === names.length.toLocaleString('en-US') + ' locations'
+                        && JSON.stringify(rows.map(n => n.textContent.trim()).sort()) === JSON.stringify(names)
+                        && !document.querySelector('#results .j393-unavailable');
+                }""", arg=expected_names, timeout=40000)
+                if policy == "reference":
+                    observed_approximate = page.evaluate("""() => [...document.querySelectorAll('#results article.result')]
+                        .filter(r => r.querySelector('.j393-record-status')?.textContent === 'Approximate reference · calculated, not gameplay verified')
+                        .map(r => r.querySelector('.atlas-list-title').textContent.trim()).sort()""")
+                    assert observed_approximate == approximate_names, (observed_approximate, approximate_names)
+                print(json.dumps({"phase": "guest-list", "policy": policy, "path": path, "width": width,
+                    "expectedNames": expected_names, "approximateNames": approximate_names,
+                    "withheldApproximate": len(approximate_names) if policy == "excluded" else 0,
+                    "actualNames": sorted(page.locator("#results .atlas-list-title").all_text_contents())}), flush=True)
             else:
                 wanted = {k: sorted(v) for k, v in groups.items() if k in ISLAND}
                 assert wanted, "No current island groups"
@@ -78,10 +100,18 @@ with sync_playwright() as pw:
                         .map(n => 'cayo-chest-' + n.dataset.chest).sort()) === JSON.stringify(ids)""",
                         arg=wanted["cayo-chests"], timeout=40000)
                 if "cayo-stashes" in wanted:
-                    page.wait_for_function("""count => document.querySelectorAll('.j4740-stash-pin.is-current').length === count""",
-                        arg=len(wanted["cayo-stashes"]), timeout=40000)
-                actual = {"chests": page.locator(".j180-chest-active").count(),
-                          "stashes": page.locator(".j4740-stash-pin.is-current").count()}
+                    page.wait_for_function("""ids => JSON.stringify([...document.querySelectorAll('.j4740-stash-pin.is-current')]
+                        .map(n => n.dataset.stashId).sort()) === JSON.stringify(ids)""",
+                        arg=wanted["cayo-stashes"], timeout=40000)
+                # Report exact identities, not merely equal marker counts.
+                actual = {}
+                if "cayo-chests" in wanted:
+                    actual["cayo-chests"] = page.locator(".j180-chest-active").evaluate_all(
+                        "nodes => nodes.map(n => 'cayo-chest-' + n.dataset.chest).sort()")
+                if "cayo-stashes" in wanted:
+                    actual["cayo-stashes"] = page.locator(".j4740-stash-pin.is-current").evaluate_all(
+                        "nodes => nodes.map(n => n.dataset.stashId).sort()")
+                assert actual == wanted, (actual, wanted)
             print(json.dumps({"path": path, "width": width, "feedStatus": response.status,
                               "expected": wanted, "actual": actual}), flush=True)
             context.close()

@@ -484,10 +484,14 @@ function gameplayGlyphKey(r){
 const GAMEPLAY_TYPE_COLORS=Object.freeze({'ceo-offices':'#91b9ff','nightclubs-business':'#e49bff','bunkers-business':'#c4dc9b','clubhouses-business':'#f4b66a','mc-business':'#f4b66a','cargo-warehouses':'#ff8b77','vehicle-warehouses':'#85ccff','hangars-business':'#a9baff','facilities-business':'#a4d6b4','agencies-business':'#cbb4ff','auto-shops-business':'#8ed6ee','arcades-business':'#f4a7cf','salvage-yards':'#d4a18a','bail-offices':'#e7c58c','casino':'#f4cb83','spaceship-parts':'#b6e99b','letter-scraps':'#f5e0ad','nuclear-waste':'#b5ed76','submarine-pieces':'#70e4e5','stunt-jumps':'#ff9b83','under-bridge':'#8ec8ff','knife-flights':'#b8b1ff','epsilon-tracts':'#e7a9ff','playing-cards':'#f4a7cf','action-figures':'#ffbe7a','signal-jammers':'#83e5ac','media-sticks':'#b2b9ff','ld-organics':'#a5e68c'});
 function gameplayGlyphColor(key,r){return GAMEPLAY_EVENT_COLORS[key]||GAMEPLAY_TYPE_COLORS[key]||CATEGORIES[key]?.[1]||CATEGORIES[r?.category]?.[1]||'#e9c789'}
 function displayGlyphKey(r){return isViLandmark(r)?'landmark':gameplayGlyphKey(r)}
-function displayGlyphColor(r){return isViLandmark(r)?'#fff1cf':gameplayGlyphColor(displayGlyphKey(r),r)}
+function displayGlyphColor(r){return isApproximateRotationReference(r)?'#cbd5e1':isViLandmark(r)?'#fff1cf':gameplayGlyphColor(displayGlyphKey(r),r)}
 function paintGlyph(glyph,color){glyph.style.setProperty('color',color,'important');for(const path of glyph.querySelectorAll('path')){for(const property of ['fill','stroke'])if(path.getAttribute(property)==='currentColor'){path.setAttribute(property,color);path.style.setProperty(property,color,'important')}}return glyph}
-function displayGlyph(r){if(!isViLandmark(r))return paintGlyph(elarioLegendGlyph(displayGlyphKey(r)),displayGlyphColor(r));const span=document.createElement('span');span.className='j4744-compact-landmark';span.setAttribute('aria-hidden','true');span.textContent='◆';return span}
+function displayGlyph(r){if(isApproximateRotationReference(r)){const span=document.createElement('span');span.setAttribute('aria-hidden','true');span.textContent='?';return span}if(!isViLandmark(r))return paintGlyph(elarioLegendGlyph(displayGlyphKey(r)),displayGlyphColor(r));const span=document.createElement('span');span.className='j4744-compact-landmark';span.setAttribute('aria-hidden','true');span.textContent='◆';return span}
 function drawGameplayGlyph(r,x,y,cache,selected=false){
+ // An approximate reference is a screen-space symbol, not a measured search radius.
+ if(isApproximateRotationReference(r)){
+  ctx.save();ctx.translate(x,y);ctx.beginPath();ctx.arc(0,0,selected?12:9,0,Math.PI*2);ctx.fillStyle='#1b2433';ctx.fill();ctx.strokeStyle='#cbd5e1';ctx.lineWidth=1.5;ctx.setLineDash([3,2]);ctx.stroke();ctx.setLineDash([]);ctx.fillStyle='#f1f5f9';ctx.font='bold 12px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('?',0,0);ctx.restore();return true;
+ }
  if(typeof Path2D!=='function')return false;
  const key=gameplayGlyphKey(r),filled=GAMEPLAY_FILLED_ICONS[key],shape=filled?filled.join(' '):ELARIO_LEGEND_SHAPES[key];if(!shape)return false;
  let path=gameplayPathCache.get(key);if(!path){path=new Path2D(shape);gameplayPathCache.set(key,path)}
@@ -525,7 +529,8 @@ function renderGameplayLegend(root,rows,query){
    const rule=C.BY_ID[id];if(!rule||!matchesQuery(rule.name,id))continue;
    const island=id==='cayo-chests'||id==='cayo-stashes',feed=C.rotationFeed(cache?.feed,id,cache?.now),found=rows.filter(r=>matchesEventResearch(rule,r));
    const eligible=found.filter(r=>!conditionForRecord(r,cache)?.hide),status=C.evaluate(id,{mode:'online',state:cache?.save||{},snapshot:cache?.feed,now:cache?.now});
-   const detail=feed?(island?feed.active.size+' dated · Cayo island map':eligible.length+'/'+rule.today+' mapped · calculated'):status.status==='closed'?'Inactive':rule.kind==='rotation'?'Unconfirmed · '+rule.today+' expected':found.length?'Not confirmed active':'No current mapped evidence';
+   const approximate=eligible.filter(isApproximateRotationReference).length;
+   const detail=feed?(island?feed.active.size+' dated · Cayo island map':eligible.length+'/'+rule.today+' mapped · calculated'+(approximate?' · '+approximate+' approximate':'')):status.status==='closed'?'Inactive':rule.kind==='rotation'?'Unconfirmed · '+rule.today+' expected':found.length?'Not confirmed active':'No current mapped evidence';
    const on=isOnlineCleanView()?(onlineSelectedLayers.has('event:'+id)||(automaticDailyLayers&&found.some(r=>defaultDailyRecord(r,cache)))):!eventHidden.has(id)&&found.some(r=>enabled().has(r.category));
    const focus=island?()=>{location.href=id==='cayo-chests'?'./heist-cayo-perico.html#j4740-chests':'./heist-cayo-perico.html#j4740-stashes'}:()=>{eventHidden.delete(id);showPins=true;const result=bridge?.focus(rule,{center:true});if(!result?.available)toast('No current eligible map pins. See activity details for evidence.');};
    group.append(quickLegendRow(id,id==='hidden-caches'?'Hidden Caches · Los Santos underwater':rule.name,detail,on,()=>{if(island){focus();return}if(onlineCleanView){setOnlineLayers(['event:'+id],!on);return}dropEventFocus();if(on)eventHidden.add(id);else{eventHidden.delete(id);showPins=true;const cats=active[filterScope()];if(cats)for(const r of found)cats.add(r.category);const hidden=namedHidden();for(const r of found)for(const [key,,pred] of NAMED_LAYERS)if(pred(r))hidden.delete(key);hiddenNamed[namedScope()]=[...hidden];store('jura62-named-layers',hiddenNamed)}page=0;render()},focus,gameplayGlyphColor(id)));
@@ -535,8 +540,10 @@ function renderGameplayLegend(root,rows,query){
 }
 
 const TODAY_FOCUS_NAME="Today's active mainland activities";
+// Only validated public catalog records can qualify as dated approximate references.
+function isApproximateRotationReference(r){return !!r?.uncertain&&r.game==='5'&&r.scope==='online'&&r.source==='Public rotation catalog · approximate'&&r.id==='jura-online-'+r.rotationMarkerId;}
 function datedMainlandMarker(r,cache){
- if(!r||r.scope!=='online'||!r.activityId||!r.rotationMarkerId||r.uncertain||['cayo-chests','cayo-stashes'].includes(r.activityId))return false;
+ if(!r||r.scope!=='online'||!r.activityId||!r.rotationMarkerId||(r.uncertain&&!isApproximateRotationReference(r))||['cayo-chests','cayo-stashes'].includes(r.activityId))return false;
  const engine=window.JuraConditions,rule=engine?.BY_ID?.[r.activityId];
  if(rule?.kind!=='rotation')return false;
  const feed=engine.rotationFeed(cache?.feed,r.activityId,cache?.now);
@@ -545,7 +552,7 @@ function datedMainlandMarker(r,cache){
 function defaultDailyRecord(r,cache){return datedMainlandMarker(r,cache)&&!conditionForRecord(r,cache)?.hide;}
 function defaultDailyLayerKeys(rows,cache){return [...new Set(rows.filter(r=>defaultDailyRecord(r,cache)).map(r=>'event:'+r.activityId))];}
 function todayFocusRows(rows,cache){
- return rows.filter(r=>datedMainlandMarker(r,cache)&&!conditionForRecord(r,cache)?.hide&&(!onlyUnfound||!progress[doneKey(r)]));
+ return rows.filter(r=>datedMainlandMarker(r,cache)&&!conditionForRecord(r,cache)?.hide&&(showUnverified||!r.uncertain)&&(!onlyUnfound||!progress[doneKey(r)]));
 }
 function renderTodayFocusControl(root,rows){
  const cache=activityCache(),available=todayFocusRows(rows,cache),on=eventFocusName===TODAY_FOCUS_NAME;
@@ -557,7 +564,7 @@ function renderTodayFocusControl(root,rows){
   render();
  },'j4730-today-focus');
  toggle.setAttribute('aria-pressed',String(on));root.append(toggle);const top=$('j4731-today-map');if(top){top.hidden=false;top.textContent='Today · '+available.length;top.setAttribute('aria-pressed',String(on));}
- const hint=document.createElement('small');hint.className='j4730-today-note';hint.textContent=(automaticDailyLayers&&onlineCleanView?'First visit: current dated mainland pins only. Your first layer edit saves your choices. ':'')+'Tap any category to show or hide its markers. Today is a temporary view; Cayo has its own map.';root.append(hint);const saved=btn(onlineCleanView?'Use previous filters':'Use click-to-show layers',()=>{dropEventFocus();onlineCleanView=!onlineCleanView;selected=null;page=0;render()},'legend-only');root.append(saved);
+ const hint=document.createElement('small');hint.className='j4730-today-note';hint.textContent=(automaticDailyLayers&&onlineCleanView?'First visit: current dated mainland pins only. Your first layer edit saves your choices. ':'')+'Question-mark references are approximate, not gameplay verified, and excluded from automatic routes. Tap a category to show or hide markers. Today is temporary; Cayo has its own map.';root.append(hint);const saved=btn(onlineCleanView?'Use previous filters':'Use click-to-show layers',()=>{dropEventFocus();onlineCleanView=!onlineCleanView;selected=null;page=0;render()},'legend-only');root.append(saved);
 }
 const legendOpenStates=new Map();
 function legendDisclosureKey(name){return filterScope()+':'+name}
@@ -628,7 +635,7 @@ function updateSelected(){const card=$('selectedCard');if(!selected||selected.ga
  $('selectedInfo').textContent=(CATEGORIES[selected.category]?.[0]||'Location')+' · X '+selected.x.toFixed(0)+' · Y '+selected.y.toFixed(0)+(selected.confidence?' · '+selected.confidence.toUpperCase():(selected.uncertain?' · UNVERIFIED':''))+(selected.evidence?' · Evidence: '+selected.evidence:'')+(selected.detail?' · '+selected.detail:'')+' · '+(selected.source||'My pin');
  const availability=conditionForRecord(selected);let guide=$('j395-selected-guide');
  if(!guide){guide=document.createElement('p');guide.id='j395-selected-guide';guide.className='hint';guide.setAttribute('role','status');$('selectedInfo').after(guide)}
- guide.hidden=!availability;guide.textContent=availability?window.JuraConditions.statusText(availability.status)+' · '+availability.reason:'';
+ guide.hidden=!availability;guide.textContent=availability?(isApproximateRotationReference(selected)&&!availability.hide?'Approximate reference · calculated, not gameplay verified':window.JuraConditions.statusText(availability.status)+' · '+availability.reason):'';
  $('selectedFound').textContent=!['collectible','vehicle','weapon','activity'].includes(selected.category)?(progress[doneKey(selected)]?'✓ Visited (undo)':'Mark visited'):(progress[doneKey(selected)]?'✓ Found (undo)':'Mark found');$('selectedRoute').textContent=routeIds().includes(selected.id)?'− Remove route':'+ Route';
 }
 function routeIds(){return Array.isArray(routes[routeScope()])?routes[routeScope()]:[]}
@@ -636,7 +643,7 @@ function currentRouteStart(){const p=routeStarts[routeScope()];return p&&Number.
 function setRouteStart(p){routeStarts[routeScope()]={x:Number(p.x),y:Number(p.y),name:String(p.name||p.title||'Selected map point').slice(0,100)};chooseRouteStartMode=false;persist();render();announce('Route starts at '+routeStarts[routeScope()].name+'. Choose Smart route to generate nearest stops.');}
 function autoRouteVisible(){const origin=currentRouteStart()||(selected?.game===game?selected:{x:camera.x,y:camera.y,name:'Map center'}),planner=window.JuraRoutePlanner;
  if(!planner)return toast('Route engine missing. Upload atlas-route-core.js and refresh.');
- const cache=activityCache();const available=matches().filter(r=>!progress[doneKey(r)]&&activityPinVisible(r,cache));if(!available.length)return toast('No unfinished visible locations. Enable categories or clear your search.');
+ const cache=activityCache();const available=matches().filter(r=>!isApproximateRotationReference(r)&&!progress[doneKey(r)]&&activityPinVisible(r,cache));if(!available.length)return toast('No unfinished visible locations. Enable categories or clear your search.');
  if(!currentRouteStart()){routeStarts[routeScope()]={x:origin.x,y:origin.y,name:origin.name||'Map center'};}
  const result=planner.plan(origin,available);routes[routeScope()]=result.stops.map(r=>r.id);persist();showTab('Route');render();fitRoute();
  toast('Smart route: '+result.stops.length+' stops · ~'+result.units.toLocaleString()+' straight-line units'+(result.omitted?' · '+result.omitted+' not included: narrow filters for smaller hunts':'')+'.');
@@ -702,7 +709,7 @@ function card(r){const d=document.createElement('article');d.className='result'+
  const title=btn((progress[doneKey(r)]?'✓ ':'')+r.name,()=>{choosePlace(r);renderFind()},'atlas-list-title');title.title='Find '+r.name+' on the map';
  const f=btn(favorites[r.id]?'★':'☆',()=>{favorites[r.id]=!favorites[r.id];persist();render()},'fav');f.title='Favorite';f.setAttribute('aria-label','Favorite '+r.name);head.append(marker,title,f);
  const desc=document.createElement('small');desc.textContent=(r.address&&r.address!=='?'?r.address+' · ':'')+(CATEGORIES[r.category]?.[0]||'Other')+' · '+(r.uncertain?'Provisional':'Mapped source');
- const actions=document.createElement('div');actions.className='result-actions';actions.append(btn('📍 Map',()=>{choosePlace(r);renderFind()},'primary'),btn(progress[doneKey(r)]?'✓ Visited':'Visited',()=>toggleFound(r)),btn(routeIds().includes(r.id)?'− Route':'+ Route',()=>toggleRoute(r)),btn('↗ Nav',()=>window.teamJuraNav?.setRoutePoint(r)));d.append(head,desc);if(status){const availability=document.createElement('small');availability.className='j393-record-status';availability.textContent=window.JuraConditions.statusText(status.status)+' · '+status.reason;if(status.hide){d.classList.add('j393-unavailable');availability.textContent=(status.availability==='inactive'?'Not active now · ':'Not currently confirmed · ')+status.reason;}d.append(availability)}d.append(actions);return d;
+ const actions=document.createElement('div');actions.className='result-actions';actions.append(btn('📍 Map',()=>{choosePlace(r);renderFind()},'primary'),btn(progress[doneKey(r)]?'✓ Visited':'Visited',()=>toggleFound(r)),btn(routeIds().includes(r.id)?'− Route':'+ Route',()=>toggleRoute(r)),btn('↗ Nav',()=>window.teamJuraNav?.setRoutePoint(r)));d.append(head,desc);if(status){const availability=document.createElement('small');availability.className='j393-record-status';availability.textContent=isApproximateRotationReference(r)&&!status.hide?'Approximate reference · calculated, not gameplay verified':window.JuraConditions.statusText(status.status)+' · '+status.reason;if(status.hide){d.classList.add('j393-unavailable');availability.textContent=(status.availability==='inactive'?'Not active now · ':'Not currently confirmed · ')+status.reason;}d.append(availability)}d.append(actions);return d;
 }
 function renderFind(){const all=orderedMatches(),root=$('results');root.replaceChildren();
  let focusNotice=$('j232-event-focus-notice');
@@ -947,7 +954,7 @@ function activityPinVisible(r,cache){
  }
  return !conditionForRecord(r,cache)?.hide;
 }
-function conditionPinColor(r,storeCache){const c=conditionForRecord(r,storeCache);if(c&&/^ghost-/i.test(r.activityId||'')&&['closed','unknown','possible'].includes(c.status))return '#f8fafc';return c?window.JuraConditions.markerColor(c.status):r.markerColor||CATEGORIES[r.category]?.[1]||'#f7c97b';}
+function conditionPinColor(r,storeCache){if(isApproximateRotationReference(r))return '#cbd5e1';const c=conditionForRecord(r,storeCache);if(c&&/^ghost-/i.test(r.activityId||'')&&['closed','unknown','possible'].includes(c.status))return '#f8fafc';return c?window.JuraConditions.markerColor(c.status):r.markerColor||CATEGORIES[r.category]?.[1]||'#f7c97b';}
 function isViLandmark(r){return game==='6'&&r?.category==='landmark'&&!r.activityId}
 function drawViLandmark(x,y,selected=false){
  const r=selected?10:7.5;
@@ -1190,7 +1197,7 @@ const juraBridge={
  game:()=>game,scope:()=>routeScope(),camera:()=>({...camera}),records:()=>records(),routeSearchRecords:()=>{const cache=activityCache();return records().filter(r=>!conditionForRecord(r,cache)?.hide&&!(game==='5'&&mode==='online'&&['cayo-chests','cayo-stashes'].some(id=>matchesEventResearch({id},r))))},places:()=>{const cache=activityCache();return pinsVisible()?matches().filter(r=>activityPinVisible(r,cache)).slice(0,12000):[]},
  route:()=>navPlan&&navPlanScope===routeScope()?navPlan.points:[...(currentRouteStart()?[currentRouteStart()]:[]),...routeReadyRecords()],
  color:(cat,record)=>isViLandmark(record)?'#49315e':record?conditionPinColor(record):CATEGORIES[cat]?.[1]||'#e8c998',symbol:cat=>CATEGORY_SYMBOLS[cat]||'✦',compactLandmark:isViLandmark,
- glyph:displayGlyph,glyphColor:displayGlyphColor,markerStatus:r=>({active:conditionForRecord(r)?.status==='active',selected:selected?.id===r.id,done:!!progress[doneKey(r)]}),
+ glyph:displayGlyph,glyphColor:displayGlyphColor,markerStatus:r=>({active:!isApproximateRotationReference(r)&&conditionForRecord(r)?.status==='active',selected:selected?.id===r.id,done:!!progress[doneKey(r)]}),
  select:place=>{choosePlace(place);window.teamJuraNav?.terrain()?.rebase()},notice:msg=>announce(msg),textureDraw:(target,box)=>drawTerrainTexture(target,box),textureRevision:()=>tilesLoaded,
  setRoutePlan:(plan,places)=>{navPlan=plan;navPlanScope=routeScope();render()},
  clearRoutePlan:()=>{navPlan=null;navPlanScope=null;render()},
