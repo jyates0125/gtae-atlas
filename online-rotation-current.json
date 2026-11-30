@@ -1274,6 +1274,28 @@
       "comparisonSource": "https://www.gtaboss.gg/gta-5-online/collectibles/buried-stashes",
       "confidence": "source-crosschecked",
       "sourceObservation": "Individual factual XY reference matched to independently described physical landmark; not an independent coordinate survey or current selection."
+    },
+    {
+      "id": "cayo-stash-3",
+      "activityId": "cayo-stashes",
+      "name": "Cliff north of lighthouse",
+      "x": 5549.2,
+      "y": -5747.6,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/buried-stashes/",
+      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/collectibles/buried-stashes",
+      "confidence": "source-crosschecked",
+      "sourceObservation": "Reported XY from GTAMap.io; GTA Boss permanent landmark independently matches the cliff north of the lighthouse. Not gameplay-verified; approximate search area only."
+    },
+    {
+      "id": "cayo-stash-7",
+      "activityId": "cayo-stashes",
+      "name": "Water tower south of Main Dock",
+      "x": 4895.3,
+      "y": -5335.3,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/buried-stashes/",
+      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/collectibles/buried-stashes",
+      "confidence": "source-crosschecked",
+      "sourceObservation": "Reported XY from GTAMap.io; GTA Boss permanent landmark independently matches the west side of the water tower. Not gameplay-verified; approximate search area only."
     }
   ]
 }
