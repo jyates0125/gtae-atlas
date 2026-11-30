@@ -16,7 +16,7 @@ function init(){
  // The shared GTA V archive carries the visitor's world into its related pages.
  for(const link of document.querySelectorAll('.j90-nav a')){
   const url=new URL(link.href);
-  if(document.body.dataset.gallery==='vehicles5'&&url.pathname.endsWith('/atlas90-weapons.html'))url.searchParams.set('world',edition);
+  if(document.body.dataset.gallery==='vehicles5'&&url.pathname.endsWith('/atlas90-weapons.html')){url.searchParams.set('world',edition);link.href=url.href;}
   if(['atlas-database.html','atlas-characters.html','atlas-animals.html','atlas-collectibles.html'].includes(url.pathname.split('/').pop())){
    url.searchParams.set('game',edition);
    link.href=url.href;
@@ -30,7 +30,7 @@ function init(){
  ['✿ Animals','atlas-animals.html?game='+edition],
  ['◈ Collectibles','atlas-collectibles.html?game='+edition],
  ['▣ My Garage','atlas-forge-collections.html'],
- ['◈ Original 3D configurator',edition==='vi'?'atlas-vehicle-configurator.html?world=vi':'atlas-vehicle-configurator.html']
+ ...(edition==='story'?[]:[['◈ '+(edition==='vi'?'Open Leonida workshop':'Open Online workshop'),edition==='vi'?'atlas-vehicle-configurator.html?world=vi':'atlas-vehicle-configurator.html']])
  ];
  for(const [label,href]of related){const a=make('a','',label);a.href='./'+href;links.append(a)}
  panel.append(about,spot,links);tools.insertAdjacentElement('afterend',panel);
