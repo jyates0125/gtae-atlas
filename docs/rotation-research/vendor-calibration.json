@@ -1,0 +1,190 @@
+{
+  "schema": 1,
+  "mode": "shadow-only",
+  "calibration": [
+    {
+      "date": "2026-11-29",
+      "commit": "effb661312d59624ac6e7c9cd3c34391589aa63a",
+      "gameIndexLabels": {
+        "gun-van": [
+          7
+        ],
+        "street-dealers": [
+          48,
+          50,
+          25
+        ]
+      },
+      "provider": "gtaboss.gg",
+      "sources": [
+        "https://gtamap.io/gta-online/daily/",
+        "https://www.gtaboss.gg/gta-5-online/collectibles/street-dealers",
+        "https://gtawanted.gg/"
+      ],
+      "basis": "Archived active physical locations; GTA Boss permanent numbers by district; regional comparison only for dealers; not independent game observation.",
+      "groups": {
+        "gun-van": {
+          "indices": [
+            7
+          ],
+          "canonicalIds": [
+            "gun-van-paleto-forest-790-5401"
+          ],
+          "points": [
+            {
+              "id": "gun-van-paleto-forest-790-5401",
+              "x": -789.7,
+              "y": 5400.9,
+              "name": "Gun Van · Paleto Forest Lumber Yard"
+            }
+          ]
+        },
+        "street-dealers": {
+          "indices": [
+            48,
+            50,
+            25
+          ],
+          "canonicalIds": [
+            "street-dealers-mirror-park-1173-388",
+            "street-dealers-cape-catfish-3729-4525",
+            "street-dealers-lago-zancudo-2521-2312"
+          ],
+          "points": [
+            {
+              "id": "street-dealers-mirror-park-1173-388",
+              "x": 1173.1,
+              "y": -388.3,
+              "name": "Mirror Park"
+            },
+            {
+              "id": "street-dealers-cape-catfish-3729-4525",
+              "x": 3729.3,
+              "y": 4524.9,
+              "name": "Cape Catfish"
+            },
+            {
+              "id": "street-dealers-lago-zancudo-2521-2312",
+              "x": -2521.2,
+              "y": 2311.8,
+              "name": "Lago Zancudo"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "date": "2026-11-30",
+      "commit": "96da538c144cede297e8005b9c4a2130e5a60b3b",
+      "gameIndexLabels": {
+        "gun-van": [
+          25
+        ],
+        "street-dealers": [
+          35,
+          38,
+          12
+        ]
+      },
+      "provider": "gtamap.net",
+      "sources": [
+        "https://gtamap.net/gta-online/daily/gun-van",
+        "https://gtamap.net/gta-online/daily/street-dealers",
+        "https://gtamap.io/gta-online/daily/"
+      ],
+      "basis": "Previously retained same-window candidate coordinate evidence; calibration sample, not holdout.",
+      "groups": {
+        "gun-van": {
+          "indices": [
+            25
+          ],
+          "canonicalIds": [
+            "gun-van-little-seoul-478-742"
+          ],
+          "points": [
+            {
+              "id": "gun-van-little-seoul-478-742",
+              "x": -478,
+              "y": -741.5,
+              "name": "Gun Van · Little Seoul"
+            }
+          ]
+        },
+        "street-dealers": {
+          "indices": [
+            35,
+            38,
+            12
+          ],
+          "canonicalIds": [
+            "street-dealers-gtamap-3",
+            "street-dealers-gtamap-27",
+            "street-dealers-gtamap-38"
+          ],
+          "points": [
+            {
+              "id": "street-dealers-gtamap-3",
+              "x": 178.3,
+              "y": 3086.3,
+              "name": "Harmony #3"
+            },
+            {
+              "id": "street-dealers-gtamap-27",
+              "x": 2588,
+              "y": 433.7,
+              "name": "Tataviam Truckstop #27"
+            },
+            {
+              "id": "street-dealers-gtamap-38",
+              "x": 198.7,
+              "y": -167.1,
+              "name": "Hawick #38"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "prospective": {
+    "date": "2026-12-01",
+    "recordedBeforeReset": true,
+    "modelOutput": {
+      "gun-van": [
+        13
+      ],
+      "street-dealers": [
+        21,
+        36,
+        23
+      ]
+    },
+    "comparison": {
+      "gun-van": {
+        "indices": [
+          13
+        ],
+        "name": "Murrieta Heights",
+        "providerIds": {
+          "gtaboss.gg": 13,
+          "gtamap.io": 14
+        },
+        "sources": [
+          "https://www.gtaboss.gg/gta-5-online/gun-van",
+          "https://gtamap.io/gta-online/daily/gun-van/"
+        ],
+        "status": "external forecast agrees; no existing catalog pin; not observed"
+      },
+      "street-dealers": {
+        "status": "unresolved; spacing constraint not implemented; no publishable prediction"
+      }
+    },
+    "publishable": false
+  },
+  "limitations": [
+    "Provider IDs are scoped; same integer does not establish a physical match.",
+    "Two dates were selected after known outcomes; neither is blind validation.",
+    "Dealer seed/publication reset differs across sources and minimum separation must be tested.",
+    "Server tunables may alter eligible vendor positions.",
+    "No additions to live catalog."
+  ]
+}

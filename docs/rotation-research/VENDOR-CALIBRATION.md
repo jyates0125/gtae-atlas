@@ -1,0 +1,5 @@
+# Vendor calibration and prospective receipt
+
+Historical Nov 29 and Nov 30 snapshots are retained in the Supabase archive and on GitHub. Four vendor-group comparisons match the candidate RNG indices after source-specific identity reconciliation. The Nov 29 dealer comparison is by region with archived coordinates, not independent coordinate-by-index proof. These are calibration checks, not out-of-sample accuracy. No claim of 100% future accuracy.
+
+The frozen Dec 1 prediction returns gun index 13 and dealer indices 21, 36, 23. Two outside forecasts identify the gun location as Murrieta Heights (GTA Boss #13, GTAMap.io #14); that physical pin is not in the existing catalog. Dealer separation of at least 1 km and reset boundaries remain research issues; do not assume the old shuffle implements those rules. Do not import new location data or publish guesses from this receipt. Reconcile with dated observations after reset, count unresolved/mismatches separately, and extend provider-specific mappings only from evidence. No schema changes. Run node scripts/test_rotation_vendor_calibration.cjs.

@@ -1,0 +1,55 @@
+name: GTAE - read-only rotation publisher preflight
+on:
+  pull_request:
+    branches: [development]
+    paths:
+      - 'scripts/audit_rotation_feed.cjs'
+      - 'scripts/test_rotation_feed_audit.cjs'
+      - '.github/workflows/atlas-rotation-feed-audit.yml'
+  workflow_dispatch:
+    inputs:
+      require_all:
+        description: 'Require all supported groups current (use after source refresh)'
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  preflight:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/test_rotation_feed_audit.cjs
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'pull_request' && '96da538c144cede297e8005b9c4a2130e5a60b3b' || 'data/online-rotations' }}
+          path: rotation-input
+          persist-credentials: false
+      - name: Validate exact data branch snapshot using consumer
+        shell: bash
+        env:
+          REQUIRE_ALL: ${{ inputs.require_all }}
+        run: |
+          set -o pipefail
+          git -C rotation-input rev-parse HEAD
+          if [ "$GITHUB_EVENT_NAME" = pull_request ]; then
+            node scripts/audit_rotation_feed.cjs rotation-input/online-rotation-current.json --at 2026-11-30T14:38:00Z --require-all | tee rotation-audit.json
+          elif [ "$REQUIRE_ALL" = true ]; then
+            node scripts/audit_rotation_feed.cjs rotation-input/online-rotation-current.json --require-all | tee rotation-audit.json
+          else
+            node scripts/audit_rotation_feed.cjs rotation-input/online-rotation-current.json | tee rotation-audit.json
+          fi
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rotation-preflight-receipt
+          path: rotation-audit.json
+          if-no-files-found: warn
+          retention-days: 21

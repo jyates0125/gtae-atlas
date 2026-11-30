@@ -133,9 +133,9 @@ const PREREQS=[['spray-can','Collected a spray can'],['metal-detector','Found Me
 const EVENT_NAMES={halloween:'Halloween event confirmed active',peyote:'Peyote event confirmed active',holiday:'Holiday event confirmed active'};
 function validIso(s){return typeof s==='string'&&/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?Z$/.test(s)&&Number.isFinite(Date.parse(s));}
 // All currently supported globally dated selections rotate every real 24h.
-const ROTATION_PERIOD_MS=86400000, ROTATION_REFRESH_MS=600000, ROTATION_STATUS_MS=60000;
-// Only supported/published groups keep the retry loop alive. The remaining
-// known categories are discovered on the next reset check, not endlessly polled.
+const ROTATION_PERIOD_MS=86400000, ROTATION_REFRESH_MS=600000, ROTATION_HEALTHY_REFRESH_MS=1800000, ROTATION_STATUS_MS=60000;
+// Retry missing groups every ten minutes and revalidate healthy data every
+// thirty minutes to discover same-window corrections and newly published groups.
 const INITIAL_PUBLISHED_GROUPS=['gun-van','shipwreck','street-dealers','cayo-chests'];
 function expectedRotationGroups(snapshot){
  return [...new Set([...INITIAL_PUBLISHED_GROUPS,...(Array.isArray(snapshot?.supportedGroups)?snapshot.supportedGroups:[]),...Object.keys(snapshot?.rotations||{}),...safeMainlandCatalog(snapshot?.catalog).map(r=>r.activityId)])].filter(id=>BY_ID[id]?.kind==='rotation');
@@ -147,7 +147,7 @@ function rotationRefreshDue(lastAttempt,snapshot,now=Date.now(),onlyIds=null){
  // shortly before reset; never trust an expired selection.
  const resetRules=onlyIds?ids.map(id=>BY_ID[id]).filter(Boolean):RULES.filter(r=>r.kind==='rotation');
  if(resetRules.some(r=>nextReset(lastAttempt,r.reset??6)<=now))return true;
- if(ids.every(id=>rotationFeed(snapshot,id,now)))return false;
+ if(ids.every(id=>rotationFeed(snapshot,id,now)))return now-lastAttempt>=ROTATION_HEALTHY_REFRESH_MS;
  return now-lastAttempt>=ROTATION_REFRESH_MS;
 }
 const ROTATION_CACHE_KEY='jura-public-rotation-cache-v1';
@@ -266,6 +266,9 @@ function evaluate(id,ctx={}){
  function markerAvailability(id,ctx={}){
  const rule=BY_ID[id];if(!rule)return {status:'unknown',hide:false};
  const result=evaluate(id,ctx),feed=rule.kind==='rotation'?rotationFeed(ctx.snapshot,id,ctx.now??Date.now()):null;
+ // Player prerequisites affect collection, not whether a known daily location exists.
+ // Keep the rule's locked status in activity guidance, but show the dated map pin.
+ if(result.status==='locked'&&feed&&ctx.markerId!=null&&feed.active.has(String(ctx.markerId)))return {...result,status:'active',prerequisiteStatus:'locked',reason:'Selected by dated snapshot · '+result.reason,hide:false,availability:'available'};
  const off=result.status==='closed'||result.status==='excluded'||(rule.kind==='clock'&&result.status==='possible')||Boolean(feed&&feed.active.size===rule.today&&ctx.markerId!=null&&!feed.active.has(String(ctx.markerId)));
  // On the mainland, time-limited pins need current evidence before display.
  // Unknown is NOT an assertion that the event has ended.
@@ -359,5 +362,5 @@ async function loadPublishedRotations(fetcher,localURL='./data/online-rotation-c
  // snapshot or last successful fetch. Newer observation timestamps still win.
  return mergePublishedRotations([responses[1].status==='fulfilled'?responses[1].value:null,previous,responses[0].status==='fulfilled'?responses[0].value:null],now);
 }
-return{ROTATION_PERIOD_MS,ROTATION_REFRESH_MS,ROTATION_STATUS_MS,ROTATION_CACHE_KEY,rotationRefreshDue,expectedRotationGroups,refreshPublishedRotations,mainlandRotationReferences,safeMainlandCatalog,safeCayoStashCatalog,activityGuidance,SLASHER_ZONES,markerAvailability,cayoChestSelection,loadPublishedRotations,mergePublishedRotations,PUBLISHED_ROTATIONS_URL,RULES,STORY_RULES,VI_RULES,BY_ID,rulesForMode,PREREQS,EVENT_NAMES,GH,evaluate,rotationFeed,selectRotationSnapshot,nextReset,safeState,emptyState,safeSnapshot,markerColor,statusText};
+return{ROTATION_PERIOD_MS,ROTATION_REFRESH_MS,ROTATION_HEALTHY_REFRESH_MS,ROTATION_STATUS_MS,ROTATION_CACHE_KEY,rotationRefreshDue,expectedRotationGroups,refreshPublishedRotations,mainlandRotationReferences,safeMainlandCatalog,safeCayoStashCatalog,activityGuidance,SLASHER_ZONES,markerAvailability,cayoChestSelection,loadPublishedRotations,mergePublishedRotations,PUBLISHED_ROTATIONS_URL,RULES,STORY_RULES,VI_RULES,BY_ID,rulesForMode,PREREQS,EVENT_NAMES,GH,evaluate,rotationFeed,selectRotationSnapshot,nextReset,safeState,emptyState,safeSnapshot,markerColor,statusText};
 });
