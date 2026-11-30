@@ -266,6 +266,9 @@ function evaluate(id,ctx={}){
  function markerAvailability(id,ctx={}){
  const rule=BY_ID[id];if(!rule)return {status:'unknown',hide:false};
  const result=evaluate(id,ctx),feed=rule.kind==='rotation'?rotationFeed(ctx.snapshot,id,ctx.now??Date.now()):null;
+ // Player prerequisites affect collection, not whether a known daily location exists.
+ // Keep the rule's locked status in activity guidance, but show the dated map pin.
+ if(result.status==='locked'&&feed&&ctx.markerId!=null&&feed.active.has(String(ctx.markerId)))return {...result,status:'active',prerequisiteStatus:'locked',reason:'Selected by dated snapshot · '+result.reason,hide:false,availability:'available'};
  const off=result.status==='closed'||result.status==='excluded'||(rule.kind==='clock'&&result.status==='possible')||Boolean(feed&&feed.active.size===rule.today&&ctx.markerId!=null&&!feed.active.has(String(ctx.markerId)));
  // On the mainland, time-limited pins need current evidence before display.
  // Unknown is NOT an assertion that the event has ended.

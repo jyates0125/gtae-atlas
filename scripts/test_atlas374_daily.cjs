@@ -91,3 +91,13 @@ assert.match(source,/state\.game!=='5'\|\|state\.mode!=='online'/);
  delete global.localStorage;
  console.log('Shared request deduplication, reset, manual retry and public-only cache passed');
 })().catch(e=>{console.error(e);process.exitCode=1});
+
+// Dated locations must not disappear for a player who has not found a spray can.
+const poster={schema:1,rotations:{'ls-tags':makeGroup('ls-tags')}};
+const posterCtx={mode:'online',snapshot:poster,now:at,state:C.emptyState()};
+assert.equal(C.evaluate('ls-tags',posterCtx).status,'locked');
+for(const markerId of poster.rotations['ls-tags'].activeIds){const pin=C.markerAvailability('ls-tags',{...posterCtx,markerId});assert.equal(pin.hide,false);assert.equal(pin.status,'active');assert.equal(pin.prerequisiteStatus,'locked');}
+assert.equal(C.markerAvailability('ls-tags',{...posterCtx,markerId:'ls-tags-other'}).hide,true);
+assert.equal(C.markerAvailability('ls-tags',{...posterCtx,markerId:'ls-tags-1',now:reset}).hide,true);
+assert.equal(C.markerAvailability('ls-tags',{...posterCtx,snapshot:empty,markerId:'ls-tags-1'}).hide,true);
+console.log('Dated map visibility independent of collection prerequisite passed');
