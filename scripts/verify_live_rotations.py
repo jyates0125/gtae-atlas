@@ -69,10 +69,18 @@ with sync_playwright() as pw:
                         .map(n => 'cayo-chest-' + n.dataset.chest).sort()) === JSON.stringify(ids)""",
                         arg=wanted["cayo-chests"], timeout=40000)
                 if "cayo-stashes" in wanted:
-                    page.wait_for_function("""count => document.querySelectorAll('.j4740-stash-pin.is-current').length === count""",
-                        arg=len(wanted["cayo-stashes"]), timeout=40000)
-                actual = {"chests": page.locator(".j180-chest-active").count(),
-                          "stashes": page.locator(".j4740-stash-pin.is-current").count()}
+                    page.wait_for_function("""ids => JSON.stringify([...document.querySelectorAll('.j4740-stash-pin.is-current')]
+                        .map(n => n.dataset.stashId).sort()) === JSON.stringify(ids)""",
+                        arg=wanted["cayo-stashes"], timeout=40000)
+                # Report exact identities, not merely equal marker counts.
+                actual = {}
+                if "cayo-chests" in wanted:
+                    actual["cayo-chests"] = page.locator(".j180-chest-active").evaluate_all(
+                        "nodes => nodes.map(n => 'cayo-chest-' + n.dataset.chest).sort()")
+                if "cayo-stashes" in wanted:
+                    actual["cayo-stashes"] = page.locator(".j4740-stash-pin.is-current").evaluate_all(
+                        "nodes => nodes.map(n => n.dataset.stashId).sort()")
+                assert actual == wanted, (actual, wanted)
             print(json.dumps({"path": path, "width": width, "feedStatus": response.status,
                               "expected": wanted, "actual": actual}), flush=True)
             context.close()
