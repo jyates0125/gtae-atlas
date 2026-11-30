@@ -6,6 +6,8 @@ on:
       - 'scripts/rotation_shadow_nov30.cjs'
       - 'scripts/test_rotation_shadow_nov30.cjs'
       - 'scripts/test_rotation_vendor_calibration.cjs'
+      - 'scripts/evaluate_rotation_holdout.cjs'
+      - 'scripts/test_evaluate_rotation_holdout.cjs'
       - 'docs/rotation-research/**'
       - '.github/workflows/rotation-shadow-nov30.yml'
 permissions:
@@ -24,3 +26,4 @@ jobs:
           node-version: '22'
       - run: node scripts/test_rotation_shadow_nov30.cjs
       - run: node scripts/test_rotation_vendor_calibration.cjs
+      - run: node scripts/test_evaluate_rotation_holdout.cjs
