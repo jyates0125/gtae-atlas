@@ -1,14 +1,14 @@
 {
   "schema": 1,
   "resource": "public GTAE shared integration",
-  "state": "held",
-  "owner": "manual Aura",
-  "token": "manual-armory-370-2026-11-30T15:19:40.640Z",
-  "acquiredAtUtc": "2026-11-30T15:19:40.640Z",
-  "reviewAfterUtc": "2026-11-30T15:34:40.640Z",
+  "state": "free",
+  "owner": null,
+  "token": null,
+  "acquiredAtUtc": null,
+  "reviewAfterUtc": null,
   "notes": "Coordination ref only. Never merge into product branches. Acquire with a non-forced expected-head update to a direct child; reread token. Release only own token. Review-after is a stale-warning, not permission to steal.",
-  "previousToken": "manual-preflight-378-2026-11-30T15:12:40.537Z",
-  "lastReleaseUtc": "2026-11-30T15:12:54.367Z",
+  "previousToken": "manual-armory-370-2026-11-30T15:19:40.640Z",
+  "lastReleaseUtc": "2026-11-30T15:20:09.687Z",
   "lastProbe": "competing update rejected",
-  "lastReleaseReceipt": "#378 merged development 95c873c5c8f3ec6663cee16a53b13e52720e17c7; compared tested head delta docs/TEAM-JURA-STANDING-CHARTER.md; only independent charter change expected"
+  "lastReleaseReceipt": "#370 merged 3f7fbea7040df989438bc8be74492deb76575cd8, five workflows green, exact-tree delta 0"
 }
