@@ -24,3 +24,19 @@ const rejectingEngine={...C,rotationFeed:()=>null};
 assert.throws(()=>prepare(base,proposal,now,{engine:rejectingEngine}),/Parent audit failed/);
 const officialDomain={rotations:{'gun-van':{...proposal.rotations['gun-van'],comparisonSource:'https://gtadb.net/gta-online-map/gun-van/'}}};
 assert.equal(prepare(base,officialDomain,now).changed,true);
+
+ // Catalog-only work is independent of the reset and must never renew a selection.
+ const second={...row,id:'gun-van-test-site-two',name:'Synthetic reference two',x:345,y:678};
+ const historical={...base,checkedAtUtc:old,status:'historical',notes:'Original daily receipt'};
+ const only=prepare(historical,{rotations:{},catalog:[second]},now);
+ assert.equal(only.changed,true);assert.deepEqual(only.touched,[]);
+ assert.equal(only.audit.currentGroups,0);assert.equal(only.audit.selected,0);
+ assert.deepEqual(only.candidate.rotations,historical.rotations);
+ for(const key of ['checkedAtUtc','status','notes','supportedGroups'])assert.deepEqual(only.candidate[key],historical[key]);
+ assert.deepEqual(only.candidate.catalog,[row,second]);assert.deepEqual(historical.catalog,[row]);
+ assert.equal(prepare(only.candidate,{rotations:{},catalog:[second]},now).changed,false);
+ assert.equal(prepare(r.candidate,{rotations:{},catalog:[second]},now).audit.currentGroups,1);
+ assert.throws(()=>prepare(historical,{rotations:{}},now),/No proposed/);
+ assert.throws(()=>prepare(historical,{rotations:{},catalog:[{...row,x:456}]},now),/separate review/);
+ assert.throws(()=>prepare(historical,{rotations:{},catalog:[{...second,sourceUrl:'http://example.com'}]},now),/Candidate audit failed/);
+ console.log('PASS catalog-only batch: all expired, no renewal, immutability, no-op and source rejection');
