@@ -17,12 +17,27 @@ console.log('Gameplay legend / route search focused behavioral tests passed');
 
 const snapshot={feed:{'gun-van':new Set(['van-active'])},now:Date.parse('2026-11-27T12:00:00Z')};
 const conditionEngine={BY_ID:{'gun-van':{kind:'rotation'},'cayo-chests':{kind:'rotation'}},rotationFeed:(s,id)=>s[id]?{active:s[id]}:null};
-const dated=vm.runInNewContext(get(map,'function datedMainlandMarker(r,cache)','function todayFocusRows')+';datedMainlandMarker',{window:{JuraConditions:conditionEngine}});
+const approxCode=get(map,'function isApproximateRotationReference','function datedMainlandMarker');
+const approx=vm.runInNewContext(approxCode+';isApproximateRotationReference');
+const dated=vm.runInNewContext(approxCode+get(map,'function datedMainlandMarker(r,cache)','function todayFocusRows')+';datedMainlandMarker',{window:{JuraConditions:conditionEngine}});
 const marker={scope:'online',activityId:'gun-van',rotationMarkerId:'van-active'};
 assert.equal(dated(marker,snapshot),true);
 assert.equal(dated({...marker,rotationMarkerId:'van-old'},snapshot),false);
 assert.equal(dated({...marker,scope:'story'},snapshot),false);
 assert.equal(dated({...marker,uncertain:true},snapshot),false);
+const approximateVan={...marker,game:'5',id:'jura-online-van-active',source:'Public rotation catalog · approximate',uncertain:true};
+assert.equal(approx(approximateVan),true);
+assert.equal(dated(approximateVan,snapshot),true);
+assert.equal(dated({...approximateVan,id:'pack-van-active'},snapshot),false);
+assert.equal(dated({...approximateVan,source:'Imported'},snapshot),false);
+assert.equal(dated({...approximateVan,game:'6'},snapshot),false);
+assert.equal(dated({...approximateVan,id:'jura-online-van-old',rotationMarkerId:'van-old'},snapshot),false);
+assert.equal(dated(approximateVan,{feed:{},now:snapshot.now}),false);
+const todayContext={datedMainlandMarker:dated,conditionForRecord:r=>r.hidden?{hide:true}:null,showUnverified:true,onlyUnfound:false,progress:{},doneKey:r=>r.id};
+const today=vm.runInNewContext(get(map,'function todayFocusRows','function renderTodayFocusControl')+';todayFocusRows',todayContext);
+assert.equal(today([approximateVan],snapshot).length,1);
+todayContext.showUnverified=false;
+assert.equal(today([approximateVan],snapshot).length,0);
 assert.equal(dated({...marker,activityId:'cayo-chests'},snapshot),false);
 assert.equal(dated(marker,{feed:{},now:snapshot.now}),false);
 assert(map.includes('priorityIds.has(r.id)'));
@@ -42,7 +57,7 @@ const shapeCode=get(map,'const ELARIO_LEGEND_SHAPES=','function gameplayGlyphCol
 const drawCode=get(map,'function gameplayGlyphColor','function quickLegendRow');
 function fakeElement(){return {attrs:{},children:[],setAttribute(k,v){this.attrs[k]=v},append(n){this.children.push(n)}}}
 let paths=[];const glyphContext={game:'5',mode:'story',window:{},document:{createElementNS:()=>fakeElement()},Path2D:class{constructor(d){this.d=d;paths.push(d)}},ctx:new Proxy({},{get:(o,k)=>o[k]||(()=>{})}),conditionForRecord:()=>null,progress:{},doneKey:r=>r.id,camera:{z:3},CATEGORIES:{}};
-const glyph=vm.runInNewContext(shapeCode+drawCode+';({legend:elarioLegendGlyph,draw:drawGameplayGlyph})',glyphContext);
+const glyph=vm.runInNewContext(approxCode+shapeCode+drawCode+';({legend:elarioLegendGlyph,draw:drawGameplayGlyph})',glyphContext);
 for(const key of ['gun-van','street-dealers','shipwreck','ls-tags','hidden-caches','smoke-products','junk-skydives','ufo','ghosts-exposed','spaceship-parts','agencies-business','mc-business','nightclubs-business','letter-scraps']){const d=glyph.legend(key).children.map(p=>p.attrs.d).join(' ');assert(glyph.draw({id:key,category:key},20,20,null),key);assert.equal(paths.at(-1),d,key)}
 const daily=['gun-van','street-dealers','shipwreck','ls-tags','hidden-caches','smoke-products','junk-skydives'].map(k=>glyph.legend(k).children.map(p=>p.attrs.d).join(' '));assert.equal(new Set(daily).size,daily.length,'Mainland daily icons must be distinguishable');
 console.log('Shared SVG / actual canvas geometry and distinct mainland rotation glyphs passed');
@@ -82,6 +97,14 @@ const strokes=[],fills=[],recorder={};
 glyphContext.ctx=new Proxy(recorder,{get:(o,k)=>k==='stroke'?()=>strokes.push(o.strokeStyle):k==='fill'?()=>fills.push(o.fillStyle):o[k]||(()=>{})});
 glyphContext.conditionForRecord=()=>({status:'active'});
 for(const k of mainland){for(const selected of [false,true]){strokes.length=0;fills.length=0;assert(glyph.draw({id:k,category:k},20,20,null,selected));assert(strokes.includes(activityColors[k])||fills.includes(activityColors[k]),k+' category color must survive active/selected');assert(fills.includes('#ffe48b'),k+' active dot');if(selected)assert(strokes.includes('#ffe48b'),k+' selected ring')}}
+strokes.length=0;fills.length=0;const questionMarks=[];
+glyphContext.ctx=new Proxy(recorder,{get:(o,k)=>k==='fillText'?text=>questionMarks.push(text):k==='stroke'?()=>strokes.push(o.strokeStyle):k==='fill'?()=>fills.push(o.fillStyle):o[k]||(()=>{})});
+assert(glyph.draw(approximateVan,20,20,null,true));
+assert.deepEqual(questionMarks,['?']);
+assert(!fills.includes('#ffe48b'),'Approximate reference must not acquire active gold dot');
+assert(strokes.includes('#cbd5e1'),'Approximate reference must retain neutral outline');
+assert(map.includes("r.rotationMarkerId===id&&!r.uncertain"),'Daily route must exclude approximate records');
+assert(map.includes("!isApproximateRotationReference(r)&&!progress[doneKey(r)]&&activityPinVisible(r,cache)"),'Automatic visible route must exclude approximate records');
 assert(map.includes('focus,gameplayGlyphColor(id)'));
 assert(map.includes('paintGlyph(glyph,displayGlyphColor(selected))'));
 assert(map.includes('marker.style.color=displayGlyphColor(r)'));
