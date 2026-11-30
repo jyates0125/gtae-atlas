@@ -24,7 +24,10 @@ function prepare(base,proposal,now=Date.now(),{engine=C}={}){
  requireThat(previous.valid,'Parent audit failed: '+previous.errors.join('; '));
  const candidate=structuredClone(base);
  const touched=Object.keys(proposal.rotations);
- requireThat(touched.length>0,'No proposed rotation groups');
+ const catalogOnly=touched.length===0;
+ // Permanent reference expansion does not renew daily selections or fabricate
+ // an observation. A catalog-only batch must explicitly supply reference rows.
+ requireThat(!catalogOnly||['catalog','islandCatalog'].some(k=>Array.isArray(proposal[k])&&proposal[k].length>0),'No proposed rotation groups or catalog rows');
  for(const id of touched){
   const r=proposal.rotations[id],old=base.rotations[id];
   requireThat(engine.BY_ID[id]?.kind==='rotation'&&object(r),'Unknown or invalid group: '+id);
@@ -39,6 +42,13 @@ function prepare(base,proposal,now=Date.now(),{engine=C}={}){
  for(const id of touched)requireThat(result.groups[id]?.state==='current','Proposed group is not current: '+id);
  for(const id of Object.keys(base.rotations))if(!touched.includes(id))requireThat(equal(base.rotations[id],candidate.rotations[id]),'Unrelated group changed: '+id);
  if(equal(base,candidate))return {changed:false,candidate:base,audit:result,touched};
+ // A catalog-only batch must preserve all daily metadata byte-for-byte,
+ // including when every rotation is expired. Never compute max([]).
+ if(catalogOnly){
+  requireThat(equal(base.rotations,candidate.rotations),'Catalog-only batch changed rotations');
+  requireThat(Buffer.byteLength(JSON.stringify(candidate,null,2)+'\n','utf8')<=100000,'Candidate exceeds size cap');
+  return {changed:true,candidate,audit:result,touched};
+ }
  candidate.checkedAtUtc=new Date(Math.max(...Object.entries(candidate.rotations).filter(([id])=>result.groups[id]?.state==='current').map(([,r])=>Date.parse(r.checkedAtUtc)))).toISOString();
  candidate.status=result.currentGroups===result.expectedGroups?'all-nine-groups-calculated-not-gameplay-verified':'partial-calculated-not-gameplay-verified';
  candidate.notes=result.currentGroups+'/'+result.expectedGroups+' current groups, '+result.selected+' selected locations; calculated, not gameplay verified. Expired groups retained as history. Existing catalog coverage may be partial.';
