@@ -61,6 +61,30 @@ with sync_playwright() as pw:
                 actual = page.evaluate("""wanted => Object.fromEntries(Object.keys(wanted).map(id =>
                     [id, window.JuraAtlasEventLocations.availableCount(window.JuraConditions.BY_ID[id])]))""", wanted)
                 assert actual == wanted, (actual, wanted)
+                # A count from the event bridge alone does not establish the
+                # fresh guest's visible, searchable list. Compare every active
+                # mainland identity's canonical name against actual result cards.
+                expected_names = page.evaluate("""payload => {
+                    const refs = window.JuraConditions.mainlandRotationReferences('online', payload.data);
+                    const byId = new Map(refs.map(r => [r.rotationMarkerId, r]));
+                    return payload.ids.map(id => {
+                        const row = byId.get(id);
+                        return row && !row.uncertain ? row.name : null;
+                    }).sort();
+                }""", {"data": payload, "ids": [i for k, ids in groups.items() if k not in ISLAND for i in ids]})
+                assert all(expected_names), ("unmapped current guest identities", expected_names)
+                # The seven supported mainland groups have at most 40 current
+                # stops (the current page size). Fail closed if this expands.
+                assert len(expected_names) <= 40, "Update probe for paginated current results"
+                page.wait_for_function("""names => {
+                    const rows = [...document.querySelectorAll('#results .atlas-list-title')];
+                    return document.querySelector('#resultCount')?.textContent === names.length.toLocaleString('en-US') + ' locations'
+                        && JSON.stringify(rows.map(n => n.textContent.trim()).sort()) === JSON.stringify(names)
+                        && !document.querySelector('#results .j393-unavailable');
+                }""", arg=expected_names, timeout=40000)
+                print(json.dumps({"phase": "guest-list", "path": path, "width": width,
+                    "expectedNames": expected_names,
+                    "actualNames": sorted(page.locator("#results .atlas-list-title").all_text_contents())}), flush=True)
             else:
                 wanted = {k: sorted(v) for k, v in groups.items() if k in ISLAND}
                 assert wanted, "No current island groups"
