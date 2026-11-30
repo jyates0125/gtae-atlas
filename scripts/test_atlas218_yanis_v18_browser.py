@@ -32,6 +32,11 @@ try:
    assert state==page.evaluate('window.TeamJuraResearch95.overview()'),('Wrong initial overview',state)
    assert page.evaluate('''() => { const c=window.TeamJuraResearch95.camera(),r=document.querySelector('#map').getBoundingClientRect(),s=2**c.z/32; return 20000*s<=r.width-31 && 18900*s<=r.height-99; }'''),'Leonida extent cropped'
    assert page.locator('#map').evaluate('(e)=>e.getBoundingClientRect().width>200')
+   if width==390:
+    assert page.locator('#maparea').evaluate('(e)=>e.getBoundingClientRect().top<200'),'Research map not first on mobile'
+    assert not page.locator('.j4749-research-details').get_attribute('open'),'Advanced source links should be collapsed'
+    for target in ('#researchMapStyle','#toggleRail','#home'):
+     assert page.locator(target).evaluate("""e => { const r=e.getBoundingClientRect(),t=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2); return t===e||e.contains(t); }"""),target+' blocked by another control'
    # GTADB-sourced map imagery retains its source-specific credits: fail if the initial view
    # never draws actual imagery. A blank canvas is not a usable map.
    page.wait_for_function("""() => /[1-9][0-9]* tiles loaded/.test(
