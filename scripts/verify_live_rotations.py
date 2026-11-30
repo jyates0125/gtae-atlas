@@ -18,20 +18,11 @@ def current_groups(data):
             if datetime.fromisoformat(v["checkedAtUtc"].replace("Z", "+00:00")) <= now
             < datetime.fromisoformat(v["validUntilUtc"].replace("Z", "+00:00"))}
 
+from rotation_identity_probe import verify_identity
+
 expected_revision = os.environ.get("PROBE_REVISION")
 if expected_revision:
-    for attempt in range(60):
-        try:
-            with urllib.request.urlopen(ORIGIN + "/atlas-build-identity.json?rotation-probe=" + str(time.time_ns()), timeout=10) as reply:
-                identity = json.load(reply)
-            if identity.get("revision") == expected_revision:
-                print(json.dumps({"phase":"exact-build","origin":ORIGIN,"revision":expected_revision}), flush=True)
-                break
-        except (OSError, ValueError):
-            pass
-        time.sleep(5)
-    else:
-        raise AssertionError(f"Expected deployment revision not observed: {expected_revision}")
+    verify_identity(ORIGIN, expected_revision)
 
 with sync_playwright() as pw:
     browser = pw.chromium.launch()
