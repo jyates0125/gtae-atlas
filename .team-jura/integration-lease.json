@@ -1,14 +1,14 @@
 {
   "schema": 1,
   "resource": "public GTAE shared integration",
-  "state": "held",
-  "owner": "manual Aura",
-  "token": "manual-365-garage-integration-20261129",
-  "acquiredAtUtc": "2026-11-29T23:59:43Z",
-  "reviewAfterUtc": "2026-11-30T00:19:43Z",
+  "state": "free",
+  "owner": null,
+  "token": null,
+  "acquiredAtUtc": null,
+  "reviewAfterUtc": null,
   "notes": "Coordination ref only. Never merge into product branches. Acquire with a non-forced expected-head update to a direct child; reread token. Release only own token. Review-after is a stale-warning, not permission to steal.",
-  "previousToken": "manual-366-armory-integration-20261129",
-  "lastReleaseUtc": "2026-11-29T23:50:00Z",
+  "previousToken": "manual-365-garage-integration-20261129",
+  "lastReleaseUtc": "2026-11-30T00:00:00Z",
   "lastProbe": "competing update rejected",
-  "lastReleaseReceipt": "ba960517b53fb4169aa5d4dbca8bca4f93611699 #366 exact tree verified"
+  "lastReleaseReceipt": "0d3b765634325fe9fdd69682bb3ac1c3a4120de7 #365 exact tree verified"
 }
