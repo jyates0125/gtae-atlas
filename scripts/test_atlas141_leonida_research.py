@@ -20,9 +20,12 @@ assert 'href="https://www.rockstargames.com/VI/media"' in explorer
 assert 'Rockstar official map source' in explorer
 assert 'href="./atlas-vi.html"' in research
 assert "['./data/gtadb-6.json','./gtadb-v6.json']" in research_js
-assert "maps.gtadb.org/tiles/6/yanis,18/" in research_js
+assert "let view='day'" in research_js
+assert all("'" + style + "':{" in research_js for style in ('day','yanis,18','dupzor,51'))
+assert "https://raw.githubusercontent.com/rolux/gtadb.org/" in research_js and "/maps/tiles/" in research_js
+assert "'6/'+style+'/'" in research_js
 assert "href:'atlas-vi.html'" in worlds
 assert manifest["game"]=="6" and manifest["count"]==manifest["mappedCount"]+manifest["searchOnlyCount"]
 assert manifest["status"].startswith("provisional")
 assert 'GTA VI · OUT NOW · COMMUNITY COORDINATES PROVISIONAL' in explorer
-print("GTA VI primary YANIS V18, Loki/Scaly, dedicated Research entry, source and status checks PASS")
+print("GTA VI primary Day, Loki/Scaly, dedicated Research entry, source and status checks PASS")
