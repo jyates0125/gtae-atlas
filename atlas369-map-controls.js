@@ -3,6 +3,20 @@
 function init(){
  const $=id=>document.getElementById(id),map=document.querySelector('main.map-wrap');
  if(!map)return;
+ // Keep diagnostics readable without putting them over mobile map actions.
+ const health=$('tileHealth'),status=$('mapStatus');
+ if(health&&status&&map.contains(health)&&!document.getElementById('j4750-map-health-dock')){
+  const dock=document.createElement('div');dock.id='j4750-map-health-dock';dock.hidden=true;
+  map.after(dock);
+  const compact=window.matchMedia('(max-width:700px)');
+  const syncHealthDock=()=>{
+   if(compact.matches){dock.hidden=false;if(health.parentNode!==dock)dock.append(health)}
+   else {if(health.parentNode!==map)map.insertBefore(health,status);dock.hidden=true}
+  };
+  if(compact.addEventListener)compact.addEventListener('change',syncHealthDock);
+  else compact.addListener(syncHealthDock);
+  syncHealthDock();
+ }
  const hub=$('j217-vi-hub'),panel=$('juraNavPanel'),card=$('selectedCard');
  // Measure the real wrapping toolbar, not a guessed fixed Y offset. This
  // handles iPhone text size, laptop browser zoom and coverage being revealed.
