@@ -20,6 +20,9 @@ with sync_playwright() as pw:
         for path in ["/atlas-online.html", "/heist-cayo-perico.html"]:
             context = browser.new_context(viewport={"width": width, "height": height}, reduced_motion="reduce")
             page = context.new_page()
+            errors = []
+            page.on("pageerror", lambda error: errors.append(str(error)))
+            page.on("requestfailed", lambda req: errors.append(f"{req.url}: {req.failure}"))
             with page.expect_response(lambda r: r.url.split("?")[0] == FEED, timeout=60000) as received:
                 navigation = page.goto(ORIGIN + path, wait_until="domcontentloaded", timeout=60000)
             response = received.value
@@ -28,13 +31,19 @@ with sync_playwright() as pw:
             payload = response.json()
             assert payload["schema"] == 1
             groups = current_groups(payload)
+            print(json.dumps({"phase":"feed-received","path":path,"width":width,"http":response.status,"checkedAtUtc":payload.get("checkedAtUtc"),"groups":{k:len(v) for k,v in groups.items()}}), flush=True)
             assert groups, "No current groups in the actual browser response"
             if path.startswith("/atlas-online"):
                 wanted = {k: len(v) for k, v in groups.items() if k not in ISLAND}
                 assert wanted, "No current mainland groups"
-                page.wait_for_function("""wanted => Object.entries(wanted).every(([id, count]) =>
-                    window.JuraAtlasEventLocations?.availableCount(window.JuraConditions.BY_ID[id]) === count)""",
-                    arg=wanted, timeout=40000)
+                try:
+                    page.wait_for_function("""wanted => Object.entries(wanted).every(([id, count]) =>
+                        window.JuraAtlasEventLocations?.availableCount(window.JuraConditions.BY_ID[id]) === count)""",
+                        arg=wanted, timeout=40000)
+                except Exception:
+                    diagnostic = page.evaluate("""wanted => ({url:location.href, scope:window.JuraDualLegendAPI?.state(), engine:!!window.JuraConditions, bridge:!!window.JuraAtlasEventLocations, counts:Object.fromEntries(Object.keys(wanted).map(id=>[id,{available:window.JuraAtlasEventLocations?.availableCount(window.JuraConditions?.BY_ID[id]),known:window.JuraAtlasEventLocations?.count(window.JuraConditions?.BY_ID[id])}])), scripts:[...document.scripts].map(s=>s.src).filter(s=>s.includes("atlas-conditions")||s.includes("/atlas.js"))})""", wanted)
+                    print(json.dumps({"phase":"consumer-mismatch","expected":wanted,"diagnostic":diagnostic,"errors":errors[-20:]}), flush=True)
+                    raise
                 actual = page.evaluate("""wanted => Object.fromEntries(Object.keys(wanted).map(id =>
                     [id, window.JuraAtlasEventLocations.availableCount(window.JuraConditions.BY_ID[id])]))""", wanted)
                 assert actual == wanted, (actual, wanted)
