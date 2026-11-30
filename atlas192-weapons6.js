@@ -91,7 +91,7 @@ function render(preserveCards=false,refreshNotes=false){
  let cursor=root.firstElementChild;
  for(const r of found){
   const retained=existing.get(r.id);
-  if(retained){updateCardState(retained,r);if(refreshNotes){const input=retained.querySelector('textarea');if(input.value===input.dataset.savedNote){input.value=String(state.notes[r.id]||'').slice(0,900);input.dataset.savedNote=input.value;input.dataset.savedNote=input.value;}}if(retained!==cursor)root.insertBefore(retained,cursor);cursor=retained.nextElementSibling;continue}
+  if(retained){updateCardState(retained,r);if(refreshNotes){const input=retained.querySelector('textarea');if(input.value===input.dataset.savedNote){input.value=String(state.notes[r.id]||'').slice(0,900);input.dataset.savedNote=input.value;}}if(retained!==cursor)root.insertBefore(retained,cursor);cursor=retained.nextElementSibling;continue}
   const card=make('article','viweapon-card');card.dataset.weaponId=r.id;
   const top=make('div','viweapon-card-top');
   const mark=make('span','viweapon-type',r.group);
@@ -109,7 +109,7 @@ function render(preserveCards=false,refreshNotes=false){
   }
   card.append(actions);
   const d=make('details','viweapon-notes');d.append(make('summary','','My research notes'));
-  const input=make('textarea','');input.rows=3;input.maxLength=900;input.value=String(state.notes[r.id]||'').slice(0,900);
+  const input=make('textarea','');input.rows=3;input.maxLength=900;input.value=String(state.notes[r.id]||'').slice(0,900);input.dataset.savedNote=input.value;
   input.setAttribute('aria-label','Private research notes for '+r.name);input.placeholder='What did you verify in your own gameplay? No public edits are made.';
   const saveButton=make('button','viweapon-note-save','Save note');saveButton.type='button';
   saveButton.addEventListener('click',()=>{const value=input.value.trim().slice(0,900);if(save(next=>{const prior=String(next.notes[r.id]||'').slice(0,900);if(prior!==input.dataset.savedNote&&prior!==value)throw Error('Note conflict');if(value)next.notes[r.id]=value;else delete next.notes[r.id]})){input.value=value;input.dataset.savedNote=value;render(true,true);announce('Saved your note for '+r.name+'.')}});
