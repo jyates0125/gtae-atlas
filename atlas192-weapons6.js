@@ -10,7 +10,7 @@ const state={seen:Object.create(null),notes:Object.create(null)};const COLLECTIO
 function readCollected(){const raw=localStorage.getItem(COLLECTION);if(raw===null)return Object.create(null);const v=JSON.parse(raw);if(!v||v.schema!==1||!v.collected||typeof v.collected!=='object'||Array.isArray(v.collected)||Object.values(v.collected).some(x=>x!==true))throw Error('Invalid collection save');return Object.assign(Object.create(null),v.collected)}
 function refreshCollected(){try{collected=readCollected();collectionBlocked=false}catch{collectionBlocked=true}}
 function writeCollected(next){localStorage.setItem(COLLECTION,JSON.stringify({schema:1,collected:next}));collected=next;collectionBlocked=false}
-function toggleCollected(id){try{const next=readCollected();if(next[id])delete next[id];else next[id]=true;writeCollected(next);render();announce('Private GTA VI collection updated.')}catch{collectionBlocked=true;render();announce('Collection storage unavailable or damaged. Existing data was not replaced.')}}
+function toggleCollected(id){try{const next=readCollected();if(next[id])delete next[id];else next[id]=true;writeCollected(next);render(true);announce('Private GTA VI collection updated.')}catch{collectionBlocked=true;render(true);announce('Collection storage unavailable or damaged. Existing data was not replaced.')}}
 refreshCollected();
 try{const saved=JSON.parse(localStorage.getItem(KEY)||'null');if(saved&&saved.schema===1){
  for(const field of ['seen','notes'])if(saved[field]&&typeof saved[field]==='object'&&!Array.isArray(saved[field]))Object.assign(state[field],saved[field]);
@@ -62,13 +62,27 @@ function visualCard(r){
  }
  next();return f;
 }
-function render(){
+// Preserve mounted reference images and in-progress notes when collection state changes.
+function updateCardState(card,r){
+ const isCollected=!!collected[r.id],reviewed=!!state.seen[r.id],ownership=card.querySelector('.viweapon-ownership'),collect=card.querySelector('.viweapon-collect'),noted=card.querySelector('.viweapon-note');
+ card.dataset.collected=collectionBlocked?'unknown':String(isCollected);ownership.dataset.collected=card.dataset.collected;ownership.textContent=collectionBlocked?'Collection unavailable':isCollected?'✓ Collected':'Not collected';
+ collect.textContent=isCollected?'✓ Collected':'+ Collect';collect.setAttribute('aria-pressed',String(isCollected));collect.disabled=collectionBlocked;
+ noted.textContent=reviewed?'✓ Added to my notes':'+ Mark reviewed';noted.setAttribute('aria-pressed',String(reviewed));
+}
+function render(preserveCards=false,refreshNotes=false){
  const found=rows.filter(r=>(group==='all'||r.group===group)&&(variantFilter==='all'||(variantFilter==='variants'?!!r.variantOf:!r.variantOf))&&(visualFilter==='all'||(visualFilter==='linked'?mediaChoices(r).length>0:mediaChoices(r).length===0))&&(!onlySeen||state.seen[r.id])&&(!(onlyCollected||notCollected)||(!collectionBlocked&&(onlyCollected?!!collected[r.id]:!collected[r.id])))&&(!query||[r.name,r.group,r.evidence,r.description].join(' ').toLowerCase().includes(query)));
  $('viWeaponCount').textContent=found.length+' of '+rows.length+' referenced items';
  $('viWeaponNoted').textContent=rows.filter(r=>state.seen[r.id]).length+' noted on this device';$('viWeaponCollected').textContent=collectionBlocked?'Collection unavailable':rows.filter(r=>collected[r.id]).length+' collected';
- const root=$('viWeaponCards');root.replaceChildren();
+ const root=$('viWeaponCards'),wanted=new Set(found.map(r=>r.id));
+ // Explicit searches/filters retry unavailable sources; status-only changes retain media.
+ if(!preserveCards)root.replaceChildren();
+ const existing=new Map([...root.querySelectorAll(':scope > .viweapon-card')].map(card=>[card.dataset.weaponId,card]));
+ for(const child of [...root.children])if(!wanted.has(child.dataset.weaponId))child.remove();
  if(!found.length)root.append(make('p','viweapon-empty',collectionBlocked&&(onlyCollected||notCollected)?'Collection status unavailable. Clear the collection filter to browse references.':'No matching evidence records. Try All classes or remove a filter.'));
+ let cursor=root.firstElementChild;
  for(const r of found){
+  const retained=existing.get(r.id);
+  if(retained){updateCardState(retained,r);if(refreshNotes)retained.querySelector('textarea').value=String(state.notes[r.id]||'').slice(0,900);if(retained!==cursor)root.insertBefore(retained,cursor);cursor=retained.nextElementSibling;continue}
   const card=make('article','viweapon-card');card.dataset.weaponId=r.id;
   const top=make('div','viweapon-card-top');
   const mark=make('span','viweapon-type',r.group);
@@ -79,7 +93,7 @@ function render(){
   const actions=make('div','viweapon-actions');
   const noted=make('button','viweapon-note',state.seen[r.id]?'✓ Added to my notes':'+ Mark reviewed');
   noted.type='button';noted.setAttribute('aria-pressed',String(!!state.seen[r.id]));
-  noted.addEventListener('click',()=>{state.seen[r.id]=!state.seen[r.id];if(!state.seen[r.id])delete state.seen[r.id];const ok=save();render();if(ok)announce('Personal review updated.');});
+  noted.addEventListener('click',()=>{state.seen[r.id]=!state.seen[r.id];if(!state.seen[r.id])delete state.seen[r.id];const ok=save();render(true);if(ok)announce('Personal review updated.');});
   const collect=make('button','viweapon-collect',collected[r.id]?'✓ Collected':'+ Collect');collect.type='button';collect.setAttribute('aria-pressed',String(!!collected[r.id]));collect.disabled=collectionBlocked;collect.onclick=()=>toggleCollected(r.id);actions.append(collect,noted);
   if(r.officialEdition?.source==='https://www.rockstargames.com/VI/editions/ultimate-edition'&&typeof r.officialEdition.label==='string'){
    card.append(make('p','viweapon-evidence',r.officialEdition.label));
@@ -90,7 +104,7 @@ function render(){
   input.setAttribute('aria-label','Private research notes for '+r.name);input.placeholder='What did you verify in your own gameplay? No public edits are made.';
   const saveButton=make('button','viweapon-note-save','Save note');saveButton.type='button';
   saveButton.addEventListener('click',()=>{const value=input.value.trim().slice(0,900);if(value)state.notes[r.id]=value;else delete state.notes[r.id];if(save())announce('Saved your note for '+r.name+'.')});
-  d.append(input,saveButton);card.append(d);root.append(card);
+  d.append(input,saveButton);card.append(d);root.insertBefore(card,cursor);cursor=card.nextElementSibling;
  }
 }
 async function importNotes(event){
@@ -123,7 +137,7 @@ async function importNotes(event){
   const previous={seen:state.seen,notes:state.notes};state.seen=merged.seen;state.notes=merged.notes;
   if(!save()){state.seen=previous.seen;state.notes=previous.notes;throw Error('Storage unavailable; existing stored notes left unchanged')}
   let collectionResult='';if(payload.collected!==undefined){try{if(!object(payload.collected)||Object.values(payload.collected).some(v=>typeof v!=='boolean'))throw Error('Invalid collection backup');const next=readCollected();let count=0;for(const [id,value] of Object.entries(payload.collected))if(value===true&&known.has(id)&&!next[id]){next[id]=true;count++}writeCollected(next);collectionResult=' '+count+' missing collected marks restored.'}catch{collectionResult=' Collection marks were not changed; review collection storage.'}}
-  render();announce(restored+' note/review value(s) restored; '+kept+' note conflict(s) kept; '+skipped+' invalid entries skipped. Existing research preserved.'+collectionResult);
+  render(true,true);announce(restored+' note/review value(s) restored; '+kept+' note conflict(s) kept; '+skipped+' invalid entries skipped. Existing research preserved.'+collectionResult);
  }catch(error){announce('Import rejected: '+error.message)}
  finally{event.target.value=''}
 }
@@ -153,7 +167,7 @@ async function start(){
  $('viWeaponClass').addEventListener('change',e=>{group=e.target.value;render()});
  $('viWeaponVisual').addEventListener('change',e=>{visualFilter=e.target.value;render()});
  $('viWeaponVariant').addEventListener('change',e=>{variantFilter=e.target.value;render()});
- $('viWeaponMine').addEventListener('change',e=>{onlySeen=e.target.checked;render()});$('viWeaponOnlyCollected').addEventListener('change',e=>{onlyCollected=e.target.checked;if(onlyCollected){notCollected=false;$('viWeaponNotCollected').checked=false}render()});$('viWeaponNotCollected').addEventListener('change',e=>{notCollected=e.target.checked;if(notCollected){onlyCollected=false;$('viWeaponOnlyCollected').checked=false}render()});window.addEventListener('storage',e=>{if(e.key===COLLECTION||e.key===null){refreshCollected();render()}});
+ $('viWeaponMine').addEventListener('change',e=>{onlySeen=e.target.checked;render()});$('viWeaponOnlyCollected').addEventListener('change',e=>{onlyCollected=e.target.checked;if(onlyCollected){notCollected=false;$('viWeaponNotCollected').checked=false}render()});$('viWeaponNotCollected').addEventListener('change',e=>{notCollected=e.target.checked;if(notCollected){onlyCollected=false;$('viWeaponOnlyCollected').checked=false}render()});window.addEventListener('storage',e=>{if(e.key===COLLECTION||e.key===null){refreshCollected();render(true)}});
  $('viWeaponClear').addEventListener('click',()=>{$('viWeaponSearch').value='';$('viWeaponClass').value='all';$('viWeaponMine').checked=false;$('viWeaponOnlyCollected').checked=false;$('viWeaponNotCollected').checked=false;$('viWeaponVariant').value='all';$('viWeaponVisual').value='all';query='';group='all';onlySeen=false;onlyCollected=false;notCollected=false;variantFilter='all';visualFilter='all';render();});
  $('viWeaponExport').addEventListener('click',exportNotes);
  $('viWeaponImport').addEventListener('change',importNotes);
