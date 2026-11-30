@@ -25,3 +25,15 @@ const stash2={...stash,id:'cayo-stash-14',x:4900,y:-4630};
 const islands={...chest,islandCatalog:[stash,stash2],rotations:{...chest.rotations,'cayo-stashes':rotation('cayo-stashes',[stash.id,stash2.id])}};
 assert.equal(audit(islands,now).valid,true);assert.equal(audit({...islands,islandCatalog:[stash]},now).valid,false);
 console.log('PASS actual consumer feed preflight: mapping, expiry, group count, source rejection, scope, aliases, island isolation');
+
+// After reset, one eligible updated group must not be blocked by unrelated valid historical records.
+const next=Date.parse('2026-12-01T07:01:00Z');
+const partial={...islands,catalog:[row],rotations:{...islands.rotations,'gun-van':rotation('gun-van',[row.id],'2026-12-01T06:00:00.000Z')}};
+assert.equal(audit(partial,next).valid,false);
+const partialResult=audit(partial,next,{allowExpired:true});
+assert.equal(partialResult.valid,true);assert.equal(partialResult.currentGroups,1);assert.equal(partialResult.selected,1);assert.equal(partialResult.groups['cayo-chests'].state,'expired-retained');assert.equal(partialResult.groups['cayo-stashes'].active,0);
+assert.equal(audit({...partial,islandCatalog:[stash]},next,{allowExpired:true}).valid,false);
+assert.equal(audit({...partial,rotations:{...partial.rotations,'cayo-chests':{...partial.rotations['cayo-chests'],validUntilUtc:'2026-11-30T23:00:00Z'}}},next,{allowExpired:true}).valid,false);
+assert.throws(()=>audit(partial,next,{allowExpired:true,requireAll:true}));
+assert.equal(audit({...base,rotations:{'gun-van':rotation('gun-van',[row.id],'2026-12-02T06:00:00.000Z')}},next,{allowExpired:true}).valid,false);
+console.log('PASS partial publication: retain only contract-valid expired history, no active count or expiry extension');

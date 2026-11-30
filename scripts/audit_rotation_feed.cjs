@@ -4,8 +4,9 @@ const fs=require('node:fs');
 const path=require('node:path');
 const C=require('../atlas-conditions.js');
 const ISLAND=new Set(['cayo-chests','cayo-stashes']);
-function audit(data,now=Date.now(),{requireAll=false,engine=C}={}){
+function audit(data,now=Date.now(),{requireAll=false,allowExpired=false,engine=C}={}){
  const errors=[],warnings=[],groups={},coverage={};
+ if(requireAll&&allowExpired)throw Error('Strict coverage and partial publication are mutually exclusive');
  if(!Number.isFinite(now))throw Error('Invalid observation time');
  if(!data||data.schema!==1||!data.rotations||Array.isArray(data.rotations)||typeof data.rotations!=='object')
   throw Error('Expected schema 1 with rotations object');
@@ -33,22 +34,30 @@ function audit(data,now=Date.now(),{requireAll=false,engine=C}={}){
    }
   }
   if(!v){groups[id]={state:'missing',active:0,mapped:0};if(requireAll)errors.push('Missing group '+id);continue;}
-  const feed=engine.rotationFeed(data,id,now);
-  if(!feed||Date.parse(v.checkedAtUtc)>now){
+  const checked=Date.parse(v.checkedAtUtc),expiry=Date.parse(v.validUntilUtc);
+  const expired=allowExpired&&Number.isFinite(checked)&&Number.isFinite(expiry)&&checked<expiry&&expiry<=now&&expiry===engine.nextReset(checked,rule.reset??6);
+  // Historical groups are never treated as active; validate their original contract before retaining them.
+  const at=expired?checked:now;
+  const feed=engine.rotationFeed(data,id,at);
+  if(!feed||checked>now){
    groups[id]={state:'not-current-or-invalid',active:0,mapped:0};
    errors.push('Invalid, expired or future selection '+id);continue;
   }
   const end=engine.nextReset(Date.parse(v.checkedAtUtc),rule.reset??6);
   if(Date.parse(v.validUntilUtc)!==end)errors.push('Incorrect exact reset expiry '+id);
   const ids=[...feed.active];let mapped=0,visible=null;
-  if(id==='cayo-chests')mapped=engine.cayoChestSelection(data,now)?ids.length:0;
+  if(id==='cayo-chests')mapped=engine.cayoChestSelection(data,at)?ids.length:0;
   else if(id==='cayo-stashes')mapped=ids.filter(x=>island.some(r=>r.id===x)).length;
   else {
    mapped=ids.filter(x=>acceptedIds.get(x)?.activityId===id).length;
-   visible=ids.filter(x=>!engine.markerAvailability(id,{mode:'online',markerId:x,snapshot:data,now}).hide).length;
+   visible=ids.filter(x=>!engine.markerAvailability(id,{mode:'online',markerId:x,snapshot:data,now:at}).hide).length;
    if(visible!==ids.length)warnings.push({group:id,kind:'consumer-visibility-mismatch',expected:ids.length,visible});
   }
   if(mapped!==ids.length)errors.push('Unmapped or cross-group active ID '+id);
+  if(expired){
+   groups[id]={state:'expired-retained',active:0,mapped:0,historicalMapped:mapped,guestVisible:0,validUntilUtc:v.validUntilUtc};
+   warnings.push({group:id,kind:'awaiting-current-evidence'});continue;
+  }
   groups[id]={state:'current',active:ids.length,mapped,guestVisible:visible,validUntilUtc:v.validUntilUtc};
   selected+=ids.length;current++;
  }
@@ -58,10 +67,10 @@ module.exports={audit};
 if(require.main===module){
  try{
   const args=process.argv.slice(2),file=args.shift();
-  if(!file)throw Error('Usage: node scripts/audit_rotation_feed.cjs FEED.json [--at ISO] [--require-all]');
-  let now=Date.now(),requireAll=false;
-  while(args.length){const a=args.shift();if(a==='--at'&&args.length)now=Date.parse(args.shift());else if(a==='--require-all')requireAll=true;else throw Error('Unknown argument '+a);}
+  if(!file)throw Error('Usage: node scripts/audit_rotation_feed.cjs FEED.json [--at ISO] [--require-all | --allow-expired]');
+  let now=Date.now(),requireAll=false,allowExpired=false;
+  while(args.length){const a=args.shift();if(a==='--at'&&args.length)now=Date.parse(args.shift());else if(a==='--require-all')requireAll=true;else if(a==='--allow-expired')allowExpired=true;else throw Error('Unknown argument '+a);}
   const raw=fs.readFileSync(path.resolve(file),'utf8');if(raw.length>100000)throw Error('Feed exceeds deployed size cap');
-  const report=audit(JSON.parse(raw),now,{requireAll});console.log(JSON.stringify(report,null,2));if(!report.valid)process.exitCode=1;
+  const report=audit(JSON.parse(raw),now,{requireAll,allowExpired});console.log(JSON.stringify(report,null,2));if(!report.valid)process.exitCode=1;
  }catch(e){console.error(e.message);process.exitCode=1;}
 }
