@@ -98,6 +98,14 @@ function rows(list,items,kind){
 function draw(){
  const s=base.state,p=current(s),online=s.world==='online';
  $('crewGame').value=s.world;$('crewSwitcher').hidden=!online;$('rosterSection').hidden=!online;
+ root.document.body.dataset.crewWorld=s.world;
+ const art={online:'jura155-online.webp',story:'jura155-story.webp',vi:'jura155-vi.webp',other:'jura155-map.webp'};
+ const img=$('crewHeroArt');if(img){img.src='./art/'+art[s.world];img.alt='Current Elario original '+worlds[s.world]+' world illustration'}
+ for(const link of root.document.querySelectorAll('[data-crew-world-link]')){if(link.dataset.crewWorldLink===s.world)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current')}
+ $('crewMetricLabel').textContent=online?'Online crews':'Personal world';$('crewMetric').textContent=online?String(s.crews.length):worlds[s.world];$('crewMemberMetric').textContent=online?String(p.members.length):'—';$('crewPlanMetric').textContent=String(p.tasks.filter(t=>!t.done).length);
+ const tools=$('crewWorldTools');tools.replaceChildren();const destinations=online?[['Game map','atlas-online.html'],['Heist guides','heists.html']]:s.world==='vi'?[['Leonida map','atlas-vi.html'],['Story chapters','guides.html#vi-story-guides'],['My playthrough','atlas-activities.html?mode=vi#viJourney']]:s.world==='story'?[['Story map','atlas.html'],['Activities','atlas-activities.html?mode=story']]:[['Map directory','maps.html']];
+ for(const [label,href] of destinations){const link=root.document.createElement('a');link.href='./'+href;link.textContent=label;tools.append(link)}
+
  $('profileHeading').textContent=online?'Crew identity':'Personal world profile';$('plansTitle').textContent=online?'Session plans':'Story goals and notes';
  const select=$('crewSelect');select.replaceChildren();
  s.crews.forEach((c,i)=>{const o=document.createElement('option');o.value=String(i);o.textContent=(c.name||'Unnamed crew')+' · '+(i+1);select.append(o)});
