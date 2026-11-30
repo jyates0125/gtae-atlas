@@ -17,3 +17,10 @@ assert.throws(()=>prepare(base,{...proposal,status:'all verified'},now),/Unexpec
 assert.throws(()=>prepare(base,{rotations:{'gun-van':{...proposal.rotations['gun-van'],comparisonSource:'https://gtamap.io/other'}}},now),/distinct/);
 assert.throws(()=>prepare(base,{rotations:{'gun-van':{...proposal.rotations['gun-van'],activeIds:['missing']}}},now),/Candidate audit failed/);
 console.log('PASS scoped rotation batch: independent reset, immutable parent, current touched groups, evidence metadata, idempotence and no destructive catalog changes');
+
+// The consumer can be the exact production module, rather than the development default.
+// An injected consumer rejecting the candidate must fail preparation.
+const rejectingEngine={...C,rotationFeed:()=>null};
+assert.throws(()=>prepare(base,proposal,now,{engine:rejectingEngine}),/Parent audit failed/);
+const officialDomain={rotations:{'gun-van':{...proposal.rotations['gun-van'],comparisonSource:'https://gtadb.net/gta-online-map/gun-van/'}}};
+assert.equal(prepare(base,officialDomain,now).changed,true);
