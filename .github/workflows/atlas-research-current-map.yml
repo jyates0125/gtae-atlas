@@ -7,6 +7,7 @@ on:
       - 'atlas-research.js'
       - 'atlas172-research-map.css'
       - 'atlas172-research-map.js'
+      - 'atlas95-ui.js'
       - 'scripts/test_atlas218_yanis_v18*.py'
       - 'scripts/test_atlas172_research_map.py'
       - '.github/workflows/atlas-research-current-map.yml'

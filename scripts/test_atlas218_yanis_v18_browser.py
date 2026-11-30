@@ -28,6 +28,8 @@ try:
    page.wait_for_function('window.TeamJuraResearch95 && document.getElementById("j172-pins")',timeout=25000)
    expect(page.locator('.mapcredit')).to_contain_text('In-game day imagery')
    assert page.locator('#researchMapStyle').input_value()=='day'
+   expect(page.locator('#researchConfidence')).to_contain_text('not gameplay verified')
+   assert page.locator('.j95-map-confidence').count()==0
    state=page.evaluate('window.TeamJuraResearch95.camera()')
    assert state==page.evaluate('window.TeamJuraResearch95.overview()'),('Wrong initial overview',state)
    assert page.evaluate('''() => { const c=window.TeamJuraResearch95.camera(),r=document.querySelector('#map').getBoundingClientRect(),s=2**c.z/32; return 20000*s<=r.width-31 && 18900*s<=r.height-99; }'''),'Leonida extent cropped'

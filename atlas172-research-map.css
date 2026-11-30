@@ -84,3 +84,7 @@ body.j119-research .j4749-research-details .jura-source-actions{border-top:1px s
  body.j119-research .maparea .evidence{bottom:40px;max-width:calc(100% - 14px);pointer-events:none}
  body.j119-research .maparea .mapcredit{bottom:5px;max-width:calc(100% - 12px);line-height:1.4}
 }
+
+/* Evidence belongs in the normal page flow, not above map controls. Day imagery
+   is in-game artwork; the research pins, not every basemap, are provisional. */
+body.j119-research #researchConfidence{background:#2b193b;color:#ffe0a5;border-bottom:1px solid #c19b75;padding:6px 12px;font:750 11px/1.4 system-ui;text-align:center}
