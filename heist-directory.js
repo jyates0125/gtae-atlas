@@ -5,7 +5,7 @@
  const controls=document.querySelector('.heist-finder');
  if(!controls)return;
  const search=document.getElementById('heistSearch'),started=document.getElementById('heistStarted');
- const reset=document.getElementById('heistReset'),count=document.getElementById('heistCount');
+ const reset=document.getElementById('heistReset'),count=document.getElementById('heistCount'),series=document.getElementById('heistSeries'),empty=document.getElementById('heistEmpty');
  const cards=[...document.querySelectorAll('.cards article')].flatMap(card=>{
   const link=card.querySelector('a[href^="./heist-"]');
   const match=link?.getAttribute('href').match(/^\.\/heist-([\w-]+)\.html$/);
@@ -14,8 +14,9 @@
   const keywords=card.textContent.toLowerCase()+' '+match[1].replaceAll('-',' ');
   card.insertBefore(summary,link);
   return [{id:match[1],name:card.querySelector('h2')?.textContent?.trim()||match[1],
-    href:link.getAttribute('href'),card,keywords,summary,key:'teamjura-heist-'+match[1]}];
+    href:link.getAttribute('href'),card,keywords,summary,series:card.querySelector('.tag')?.textContent.trim()||'OTHER',key:'teamjura-heist-'+match[1]}];
  });
+ for(const group of [...new Set(cards.map(x=>x.series))])series.add(new Option(group,group));
  const resume=document.createElement('section');resume.className='j297-heist-resume';resume.hidden=true;
  resume.setAttribute('aria-labelledby','j297-resume-title');
  const heading=document.createElement('div');heading.className='j297-resume-heading';
@@ -23,7 +24,8 @@
  const help=document.createElement('p');help.textContent='Your saved checklists, notes, intel and planning routes stay on this device. No account required.';
  heading.append(title,help);
  const savedLinks=document.createElement('div');savedLinks.className='j297-resume-list';
- resume.append(heading,savedLinks);controls.before(resume);
+ const more=document.createElement('button');more.type='button';more.className='j297-resume-more';more.textContent='Show all missions with saved progress';more.hidden=true;more.onclick=()=>{search.value='';series.value='all';started.checked=true;saveQuery();render();started.focus()};
+ resume.append(heading,savedLinks,more);controls.before(resume);
  // A damaged per-heist save is NOT the same as no progress. Do not rewrite it.
  const safeJson=key=>{
   try{
@@ -84,8 +86,8 @@
    item.summary.textContent=summaryText(p);
    item.summary.hidden=!p.hasProgress;
    item.card.dataset.recoveryRequired=String(p.damaged);
-   item.card.hidden=!query.split(/\s+/).every(term=>item.keywords.includes(term))||(started.checked&&!p.hasProgress);
-   if(p.hasProgress)resumable.push({...item,p});
+   item.card.hidden=!query.split(/\s+/).every(term=>item.keywords.includes(term))||(series.value!=='all'&&series.value!==item.series)||(started.checked&&!p.hasProgress);
+   if(p.hasProgress&&!item.card.hidden)resumable.push({...item,p});
    if(!item.card.hidden)visible++;
   }
   resumable.sort((a,b)=>b.p.updated-a.p.updated||a.name.localeCompare(b.name));
@@ -100,11 +102,11 @@
   }
   resume.hidden=!resumable.length;
   count.textContent=visible+' of '+cards.length+' workspaces';
-  reset.hidden=!query&&!started.checked;
+  more.hidden=resumable.length<=5||started.checked;empty.hidden=visible!==0;reset.hidden=!query&&!started.checked&&series.value==='all';
  }
  search.addEventListener('input',()=>{saveQuery();render()});
- started.addEventListener('change',render);
- reset.onclick=()=>{search.value='';started.checked=false;saveQuery();render();search.focus()};
+ started.addEventListener('change',render);series.addEventListener('change',render);
+ reset.onclick=()=>{search.value='';series.value='all';started.checked=false;saveQuery();render();search.focus()};
  window.addEventListener('pageshow',render);
  window.addEventListener('storage',e=>{
   if(!e.key||e.key.startsWith('teamjura-heist-')||

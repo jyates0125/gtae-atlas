@@ -99,7 +99,7 @@ function start(w){const d=w.document;async function init(){
  const params=new URL(w.location.href).searchParams;
  if([...world.options].some(o=>o.value===params.get('world')))world.value=params.get('world');
  if([...kind.options].some(o=>o.value===params.get('kind')))kind.value=params.get('kind');
- let names={},rows=[],unavailable=false,selected=[],comparisonHint='';
+ let names={},rows=[],unavailable=false,referenceUnavailable=false,referenceLoading=false,hiddenArmory=0,selected=[],comparisonHint='';
  const preview=make('section',undefined,'fc-live-preview');preview.hidden=true;
  const previewTitle=make('h3','Saved vehicle build'),previewNote=make('p','Review recorded workshop choices for this vehicle. Open Forge Workshop to edit and save.'),previewClose=make('button','Close build preview'),previewHost=make('div');
  previewClose.type='button';preview.append(previewTitle,previewNote,previewClose,previewHost);root.before(preview);
@@ -122,7 +122,9 @@ function start(w){const d=w.document;async function init(){
  }
  const comparePanel=d.getElementById('forgeComparePanel'),compareStatus=d.getElementById('forgeCompareStatus'),compareBody=d.getElementById('forgeCompareBody'),compareClear=d.getElementById('forgeCompareClear');
  const read=key=>{try{return JSON.parse(w.localStorage.getItem(key)||'null')}catch{unavailable=true;return null}};
- try{const res=await w.fetch('./data/atlas192-vi-weapons.json');if(res.ok){const data=await res.json();if(data.scope==='vi'&&data.kind==='weapon'&&Array.isArray(data.records))for(const item of data.records)if(safeId(item.id)&&typeof item.name==='string')names[item.id]=item.name}}catch{}
+ const refreshButton=d.getElementById('forgeCollectionRefresh'),clear=d.getElementById('forgeCollectionClear');
+ async function loadReferences(){if(referenceLoading)return;referenceLoading=true;refreshButton.disabled=true;try{const res=await w.fetch('./data/atlas192-vi-weapons.json',{cache:'no-cache'});if(!res.ok)throw Error('Catalog unavailable');const data=await res.json();if(data.scope!=='vi'||data.kind!=='weapon'||!Array.isArray(data.records)||!data.records.length)throw Error('Invalid catalog');const next=Object.create(null);for(const item of data.records)if(safeId(item.id)&&typeof item.name==='string'&&item.name.trim())next[item.id]=item.name;if(!Object.keys(next).length)throw Error('Empty catalog');names=next;referenceUnavailable=false}catch{referenceUnavailable=true}finally{referenceLoading=false;refreshButton.disabled=false;refresh()}}
+
  function drawComparison(){
   const active=selected.map(key=>rows.find(x=>x.compare?.key===key)?.compare).filter(Boolean);
   selected=active.map(x=>x.key);
@@ -160,7 +162,8 @@ function start(w){const d=w.document;async function init(){
  function render(){
   const term=search.value.trim().toLowerCase();
   const matches=rows.filter(x=>(world.value==='all'||x.world===world.value)&&(kind.value==='all'||kind.value==='owned'&&x.kind==='garage'&&x.owned===true||kind.value==='designs'&&(x.kind==='vehicle'||x.kind==='garage'&&x.savedDesign===true)||x.kind===kind.value)&&(!term||[x.title,x.subtitle,x.detail,x.model].join(' ').toLowerCase().includes(term)));
-  count.textContent=matches.length+' of '+rows.length+' saved entries'+(unavailable?' · Some local data unavailable':'');
+  count.textContent=matches.length+' of '+rows.length+' saved entries'+(unavailable?' · Some local data unavailable':'')+(hiddenArmory?' · '+hiddenArmory+' VI Armory reference(s) not displayed; '+(referenceUnavailable?'catalog unavailable. Refresh to retry.':'identity not found in catalog.')+' Your local saves have not been changed.':'');
+  clear.disabled=world.value==='all'&&kind.value==='all'&&!term;
   closePreview();root.replaceChildren();
   for(const row of matches){
    const card=make('article',undefined,'fc-entry'),swatch=make('span',undefined,'fc-swatch');
@@ -201,13 +204,13 @@ function start(w){const d=w.document;async function init(){
    }
    root.append(card);
   }
-  if(!matches.length)root.append(make('p',rows.length?'No saved entries match these filters.':'Your collection is ready. Save a vehicle concept or display a virtual item in Armory to see it here.','fc-empty'));
+  if(!matches.length)root.append(make('p',hiddenArmory?'No matching readable entries. Some VI Armory references are unavailable; your existing saves are preserved.':rows.length?'No saved entries match these filters.':'Your collection is ready. Save a vehicle concept or display a virtual item in Armory to see it here.','fc-empty'));
   drawComparison();
  }
- function refresh(){unavailable=false;const stores={};for(const [name,key] of Object.entries(keys))stores[name]=read(key);rows=collect(stores,names);render()}
+ function refresh(){unavailable=false;const stores={};for(const [name,key] of Object.entries(keys))stores[name]=read(key);hiddenArmory=object(stores.viArmory)&&stores.viArmory.schema===1&&Array.isArray(stores.viArmory.items)?[...new Set(stores.viArmory.items)].slice(0,8).filter(id=>safeId(id)&&!Object.hasOwn(names,id)).length:0;rows=collect(stores,names);render()}
  compareClear.addEventListener('click',()=>{selected=[];render();compareStatus.textContent='Comparison cleared. Your stored designs were not changed.'});
  for(const link of d.querySelectorAll('[data-fc-view]'))link.addEventListener('click',()=>{world.value='all';kind.value=link.dataset.fcView;search.value='';render();kind.focus({preventScroll:true})});
- search.addEventListener('input',render);world.addEventListener('change',render);kind.addEventListener('change',render);d.getElementById('forgeCollectionRefresh').addEventListener('click',refresh);w.addEventListener('storage',e=>{if(!e.key||Object.values(keys).includes(e.key))refresh()});w.addEventListener('pageshow',refresh);refresh();
+ search.addEventListener('input',render);world.addEventListener('change',render);kind.addEventListener('change',render);refreshButton.addEventListener('click',loadReferences);clear.addEventListener('click',()=>{search.value='';world.value='all';kind.value='all';render();search.focus()});w.addEventListener('storage',e=>{if(!e.key||Object.values(keys).includes(e.key))refresh()});w.addEventListener('pageshow',refresh);await loadReferences();
  }if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',init,{once:true});else init()}
 return Object.freeze({collect,compareFields,vehicleLink,keys,start});
 });
