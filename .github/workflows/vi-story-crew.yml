@@ -9,7 +9,7 @@ on:
       - 'atlas140-crew.*'
       - 'atlas223-home.js'
       - 'atlas132-nav.js'
-      - 'atlas-vi-story-guide.css'
+      - 'atlas-vi-story-guide.*'
       - 'scripts/test_vi_story_crew_browser.py'
       - '.github/workflows/vi-story-crew.yml'
 permissions:
