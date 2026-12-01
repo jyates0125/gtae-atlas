@@ -69,6 +69,9 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(SimpleHTTPRequestHandler, dir
                 cards.get_by_role('link', name='View profile').click()
                 expect(page.get_by_role('dialog').get_by_role('link', name='Open world map')).to_have_attribute('href', './' + path)
                 page.goto(origin + vehicles, wait_until='domcontentloaded')
+                vehicle_cards = page.locator('#j90Cards .j90-card h3')
+                expect(vehicle_cards.first).to_be_visible()
+                assert page.evaluate("""() => {const names=[...document.querySelectorAll('#j90Cards .j90-card h3')].map(n=>n.textContent);return names.length>1 && names.every((n,i)=>!i||names[i-1].localeCompare(n,'en',{numeric:true,sensitivity:'base'})<=0)}"""), 'Pictured vehicle catalog must be A–Z before pagination'
                 showroom = page.locator('.j100-showroom-links')
                 expect(showroom.get_by_role('link', name='Characters')).to_have_attribute('href', './atlas-characters.html?game=' + scope)
                 if scope == 'story':
@@ -88,6 +91,9 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(SimpleHTTPRequestHandler, dir
                     garage.click()
                 expect(page.locator('#forgeCollectionWorld')).to_have_value(collection_world)
                 expect(page.locator('#forgeCollectionKind')).to_have_value(collection_kind)
+                catalog = page.locator('.fc-journey-grid article').first
+                for label, href in [('GTA V Story', './atlas90-vehicles5.html?world=story'), ('GTA Online', './atlas90-vehicles5.html?world=online'), ('Leonida', './atlas90-vehicles6.html')]:
+                    expect(catalog.get_by_role('link', name=f'Browse pictured {label} catalog (A–Z)')).to_have_attribute('href', href)
                 page.go_back(wait_until='domcontentloaded')
                 top_cast = page.locator('.j90-nav').get_by_role('link', name='Characters')
                 assert top_cast.evaluate("a => new URL(a.href).searchParams.get('game')") == scope
