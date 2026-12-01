@@ -85,7 +85,7 @@ assert 'map-hub.html?game=iii' in ch_js and 'atlas-online.html' in ch_js and 'at
 assert 'CHARACTERS · SEARCH ALL WORLDS' in nav and 'x.aliases' not in nav
 assert 'j222-vi-categories' in vi and 'atlas222-vi-release.js?v=222' in vi
 assert 'atlas217-vi-world.js?v=217' in vi, 'The existing map engine must stay in place'
-assert vi.count('atlas.js?v=4748')==1, 'Map engine must use the current cache version; service worker has its own lifecycle'
+assert vi.count('atlas.js?v=4755')==1, 'Map engine must use the current cache version; service worker has its own lifecycle'
 
 # Premium visual and vehicle-class integrity guards: these check source wiring,
 # not actual browser rendering, which remains a separate release requirement.
@@ -114,3 +114,6 @@ print('PASS Atlas 22.2: 8 official VI profile groups plus community references, 
 
 assert "(game==='5'||game==='6')&&drawGameplayGlyph" in mapjs
 assert 'glyph:displayGlyph,glyphColor:displayGlyphColor' in mapjs
+
+assert 'id="j4755-evidence-library"' in vi and 'id="j4755-unmapped-list"' in vi
+assert '<a href="./atlas-research.html" class="navmap">Research</a>' not in vi

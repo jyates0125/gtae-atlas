@@ -118,6 +118,7 @@ function savedCategoryMode(){
  const serial=JSON.stringify(next);
  if(serial!==savedCategoryMode.previous){savedCategoryMode.previous=serial;store(PIN_PREF_KEY,next)}
 }
+let viSearchOnly=[],viEvidenceLimit=20,viEvidenceQuery=null,viEvidenceLoaded=false;
 let listOrder='name';let mode='story',game='5',showUnverified=true,datasets={'5':[],'6':[]},dataOrigins={'5':'Loading…','6':'Loading…'},active={'5-story':restoredCategories('5-story'),'5-online':restoredCategories('5-online'),'6':restoredCategories('6')},styles={'5':'radar','6':'day'},page=0,tab='Find',onlyUnfound=false,onlyFavorites=false,showPins=true,selected=null,addPinMode=false;
 // Atlas 5.5 source feeds: only source-published JSON; source scopes keep Story/Online separate.
 let sourceRecords={},sourceStates={},sourceEnabled=loadStore('jura55-source-visible',{story:true,vi:true,atms:false,pumps:false,buses:false,towers:false});
@@ -711,7 +712,7 @@ function card(r){const d=document.createElement('article');d.className='result'+
  const desc=document.createElement('small');desc.textContent=(r.address&&r.address!=='?'?r.address+' · ':'')+(CATEGORIES[r.category]?.[0]||'Other')+' · '+(r.uncertain?'Provisional':'Mapped source');
  const actions=document.createElement('div');actions.className='result-actions';actions.append(btn('📍 Map',()=>{choosePlace(r);renderFind()},'primary'),btn(progress[doneKey(r)]?'✓ Visited':'Visited',()=>toggleFound(r)),btn(routeIds().includes(r.id)?'− Route':'+ Route',()=>toggleRoute(r)),btn('↗ Nav',()=>window.teamJuraNav?.setRoutePoint(r)));d.append(head,desc);if(status){const availability=document.createElement('small');availability.className='j393-record-status';availability.textContent=isApproximateRotationReference(r)&&!status.hide?'Approximate reference · calculated, not gameplay verified':window.JuraConditions.statusText(status.status)+' · '+status.reason;if(status.hide){d.classList.add('j393-unavailable');availability.textContent=(status.availability==='inactive'?'Not active now · ':'Not currently confirmed · ')+status.reason;}d.append(availability)}d.append(actions);return d;
 }
-function renderFind(){const all=orderedMatches(),root=$('results');root.replaceChildren();
+function renderFind(){renderViEvidence();const all=orderedMatches(),root=$('results');root.replaceChildren();
  let focusNotice=$('j232-event-focus-notice');
  if(!focusNotice){focusNotice=document.createElement('div');focusNotice.id='j232-event-focus-notice';focusNotice.className='hint';focusNotice.setAttribute('role','status');root.before(focusNotice)}
  focusNotice.hidden=!eventFocusIds;focusNotice.replaceChildren();
@@ -1078,6 +1079,27 @@ function validReviewedVI(data){
  let mapped=0;for(const row of Object.values(data.records)){if(!Array.isArray(row)||typeof row[0]!=='string')return false;const xy=row[1];if(!Array.isArray(xy)||!(xy.length===0||xy.length===2&&xy.every(n=>Number.isFinite(n)&&Math.abs(n)<=16384)))return false;if(xy.length===2)mapped++}
  return mapped===VI_REVIEW.mapped;
 }
+// Search-only evidence is deliberately never normalized into map markers.
+function viSearchOnlyRows(raw){
+ return Object.entries(raw||{}).filter(([,r])=>Array.isArray(r)&&typeof r[0]==='string'&&Array.isArray(r[1])&&r[1].length===0).map(([id,r])=>({id,name:r[0].slice(0,180),region:String(r[2]||'').slice(0,180),address:String(r[3]||'').slice(0,180),tags:tagsFrom(r[6]),held:VI_REVIEW.held.includes(id)})).sort((a,b)=>a.name.localeCompare(b.name)||a.id.localeCompare(b.id));
+}
+function renderViEvidence(){
+ const root=$('j4755-unmapped-list');if(!root||game!=='6')return;
+ const q=$('search').value.trim().toLowerCase(),enabled=researchOn()&&showUnverified;
+ if(q!==viEvidenceQuery){viEvidenceQuery=q;viEvidenceLimit=20}
+ const rows=viSearchOnly.filter(r=>!q||[r.name,r.region,r.address,r.id,...r.tags].join(' ').toLowerCase().includes(q));
+ $('j4755-unmapped-total').textContent=viEvidenceLoaded?String(viSearchOnly.length):'—';
+ $('j4755-unmapped-status').textContent=!viEvidenceLoaded?'Reviewed source not yet available.':!enabled?'Enable community research and provisional records to browse this evidence.':rows.length+' matching search-only records · no map coordinates.';
+ root.replaceChildren();
+ if(viEvidenceLoaded&&enabled)for(const r of rows.slice(0,viEvidenceLimit)){
+  const card=document.createElement('article');card.className='result';card.dataset.evidenceId=r.id;
+  const name=document.createElement('strong');name.textContent=r.name;
+  const info=document.createElement('small');info.textContent=[r.region,r.address,r.held?'Held for coordinate review':'No approved coordinates','GTADB.org · CC BY 4.0 · provisional'].filter(Boolean).join(' · ');
+  card.append(name,info);root.append(card);
+ }
+ const more=$('j4755-unmapped-more');more.hidden=!viEvidenceLoaded||!enabled||rows.length<=viEvidenceLimit;
+ more.onclick=()=>{viEvidenceLimit+=20;renderViEvidence()};
+}
 function reviewedVICacheUrl(){return new URL('./data/gtadb-6.json?review='+VI_REVIEW.revision,location.href).href}
 async function cacheData(g,raw){try{if(g==='6'){if(!validReviewedVI(raw))return;const c=await caches.open(APP+'-vi-reviewed-data');await c.put(reviewedVICacheUrl(),new Response(JSON.stringify(raw),{headers:{'Content-Type':'application/json'}}));return}const c=await caches.open(APP+'-data');const url=UPSTREAM+'map/data/'+g+'/landmarks.json';await c.put(url,new Response(JSON.stringify(raw),{headers:{'Content-Type':'application/json'}}))}catch{}}
 async function getCachedData(g){try{if(g==='6'){const c=await caches.open(APP+'-vi-reviewed-data');const r=await c.match(reviewedVICacheUrl());if(!r)return null;const data=await r.json();return validReviewedVI(data)?data.records:null}const c=await caches.open(APP+'-data');const r=await c.match(UPSTREAM+'map/data/'+g+'/landmarks.json');if(r)return await r.json()}catch{}return null}
@@ -1093,7 +1115,7 @@ async function loadDataset(g,refresh=false){
   try{const r=await fetch('./data/gtadb-'+g+'.json'+(refresh?'?update='+Date.now():''),{cache:refresh?'reload':'no-cache'});
    if(r.ok){const data=await r.json();if(data?.game!==g||data?.license!=='CC BY 4.0'||!data.records||typeof data.records!=='object')throw Error('Invalid attributed snapshot');
     if(g==='6'&&!validReviewedVI(data))throw Error('VI snapshot is not the reviewed revision');
-    const v=normalize(data.records,g);if(v.length<500)throw Error('Snapshot has too few mapped landmarks');
+    const v=normalize(data.records,g);if(v.length<500)throw Error('Snapshot has too few mapped landmarks');if(g==='6'){viSearchOnly=viSearchOnlyRows(data.records);viEvidenceLoaded=true;}
     if(g==='6'||v.length>=datasets[g].length||refresh){datasets[g]=v;dataOrigins[g]='Local GTADB '+(g==='6'?'VI research':'GTA V landmark')+' snapshot '+String(data.sourceUpdated||'').slice(0,10);await cacheData(g,g==='6'?data:data.records);if(g===game){render();maybeOpenDeepLink();dataNotice(v.length.toLocaleString()+' attributed '+(g==='6'?'provisional':'GTA V')+' landmarks · '+String(data.sourceUpdated||'').slice(0,10));}}return;}
   }catch(e){/* Keep starter/cached/remote repository fallbacks if a snapshot is absent. */}
  }
@@ -1101,7 +1123,7 @@ async function loadDataset(g,refresh=false){
  // refreshing directly from an unreviewed upstream database.
  if(g==='6'){
   const cached=await getCachedData(g);
-  if(cached){const v=normalize(cached,g);if(v.length>=500){datasets[g]=v;dataOrigins[g]='Offline reviewed VI snapshot';if(g===game){render();maybeOpenDeepLink();dataNotice(v.length.toLocaleString()+' cached reviewed provisional locations')}}}
+  if(cached){const v=normalize(cached,g);if(v.length>=500){viSearchOnly=viSearchOnlyRows(cached);viEvidenceLoaded=true;datasets[g]=v;dataOrigins[g]='Offline reviewed VI snapshot';if(g===game){render();maybeOpenDeepLink();dataNotice(v.length.toLocaleString()+' cached reviewed provisional locations')}}}
   if(!datasets[g].length&&g===game)dataNotice('Reviewed VI landmarks unavailable offline. Map and personal saves remain available.');
   return;
  }
