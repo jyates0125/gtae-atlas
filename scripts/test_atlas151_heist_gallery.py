@@ -17,6 +17,6 @@ for ident in covers:
     digests.add(sha256(data).hexdigest())
     assert (root/f'heist-{ident}.html').is_file(),ident
 assert len(digests)==15,'Duplicate heist artwork would repeat a scene'
-assert 'atlas151-heist-gallery.css?v=151' in html
+assert re.search(r'\./atlas151-heist-gallery\.css\?v=\d+',html), 'Versioned cinematic gallery CSS required'
 assert 'j151-heist-cover' in (root/'atlas151-heist-gallery.css').read_text()
 print('Atlas 16.0: 15 distinct cinematic heist HQ covers match mission routes PASS')
