@@ -14,10 +14,18 @@
     guides.push({text: stage, terms: normalize(stage + ' ' + title), href: '#' + chapter.id});
     for (const mission of chapter.querySelectorAll('[data-vi-missions] a')) {
       const name = mission.textContent.replace(/\s*↗\s*$/, '').trim();
-      guides.push({text: name + ' · ' + stage + ' ↗', terms: normalize(name), source: mission});
+      const hash = mission.getAttribute('href');
+      const local = hash && hash.startsWith('#vi-mission-') && document.getElementById(hash.slice(1));
+      guides.push({text: name + ' · ' + stage + (local ? '' : ' ↗'), terms: normalize(name), href: local ? '#' + local.id : null, source: local ? null : mission});
     }
   }
 
+  for (const [id,terms] of [['vi-vehicle-guide','cars vehicles registration garage Moses'],['vi-weapon-guide','weapons guns gear up equipment armory'],['vi-factions','crews gangs factions operations']]) {
+    const section = document.getElementById(id); if (section) guides.push({text:section.querySelector('h3').textContent,terms:normalize(terms),href:'#'+id});
+  }
+  function revealTarget() { const target = document.getElementById(location.hash.slice(1)); if (!target) return; const details = target.closest('details'); if (details) { details.open = true; target.scrollIntoView({block:'start'}); } }
+  window.addEventListener('hashchange',revealTarget);
+  revealTarget();
   function search() {
     const query = normalize(input.value);
     results.replaceChildren();
