@@ -287,8 +287,11 @@ function renderDaily(){
     }
    }));
   });
+  // Match stash names: status remains readable even if dynamically injected CSS is late.
+  const name=el('span','j180-chest-name','#'+s.id+' · '+s.landmark);
+  name.style.textDecorationLine=inactive?'line-through':'none';
   row.append(el('span','j180-chest-dot'+(activeIds.includes(s.id)?' is-active':''),'●'),
-             el('span','', '#'+s.id+' · '+s.landmark),
+             name,
              el('small','',(s.kind==='land'?'LAND':'UNDERWATER')+' · '+(activeIds.includes(s.id)?'TODAY':inactive?'NOT ACTIVE':'UNCONFIRMED')));
   row.classList.toggle('j393-inactive',inactive);row.setAttribute('data-availability',inactive?'inactive':activeIds.includes(s.id)?'active':'unconfirmed');
   row.title=inactive?'Not available this cycle; All 19 possible opens archived/reference locations':'Chest location reference';

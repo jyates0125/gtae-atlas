@@ -48,7 +48,8 @@ try:
    showroom=page.locator('#garageDetails .j99-showroom')
    expect(showroom).to_have_attribute('data-forge-status','reference')
    expect(showroom).to_have_attribute('data-forge-fidelity','reference-only')
-   expect(showroom.locator('.j256-rights')).to_contain_text('not replaced with a generic 3D body')
+   expect(showroom.locator('.j256-rights')).to_contain_text('3D model pending. Save workshop choices as a build plan.')
+   expect(showroom.locator('canvas')).to_have_count(0)
    expect(page.locator('#garageDetails label').filter(has_text='NOT an in-game customization')).to_have_count(1)
    owned=page.locator('#garageDetails input[type="checkbox"]').first
    assert not owned.is_checked(),'Gallery preview silently marked boat owned'

@@ -162,6 +162,7 @@ function start(w){const d=w.document;async function init(){
  function render(){
   const term=search.value.trim().toLowerCase();
   const matches=rows.filter(x=>(world.value==='all'||x.world===world.value)&&(kind.value==='all'||kind.value==='owned'&&x.kind==='garage'&&x.owned===true||kind.value==='designs'&&(x.kind==='vehicle'||x.kind==='garage'&&x.savedDesign===true)||x.kind===kind.value)&&(!term||[x.title,x.subtitle,x.detail,x.model].join(' ').toLowerCase().includes(term)));
+  matches.sort((a,b)=>(a.kind==='vehicle'?a.subtitle:a.title).localeCompare(b.kind==='vehicle'?b.subtitle:b.title,undefined,{numeric:true,sensitivity:'base'})||a.title.localeCompare(b.title)||a.world.localeCompare(b.world));
   count.textContent=matches.length+' of '+rows.length+' saved entries'+(unavailable?' · Some local data unavailable':'')+(hiddenArmory?' · '+hiddenArmory+' VI Armory reference(s) not displayed; '+(referenceUnavailable?'catalog unavailable. Refresh to retry.':'identity not found in catalog.')+' Your local saves have not been changed.':'');
   clear.disabled=world.value==='all'&&kind.value==='all'&&!term;
   closePreview();root.replaceChildren();
@@ -180,6 +181,14 @@ function start(w){const d=w.document;async function init(){
     });
    }
    card.append(a);
+   // Only exact mapped model identities may open a workshop. Story ownership
+   // must not be silently relabeled as GTA Online ownership.
+   if(row.kind==='garage'&&row.owned===true&&(row.world==='v'||row.world==='vi'&&modelOK('vi',row.model))){
+    const workshop=make('a','Customize in FORGE','fc-workshop-link');
+    workshop.href=vehicleLink(row.world,row.model)+(row.world==='vi'?'&source=garage':'&source=garage');
+    workshop.setAttribute('aria-label','Customize '+row.title+' in FORGE');
+    card.append(workshop);
+   }
    const type=previewType(row);
    if(row.preview&&w.TeamJuraGarage3D?.mountReference){const live=make('button','Review saved build','fc-live-model');live.type='button';live.onclick=()=>openPreview(row,live,type);card.append(live)}
    if(row.compare){
