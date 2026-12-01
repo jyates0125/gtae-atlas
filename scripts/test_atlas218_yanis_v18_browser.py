@@ -80,6 +80,7 @@ try:
    page.locator('#placeRoute').click()
    expect(page.locator('#routeStatus')).to_contain_text('already in the route')
    assert page.evaluate("window.TeamJuraResearch95.route().map(r=>r.id)")==ids
+   assert page.locator('#closePlace').evaluate("e=>{const r=e.getBoundingClientRect(),t=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);return t===e||e.contains(t)}"),'Selected location close button obstructed'
    page.locator('#closePlace').click()
    assert page.evaluate("!new URL(location.href).searchParams.has('place')")
    if width==390 and not page.locator('#rail').evaluate("(e)=>e.classList.contains('open')"):
