@@ -56,6 +56,29 @@ with ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=str(ROOT/'publi
    expect(page.locator('#viWeaponCards a[target="_blank"]')).to_have_count(0)
    context.route('https://vi.gtax.dev/images/weapons/**',lambda route:route.fulfill(status=200,content_type='image/png',body=PIXEL))
    exhibit=page.locator('#forgeArmory')
+   # Recover exhibition metadata, then merge without overwriting local choices.
+   backup={'app':'elario-forge-armory','schema':1,'world':'vi','theme':'midnight',
+           'name':'Night gallery','items':['switchblade'],
+           'styles':{'switchblade':{'finish':'silver','label':'First display'}}}
+   file=exhibit.get_by_label('Import exhibition backup')
+   def import_exhibition(payload):
+    file.set_input_files({'name':'exhibition.json','mimeType':'application/json',
+                          'buffer':json.dumps(payload).encode('utf-8')})
+   import_exhibition(backup)
+   expect(exhibit.get_by_label('Exhibition name')).to_have_value('Night gallery')
+   expect(exhibit.get_by_label('Display environment')).to_have_value('midnight')
+   expect(exhibit.get_by_label('Personal display label')).to_have_value('First display')
+   page.reload()
+   expect(exhibit.get_by_label('Exhibition name')).to_have_value('Night gallery')
+   import_exhibition({**backup,'name':'Another gallery','theme':'neon','styles':{}})
+   expect(exhibit.locator('.fa-status')).to_contain_text('Saved locally')
+   expect(exhibit.get_by_label('Exhibition name')).to_have_value('Night gallery')
+   expect(exhibit.get_by_label('Display environment')).to_have_value('midnight')
+   expect(exhibit.get_by_label('Personal display label')).to_have_value('First display')
+   import_exhibition({**backup,'world':'online'})
+   expect(exhibit.locator('.fa-status')).to_contain_text('Import rejected')
+   expect(exhibit.get_by_label('Personal display label')).to_have_value('First display')
+   exhibit.get_by_role('button',name='Remove from display').click()
    original_display=page.evaluate("localStorage.getItem('team-jura-forge-armory-vi-v1')")
    card.get_by_role('button',name=__import__('re').compile('Open .* in My Armory')).click()
    expect(exhibit.get_by_label('Game reference')).to_have_value('girardi-es9')
