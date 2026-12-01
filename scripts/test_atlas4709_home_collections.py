@@ -8,7 +8,13 @@ OUT=ROOT/'qa-evidence'/'atlas4709'/os.getenv('ATLAS_BROWSER','chromium')
 OUT.mkdir(parents=True,exist_ok=True)
 class Quiet(SimpleHTTPRequestHandler):
  def log_message(self,*args): pass
-with ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=str(ROOT/'public'))) as server:
+class AssetServer(ThreadingHTTPServer):
+ request_queue_size=128
+ def get_request(self):
+  conn,addr=super().get_request()
+  conn.settimeout(15)
+  return conn,addr
+with AssetServer(('127.0.0.1',0),partial(Quiet,directory=str(ROOT/'public'))) as server:
  server.daemon_threads=False
  server.block_on_close=True
  thread=threading.Thread(target=server.serve_forever)

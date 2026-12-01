@@ -93,6 +93,8 @@ try:
                 hrefs=primary.locator("a").evaluate_all("(nodes)=>nodes.map(a=>a.getAttribute('href'))")
                 assert len(hrefs)==len(set(hrefs)) and len(hrefs)<=20, (path,hrefs)
                 assert "./atlas-forge-collections.html" in hrefs
+                assert "./atlas98-landmarks.html" in hrefs
+                assert "./atlas-research.html" not in hrefs
                 if scope:
                     assert ("./atlas90-vehicles6.html" if scope=="vi" else "./atlas90-vehicles5.html?world="+scope) in hrefs
                     assert "./atlas-characters.html?game="+scope in hrefs
@@ -106,6 +108,11 @@ try:
                 for old in legacy:
                     expect(drawer.locator(f'a[href="./{old}"]')).to_have_count(0)
                 if path=="atlas-dashboard.html":
+                    drawer.locator("#j132-search").fill("Research Library")
+                    expect(drawer.locator('a[href="./atlas98-landmarks.html"]')).to_have_count(1)
+                    expect(drawer.locator('a[href="./atlas-research.html"]')).to_have_count(0)
+                    drawer.locator("#j132-search").fill("advanced VI research archive")
+                    expect(drawer.locator('a[href="./atlas-research.html"]')).to_have_count(1)
                     drawer.locator("#j132-search").fill("dashboard")
                     expect(drawer.locator('a[href="./atlas-dashboard.html"]')).to_have_count(1)
                     drawer.locator("#j132-search").fill("legacy archive")
