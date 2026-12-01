@@ -56,7 +56,12 @@ with ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=str(ROOT/'publi
    expect(page.locator('#viWeaponCards a[target="_blank"]')).to_have_count(0)
    context.route('https://vi.gtax.dev/images/weapons/**',lambda route:route.fulfill(status=200,content_type='image/png',body=PIXEL))
    exhibit=page.locator('#forgeArmory')
-   exhibit.get_by_label('Game reference').select_option('girardi-es9')
+   original_display=page.evaluate("localStorage.getItem('team-jura-forge-armory-vi-v1')")
+   card.get_by_role('button',name=__import__('re').compile('Open .* in My Armory')).click()
+   expect(exhibit.get_by_label('Game reference')).to_have_value('girardi-es9')
+   expect(exhibit.get_by_label('Game reference')).to_be_focused()
+   assert page.evaluate("localStorage.getItem('team-jura-forge-armory-vi-v1')")==original_display
+   expect(exhibit.locator('.fa-status')).to_contain_text('choose Add to display')
    exhibit.get_by_role('button',name='Add to display').click()
    slot=exhibit.locator('.fa-slot')
    expect(slot.locator('.fa-reference')).to_have_attribute('data-visual','family',timeout=15000)
@@ -68,6 +73,10 @@ with ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=str(ROOT/'publi
    page.reload()
    expect(slot.get_by_label('Original display pattern')).to_have_value('amber',timeout=15000)
    expect(slot.get_by_label('Display accent / appearance idea')).to_have_value('gold')
+   before=page.evaluate("localStorage.getItem('team-jura-forge-armory-vi-v1')")
+   card.get_by_role('button',name=__import__('re').compile('Open .* in My Armory')).click()
+   expect(exhibit.get_by_role('button',name='Already displayed')).to_be_disabled()
+   assert page.evaluate("localStorage.getItem('team-jura-forge-armory-vi-v1')")==before
    assert page.evaluate("localStorage.getItem('team-jura-forge-armory-online-v1')") is None
    page.locator('#viWeaponSearch').fill('Switchblade')
    pending.locator('.viweapon-media').scroll_into_view_if_needed()
