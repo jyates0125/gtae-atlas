@@ -17,7 +17,7 @@ js=(root/'atlas222-characters.js').read_text(encoding='utf-8')
 css=(root/'atlas222-characters.css').read_text(encoding='utf-8')
 for token in ('data-j304-art="all"','data-j304-art="concept"','data-j304-art="reference"','j304-portrait-metrics'):
  assert html.count(token)==1,token
-assert 'atlas222-characters.js?v=304' in html and 'atlas222-characters.css?v=304' in html
+assert 'atlas222-characters.js?v=305' in html and 'atlas222-characters.css?v=304' in html
 for token in ("hasLocalConcept", "visibleCharacters=display", "u.searchParams.set('art',art)",
               "u.searchParams.delete('art')", "history.replaceState(state,'',u)", "if(art!=='all'",
               "showProfile(dialog,next)", "art='all'"):
