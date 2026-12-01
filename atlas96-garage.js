@@ -9,12 +9,32 @@ const node=(type,cls,str)=>{const n=document.createElement(type);if(cls)n.classN
 const parse=(key,other)=>{try{const obj=JSON.parse(localStorage.getItem(key)||'null');return obj&&typeof obj==='object'&&!Array.isArray(obj)?obj:other}catch{return other}};
 const clean=(x,n=90)=>String(x??'').replace(/[\u0000-\u001F]/g,' ').trim().slice(0,n);
 const validModel=x=>typeof x==='string'&&/^[a-z0-9_]{1,65}$/.test(x);
-const saved=parse(KEY,{schema:1,slots:[],capacities:{}});
+const isRecord=value=>value!==null&&typeof value==='object'&&!Array.isArray(value);
+let lastStored=null,readable=true,saved={};
+try{
+ lastStored=localStorage.getItem(KEY);
+ if(lastStored!==null){
+  const record=JSON.parse(lastStored);
+  if(!isRecord(record)||(record.schema!==undefined&&record.schema!==1)||!Array.isArray(record.slots)||
+    (record.capacities!==undefined&&!isRecord(record.capacities)))throw Error();
+  saved=record;
+ }
+}catch{readable=false}
 const state={schema:1,slots:Array.isArray(saved.slots)?saved.slots:[],capacities:saved.capacities&&typeof saved.capacities==='object'&&!Array.isArray(saved.capacities)?saved.capacities:{}};
 state.slots=state.slots.filter(s=>s&&validModel(s.model)&&typeof s.id==='string'&&s.id.length<=90).slice(0,4000).map(s=>({...s,garage:clean(s.garage,56),floor:clean(s.floor,32),bay:clean(s.bay,32),plate:clean(s.plate,20),notes:clean(s.notes,900)}));
 const knownModels=new Set(),names=new Map();
 let selectedGarage='',search='',importInput=null;
-function persist(next=state){try{localStorage.setItem(KEY,JSON.stringify({...next,updated:new Date().toISOString()}));return true}catch{status('Browser storage unavailable. Export your records before closing.');return false}}
+function persist(next){
+ try{
+  if(!readable){status('Parking records could not be read. Existing device data was preserved.');return false}
+  if(localStorage.getItem(KEY)!==lastStored){status('Parking changed in another tab. Reload to see the latest records before saving.');return false}
+  const serialized=JSON.stringify({...next,updated:new Date().toISOString()});
+  localStorage.setItem(KEY,serialized);
+  lastStored=serialized;
+  Object.assign(state,next);
+  return true;
+ }catch{status('Parking could not be saved. Check browser storage and try again.');return false}
+}
 function garages(){const raw=parse(LEGACY,{garages:['Main Garage']});return [...new Set(['Main Garage',...(Array.isArray(raw.garages)?raw.garages:[])].filter(x=>typeof x==='string').map(x=>clean(x,56)).filter(Boolean))].slice(0,40)}
 function status(text){const target=$('j96-message');if(target)target.textContent=text}
 function options(select,values,selected){select.replaceChildren();for(const [name,label] of values)select.add(new Option(label,name));if(values.some(x=>x[0]===selected))select.value=selected}
@@ -40,7 +60,7 @@ function render(){addGarageOpts();report();const gs=garages(),g=$('j96-filter-ga
   const row=node('article','j96-row');const label=node('div');label.append(node('strong','',names.get(s.model)||s.model),node('small','',(s.garage||'Unassigned')+' · '+[s.floor,s.bay,s.plate].filter(Boolean).join(' · ')+(s.notes?' · '+s.notes:'')));
   const actions=node('div','j96-row-actions');const edit=node('button','','Edit');edit.type='button';edit.onclick=()=>{for(const [id,value] of [['j96-model',s.model],['j96-garage',s.garage],['j96-floor',s.floor],['j96-bay',s.bay],['j96-plate',s.plate],['j96-note',s.notes]])if($(id))$(id).value=value;
     $('j96-cancel').hidden=false;$('j96-save').dataset.editId=s.id;$('j96-save').textContent='Save parking record';$('j96-form').scrollIntoView({behavior:'smooth',block:'nearest'});status('Editing '+s.model+'. Changes are saved only when you press Save parking record.');};
-  const del=node('button','','Remove');del.type='button';del.onclick=()=>{if(!confirm('Remove this parked instance? Model ownership and your 9.3 garage remain intact.'))return;state.slots=state.slots.filter(x=>x.id!==s.id);persist();render();status('Parked instance removed. Original model ownership preserved.');};actions.append(edit,del);row.append(label,actions);root.append(row)
+  const del=node('button','','Remove');del.type='button';del.onclick=()=>{if(!confirm('Remove this parked instance? Model ownership and your 9.3 garage remain intact.'))return;if(!persist({...state,slots:state.slots.filter(x=>x.id!==s.id)}))return;render();status('Parked instance removed. Original model ownership preserved.');};actions.append(edit,del);row.append(label,actions);root.append(row)
  }
  if(rows.length>cap)root.append(node('p','j96-warning','Showing '+cap+' of '+rows.length+' matching instances. Refine search or export your records.'));
 }
@@ -61,19 +81,25 @@ function park(){const m=$('j96-model').value;
   nextSlots.push({...entry,id:next,added:new Date().toISOString()});
  }
  if(!persist({...state,slots:nextSlots}))return;
- state.slots=nextSlots;
  delete $('j96-save').dataset.editId;
  $('j96-save').textContent='Park another vehicle';$('j96-cancel').hidden=true;
  // Sync aggregate model ownership but NEVER delete it when removing a parking instance.
- const gallery=parse(OWN,{schema:1,owned:{},wishlist:{},note:{}});if(!gallery.owned||typeof gallery.owned!=='object')gallery.owned={};gallery.owned['vehicles5:'+m]=true;
- try{const json=JSON.stringify({...gallery,schema:1,updated:new Date().toISOString()});localStorage.setItem(OWN,json);window.dispatchEvent(new StorageEvent('storage',{key:OWN,newValue:json}));}catch{render();status('Parking record saved. Model ownership could not be saved on this device.');return}
+ try{
+ const raw=localStorage.getItem(OWN);
+ const gallery=raw===null?{schema:1,owned:{},wishlist:{},note:{}}:JSON.parse(raw);
+ if(!isRecord(gallery)||(gallery.schema!==undefined&&gallery.schema!==1)||
+    (gallery.owned!==undefined&&!isRecord(gallery.owned)))throw Error();
+ gallery.owned??={};gallery.owned['vehicles5:'+m]=true;
+ const json=JSON.stringify({...gallery,schema:1,updated:new Date().toISOString()});localStorage.setItem(OWN,json);window.dispatchEvent(new StorageEvent('storage',{key:OWN,newValue:json}));}catch{render();status('Parking record saved. Model ownership could not be saved on this device.');return}
  render();status('Saved a '+(names.get(m)||m)+' instance. Garage and model ownership are recorded locally.');
 }
 function legacyImport(){const old=parse(LEGACY,{vehicles:{}}),rows=Object.entries(old.vehicles||{}).filter(([id,r])=>validModel(id)&&r&&typeof r==='object'&&typeof r.garage==='string'&&r.garage&&knownModels.has(id));
  const incoming=rows.filter(([m])=>!state.slots.some(s=>s.legacyKey===m));if(!incoming.length){status('No new legacy garage assignments need importing.');return}
  if(!confirm('Copy '+incoming.length+' previously assigned model records into individual parking spaces? Your 9.3 garage entries will remain unchanged.'))return;
- for(const [m,r] of incoming){state.slots.push({id:globalThis.crypto?.randomUUID?.()||'migrated-'+m,model:m,garage:garages().includes(r.garage)?r.garage:'',floor:'',bay:'',plate:clean(r.plate,20),notes:clean(r.note,900),legacyKey:m,added:new Date().toISOString()})}
- persist();render();status('Imported '+incoming.length+' previous garage assignments without removing the originals.');
+ if(state.slots.length+incoming.length>4000){status('There are too few parking spaces to copy all earlier assignments.');return}
+ const nextSlots=state.slots.slice();
+ for(const [m,r] of incoming){nextSlots.push({id:globalThis.crypto?.randomUUID?.()||'migrated-'+m,model:m,garage:garages().includes(r.garage)?r.garage:'',floor:'',bay:'',plate:clean(r.plate,20),notes:clean(r.note,900),legacyKey:m,added:new Date().toISOString()})}
+ if(!persist({...state,slots:nextSlots}))return;render();status('Imported '+incoming.length+' previous garage assignments without removing the originals.');
 }
 function setup(){const main=document.querySelector('main.layout');if(!main)return;const root=node('section');root.id='j96-parking';root.setAttribute('aria-label','Individual vehicle parking and garages');
  const heading=node('div');heading.append(node('div','j96-kicker','ELARIO STUDIOS · TEAM JURA · GARAGE INTELLIGENCE'),node('h2','','My parking slots · individual vehicles'),node('p','','Keep separate copies of the same model in different garages, choose floor/bay labels, plan garage capacity and maintain private backups. Slot capacities are your own planning figures—not verified GTA Online property limits.'));
@@ -96,17 +122,18 @@ function setup(){const main=document.querySelector('main.layout');if(!main)retur
  const capFields=node('div','j96-form-fields');const capLabel=node('label','','Garage');const capGarage=node('select');capGarage.id='j96-cap-garage';capLabel.append(capGarage);
  const capacityLabel=node('label','','Planned capacity');const capacity=node('input');capacity.type='number';capacity.min='1';capacity.max='500';capacity.id='j96-capacity';capacityLabel.append(capacity);capFields.append(capLabel,capacityLabel);ledger.append(capFields);
  const occupancy=node('p','j96-count','');occupancy.id='j96-occupancy';const meter=node('div','j96-meter');const fill=node('span');fill.id='j96-meter-fill';meter.append(fill);ledger.append(occupancy,meter);
- const capButton=node('button','','Save planned capacity');capButton.type='button';capButton.onclick=()=>{const n=Number(capacity.value);if(!Number.isInteger(n)||n<1||n>500){status('Capacity must be between 1 and 500.');return}const g=capGarage.value;if(!g)return;state.capacities[g]=n;persist();render();status('Planned capacity updated for '+g+'.')};ledger.append(capButton);
+ const capButton=node('button','','Save planned capacity');capButton.type='button';capButton.onclick=()=>{const n=Number(capacity.value);if(!Number.isInteger(n)||n<1||n>500){status('Capacity must be between 1 and 500.');return}const g=capGarage.value;if(!g)return;if(!persist({...state,capacities:{...state.capacities,[g]:n}}))return;render();status('Planned capacity updated for '+g+'.')};ledger.append(capButton);
  const filterLabel=node('label','','View garage');const filter=node('select');filter.id='j96-filter-garage';filter.onchange=render;filterLabel.append(filter);
  const queryLabel=node('label','','Find parked vehicle');const query=node('input');query.type='search';query.placeholder='Model, plate, garage, bay…';query.oninput=()=>{search=query.value.trim().toLowerCase();render()};queryLabel.append(query);ledger.append(filterLabel,queryLabel);
  const count=node('p','j96-count','Loading saved parking instances…');count.id='j96-count';const list=node('div');list.id='j96-ledger';ledger.append(count,list);grid.append(ledger);main.append(root);
  capGarage.onchange=render;
  importInput.onchange=async()=>{const file=importInput.files?.[0];if(!file)return;try{if(file.size>2_000_000)throw Error('File exceeds 2MB');const data=JSON.parse(await file.text());if(data?.app!=='team-jura-atlas96-parking'||data.schema!==1||!Array.isArray(data.slots)||data.slots.length>4000)throw Error('Unrecognized parking backup');
-  const rows=data.slots.filter(s=>s&&typeof s.id==='string'&&s.id.length<=90&&validModel(s.model)).map(s=>({id:s.id,model:s.model,garage:clean(s.garage,56),floor:clean(s.floor,32),bay:clean(s.bay,32),plate:clean(s.plate,20),notes:clean(s.notes,900),added:clean(s.added,40)}));
+  const rows=data.slots.filter(s=>s&&typeof s.id==='string'&&s.id.length<=90&&validModel(s.model)).map(s=>({id:s.id,model:s.model,garage:clean(s.garage,56),floor:clean(s.floor,32),bay:clean(s.bay,32),plate:clean(s.plate,20),notes:clean(s.notes,900),added:clean(s.added,40),...(s.legacyKey===s.model?{legacyKey:s.model}:{})}));
   if(!confirm('Merge '+rows.length+' valid parked instances into this browser? Existing instance IDs are preserved.'))return;
-  const used=new Set(state.slots.map(s=>s.id));let inserted=0;for(const r of rows){if(used.has(r.id)||state.slots.length>=4000)continue;used.add(r.id);state.slots.push(r);inserted++}
-  if(data.capacities&&typeof data.capacities==='object')for(const [k,v] of Object.entries(data.capacities)){if(k.length<=56&&Number.isInteger(v)&&v>=1&&v<=500)state.capacities[k]=v}
-  persist();render();status('Imported '+inserted+' new parking instances. Earlier garage and catalog records remain intact.');
+  const slots=state.slots.slice(),capacities=Object.assign(Object.create(null),state.capacities);
+  const used=new Set(slots.map(s=>s.id));let inserted=0;for(const r of rows){if(used.has(r.id)||slots.length>=4000)continue;used.add(r.id);slots.push(r);inserted++}
+  if(data.capacities&&typeof data.capacities==='object')for(const [k,v] of Object.entries(data.capacities)){if(k.length<=56&&Number.isInteger(v)&&v>=1&&v<=500)capacities[k]=v}
+  if(!persist({...state,slots,capacities}))return;render();status('Imported '+inserted+' new parking instances. Earlier garage and catalog records remain intact.');
  }catch(err){status('Import failed: '+err.message)}finally{importInput.value=''}};
  const nativeList=$('garageList');if(nativeList)new MutationObserver(()=>{const g=garage.value;const gs=garages();if(gs.includes(g)||g==='')addGarageOpts()}).observe(nativeList,{childList:true,subtree:true});
  fetch('./atlas90-seed.json').then(r=>{if(!r.ok)throw Error('Catalog HTTP '+r.status);return r.json()}).then(initModels).catch(err=>status('Vehicle catalog unavailable: '+err.message));render();
