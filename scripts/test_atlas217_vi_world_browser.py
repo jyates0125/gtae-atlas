@@ -41,7 +41,16 @@ try:
    assert panel.locator('.j217-vi-grid a[href="./atlas90-vehicles6.html"]').count()==1
    assert panel.locator('.j217-vi-grid a[href="./atlas90-weapons6.html"]').count()==1
    assert panel.locator('.j217-vi-grid a[href="./atlas-characters.html?game=vi#mainCharacterEra"]').count()==1
-   assert panel.locator('.j217-vi-grid a[href="./atlas-research.html"]').count()==1
+   evidence=panel.locator('.j217-vi-grid a[href="#j290-vi-ledger"]')
+   expect(evidence).to_have_count(1)
+   assert panel.locator('.j217-vi-grid a[href="./atlas-research.html"]').count()==0
+   evidence.click()
+   ledger=page.locator('#j290-vi-ledger')
+   expect(ledger).to_be_visible(timeout=15000)
+   assert ledger.evaluate('(e)=>e.open'), 'Research evidence link must open existing ledger'
+   assert page.url.split('#')[0]==base+'atlas-vi.html', 'Research evidence must remain in current map'
+   if not panel.evaluate('(e)=>e.open'):
+    toggle.click()
    assert page.locator('#atlasCanvas').count()==1
    if width==390:
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth+1'),'VI workspace document overflows phone'

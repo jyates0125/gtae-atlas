@@ -17,8 +17,10 @@ assert 'j217-vi-research' in research and 'atlas217-vi-world.css?v=217' in resea
 assert '2026-11-19' in vi and '2026-11-19' in research
 for link in ('./atlas-vi.html?view=rockstar','./atlas90-vehicles6.html','./atlas90-weapons6.html',
              './atlas-characters.html?game=vi#mainCharacterEra','./atlas-animals.html?game=vi',
-             './atlas-research.html','https://www.rockstargames.com/VI/media'):
+             '#j290-vi-ledger','https://www.rockstargames.com/VI/media'):
  assert link in vi,link
+assert vi.count('id="j290-vi-ledger"')==1
+assert 'id="j217-vi-research"' in research
 assert 'GTA VI · OUT NOW' in vi
 assert 'Community coordinates remain provisional' in vi
 assert "w.id==='vi'" in portal and "kind:'research'" in worlds
