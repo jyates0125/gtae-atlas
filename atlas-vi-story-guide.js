@@ -24,8 +24,9 @@
     const section = document.getElementById(id); if (section) guides.push({text:section.querySelector('h3').textContent,terms:normalize(terms),href:'#'+id});
   }
   for (const section of document.querySelectorAll("[data-library-terms]")) guides.push({text:section.querySelector("h3").textContent,terms:normalize(section.dataset.libraryTerms),href:"#"+section.id});
-  function revealTarget() { const target = document.getElementById(location.hash.slice(1)); if (!target) return; const details = target.closest('details'); if (details) { details.open = true; target.scrollIntoView({block:'start'}); } }
+  function revealTarget() { const target = document.getElementById(location.hash.slice(1)); if (!target) return; const details = target.closest('details'); if (details) details.open = true; if (details || target.hasAttribute('data-guide-garage')) target.scrollIntoView({block:'start'}); }
   window.addEventListener('hashchange',revealTarget);
+  window.addEventListener('load',revealTarget,{once:true});
   revealTarget();
   function search() {
     const query = normalize(input.value);
@@ -33,7 +34,12 @@
     status.textContent = '';
     if (!query) return;
     const words = query.split(' ');
-    for (const guide of guides) {
+    // Read dynamically rendered property cards at search time, not at script load.
+    const properties = Array.from(document.querySelectorAll('#vi-guide-garage-directory [data-guide-garage]'), card => {
+      const name = card.querySelector('h5').textContent.trim();
+      return {text:name + ' · Garage property',terms:normalize(name),href:'#'+card.id};
+    });
+    for (const guide of [...guides,...properties]) {
       if (!words.every(word => guide.terms.includes(word))) continue;
       const link = guide.source ? guide.source.cloneNode(false) : document.createElement('a');
       if (guide.href) link.href = guide.href;
