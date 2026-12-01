@@ -101,6 +101,24 @@ with ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=str(ROOT/'publi
    expect(exhibit.get_by_role('button',name='Already displayed')).to_be_disabled()
    assert page.evaluate("localStorage.getItem('team-jura-forge-armory-vi-v1')")==before
    assert page.evaluate("localStorage.getItem('team-jura-forge-armory-online-v1')") is None
+   # A stale exhibition must not overwrite another tab's newly saved design.
+   exhibition_key='team-jura-forge-armory-vi-v1'
+   saved_display=page.evaluate('(key)=>localStorage.getItem(key)',exhibition_key)
+   changed_display=page.evaluate("""key=>{const x=JSON.parse(localStorage.getItem(key));x.name='Other tab gallery';const raw=JSON.stringify(x);localStorage.setItem(key,raw);return raw}""",exhibition_key)
+   slot.get_by_label('Display accent / appearance idea').select_option('silver')
+   expect(exhibit.locator('.fa-status')).to_contain_text('changed in another tab')
+   expect(slot.get_by_label('Display accent / appearance idea')).to_have_value('gold')
+   assert page.evaluate('(key)=>localStorage.getItem(key)',exhibition_key)==changed_display
+   page.evaluate("(key)=>localStorage.setItem(key,'{damaged-exhibition')",exhibition_key)
+   page.reload()
+   expect(exhibit.locator('.fa-status')).to_contain_text('could not be read')
+   exhibit.get_by_role('button',name='Add to display').click()
+   expect(exhibit.locator('.fa-status')).to_contain_text('saved data was not replaced')
+   assert page.evaluate('(key)=>localStorage.getItem(key)',exhibition_key)=='{damaged-exhibition'
+   page.evaluate('([key,raw])=>localStorage.setItem(key,raw)',[exhibition_key,saved_display])
+   page.reload()
+   expect(slot.get_by_label('Display accent / appearance idea')).to_have_value('gold')
+
    page.locator('#viWeaponSearch').fill('Switchblade')
    pending.locator('.viweapon-media').scroll_into_view_if_needed()
    expect(pending.locator('.viweapon-media')).to_have_attribute('data-visual','example',timeout=15000)
