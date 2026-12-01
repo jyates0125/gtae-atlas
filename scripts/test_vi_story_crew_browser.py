@@ -85,6 +85,17 @@ with Server(('127.0.0.1',0),partial(Quiet,directory=str(ROOT/'public'))) as serv
                     expect(p.locator('#vi-mission-'+slug+' ol li')).to_have_count(3)
                 expect(p.locator('#vi-library-workshops .gvi-faction')).to_have_count(14)
                 expect(p.locator('#vi-library-workshops .gvi-faction',has_text='Ultimate Edition')).to_have_count(2)
+                links=p.locator('#vi-library-workshops [data-workshop-landmark]')
+                expect(links).to_have_count(7)
+                snapshot=json.loads((ROOT/'data/gtadb-6.json').read_text(encoding='utf-8'))
+                ids=links.evaluate_all('(els)=>els.map(e=>e.dataset.workshopLandmark)')
+                assert set(ids)=={'L1616','L1369','L2396','L2375','L1781','L2402','L960'}
+                for lid in ids:
+                    assert len(snapshot['records'][lid][1])==2
+                    assert lid not in snapshot['heldForReviewIds']
+                    expect(p.locator('#vi-library-workshops a[data-workshop-landmark="'+lid+'"]')).to_have_attribute('href','./atlas-vi.html?place=gtadb-6-'+lid)
+                assert snapshot['records']['L1493'][1]==[]
+                expect(p.locator('[data-registration-landmark="L348"]')).to_have_attribute('href','./atlas-vi.html?place=gtadb-6-L348')
                 finder.fill('paradise lost')
                 expect(matches).to_have_count(1)
                 matches.click()
@@ -99,6 +110,8 @@ with Server(('127.0.0.1',0),partial(Quiet,directory=str(ROOT/'public'))) as serv
                 expect(p.locator('#j132-nav-drawer a[href="./guides.html#vi-story-guides"]')).to_be_visible()
                 p.locator('#j132-search').fill('GTA 6 Chapter 2')
                 expect(p.locator('#j132-nav-drawer a[href="./guides.html#vi-chapter-2"]')).to_have_count(1)
+                p.goto(base+'atlas-vi.html?place=gtadb-6-L1369')
+                expect(p.locator('#selectedName')).to_contain_text('Euroform Automotive',timeout=30000)
                 p.goto(base+'my-crew.html?world=vi')
                 expect(p.locator('#crewGame')).to_have_value('vi')
                 expect(p.locator('#crewHeroArt')).to_have_attribute('src','./art/jura155-vi.webp')
@@ -108,7 +121,7 @@ with Server(('127.0.0.1',0),partial(Quiet,directory=str(ROOT/'public'))) as serv
                 expect(p.locator('[data-discovery-world=online]')).to_be_hidden()
                 p.locator('[data-discovery-world=vi] a[href="./guides.html#vi-faction-kingfishers"]').click()
                 expect(p.locator('#vi-faction-kingfishers')).to_be_visible()
-                expect(p.locator('.gvi-faction')).to_have_count(9)
+                expect(p.locator('#vi-factions .gvi-faction')).to_have_count(9)
                 p.go_back()
                 expect(p.locator('#crewGame')).to_have_value('vi')
                 expect(p.locator('#crewWorldTools a[href="./guides.html#vi-story-guides"]')).to_be_visible()
