@@ -177,10 +177,6 @@ try:
    for term,kind in [('Girardi ES9','weapon'),('Adder','vehicle'),('Spaceship Parts','collectible'),('Combat Pistol','weapon')]:
     page.locator('#j223-search-input').fill(term)
     expect(page.locator('#j223-search-results a[href*="kind='+kind+'"]').first).to_be_visible(timeout=25000)
-   page.locator('#j223-search-input').fill('My Forge')
-   page.locator('#j223-search-form button[type="submit"]').click()
-   expect(page).to_have_url(re.compile(r'/atlas-forge-collections\.html$'))
-   page.go_back(wait_until='domcontentloaded')
    # Existing heist workspaces must be reachable directly, not via generic HQ.
    for term,href in [
     ('Cayo','heist-cayo-perico.html'),('Casino heist','heist-diamond-casino.html'),
@@ -237,6 +233,14 @@ try:
    out=R/'qa-evidence'/engine;out.mkdir(parents=True,exist_ok=True)
    page.screenshot(path=str(out/('atlas223-home-'+str(width)+'.png')),full_page=False,animations='disabled',timeout=20000)
    print('PASS GTAE 22.3 '+engine+' '+str(width)+': seven worlds, thirteen shortcuts, searchable characters, source links and no overflow',flush=True)
+   # Test submit in a separate page after portrait and layout acceptance:
+   # navigating away mid-test cancels lazy image transfers in Edge.
+   search_page=ctx.new_page()
+   search_page.goto(base+'atlas-dashboard.html?lite=1',wait_until='domcontentloaded')
+   search_page.locator('#j223-search-input').fill('My Forge')
+   search_page.locator('#j223-search-form button[type="submit"]').click()
+   expect(search_page).to_have_url(re.compile(r'/atlas-forge-collections\.html$'))
+   search_page.close()
    ctx.close()
   # Explicit recovery path: all essential navigation, search, and progress survive with no cinematic downloads.
   ctx=browser.new_context(viewport={'width':390,'height':844},reduced_motion='reduce')
