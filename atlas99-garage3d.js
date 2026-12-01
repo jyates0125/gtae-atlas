@@ -243,7 +243,7 @@ function mountReference(target,opts={}){
  for(const key of ['forgeTriangles','forgeReflection','forgeEnvironment','forgeVisualPlatform','forgeSharedVisual'])delete target.dataset[key];
  target.dataset.forgeStatus='reference';target.dataset.forgeFidelity='reference-only';target.dataset.forgeRenderer='reference';
  const title=E('strong','ELARIO FORGE · '+String(opts.name||model));
- const note=E('p','3D model pending. Save workshop choices as a build plan.');
+ const note=E('p','3D model pending. Save workshop choices as a build plan. Vehicle references are not replaced with a generic 3D body.');
  note.className='j256-rights';
  target.append(title,note);
  // Explicit external reference, not an embedded or locally hosted mesh. Never send private build details.
