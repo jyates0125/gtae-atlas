@@ -71,6 +71,33 @@ try:
     assert page.evaluate('window.TeamJuraResearch95.mapView()')==style
     page.wait_for_function("""() => /[1-9][0-9]* tiles loaded/.test(document.querySelector('#mapStatus')?.textContent||'')""",timeout=35000)
     assert page.evaluate('window.TeamJuraResearch95.camera()')==page.evaluate('window.TeamJuraResearch95.overview()')
+   # Route editor: stable identity, duplicate prevention, explicit stop order and share state.
+   page.wait_for_function("window.TeamJuraResearch95.records().filter(r=>r.positioned).length>1")
+   ids=page.evaluate("window.TeamJuraResearch95.records().filter(r=>r.positioned).slice(0,2).map(r=>r.id)")
+   for ident in ids:
+    assert page.evaluate("(id)=>window.TeamJuraResearch95.selectId(id)",ident)
+    page.locator('#placeRoute').click()
+   page.locator('#placeRoute').click()
+   expect(page.locator('#routeStatus')).to_contain_text('already in the route')
+   assert page.evaluate("window.TeamJuraResearch95.route().map(r=>r.id)")==ids
+   assert page.locator('#closePlace').evaluate("e=>{const r=e.getBoundingClientRect(),t=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);return t===e||e.contains(t)}"),'Selected location close button obstructed'
+   page.locator('#closePlace').click()
+   assert page.evaluate("!new URL(location.href).searchParams.has('place')")
+   if width==390 and not page.locator('#rail').evaluate("(e)=>e.classList.contains('open')"):
+    page.locator('#toggleRail').click()
+   up=page.locator('#routeList .route-entry').nth(1).get_by_role('button',name='Move stop up',exact=False)
+   up.scroll_into_view_if_needed()
+   assert up.evaluate("e=>{const r=e.getBoundingClientRect(),t=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);return t===e||e.contains(t)}"),'Route control blocked by map toolbar'
+   up.click()
+   assert page.evaluate("window.TeamJuraResearch95.route().map(r=>r.id)")==ids[::-1]
+   page.locator('#routeReverse').click()
+   assert page.evaluate("window.TeamJuraResearch95.route().map(r=>r.id)")==ids
+   page.locator('#routeList .route-entry').first.get_by_role('button',name='Remove stop',exact=False).click()
+   assert page.evaluate("window.TeamJuraResearch95.route().map(r=>r.id)")==ids[1:]
+   page.locator('#routeClear').click()
+   expect(page.locator('#routeCSV')).to_be_disabled()
+   if width==390: page.locator('#railClose').click()
+   page.locator('#home').click()
    page.locator('#j172-bright').click()
    assert 'brightness(1.12)' in page.locator('#map').evaluate('(e)=>getComputedStyle(e).filter')
    page.locator('#j172-bright').click()
