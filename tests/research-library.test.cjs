@@ -1,0 +1,3 @@
+const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),api=require('../atlas-research-library.js');
+test('scope and natural research questions',()=>{assert.equal(api.find().length,7);assert.equal(api.find('Where are the daily rotations?')[0].id,'daily');assert.equal(api.find('real-world inspirations','real')[0].id,'real');assert.equal(api.find('unknownzzzz').length,0);assert.ok(api.find('','evidence').every(x=>x.scope==='evidence'))});
+test('all curated destinations are real local files, no invented external service',()=>{for(const t of api.topics)for(const [,href] of t.links){if(href.startsWith('#'))continue;assert.ok(!href.includes('://'));assert.ok(fs.existsSync(href.split(/[?#]/)[0]),href)}});

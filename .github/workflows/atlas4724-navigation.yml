@@ -50,6 +50,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: node --check atlas132-nav.js
+      - run: node --test tests/research-library.test.cjs
       - run: python scripts/test_atlas4725_player_entry.py
       - run: python scripts/test_launch_130.py
       - run: python scripts/test_atlas153_welcome_social.py
