@@ -39,9 +39,9 @@ try:
             page.on("pageerror",lambda error:page_errors.append(str(error)))
             page.on("requestfailed",lambda request:local_failures.append((request.url,request.failure)) if request.url.startswith(base) else None)
             page.on("response",lambda response:local_failures.append((response.url,response.status)) if response.url.startswith(base) and response.status>=400 else None)
-            # Exercise the unchanged regular welcome even during the seasonal display window.
-            # The dedicated seasonal suite verifies the full artwork, expiration and archive.
-            ctx.route("**/art/elario-thanksgiving-2026.webp",lambda route:route.abort())
+            # Exercise the regular welcome at a deterministic date outside both seasonal windows.
+            # The dedicated seasonal suite verifies actual artwork, calendar bounds and fallback.
+            page.clock.set_fixed_time(datetime(2026,11,25,12,tzinfo=timezone.utc))
             page.goto(base+"index.html",wait_until="domcontentloaded")
             expect(page.locator("#j132-nav-toggle")).to_have_count(0)
             expect(page.locator(".j4728-signin")).to_be_disabled()
@@ -50,6 +50,8 @@ try:
             assert "atlas97-proposed-loki-scaly-hero.webp" in page.locator(".j130-public-hero").evaluate("(e)=>getComputedStyle(e,'::before').backgroundImage")
             page.locator("a.action.primary").click()
             expect(page).to_have_url(base+"atlas-dashboard.html")
+            # Restore the current clock for live-rotation and downstream navigation checks.
+            page.clock.set_fixed_time(datetime.now(timezone.utc))
             for path,scope in [("atlas-dashboard.html",None),("maps.html",None),("atlas-online.html","online"),("atlas.html","story"),("atlas-vi.html","vi"),("atlas90-vehicles5.html?world=story","story"),("atlas-characters.html?game=vi","vi"),("atlas-sa.html",None),("atlas-forge-collections.html",None)]:
                 page_errors.clear()
                 local_failures.clear()

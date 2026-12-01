@@ -54,8 +54,8 @@ with Server(('127.0.0.1',0),partial(Quiet,directory=str(ROOT/'public'))) as serv
                 expect(p.locator('#vi-chapter-2 details')).to_have_attribute('open','')
                 expect(p.locator('#vi-mission-whats-in-the-bag ol li')).to_have_count(3)
                 expect(p.locator('#vi-mission-whats-in-the-bag')).to_be_visible()
-                expect(p.locator('.gvi-walkthrough')).to_have_count(14)
-                expect(p.locator('[data-vi-missions] a[href^="#vi-mission-"]')).to_have_count(14)
+                expect(p.locator('.gvi-walkthrough')).to_have_count(18)
+                expect(p.locator('[data-vi-missions] a[href^="#vi-mission-"]')).to_have_count(18)
                 finder.fill('take a vehicle to moses')
                 expect(matches).to_have_attribute('href','#vi-mission-moses')
                 matches.click()
@@ -67,8 +67,8 @@ with Server(('127.0.0.1',0),partial(Quiet,directory=str(ROOT/'public'))) as serv
                 expect(p.locator('#vi-vehicle-guide ol li')).to_have_count(3)
                 finder.fill('weapons')
                 expect(matches).to_have_attribute('href','#vi-weapon-guide')
-                expect(p.locator('.gvi-library-grid a')).to_have_count(10)
-                for query,slug in [('100 percent','completion'),('race challenges','racing'),('one last thing','challenges'),('wildlife','scanning'),('knife flights','stunts'),('drone','drone'),('little boxes','garages'),('underwater','diving'),('card sets','cards'),('manual slots','saving')]:
+                expect(p.locator('.gvi-library-grid a')).to_have_count(12)
+                for query,slug in [('100 percent','completion'),('race challenges','racing'),('one last thing','challenges'),('wildlife','scanning'),('knife flights','stunts'),('drone','drone'),('little boxes','garages'),('underwater','diving'),('card sets','cards'),('manual slots','saving'),('mod shops','workshops'),('lockers','equipment')]:
                     finder.fill(query)
                     expect(matches).to_have_count(1)
                     expect(matches).to_have_attribute('href','#vi-library-'+slug)
@@ -76,13 +76,26 @@ with Server(('127.0.0.1',0),partial(Quiet,directory=str(ROOT/'public'))) as serv
                     expect(p.locator('#vi-library-'+slug+' ol li')).to_have_count(3)
                     expect(p.locator('#vi-library-'+slug+' a[href="./atlas-credits.html#vi-library-source-'+slug+'"]')).to_be_visible()
                 assert p.evaluate('document.documentElement.scrollWidth<=innerWidth+2')
-                for query,slug in [('gear up','gear-up'),('island dreams','island-dreams'),('discharge time','discharge-time'),('daily driver','daily-driver')]:
+                for query,slug in [('gear up','gear-up'),('island dreams','island-dreams'),('discharge time','discharge-time'),('daily driver','daily-driver'),('girls trip','girls-trip'),('new look','new-look'),('how do i look','how-do-i-look'),('breakfast run','breakfast-run')]:
                     finder.fill(query)
                     local=matches.filter(has_text='Chapter')
                     expect(local).to_have_count(1)
                     expect(local).to_have_attribute('href','#vi-mission-'+slug)
                     local.click()
                     expect(p.locator('#vi-mission-'+slug+' ol li')).to_have_count(3)
+                expect(p.locator('#vi-library-workshops .gvi-faction')).to_have_count(14)
+                expect(p.locator('#vi-library-workshops .gvi-faction',has_text='Ultimate Edition')).to_have_count(2)
+                links=p.locator('#vi-library-workshops [data-workshop-landmark]')
+                expect(links).to_have_count(7)
+                snapshot=json.loads((ROOT/'data/gtadb-6.json').read_text(encoding='utf-8'))
+                ids=links.evaluate_all('(els)=>els.map(e=>e.dataset.workshopLandmark)')
+                assert set(ids)=={'L1616','L1369','L2396','L2375','L1781','L2402','L960'}
+                for lid in ids:
+                    assert len(snapshot['records'][lid][1])==2
+                    assert lid not in snapshot['heldForReviewIds']
+                    expect(p.locator('#vi-library-workshops a[data-workshop-landmark="'+lid+'"]')).to_have_attribute('href','./atlas-vi.html?place=gtadb-6-'+lid)
+                assert snapshot['records']['L1493'][1]==[]
+                expect(p.locator('[data-registration-landmark="L348"]')).to_have_attribute('href','./atlas-vi.html?place=gtadb-6-L348')
                 finder.fill('paradise lost')
                 expect(matches).to_have_count(1)
                 matches.click()
@@ -97,6 +110,8 @@ with Server(('127.0.0.1',0),partial(Quiet,directory=str(ROOT/'public'))) as serv
                 expect(p.locator('#j132-nav-drawer a[href="./guides.html#vi-story-guides"]')).to_be_visible()
                 p.locator('#j132-search').fill('GTA 6 Chapter 2')
                 expect(p.locator('#j132-nav-drawer a[href="./guides.html#vi-chapter-2"]')).to_have_count(1)
+                p.goto(base+'atlas-vi.html?place=gtadb-6-L1369')
+                expect(p.locator('#selectedName')).to_contain_text('Euroform Automotive',timeout=30000)
                 p.goto(base+'my-crew.html?world=vi')
                 expect(p.locator('#crewGame')).to_have_value('vi')
                 expect(p.locator('#crewHeroArt')).to_have_attribute('src','./art/jura155-vi.webp')
@@ -106,7 +121,7 @@ with Server(('127.0.0.1',0),partial(Quiet,directory=str(ROOT/'public'))) as serv
                 expect(p.locator('[data-discovery-world=online]')).to_be_hidden()
                 p.locator('[data-discovery-world=vi] a[href="./guides.html#vi-faction-kingfishers"]').click()
                 expect(p.locator('#vi-faction-kingfishers')).to_be_visible()
-                expect(p.locator('.gvi-faction')).to_have_count(9)
+                expect(p.locator('#vi-factions .gvi-faction')).to_have_count(9)
                 p.go_back()
                 expect(p.locator('#crewGame')).to_have_value('vi')
                 expect(p.locator('#crewWorldTools a[href="./guides.html#vi-story-guides"]')).to_be_visible()
