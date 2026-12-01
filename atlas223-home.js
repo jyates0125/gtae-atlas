@@ -22,7 +22,7 @@ const staticLinks=[
  ["Cayo Buried Stashes","heist-cayo-perico.html#j4740-stashes","daily island metal detector dig sites cayo buried treasure buried caches"],
  ['Today in GTA Online','atlas-online.html#j393-online-activity-slot','daily rotations street dealers shipwreck hidden caches LS tags activities'],
  ['GTA VI · Leonida','atlas-vi.html','Lucia Jason GTA 6 Vice City Florida',['GTA VI','GTA 6','GTA VI Story','GTA 6 Story','Leonida map']],
- ['Leonida Story HQ','leonida-hq.html','GTA VI story headquarters player journey',['GTA VI HQ','GTA 6 HQ']],
+ ['Leonida Story HQ','atlas-vi.html','GTA VI story headquarters player journey',['GTA VI HQ','GTA 6 HQ']],
  ["GTA VI Story chapters & guides","guides.html#vi-story-guides","campaign walkthrough missions chapters prologue GTA 6 guides GTA VI walkthrough GTA 6 story missions",["chapters","story chapters","GTA 6 chapters","GTA VI chapters","GTA 6 guides","GTA VI guides","GTA 6 walkthrough","GTA VI walkthrough","story missions","GTA 6 missions"]],
  ["GTA VI Prologue","guides.html#vi-prologue","GTA 6 story walkthrough Prologue",["Prologue","GTA 6 Prologue","GTA VI Prologue","Prologue","Prologue"]],
  ["GTA VI Chapter 1","guides.html#vi-chapter-1","GTA 6 story walkthrough Chapter 1",["Chapter 1","GTA 6 Chapter 1","GTA VI Chapter 1","Just Like Paradise","Gone Fishing"]],
@@ -71,7 +71,18 @@ const staticLinks=[
  ['All Characters','atlas-characters.html','protagonists NPC people cast'],
  ['Research Library','atlas98-landmarks.html','GTA VI research knowledge real-world inspirations landmarks Ask GTAE',['Research','Research Library','GTA VI Research','Ask GTAE','Landmark Library']],
  ['My Garage · Elario FORGE','atlas-forge-collections.html','personal saved vehicles my forge garage showroom collection', ['Forge','My Forge','Elario Forge','My Garage','Forge Garage','Forge Showroom']],
- ['All records','atlas-database.html?kind=all&game=all','database catalog'],
+ ['All records','atlas-database.html?kind=all&game=all','database catalog',['Universe','Universe Database','All records']],
+ ['Garage workshop','atlas-vehicle-configurator.html','3D vehicle customization paint rims liveries',['Workshop','Configurator','Vehicle customization','Customize cars']],
+ ['My Progress & backup','atlas-account.html','guest save restore export profile account',['Progress','Backup','Account']],
+ ['Cheat Sheet','atlas-cheats.html','PS5 Xbox PC cheat codes',['Cheats','Cheat codes']],
+ ['Animals','atlas-animals.html','wildlife species',['Wildlife']],
+ ['Businesses','atlas-database.html?kind=business&game=all','properties businesses organizations',['Business','Businesses']],
+ ['Garage Management','atlas93-garage.html','parking owned vehicle slots',['Parking']],
+ ['Collection HQ','atlas81-hq.html','tracker checklist personal progress',['Tracker']],
+ ['Atlas Passport','atlas-passport.html','world progress passport',['Passport']],
+ ['Share GTAE','atlas-share.html','community share',['Share']],
+ ['Credits','atlas-credits.html','sources attribution licenses',['Sources','Credits']],
+ ['Home','atlas-dashboard.html','dashboard',['Home','Dashboard']],
  ['Guides','guides.html','walkthroughs'],
  ['Activities','atlas-activities.html','events'],
  ['Official Media','https://www.rockstargames.com/VI/media','trailer posters'],
@@ -100,7 +111,7 @@ function findRows(term){
  return catalog.filter(x=>aliasMatch(x)||(x.record&&characterMatch(x.record,normalized))||
    searchText([x.title,x.keywords,x.kind,...(x.aliases||[])].join(' ')).includes(normalized))
  .sort((a,b)=>{
-  const score=x=>searchText(x.title)===normalized||aliasMatch(x)?0:
+  const score=x=>x.kind==='Atlas tool'&&(searchText(x.title)===normalized||aliasMatch(x))?-1:searchText(x.title)===normalized||aliasMatch(x)?0:
     x.record&&characterMatch(x.record,normalized)?1:
     searchText(x.title).startsWith(normalized)?2:
     x.kind==='Character'?3:4;
@@ -110,13 +121,15 @@ function findRows(term){
 function show(term){
  const rows=findRows(term);results.replaceChildren();
  if(!term){results.hidden=true;input.setAttribute('aria-expanded','false');input.removeAttribute('aria-activedescendant');return rows}
- if(!rows.length){results.append(make('p','','No direct matches. Press Search to explore all records.'))}
+ if(!rows.length){results.append(make('p','','No direct matches yet. Search all records below.'))}
  else for(const row of rows){
   const href=toLink(row.href);if(!href)continue;
   const a=make('a','',row.title),small=make('small','',row.kind+' · '+row.keywords.slice(0,75));
   a.href=href;if(href.startsWith('https:')){a.target='_blank';a.rel='noopener noreferrer'}
   a.append(small);results.append(a);
  }
+ const all=make('a','','Search all records for “'+term+'”');
+ all.href='./atlas-database.html?kind=all&game=all&q='+encodeQuery(term);all.dataset.j223All='true';results.append(all);
  results.hidden=false;input.setAttribute('aria-expanded','true');input.removeAttribute('aria-activedescendant');return rows;
 }
 input?.addEventListener('input',()=>show(input.value.slice(0,120)));
@@ -140,8 +153,10 @@ form?.addEventListener('submit',e=>{
  if(!text){e.preventDefault();input.focus();return}
  const rows=findRows(text);
  e.preventDefault();
- const first=rows.find(x=>toLink(x.href));
- if(first){location.assign(toLink(first.href));return}
+ const normalized=searchText(text);
+ const exact=rows.filter(x=>searchText(x.title)===normalized||x.aliases?.some(y=>searchText(y)===normalized));
+ const tools=exact.filter(x=>x.kind==='Atlas tool');const first=tools[0]||(exact.length===1?exact[0]:rows.length===1?rows[0]:null);
+ if(first&&toLink(first.href)){location.assign(toLink(first.href));return}
  location.assign('./atlas-database.html?kind=all&game=all&q='+encodeURIComponent(text));
 });
 const localFallback=s=>s==='vi'?'./art/jura155-vi.webp':
@@ -182,6 +197,41 @@ async function loadCharacterIndex(){
   }
   indexCharacters([...characters.values()]);
  }catch{/* The bundled featured search is already active offline. */}
+}
+// Index existing public records and pages without downloading images or private saves.
+const retired=new Set(['index.html','atlas97-journey.html','atlas93-dispatch.html','atlas-catalog.html','atlas8-preview.html','command-center.html','directory.html','discovery.html','explorer.html','legacy-explorer.html','leonida-hq.html','online-explorer.html','atlas-research.html','atlas87-daily.html','hunt-hq.html']);
+const worlds={story:'GTA V Story',online:'GTA Online',vi:'GTA VI Story',classic:'Classic GTA',both:'GTA V / Online'};
+const kinds=new Set(['vehicle','weapon','animal','collectible','business','garage','property','landmark']);
+const titleCase=x=>String(x).replace(/_/g,' ').replace(/([a-z])(\d)/g,'$1 $2').replace(/\b[a-z]/g,c=>c.toUpperCase());
+const records=new Map();
+function addRecord(r){
+ if(!r||typeof r.name!=='string'||!kinds.has(r.kind)||!worlds[r.scope])return;
+ const game=r.scope==='both'?'all':r.scope;
+ const target='atlas-database.html?kind='+r.kind+'&game='+game+'&q='+encodeQuery(r.name);
+ const key=r.kind+'|'+r.scope+'|'+searchText(r.name).replace(/ /g,'');
+ if(records.has(key))return;
+ records.set(key,{title:r.name,kind:titleCase(r.kind),keywords:[worlds[r.scope],r.group,r.brand,r.model].filter(Boolean).join(' '),aliases:r.aliases||[],href:target});
+}
+const refreshSearch=()=>{if(input&&document.activeElement===input&&input.value.trim())show(input.value.slice(0,120))};
+async function loadExtraIndex(){
+ const load=async path=>{try{const res=await fetch('./'+path,{cache:'no-cache'});return res.ok?await res.json():null}catch{return null}};
+ const [directory,profiles,seed,reference,sets,weapons]=await Promise.all(['atlas132-page-directory.json','data/atlas-universe-profiles.json?v=223','atlas90-seed.json','atlas-catalog.json','atlas-collections.json','data/atlas192-vi-weapons.json'].map(load));
+ const known=new Set(catalog.map(x=>x.href.split(/[?#]/)[0]));
+ for(const p of directory?.pages||[]){
+  if(!p||!validLocal(p.path)||retired.has(p.path)||known.has(p.path)||typeof p.title!=='string')continue;
+  const title=p.title.split(/\s+[|·]\s+/)[0].trim();
+  if(title){catalog.push({title,href:p.path,kind:'Atlas tool',keywords:p.path.replace(/[-.]/g,' '),aliases:[title]});known.add(p.path)}
+ }
+ for(const r of profiles?.records||[])addRecord(r);
+ for(const r of reference?.records||[])addRecord({...r,scope:r.game==='6'?'vi':r.mode==='story'?'story':r.mode==='both'?'both':'online'});
+ for(const scope of ['story','online']){
+  for(const id of seed?.vehicles||[]){if(scope==='story'&&(seed.onlineWorkshopVehicles||[]).includes(id))continue;addRecord({name:titleCase(id),model:id,kind:'vehicle',scope})}
+  for(const id of seed?.weapons||[])addRecord({name:titleCase(id),model:id,kind:'weapon',scope});
+ }
+ for(const r of seed?.vi||[])addRecord({name:r.displayName||r.name,aliases:[r.name],brand:r.brand,group:r.type,kind:'vehicle',scope:'vi'});
+ for(const r of weapons?.records||[])if(r.sourceUrl)addRecord({...r,kind:'weapon',scope:'vi'});
+ for(const r of sets?.sets||[])addRecord({...r,kind:'collectible',scope:r.mode==='story'?'story':r.mode==='online'?'online':'vi'});
+ catalog.push(...records.values());refreshSearch();
 }
 function renderFeaturedCast(){
  const host=q('j223-cast-rail');if(!host)return;
@@ -238,4 +288,5 @@ document.querySelectorAll('.j223-evidence-card').forEach(card=>{
 indexCharacters(featuredFallback);
 renderFeaturedCast();
 loadCharacterIndex();
+loadExtraIndex();
 })();
