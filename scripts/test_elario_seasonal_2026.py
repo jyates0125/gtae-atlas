@@ -27,13 +27,16 @@ try:
                 ("2026-11-30T23:59:59-06:00","thanksgiving",False),
                 ("2026-12-01T00:00:00-06:00","december",False),
                 ("2026-12-12T00:00:00-06:00","december",False),
+                ("2026-12-01T00:00:00-06:00","december","poster"),
+                ("2026-12-12T00:00:00-06:00","december","poster"),
+                ("2026-12-27T00:00:00-06:00","december",False),
                 ("2026-12-25T12:00:00-06:00","december",False),
                 ("2026-12-25T12:00:00-06:00","december","poster"),
                 ("2026-12-31T23:59:59-06:00","december",False),
                 ("2027-01-01T00:00:00-06:00","december",False),
                 ("2027-01-03T00:00:00-06:00",None,False),
                 ("2026-11-29T12:00:00-06:00",None,True),
-                ("2026-12-10T12:00:00-06:00",None,True)]:
+                ("2026-12-10T12:00:00-06:00","december",True)]:
                 ctx=browser.new_context(viewport={"width":width,"height":height})
                 ctx.route("https://**/*",lambda route:route.abort())
                 if missing: ctx.route("**/art/"+("elario-christmas-2026.webp" if missing=="poster" else "elario-thanksgiving-2026.webp" if "-11-" in stamp else "elario-crest.svg"),lambda route:route.fulfill(status=404,body=""))
@@ -54,7 +57,7 @@ try:
                         day=datetime.fromisoformat(stamp).date().isoformat()
                         expected=("winter","Happy Holidays") if day<"2026-12-12" else ("festive","Season of Wonder") if day<"2026-12-24" else ("christmas","Merry Christmas") if day<"2026-12-27" else ("newyear","Happy New Year")
                         expect(card).to_have_attribute("data-elario-edition",expected[0])
-                        if expected[0]=="christmas" and missing!="poster":
+                        if expected[0]!="newyear" and missing!="poster":
                             expect(card.locator("img")).to_have_attribute("src","./art/elario-christmas-2026.webp")
                             assert card.locator("img").evaluate("(img)=>img.naturalWidth===1672&&img.naturalHeight===941")
                             expect(card).to_contain_text("Illustrated Christmas")

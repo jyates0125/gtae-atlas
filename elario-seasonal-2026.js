@@ -36,8 +36,8 @@
      img.src=img.dataset.src;
      if(img.complete&&img.naturalWidth)reveal();
    };
-   if(welcome&&figure.dataset.elarioSeason==='december'&&current?.id==='christmas'){
-     // The approved illustration takes precedence during the Christmas edition.
+   if(welcome&&figure.dataset.elarioSeason==='december'&&current&&current.id!=='newyear'){
+     // The approved illustration takes precedence during December 1–26.
      // Missing or unexpected image dimensions retain the tested winter scene.
      const poster=new Image(1672,941);
      poster.alt="Merry Christmas from Elario Studios. An original illuminated winter valley and festive village under a violet night sky. Many Crews. One Vision.";
