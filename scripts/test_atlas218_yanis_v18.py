@@ -12,7 +12,7 @@ assert 'id="researchMapStyle"' in html
 assert 'value="day">In-game Map' in html
 assert 'YANIS V18' in html and 'DUPZOR V51' in html
 assert 'creativecommons.org/licenses/by/4.0/' in html
-assert 'atlas-research.js?v=4749-research' in html
+assert 'atlas-research.js?v=4754-route' in html
 assert 'atlas172-research-map.css?v=4749' in html
 assert 'atlas172-research-map.js?v=218' in html
 assert "let view='day'" in js
