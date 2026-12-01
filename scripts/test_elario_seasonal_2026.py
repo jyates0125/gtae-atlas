@@ -78,7 +78,18 @@ try:
                 expect(page.locator(".j4728-signin")).to_be_disabled()
                 expect(page.locator("a.action.primary")).to_have_attribute("href","./atlas-dashboard.html")
                 expect(page.locator("a.action.primary")).to_be_visible()
+                forge=page.get_by_role("link",name="Check out FORGE")
+                expect(forge).to_be_visible()
+                expect(forge).to_have_attribute("href","./atlas-forge-collections.html")
                 assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+2")
+                if stamp=="2026-12-01T00:00:00-06:00" and not missing:
+                    before=page.evaluate("JSON.stringify(Object.entries(localStorage).sort())")
+                    forge.click()
+                    expect(page).to_have_url(base+"atlas-forge-collections.html")
+                    expect(page.locator("h1")).to_have_text("MY GARAGE.")
+                    expect(page.locator("#forgeCollectionCount")).to_contain_text("0 of",timeout=30000)
+                    assert page.evaluate("JSON.stringify(Object.entries(localStorage).sort())")==before
+                    assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+2")
                 if not missing and not active:
                     page.goto(base+"elario.html",wait_until="load")
                     expect(page.locator(".elario-creative-archive")).to_have_count(2)

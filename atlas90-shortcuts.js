@@ -15,8 +15,8 @@
     },
     game6: {
       cast: 'VI characters', scope: 'vi',
-      weapons: 'VI weapon research', armory: 'atlas90-weapons6.html',
-      vehicles: 'VI vehicle research', vehiclePath: 'atlas90-vehicles6.html'
+      weapons: 'Leonida Armory', armory: 'atlas90-weapons6.html',
+      vehicles: 'Leonida vehicle catalog', vehiclePath: 'atlas90-vehicles6.html'
     }
   };
 
