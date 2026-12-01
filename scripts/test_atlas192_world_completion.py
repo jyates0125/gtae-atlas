@@ -16,6 +16,14 @@ film=read('one-last-ride.html')
 story=read('film/atlas192-storyboard.js')
 nav=read('atlas132-nav.js')
 assert 'data-gallery="weapons"' in html
+assert '<title>GTA VI Leonida Armory · GTAE — GTA Explorer | Elario Studios</title>' in vihtml
+assert '>GTA VI · Leonida</a>' in vihtml and '>GTA VI Research</a>' not in vihtml
+assert 'Weapon records are individually sourced' in vihtml
+page_index=json.loads(read('atlas132-page-directory.json'))['pages']
+assert next(p['title'] for p in page_index if p['path']=='atlas90-weapons6.html')=='GTA VI Leonida Armory · GTAE — GTA Explorer | Elario Studios'
+for page in ('atlas-database.html','atlas-animals.html'):
+ assert '>Leonida vehicle catalog</a>' in read(page)
+ assert '>Community research &amp; source evidence</a>' in read(page)
 assert 'atlas192-armory-worlds.css?v=192' in html
 gallery_versions=[re.search(r'atlas90-gallery\.js\?v=(\d+)',read(page)) for page in ('atlas90-weapons.html','atlas90-vehicles5.html','atlas90-vehicles6.html')]
 assert all(gallery_versions) and len({m.group(1) for m in gallery_versions})==1 and int(gallery_versions[0].group(1))>=408, 'Shared gallery engine versions must match'
