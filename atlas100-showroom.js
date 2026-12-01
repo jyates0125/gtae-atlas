@@ -16,12 +16,15 @@ function init(){
  // The shared GTA V archive carries the visitor's world into its related pages.
  for(const link of document.querySelectorAll('.j90-nav a')){
   const url=new URL(link.href);
+  if(document.body.dataset.gallery==='weapons'&&url.pathname.endsWith('/atlas90-vehicles5.html')){url.searchParams.set('world',edition);link.href=url.href;}
+  if(document.body.dataset.gallery==='weapons'&&url.pathname.endsWith('/atlas-forge-collections.html')){url.searchParams.set('world',edition);url.searchParams.set('kind','armory');url.hash='collection';link.href=url.href;}
   if(document.body.dataset.gallery==='vehicles5'&&url.pathname.endsWith('/atlas90-weapons.html')){url.searchParams.set('world',edition);link.href=url.href;}
   if(['atlas-database.html','atlas-characters.html','atlas-animals.html','atlas-collectibles.html'].includes(url.pathname.split('/').pop())){
    url.searchParams.set('game',edition);
    link.href=url.href;
   }
  }
+ if(document.body.dataset.gallery==='weapons')for(const link of document.querySelectorAll('[data-armory-collection]'))link.href='./atlas-forge-collections.html?world='+edition+'&kind=armory#collection';
  const related=[
  ['◎ Universe database','atlas-database.html?game='+edition],
  ['◆ '+(edition==='story'?'Compare GTA V archive vehicles':'Vehicle comparison'),edition==='story'?'atlas90-vehicles5.html?world=story#j90Cards':'atlas-database.html?kind=vehicle&game='+edition],
@@ -32,9 +35,9 @@ function init(){
  ...(document.body.dataset.gallery==='weapons'
   ? [['▣ My Armory collection','atlas-forge-collections.html?world='+edition+'&kind=armory#collection']]
   : [['▣ My Garage','atlas-forge-collections.html?world='+(edition==='online'?'v':edition)+(edition==='story'?'&kind=garage':'')+'#collection']]),
- ...(edition==='story'?[]:[['◈ '+(edition==='vi'?'Open Leonida workshop':'Open Online workshop'),edition==='vi'?'atlas-vehicle-configurator.html?world=vi':'atlas-vehicle-configurator.html']])
+ ...(document.body.dataset.gallery==='weapons'?[['◈ Open Armory display','#forgeArmory']]:edition==='story'?[]:[['◈ '+(edition==='vi'?'Open Leonida workshop':'Open Online workshop'),edition==='vi'?'atlas-vehicle-configurator.html?world=vi':'atlas-vehicle-configurator.html']])
  ];
- for(const [label,href]of related){const a=make('a','',label);a.href='./'+href;links.append(a)}
+ for(const [label,href]of related){const a=make('a','',label);a.href=href.startsWith('#')?href:'./'+href;links.append(a)}
  panel.append(about,spot,links);tools.insertAdjacentElement('afterend',panel);
  choose(current);
 }

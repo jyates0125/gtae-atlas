@@ -100,7 +100,12 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(SimpleHTTPRequestHandler, dir
                     expect(forge).to_have_attribute('href', './atlas-vehicle-configurator.html' + ('?world=vi' if scope == 'vi' else ''))
             for scope in ('story', 'online'):
                 page.goto(origin + 'atlas90-weapons.html?world=' + scope, wait_until='domcontentloaded')
-                armory = page.locator('.j100-showroom-links').get_by_role('link', name='My Armory collection')
+                links = page.locator('.j100-showroom-links')
+                expect(links.locator('a[href*="atlas-vehicle-configurator.html"]')).to_have_count(0)
+                expect(links.get_by_role('link', name='Open Armory display')).to_have_attribute('href', '#forgeArmory')
+                expect(page.locator('[data-armory-collection]')).to_have_attribute('href', './atlas-forge-collections.html?world=' + scope + '&kind=armory#collection')
+                assert page.locator('.j90-nav a[href*="atlas90-vehicles5.html"]').evaluate("a => new URL(a.href).searchParams.get('world')") == scope
+                armory = links.get_by_role('link', name='My Armory collection')
                 expect(armory).to_have_attribute('href', './atlas-forge-collections.html?world=' + scope + '&kind=armory#collection')
                 with page.expect_navigation():
                     armory.click()
@@ -132,6 +137,14 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(SimpleHTTPRequestHandler, dir
             page.goto(origin + 'atlas-database.html?game=vi&kind=property&q=Shore%20Court', wait_until='domcontentloaded')
             expect(page.locator('#recordGrid .u-card')).to_contain_text('Ocean Beach')
             page.goto(origin + 'atlas90-weapons6.html', wait_until='domcontentloaded')
+            expect(page.get_by_role('link', name='Open Armory display')).to_have_attribute('href', '#forgeArmory')
+            vi_collection = page.get_by_role('link', name='My Armory collection')
+            expect(vi_collection).to_have_attribute('href', './atlas-forge-collections.html?world=vi&kind=armory#collection')
+            with page.expect_navigation():
+                vi_collection.click()
+            expect(page.locator('#forgeCollectionWorld')).to_have_value('vi')
+            expect(page.locator('#forgeCollectionKind')).to_have_value('armory')
+            page.go_back(wait_until='domcontentloaded')
             for item, chapter in [('girardi-es9', 1), ('klose-k17', 2)]:
                 row = page.locator(f'[data-weapon-id="{item}"]')
                 expect(row).to_contain_text(f'Chapter {chapter}')
