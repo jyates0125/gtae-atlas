@@ -60,3 +60,7 @@ const html=fs.readFileSync(path.resolve(__dirname,'../atlas-forge-collections.ht
 assert.match(html,/Garage builds &amp; marked-owned vehicles/);
 assert.match(html,/Saved Garage designs appear even when you have not marked the vehicle owned/);
 console.log('Atlas 29.6 Forge collections: saved/owned identity, VI separation and privacy passed');
+
+const identities=collect({owned:{schema:1,owned:{'vehicles5:elegy2':true,'vehicles5-story:elegy2':true,'vehicles6:vi_ganado_retro':true}}});
+assert.equal(identities.filter(x=>x.model==='elegy2').length,2,'Story and Online ownership stay separate');
+assert.equal(identities.find(x=>x.world==='story').href,'./atlas90-vehicles5.html?world=story&q=elegy2');

@@ -32,6 +32,11 @@ with Server(('127.0.0.1',0),partial(Quiet,directory=str(ROOT/'public'))) as serv
                 before=p.evaluate('()=>JSON.stringify(Object.fromEntries(Object.keys(localStorage).sort().map(k=>[k,localStorage.getItem(k)])))')
                 p.locator('[data-fc-view="owned"]').click()
                 expect(rows).to_have_count(3)
+                expect(rows.filter(has_text='Adder').get_by_role('link',name='Customize Adder in FORGE')).to_have_attribute('href','./atlas-vehicle-configurator.html?model=adder&source=garage')
+                expect(rows.filter(has_text='Banshee').locator('.fc-workshop-link')).to_have_attribute('href','./atlas-vehicle-configurator.html?world=vi&model=vi_banshee&source=garage')
+                expect(rows.filter(has_text='Buffalo').locator('.fc-workshop-link')).to_have_count(0)
+                titles=rows.locator('h3').all_text_contents()
+                assert titles==sorted(titles,key=str.casefold),titles
                 expect(rows.filter(has_text='Sultan')).to_have_count(0)
                 expect(rows.filter(has_text='Workshop idea')).to_have_count(0)
                 p.locator('[data-fc-view="designs"]').click()
