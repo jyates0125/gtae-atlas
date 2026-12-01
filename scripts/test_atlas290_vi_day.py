@@ -37,7 +37,7 @@ assert "styles={'5':'radar','6':'day'}" in engine
 for key in ('j290-vi-ledger','j290-search','j290-kind','j290-tag','j290-list','j290-prev','j290-next'):
     assert 'id="'+key+'"' in vi,('Missing source index control',key)
 ledger=(R/'atlas290-vi-source-ledger.js').read_text(encoding='utf-8')
-assert 'atlas290-vi-source-ledger.js?v=290' in vi
+assert 'atlas290-vi-source-ledger.js?v=4755' in vi
 assert 'atlas290-vi-source-ledger.css?v=290' in vi
 assert 'validPosition' in ledger and 'Search-only · no verified map point' in ledger
 assert "item.mapped?'Community X/Y · provisional':'Search-only · no verified map point'" in ledger
@@ -45,3 +45,7 @@ assert 'textContent' in ledger and 'innerHTML' not in ledger and 'eval(' not in 
 assert "encodeURIComponent(item.id)" in ledger
 assert '"./atlas290-vi-source-ledger.js"' in (R/'atlas-sw.js').read_text(encoding='utf-8')
 print('PASS Atlas 29.0: GTADB Day map, native tile bounds, saved keys, legal credits and V/Online isolation')
+
+assert vi.count('id="j290-vi-ledger"')==1
+assert vi.index('id="atlasFilterDrawer"') < vi.index('id="j290-vi-ledger"') < vi.index('id="tabFind"')
+assert '<a href="./atlas-research.html" class="navmap">Research</a>' not in vi

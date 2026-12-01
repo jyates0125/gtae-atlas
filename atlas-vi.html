@@ -18,7 +18,7 @@
 <script defer src="./atlas-navigation.js?v=47301"></script>
 <script defer src="./atlas-conditions.js?v=4749"></script>
 <script defer src="./atlas.js?v=4748&vi=1128&reviewcache=1"></script>
-<script defer src="./atlas290-vi-source-ledger.js?v=290"></script>
+<script defer src="./atlas290-vi-source-ledger.js?v=4755"></script>
 
 <link rel="stylesheet" href="./atlas290-vi-source-ledger.css?v=290">
 <link rel="stylesheet" href="./atlas-layout-71.css?v=71">
@@ -37,7 +37,7 @@
 <link rel="stylesheet" href="./atlas94-ui.css?v=94">
 <script defer src="./atlas94-ui.js?v=370"></script>
 <link rel="stylesheet" href="./atlas95-ui.css?v=95">
-<script defer src="./atlas95-ui.js?v=95"></script>
+<script defer src="./atlas95-ui.js?v=4755"></script>
 <link rel="stylesheet" href="./atlas97-connect.css?v=97">
 <script defer src="./atlas97-connect.js?v=97"></script>
 <link rel="stylesheet" href="./atlas117-world-brand.css?v=117"><link rel="stylesheet" href="./atlas128-map-chrome.css?v=128"><link rel="stylesheet" href="./atlas141-leonida-views.css?v=141"><link rel="stylesheet" href="./atlas143-official-map-view.css?v=143"><script defer src="./atlas143-official-map-view.js?v=391"></script><link rel="stylesheet" href="./atlas290-official-landmarks.css?v=291"><script defer src="./atlas290-official-landmarks.js?v=291"></script><link rel="stylesheet" href="./atlas145-leonida-map-ux.css?v=145"><script defer src="./atlas145-leonida-map-ux.js?v=370"></script>
@@ -49,7 +49,7 @@
 <header class="topbar">
   <a href="./index.html" class="brand"><span class="emblem"><img src="./art/elario-crest.svg" width="43" height="43" alt=""></span><span><b>GTAE · GTA EXPLORER</b><small>ELARIO STUDIOS · MANY CREWS · ONE VISION</small></span></a>
   <span class="season">GTA VI · OUT NOW · COMMUNITY COORDINATES PROVISIONAL</span>
-  <nav aria-label="Atlas pages"><a data-j87-maps-link href="./maps.html" class="navmap">▦ All Maps</a><a href="./atlas.html" class="navmap">GTA V</a><a href="./atlas-online.html" class="navmap">GTA Online</a><a href="./atlas-cayo.html" class="navmap">Cayo Perico</a><a href="./atlas-activities.html?mode=vi" class="navmap">VI Research Rules</a><a href="./atlas-research.html" class="navmap">Research</a><a href="./atlas-vi.html" class="navmap">GTA VI</a><a href="./atlas-checklist.html">Collectibles</a><a href="./atlas-verification.html">Verify Data</a><a href="./atlas-toolkit.html">Toolkit</a><a href="./atlas98-data-lab.html">Data Lab</a><a href="./atlas-catalog.html">Database</a><a href="./atlas-credits.html">Credits</a><a href="./project.html">Showcase</a><a href="./elario.html">Elario Studios</a><a href="./atlas-coverage.html">Marker Coverage</a></nav>
+  <nav aria-label="Atlas pages"><a data-j87-maps-link href="./maps.html" class="navmap">▦ All Maps</a><a href="./atlas.html" class="navmap">GTA V</a><a href="./atlas-online.html" class="navmap">GTA Online</a><a href="./atlas-cayo.html" class="navmap">Cayo Perico</a><a href="./atlas-activities.html?mode=vi" class="navmap">VI Research Rules</a><a href="./atlas-vi.html" class="navmap">GTA VI</a><a href="./atlas-checklist.html">Collectibles</a><a href="./atlas-verification.html">Verify Data</a><a href="./atlas-toolkit.html">Toolkit</a><a href="./atlas98-data-lab.html">Data Lab</a><a href="./atlas-catalog.html">Database</a><a href="./atlas-credits.html">Credits</a><a href="./project.html">Showcase</a><a href="./elario.html">Elario Studios</a><a href="./atlas-coverage.html">Marker Coverage</a></nav>
 <div id="j369-site-tools"><a href="./atlas81-hq.html">Atlas HQ</a></div></header>
 <div class="shell">
   <aside class="sidebar" id="sidebar">
@@ -72,6 +72,21 @@
     <section class="named-layer-section" aria-label="Map layers and visibility"><div class="named-layer-head"><strong>⚑ Mapped location layers</strong><small id="namedLayerCount">Finding layers…</small></div><p>Click any label to switch its mapped pins on or off. Missing or unverified positions are never invented.</p><div class="named-layer-actions"><input type="search" id="namedLayerSearch" placeholder="Find a layer: clovers, Ammu-Nation…" aria-label="Search map layer labels"><button type="button" id="namedLayerShowAll">Show all</button><button type="button" id="namedLayerHideAll">Hide all</button></div><div id="namedLayers" class="named-layers" aria-label="Named map layer visibility"></div></section>
     </details>
     <div class="filters"><label><input type="checkbox" id="showCommunityResearch" checked> Community research landmarks</label><label><input type="checkbox" id="showUnverified" checked> Include unverified / provisional</label><label><input type="checkbox" id="hideFound"> Hide found</label><label><input type="checkbox" id="favoritesOnly"> Favorites only</label></div>
+    <details id="j290-vi-ledger" class="j290-ledger">
+      <summary>◇ Research evidence · complete source index</summary>
+      <div class="j290-ledger-inner">
+        <p id="j290-status" role="status">Open this panel to browse the complete GTADB community landmark snapshot. The released-game map and independently confirmed gameplay points are distinct evidence.</p>
+        <p id="j290-count" class="j290-count">Source index not loaded</p>
+        <div class="j290-controls">
+          <label for="j290-search">Refine source records<input type="search" id="j290-search" autocomplete="off" placeholder="Name, area, address, tag, ID"></label>
+          <label for="j290-kind">Position evidence<select id="j290-kind"><option value="all">All entries</option><option value="mapped">Approximate community X/Y</option><option value="search-only">No usable X/Y · search-only</option></select></label>
+          <label for="j290-tag">Publisher source tag<select id="j290-tag"><option value="all">All publisher tags</option></select></label>
+        </div>
+        <div id="j290-list" class="j290-list" aria-label="Indexed GTA VI source records"></div>
+        <div class="j290-pagination"><button type="button" id="j290-prev">Previous</button><span id="j290-pages" role="status">No source loaded</span><button type="button" id="j290-next">Next</button></div>
+        <p>These GTADB records and provisional X/Y coordinates are <strong>not</strong> Rockstar-verified collectible, mission, business or vehicle spawn locations. Search-only entries receive no invented pin. <a href="./atlas-credits.html">Licenses and credit</a>. <a href="./atlas-research.html">Advanced research library · legacy tracking and exports</a>.</p>
+      </div>
+    </details>
     </details>
     <div class="tabs" role="tablist" aria-label="Map tools">
       <button type="button" class="selected" id="tabFind" role="tab" aria-selected="true">Explore</button>
@@ -120,22 +135,8 @@
       <div class="results" id="pinsList"></div><div class="gridbuttons"><button id="exportData" type="button">Export backup</button><button id="importData" type="button" title="Merge missing map data without replacing existing progress">Merge backup</button></div><input type="file" id="importFile" class="hidden" accept=".json,application/json" aria-label="Import progress file">
     </section>
     <section class="j217-vi-compass" aria-label="Leonida world connections"><strong>GTA VI · OUT NOW · 2026-11-19</strong><p>Play within the VI map, then explore its own characters, vehicles, weapons and official launch sources. Released GTA VI data is source-graded. Community coordinates remain provisional until independently confirmed against released gameplay; original approximations are not official pins.</p><a id="j217-vi-open-from-sidebar" href="#j217-vi-hub">◆ Open the GTA VI world guide</a><a href="./atlas-vi.html?view=rockstar">▧ View Rockstar's printable map inside Atlas</a></section>
-    <details id="j290-vi-ledger" class="j290-ledger">
-      <summary>◇ Complete Leonida source index · mapped &amp; unpositioned</summary>
-      <div class="j290-ledger-inner">
-        <p id="j290-status" role="status">Open this panel to browse the complete GTADB community landmark snapshot. The released-game map and independently confirmed gameplay points are distinct evidence.</p>
-        <p id="j290-count" class="j290-count">Source index not loaded</p>
-        <div class="j290-controls">
-          <label for="j290-search">Search all source records<input type="search" id="j290-search" autocomplete="off" placeholder="Name, area, address, tag, ID"></label>
-          <label for="j290-kind">Position evidence<select id="j290-kind"><option value="all">All entries</option><option value="mapped">Approximate community X/Y</option><option value="search-only">No usable X/Y · search-only</option></select></label>
-          <label for="j290-tag">Publisher source tag<select id="j290-tag"><option value="all">All publisher tags</option></select></label>
-        </div>
-        <div id="j290-list" class="j290-list" aria-label="Indexed GTA VI source records"></div>
-        <div class="j290-pagination"><button type="button" id="j290-prev">Previous</button><span id="j290-pages" role="status">No source loaded</span><button type="button" id="j290-next">Next</button></div>
-        <p>These GTADB records and provisional X/Y coordinates are <strong>not</strong> Rockstar-verified collectible, mission, business or vehicle spawn locations. Search-only entries receive no invented pin. <a href="./atlas-credits.html">Licenses and credit</a>.</p>
-      </div>
-    </details>
-    <p class="hint"><a id="activityModeLink" href="./atlas-activities.html?mode=vi">◷ Leonida · Research & verification rules</a> · <a href="./atlas-research.html" aria-label="Open dedicated GTA VI Community Research map">⌕ Open Community Research map</a> · <a href="https://www.rockstargames.com/VI/media" target="_blank" rel="noopener noreferrer">Rockstar official map source ↗</a></p>
+
+    <p class="hint"><a id="activityModeLink" href="./atlas-activities.html?mode=vi">◷ Leonida · Research & verification rules</a> · <a href="#j290-vi-ledger">⌕ Research evidence in this map</a> · <a href="https://www.rockstargames.com/VI/media" target="_blank" rel="noopener noreferrer">Rockstar official map source ↗</a></p>
     <section id="viRegions" class="offline vi-guide hidden" aria-label="Official Leonida regions"></section>
     <section class="offline" id="datasets"><details class="j4725-advanced"><summary>Advanced · optional custom map packs</summary>
       <p class="hint">Only for custom data. The built-in map and automatic activities do not require an import.</p>
@@ -187,7 +188,7 @@
           <a href="./atlas90-weapons6.html">✦ VI weapons</a>
           <a href="./atlas-animals.html?game=vi">✿ VI wildlife</a>
           <a href="./atlas-database.html?game=vi&amp;kind=collectible">◈ VI collections</a>
-          <a href="./atlas-research.html">⌖ Community research map</a>
+          <a href="#j290-vi-ledger">⌖ Research evidence &amp; source library</a>
           <a href="./atlas98-data-lab.html">◎ Source &amp; data lab</a>
         </nav>
         <details class="j222-release" id="j222-vi-release">
