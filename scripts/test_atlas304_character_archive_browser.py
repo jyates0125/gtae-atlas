@@ -88,6 +88,18 @@ try:
    page.wait_for_function("() => !new URL(location.href).searchParams.has('profile')")
    expect(cards).to_have_count(2)
    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth+1'),(width,height,'horizontal overflow')
+   # Reload a role-based profile and keep the other matching appearances reachable.
+   page.locator('#j222-character-search').fill('Protagonist')
+   count=cards.count()
+   assert count>1
+   cards.first.get_by_role('link',name='View profile').click()
+   page.reload(wait_until='domcontentloaded')
+   expect(dialog).to_be_visible()
+   expect(page.locator('#j222-character-search')).to_have_value('Protagonist')
+   expect(cards).to_have_count(count)
+   expect(dialog.locator('.j304-profile-position')).to_contain_text(f'of {count} appearances')
+   dialog.get_by_role('button',name='Next character').click()
+   expect(dialog.locator('.j304-profile-position')).to_have_text(f'2 of {count} appearances')
    page.goto(url+'?game=online&art=reference&profile=character%3Alamar-story',wait_until='domcontentloaded')
    expect(dialog).to_be_visible(timeout=15000)
    expect(page.locator('[data-j222-scope="story"]')).to_have_attribute('aria-pressed','true')
