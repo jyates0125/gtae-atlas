@@ -106,7 +106,7 @@ try:
                     assert "./atlas-online.html#j393-online-activity-slot" not in hrefs
                 directory.locator("summary").click()
                 assert directory.evaluate("(node)=>node.open")
-                legacy=("atlas97-journey.html","atlas93-dispatch.html","atlas-catalog.html","atlas8-preview.html","command-center.html","directory.html","discovery.html","explorer.html","legacy-explorer.html","leonida-hq.html","online-explorer.html")
+                legacy=("atlas97-journey.html","atlas93-dispatch.html","atlas-catalog.html","atlas8-preview.html","command-center.html","directory.html","discovery.html","explorer.html","legacy-explorer.html","leonida-hq.html","online-explorer.html","atlas-research.html")
                 for old in legacy:
                     expect(drawer.locator(f'a[href="./{old}"]')).to_have_count(0)
                 if path=="atlas-dashboard.html":
@@ -114,11 +114,17 @@ try:
                     expect(drawer.locator('a[href="./atlas98-landmarks.html"]')).to_have_count(1)
                     expect(drawer.locator('a[href="./atlas-research.html"]')).to_have_count(0)
                     drawer.locator("#j132-search").fill("advanced VI research archive")
-                    expect(drawer.locator('a[href="./atlas-research.html"]')).to_have_count(1)
+                    expect(drawer.locator('a[href="./atlas-vi.html#j290-vi-ledger"]')).to_have_count(1)
+                    expect(drawer.locator('a[href="./atlas-research.html"]')).to_have_count(0)
                     drawer.locator("#j132-search").fill("dashboard")
                     expect(drawer.locator('a[href="./atlas-dashboard.html"]')).to_have_count(1)
                     drawer.locator("#j132-search").fill("legacy archive")
-                    expect(drawer.locator('a[href="./atlas97-journey.html"]')).to_have_count(1)
+                    for old in legacy:
+                        expect(drawer.locator(f'a[href="./{old}"]')).to_have_count(0)
+                    expect(drawer.get_by_text("LEGACY ARCHIVE · RETAINED LINKS")).to_have_count(0)
+                    drawer.locator("#j132-search").fill("start here")
+                    expect(drawer.locator('a[href="./maps.html"]')).to_have_count(1)
+                    expect(drawer.locator('a[href="./atlas97-journey.html"]')).to_have_count(0)
                 for query,event in [("Gun Van","gun-van"),("Shipwreck","shipwreck"),("Street Dealers","street-dealers"),("Smoke on the Water","smoke-products"),("LS Tags","ls-tags"),("Hidden Caches","hidden-caches"),("Junk Energy Skydives","junk-skydives"),("Gun Van inventory","gun-van-stock"),("Simeon","simeon-vehicles")]:
                     drawer.locator("#j132-search").fill(query)
                     expect(drawer.locator(f'a[href="./atlas-online.html?event={event}#j393-online-activity-slot"]')).to_have_count(1)
