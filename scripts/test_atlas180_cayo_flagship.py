@@ -63,3 +63,8 @@ print('PASS Atlas 18.2: local island fallback, visible marker symbols and chest-
 
 assert "name.style.textDecorationLine=inactive?'line-through':'none'" in script
 assert '.j4740-stash-row[data-availability="inactive"]>.j4740-stash-name' in style
+
+assert "const name=el('span','j180-chest-name'" in script
+assert script.count("name.style.textDecorationLine=inactive?'line-through':'none'")==2
+assert 'atlas180-cayo-flagship.js?v=4746-chest1' in loader
+assert "'atlas180-cayo-flagship.js','4746-chest1'" in (root/'atlas220-cayo-recovery.js').read_text()
