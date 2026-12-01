@@ -18,6 +18,8 @@ assert "url('./art/atlas97-proposed-loki-scaly-hero.webp')" in css
 assert 'href="./atlas-dashboard.html">Continue as Guest' in index
 assert 'class="action outline j4728-signin" disabled' in index
 assert 'data-j4728-welcome="true"' in index
+assert index.count('class="action outline j-forge-welcome" href="./atlas-forge-collections.html"') == 1
+assert 'Check out FORGE' in index
 assert 'id="publicEntryNote"' in index and 'No download or account is required' in index
 assert 'id="featuredGrid"' in dashboard
 assert 'href="./atlas-dashboard.html">Enter Atlas as a guest' in account

@@ -37,7 +37,7 @@ assert "j104-intelligence" in js and "View individual GTADB vehicle facts" in js
 viewer=(D/'atlas99-garage3d.js').read_text(encoding='utf-8')
 assert 'mountReference(showroom,previewOpts)' in js
 assert 'TeamJuraGarage3D?.mount(showroom' not in js
-assert 'reference-only' in viewer and 'No accepted model-specific interactive asset' in viewer
+assert 'reference-only' in viewer and '3D model pending. Save workshop choices as a build plan.' in viewer
 assert 'craftCustomization' in js and 'Collection only' in viewer
 assert "garageClassFilter" in js and 'id="garageClassFilter"' in html
 assert "atlas104-garage-intel.css?v=201" in html
