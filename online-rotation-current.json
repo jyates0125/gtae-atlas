@@ -14,13 +14,14 @@
     },
     "shipwreck": {
       "activeIds": [
-        "shipwreck-cypress-flats-987-2681"
+        "shipwreck-paleto-cove-sonar-dock"
       ],
-      "checkedAtUtc": "2026-11-30T06:00:00.000Z",
-      "validUntilUtc": "2026-12-01T06:00:00.000Z",
-      "source": "https://gtamap.io/gta-online/daily/shipwreck/",
-      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/collectibles",
-      "confidence": "calculated_unconfirmed_in_game"
+      "checkedAtUtc": "2026-12-01T06:00:00.000Z",
+      "validUntilUtc": "2026-12-02T06:00:00.000Z",
+      "source": "https://www.gtaboss.gg/gta-5-online/shipwreck",
+      "comparisonSource": "https://gtamap.io/gta-online/daily/shipwreck/",
+      "confidence": "calculated_unconfirmed_in_game",
+      "sourceObservation": "Dec 1 GTA Boss #13 Paleto Forest, Nov 30 GTAMap.io next-day #13 Paleto Cove and Hold to Reset current landmark agree on Sonar Collections Dock isthmus. Coordinate reference approximate, not gameplay verified."
     },
     "street-dealers": {
       "activeIds": [
@@ -80,23 +81,23 @@
     },
     "smoke-products": {
       "activeIds": [
-        "smoke-products-gtamap-4",
-        "smoke-products-kortz-center",
-        "smoke-products-gtamap-8",
+        "smoke-products-gtamap-1",
+        "smoke-products-gtamap-9",
+        "smoke-products-gtamap-12",
         "smoke-products-gtamap-15",
-        "smoke-products-gtamap-16",
-        "smoke-products-gtamap-17",
-        "smoke-products-gtamap-21",
-        "smoke-products-gtamap-25",
+        "smoke-products-gtamap-22",
+        "smoke-products-rockford-tennis",
+        "smoke-products-gtamap-24",
         "smoke-products-cockingend-drive",
+        "smoke-products-fudge-lane",
         "smoke-products-gtamap-29"
       ],
-      "checkedAtUtc": "2026-11-30T06:00:00.000Z",
-      "validUntilUtc": "2026-12-01T06:00:00.000Z",
+      "checkedAtUtc": "2026-12-01T06:00:00.000Z",
+      "validUntilUtc": "2026-12-02T06:00:00.000Z",
       "source": "https://www.gtaboss.gg/gta-5-online/collectibles",
       "comparisonSource": "https://gtamap.io/gta-online/daily/smoke-on-the-water/",
       "confidence": "calculated_unconfirmed_in_game",
-      "sourceObservation": "Nov 30 GTA Boss selection matched by number and district to permanent GTAMap.io pool; independently dated selection pending."
+      "sourceObservation": "Dec 1 GTA Boss ten numbered district selections matched to GTAMap.io permanent coordinate references; no independent current-day selection confirmation."
     },
     "cayo-stashes": {
       "activeIds": [
@@ -111,28 +112,28 @@
     },
     "junk-skydives": {
       "activeIds": [
-        "junk-skydives-fib-headquarters",
-        "junk-skydives-rockford-hills",
         "junk-skydives-mount-josiah",
-        "junk-skydives-mount-chiliad",
-        "junk-skydives-alamo-sea",
-        "junk-skydives-procopio-beach",
         "junk-skydives-mckenzie-field",
-        "junk-skydives-palmer-taylor",
+        "junk-skydives-la-puerta",
+        "junk-skydives-paleto-bay",
+        "junk-skydives-grand-senora-desert",
         "junk-skydives-alta",
-        "junk-skydives-baytree-canyon"
+        "junk-skydives-la-mesa",
+        "junk-skydives-land-act-dam",
+        "junk-skydives-zancudo-river",
+        "junk-skydives-vespucci-canals"
       ],
-      "checkedAtUtc": "2026-11-30T06:00:00.000Z",
-      "validUntilUtc": "2026-12-01T06:00:00.000Z",
-      "source": "https://www.gtaboss.gg/gta-5-online/dailies",
+      "checkedAtUtc": "2026-12-01T06:00:00.000Z",
+      "validUntilUtc": "2026-12-02T06:00:00.000Z",
+      "source": "https://www.gtaboss.gg/gta-5-online/collectibles",
       "comparisonSource": "https://gtamap.io/gta-online/daily/junk-energy-skydives/",
       "confidence": "calculated_unconfirmed_in_game",
-      "sourceObservation": "GTA Boss dated Nov 30 ten selections. GTALens permanent identity #2 FIB and #1 Pillbox distinguished; multiple matching numbered identities; all three Mount Chiliad-area activation points selected. GTAMap.io coordinates are permanent references; Nov 29 selection is stale and excluded. Approximate crosswalk, not independent current-day confirmation."
+      "sourceObservation": "Dec 1 GTA Boss #4/10/13/15/16/19/20/23/24/25 geographic names mapped to permanent GTAMap.io activation coordinates; GTALens #23 Land Act Dam and #15 Paleto Bay identity confirmed; source-reported approximate crosswalk, not gameplay verified."
     }
   },
   "checkedAtUtc": "2026-12-01T07:00:00.000Z",
-  "status": "partial-current-calculated-not-gameplay-verified",
-  "notes": "Dec 1 incremental update: Gun Van retained, Cayo chests and stashes, Street Dealers, LS Tags, Hidden Caches refreshed. Other expired groups preserved for reference only; no expired selection renewed. New mainland references approximate.",
+  "status": "all-nine-groups-calculated-not-gameplay-verified",
+  "notes": "Dec 1 all nine groups refreshed; 44 selections. New mainland coordinate references approximate unless already independently crossmatched; source-reported selections not gameplay verified. Existing catalog, island records, stable IDs and UTC reset rules preserved.",
   "supportedGroups": [
     "cayo-chests",
     "gun-van",
@@ -1357,6 +1358,105 @@
       "x": 3247.8,
       "y": 1395,
       "sourceUrl": "https://gtamap.io/gta-online/daily/hidden-caches/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "shipwreck-paleto-cove-sonar-dock",
+      "activityId": "shipwreck",
+      "name": "Paleto Cove · north of Sonar Collections Dock",
+      "x": -1356.3,
+      "y": 5379.1,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/shipwreck/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "smoke-products-gtamap-1",
+      "activityId": "smoke-products",
+      "name": "Grapeseed",
+      "x": 2652.1,
+      "y": 4246.6,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/smoke-on-the-water/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "smoke-products-gtamap-12",
+      "activityId": "smoke-products",
+      "name": "Chumash Plaza",
+      "x": -3172.7,
+      "y": 1073.1,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/smoke-on-the-water/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "smoke-products-gtamap-22",
+      "activityId": "smoke-products",
+      "name": "Vespucci Canals",
+      "x": -873.6,
+      "y": -872.2,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/smoke-on-the-water/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "junk-skydives-la-puerta",
+      "activityId": "junk-skydives",
+      "name": "La Puerta",
+      "x": -782.2,
+      "y": -1452.3,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/junk-energy-skydives/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "junk-skydives-paleto-bay",
+      "activityId": "junk-skydives",
+      "name": "Paleto Bay",
+      "x": -136.6,
+      "y": 6357,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/junk-energy-skydives/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "junk-skydives-grand-senora-desert",
+      "activityId": "junk-skydives",
+      "name": "Grand Senora Desert",
+      "x": 743,
+      "y": 2535.9,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/junk-energy-skydives/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "junk-skydives-la-mesa",
+      "activityId": "junk-skydives",
+      "name": "La Mesa",
+      "x": 739.4,
+      "y": -1223.2,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/junk-energy-skydives/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "junk-skydives-land-act-dam",
+      "activityId": "junk-skydives",
+      "name": "Land Act Dam",
+      "x": 2555.3,
+      "y": 301.1,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/junk-energy-skydives/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "junk-skydives-zancudo-river",
+      "activityId": "junk-skydives",
+      "name": "Zancudo River",
+      "x": -1143.6,
+      "y": 2683.3,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/junk-energy-skydives/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "junk-skydives-vespucci-canals",
+      "activityId": "junk-skydives",
+      "name": "Vespucci Canals",
+      "x": -917.6,
+      "y": -1155.1,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/junk-energy-skydives/",
       "confidence": "approximate"
     }
   ],
