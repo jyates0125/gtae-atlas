@@ -1,0 +1,43 @@
+(() => {
+  const finder = document.querySelector('#vi-guide-finder');
+  if (!finder) return;
+  const input = finder.querySelector('input');
+  const status = finder.querySelector('[role="status"]');
+  const results = finder.querySelector('#vi-guide-search-results');
+  const normalize = value => value.normalize('NFKD').toLowerCase()
+    .replace(/[\u0300-\u036f'’]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+
+  const guides = [];
+  for (const chapter of document.querySelectorAll('#vi-story-guides .gvi-chapter')) {
+    const stage = chapter.querySelector('h3').textContent.trim();
+    const title = chapter.querySelector('details h4').textContent.trim();
+    guides.push({text: stage, terms: normalize(stage + ' ' + title), href: '#' + chapter.id});
+    for (const mission of chapter.querySelectorAll('[data-vi-missions] a')) {
+      const name = mission.textContent.replace(/\s*↗\s*$/, '').trim();
+      guides.push({text: name + ' · ' + stage + ' ↗', terms: normalize(name), source: mission});
+    }
+  }
+
+  function search() {
+    const query = normalize(input.value);
+    results.replaceChildren();
+    status.textContent = '';
+    if (!query) return;
+    const words = query.split(' ');
+    for (const guide of guides) {
+      if (!words.every(word => guide.terms.includes(word))) continue;
+      const link = guide.source ? guide.source.cloneNode(false) : document.createElement('a');
+      if (guide.href) link.href = guide.href;
+      link.textContent = guide.text;
+      results.append(link);
+    }
+    const count = results.childElementCount;
+    status.textContent = count === 0 ? 'No matching guide. Browse the chapters below.'
+      : count + (count === 1 ? ' matching guide.' : ' matching guides.');
+  }
+
+  input.addEventListener('input', search);
+  window.addEventListener('pageshow', search);
+  finder.hidden = false;
+  search();
+})();
