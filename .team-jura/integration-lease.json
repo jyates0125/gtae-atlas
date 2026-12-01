@@ -1,14 +1,14 @@
 {
   "schema": 1,
   "resource": "public GTAE shared integration",
-  "state": "held",
-  "owner": "manual Aura engineering",
-  "token": "manual-jura-dec01-freeze-player-recovery-5620e9c",
-  "acquiredAtUtc": "2026-12-01T04:56:09.520Z",
-  "reviewAfterUtc": "2026-12-01T05:06:09.520Z",
+  "state": "free",
+  "owner": null,
+  "token": null,
+  "acquiredAtUtc": null,
+  "reviewAfterUtc": null,
   "notes": "Coordination ref only. Never merge into product branches. Acquire with a non-forced expected-head update to a direct child; reread token. Release only own token. Review-after is a stale-warning, not permission to steal.",
-  "previousToken": "manual-jura-dec01-armory-guard-bb0d336",
-  "lastReleaseUtc": "2026-12-01T04:55:11.607Z",
+  "previousToken": "manual-jura-dec01-freeze-player-recovery-5620e9c",
+  "lastReleaseUtc": "2026-12-01T04:56:25.745Z",
   "lastProbe": "competing update rejected",
   "lastReleaseReceipt": "{\"success\":true}"
 }
