@@ -19,13 +19,14 @@ with Server(('127.0.0.1',0),partial(Quiet,directory=str(ROOT/'public'))) as serv
     worker.start()
     try:
         with sync_playwright() as pw:
-            browser=pw.chromium.launch(channel='msedge' if os.getenv('ATLAS_BROWSER')=='msedge' else None)
+            browser=pw.chromium.launch(channel='msedge' if os.getenv('ATLAS_BROWSER')=='msedge' else None,args=['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader'])
             for width in (390,1440):
                 ctx=browser.new_context(viewport={'width':width,'height':844})
                 ctx.route('https://**/*',lambda r:r.abort())
                 data={'team-jura-atlas90-collection-v1':{'schema':1,'owned':{'vehicles5:adder':True,'vehicles5-story:buffalo':True,'vehicles6:vi_banshee':True}},'team-jura-atlas93-garage-v1':{'schema':1,'vehicles':{'sultan':{'note':'Dream build'},'adder':{'garage':'Nightclub'}}},'team-jura-atlas101-concept-presets-v1':{'schema':1,'builds':{'cheetah':{'model':'cheetah','paint':'#aa8844','name':'Workshop idea'}}}}
                 ctx.add_init_script('Object.entries('+json.dumps(data)+').forEach(([k,v])=>localStorage.setItem(k,JSON.stringify(v)))')
                 p=ctx.new_page()
+                p.on('console',lambda msg: print(msg.text,flush=True) if 'Ganado viewer:' in msg.text else None)
                 p.goto(f'http://127.0.0.1:{server.server_port}/atlas-forge-collections.html')
                 rows=p.locator('#forgeCollectionRows .fc-entry')
                 expect(rows).to_have_count(5,timeout=20000)
