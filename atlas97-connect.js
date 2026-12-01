@@ -15,14 +15,14 @@ const legacy={
 };
 const resume={'atlas.html':1,'atlas-online.html':1,'atlas-vi.html':1,'atlas-research.html':1,'atlas-cayo.html':1,'heist-cayo-perico.html':1,'atlas93-garage.html':1,'atlas-forge-collections.html':1,'atlas81-hq.html':1,'heists.html':1,'atlas90-vehicles5.html':1,'atlas90-vehicles6.html':1,'atlas87-daily.html':1,'atlas93-dispatch.html':1};
 function addMenu(){const menu=document.getElementById('j89-menu');if(!menu||menu.querySelector('[data-j97-start]'))return;
- const a=n('a','j97-menu-start','✦ Start here · Choose your adventure');a.href='./atlas97-journey.html';a.dataset.j97Start='true';
+ const a=n('a','j97-menu-start','✦ Choose a game');a.href='./maps.html';a.dataset.j97Start='true';
  const top=menu.querySelector('.j89-panel-head');if(top)top.insertAdjacentElement('afterend',a);else menu.prepend(a);
 }
 function onHomepage(){if(!['index.html','atlas81-hq.html'].includes(page))return;
  const main=document.querySelector('main');if(!main||main.querySelector('.j97-entry'))return;
  const box=n('section','j97-entry');box.setAttribute('aria-label','Start exploring with Team Jura Atlas');
- const copy=n('div');copy.append(n('small','','ELARIO STUDIOS · TEAM JURA · START HERE'),n('h2','','One clear place to begin.'),n('p','','Choose GTA V, Online, Leonida research, collectibles, garage, or heist tools — with your progress linked to the same browser.'));
- const button=n('a','j97-entry-action','✦ Open Atlas Start Here');button.href='./atlas97-journey.html';box.append(copy,button);
+ const copy=n('div');copy.append(n('small','','ELARIO STUDIOS · CHOOSE YOUR GAME'),n('h2','','One clear place to begin.'),n('p','','Choose GTA V Story, GTA Online, Leonida or a classic GTA world. Your local progress remains available in this browser.'));
+ const button=n('a','j97-entry-action','✦ Choose a game');button.href='./maps.html';box.append(copy,button);
  const hero=main.querySelector('.page-hero,.hero,.j81-hero');if(hero&&hero.parentElement===main)hero.insertAdjacentElement('afterend',box);else main.prepend(box);
 }
 function oldPage(){const hint=legacy[page];if(!hint||document.getElementById('j97-legacy-note'))return;
