@@ -121,7 +121,20 @@ with Server(('127.0.0.1',0),partial(Quiet,directory=str(ROOT/'public'))) as serv
                 expect(p.locator('[data-workshop-category="engine"]')).not_to_be_visible()
                 assert p.evaluate('()=>JSON.stringify(Object.fromEntries(Object.keys(localStorage).sort().map(k=>[k,localStorage.getItem(k)])))')==before
                 p.goto(f'http://127.0.0.1:{server.server_port}/atlas-vehicle-configurator.html?world=vi&model=vi_ganado_retro')
-                expect(p.locator('#forgeAssetStatus')).to_have_text('ELARIO RECONSTRUCTION · REVIEW PENDING',timeout=20000)
+                expect(p.locator('#forgeAssetStatus')).to_have_text('ELARIO SIGNATURE · INTERACTIVE 3D',timeout=30000)
+                canvas=p.locator('#concept3d canvas')
+                expect(canvas).to_be_visible()
+                expect(p.locator('#modelSelect option').first).to_have_attribute('value','vi_ganado_retro')
+                original=canvas.screenshot()
+                p.locator('#primaryNamed').select_option('#285fb7')
+                changed=canvas.screenshot()
+                assert original!=changed,'Primary selection must change actual rendered pixels'
+                p.locator('#secondaryNamed').select_option('#c3282b')
+                assert canvas.screenshot()!=changed,'Secondary selection must change actual rendered pixels'
+                p.locator('#secondaryFinish').select_option('stealth')
+                expect(p.locator('#designAccent')).to_have_value('#c3282b')
+                p.locator('#signature-rim').select_option('gold')
+                p.locator('#signature-lights').select_option('on')
                 if width==390:
                     assert p.locator('#vehicle-picker').bounding_box()['y']<p.locator('#vehicle-showroom').bounding_box()['y']<p.locator('#build-controls').bounding_box()['y']
                 assert p.evaluate('document.documentElement.scrollWidth<=innerWidth+2')
