@@ -43,7 +43,10 @@ assert manifest['game']=='6' and manifest['license']=='CC BY 4.0'
 research=(D/'atlas-research.js').read_text()
 assert "'yanis,18'" in js and "base:'yanis,18'" in js
 assert "yanis,17" not in js and "/yanis,17/" not in research, 'Retired tiles cause the grid fallback'
-assert "maps/tiles/6/yanis,18/" in research, 'Research primary imagery not migrated'
+assert "let view='day'" in research
+assert all("'" + style + "':{" in research for style in ('day','yanis,18','dupzor,51'))
+assert "https://raw.githubusercontent.com/rolux/gtadb.org/" in research and "/maps/tiles/" in research
+assert "'6/'+style+'/'" in research
 worker_version=re.search(r"\./atlas-sw\.js\?v=(\d+)",js)
 assert worker_version, 'Service worker refresh missing'
 assert "./atlas-sw.js?v="+worker_version[1] in (D/'atlas277-offline-classic.js').read_text(), 'Classic and core workers must agree'
@@ -56,7 +59,7 @@ for page in ('atlas.html','atlas-online.html','atlas-vi.html'):
     assert match, page
     core_versions.append(match[1])
 assert len(set(core_versions))==1, core_versions
-assert "./atlas-research.js?v=218-yanis18" in (D/'atlas-research.html').read_text()
+assert "./atlas-research.js?v=4754-route" in (D/'atlas-research.html').read_text()
 print('Atlas static regression PASS: GTADB VI Day plus distinct Scaly and Loki community maps, navigation, keys and links')
 
 # Universe database, showroom and gallery integration regression.

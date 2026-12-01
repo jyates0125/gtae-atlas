@@ -13,7 +13,7 @@ function setupVi(){
  const top=make('div','j95-eyebrow','ELARIO STUDIOS / TEAM JURA ATLAS');
  const label=make('strong','','LEONIDA · UNVERIFIED COMMUNITY RESEARCH');
  const desc=make('p','', 'Map pins represent licensed source/community research, not independently confirmed GTA VI gameplay. Map views do not certify coordinate accuracy.');
- const link=make('a','j95-brand-link','◈ Research desk · source filters, pins and tracking');link.href='./atlas-research.html';
+ const link=make('a','j95-brand-link','◈ Research evidence · within this map');link.href='#j290-vi-ledger';
  const status=make('small','j95-dataset-health','Checking mapped community records…');status.setAttribute('role','status');
  section.append(top,label,desc,link,status);
  const anchor=$('atlasFilterDrawer')||aside.querySelector('.named-layer-section');
@@ -40,7 +40,7 @@ function setupResearch(){
   const img=make('img');img.src=src;img.alt='Team Jura approved '+name+' artwork';img.loading='lazy';img.decoding='async';img.onerror=()=>{img.hidden=true};crew.append(img);
  }identity.append(crew);
  const originalHead=rail.querySelector('.eyebrow');if(originalHead)originalHead.insertAdjacentElement('beforebegin',identity);else rail.prepend(identity);
- const banner=make('div','j95-map-confidence','UNVERIFIED COMMUNITY MAP · NOT ROCKSTAR COORDINATES');banner.setAttribute('role','note');mapArea.append(banner);
+ if(!$('researchConfidence')){const banner=make('div','j95-map-confidence','UNVERIFIED COMMUNITY MAP · NOT ROCKSTAR COORDINATES');banner.setAttribute('role','note');mapArea.append(banner);}
  const status=make('section','j95-status');status.setAttribute('aria-label','Research map data coverage');
  const count=make('div','j95-stats','Loading research pins…');count.setAttribute('role','status');
  const source=make('small','','Source: GTADB.org CC BY 4.0 snapshot where available. GTADB.net is a separate site and its marker totals are not this feed.');

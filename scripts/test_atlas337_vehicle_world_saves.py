@@ -33,6 +33,8 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(SimpleHTTPRequestHandler, dir
             ready(a)
             expect(a.locator('[data-world="online"].j192-world-link')).to_have_attribute('aria-current', 'true')
             expect(a.locator('#j90Header')).to_contain_text('ONLINE')
+            expect(a.locator('#j90Cards .j90-card').first.locator('a[href*="atlas93-garage.html?addModel="]')).to_have_count(1)
+            expect(a.locator('#j90Cards .j90-card').first.get_by_role('link', name='Open Online workshop')).to_be_visible()
             a.locator('#j90Cards .j90-card button').filter(has_text='+ Collect').first.click()
             legacy = flags(a)
             assert len(legacy) == 1, legacy
@@ -44,6 +46,9 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(SimpleHTTPRequestHandler, dir
             expect(a.locator('[data-world="story"].j192-world-link')).to_have_attribute('aria-current', 'true')
             expect(a.locator('#j90Header')).to_contain_text('STORY')
             assert flags(a) == legacy, 'Opening Story must not migrate or overwrite Online saves'
+            expect(a.locator('#j90Cards a[href*="atlas93-garage.html?addModel="], #j90Cards a[href*="atlas-vehicle-configurator.html"]')).to_have_count(0)
+            expect(a.locator('.j100-showroom-links a[href*="atlas-vehicle-configurator.html"]')).to_have_count(0)
+            expect(a.locator('.j192-world-link[data-world="online"]')).to_be_visible()
             a.locator('#j90Cards .j90-card button').filter(has_text='+ Collect').first.click()
             saved = flags(a)
             assert len(saved) == 2 and old_key in saved, saved

@@ -1,0 +1,5 @@
+'use strict';
+const assert=require('node:assert/strict'),C=require('./rotation_shadow_nov30.cjs'),E=require('../docs/rotation-research/vendor-calibration.json');
+function same(a,b){return Array.isArray(a)&&Array.isArray(b)&&a.length===b.length&&new Set(a).size===a.length&&new Set(b).size===b.length&&a.every(x=>b.includes(x));}
+let matched=0,total=0;for(const c of E.calibration){const v=C.vendors(Date.parse(c.date+'T12:00:00Z'));for(const [k,g] of Object.entries(c.groups)){total++;assert.ok(same(v[k],g.indices),c.date+' '+k);assert.equal(g.points.length,g.indices.length);assert.ok(same(g.points.map(p=>p.id),g.canonicalIds));assert.ok(g.points.every(p=>Number.isFinite(p.x)&&Number.isFinite(p.y)));matched++;}}
+assert.equal(matched,4);assert.equal(total,4);assert.equal(E.prospective.publishable,false);assert.deepEqual(C.vendors(Date.parse(E.prospective.date+'T12:00:00Z')),E.prospective.modelOutput);assert.ok(!same([1,1],[1,2]));assert.ok(!same([1,2],[1,3]));assert.ok(same([3,2,1],[1,2,3]));console.log('PASS '+matched+'/'+total+' retrospective vendor group calibration checks; 0 independent gameplay holdouts; prospective output retained');

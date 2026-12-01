@@ -71,6 +71,24 @@ try:
         expect(page.locator('#garageDetails h2').filter(has_text='Jetmax')).to_be_visible(timeout=30000)
         assert page.evaluate("keys => keys.map(k => localStorage.getItem(k))",keys)==initial, (
             'Following a saved unowned Garage link must not claim ownership or mutate the collection')
+        # A failed VI catalog must not silently turn saved items into a blank collection.
+        page.evaluate("localStorage.setItem('team-jura-forge-armory-vi-v1',JSON.stringify({schema:1,items:['girardi-es9'],styles:{},name:'Private exhibit'}))")
+        armory_before=page.evaluate("localStorage.getItem('team-jura-forge-armory-vi-v1')")
+        context.route('**/data/atlas192-vi-weapons.json',lambda r:r.fulfill(status=503,body='Unavailable'))
+        page.goto(base+'/atlas-forge-collections.html?world=vi&kind=armory#collection',wait_until='domcontentloaded')
+        expect(page.locator('#forgeCollectionCount')).to_contain_text('catalog unavailable',timeout=15000)
+        expect(cards).to_have_count(0)
+        expect(page.locator('.fc-empty')).to_contain_text('existing saves are preserved')
+        context.unroute('**/data/atlas192-vi-weapons.json')
+        page.locator('#forgeCollectionRefresh').click()
+        expect(cards).to_have_count(1,timeout=15000)
+        expect(cards.first).to_contain_text('Girardi ES9')
+        expect(page.locator('#forgeCollectionCount')).not_to_contain_text('catalog unavailable')
+        page.locator('#forgeCollectionClear').click()
+        expect(cards).to_have_count(5)
+        expect(page.locator('#forgeCollectionSearch')).to_be_focused()
+        assert page.evaluate("localStorage.getItem('team-jura-forge-armory-vi-v1')")==armory_before
+        assert page.evaluate("keys => keys.map(k => localStorage.getItem(k))",keys)==initial
         context.close()
         browser.close()
 finally:

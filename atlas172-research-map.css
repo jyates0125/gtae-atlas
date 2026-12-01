@@ -53,3 +53,38 @@ body.j119-research .j172-tools #j172-back{
   width:max-content;max-width:calc(100% - 16px);
  }
 }
+
+/* Research map view selector: compact, outside the native zoom controls. */
+body.j119-research .maparea .maptop{max-width:calc(100% - 76px);pointer-events:none}
+body.j119-research .maparea .j4749-view-label{display:inline-flex;align-items:center;gap:6px;pointer-events:auto;max-width:100%;box-sizing:border-box}
+body.j119-research .j4749-view-label select{min-width:0;max-width:100%;font:inherit;color:#ffe6b7;background:#291b3f;border:1px solid #bc92bc;border-radius:6px;padding:7px}
+body.j119-research .maparea #home{font-size:15px}
+body.j119-research .maparea #mapStatus{pointer-events:none}
+@media(max-width:760px){body.j119-research .maparea .maptop{top:12px!important;left:8px;max-width:calc(100% - 78px);gap:5px}body.j119-research .maparea .j4749-view-label{flex-wrap:wrap}}
+
+/* Map-first research entry, using the canonical menu host pattern from Cayo.
+   Leave legacy nav visible when the canonical menu is unavailable. */
+body.j119-research .top:has(#j132-nav-toggle)>nav{display:none!important}
+body.j119-research .top #j216-inline-mount{margin-left:auto;display:flex;align-items:center;flex:0 0 auto}
+body.j119-research .top #j216-inline-mount .j132-nav{position:static!important;inset:auto!important;margin:0!important}
+body.j119-research .top .brand span{display:block!important;white-space:normal}
+body.j119-research .j4749-research-details{margin:12px 8px;color:#ffe0a5;border:1px solid #9869a6;border-radius:12px;background:#2a193d}
+body.j119-research .j4749-research-details>summary{padding:12px;cursor:pointer;min-height:44px;font-weight:800}
+body.j119-research .j4749-research-details .jura-source-actions{border-top:1px solid #825094}
+@media(max-width:760px){
+ body.j119-research .top{padding:8px 12px;gap:8px;min-height:58px}
+ body.j119-research .top .brand{flex:1;min-width:0}
+ body.j119-research .top .brand b{font-size:13px}
+ body.j119-research .top .brand small{font-size:8px;letter-spacing:.03em}
+ body.j119-research .top #j216-inline-mount #j132-nav-toggle{min-height:44px;padding:8px 12px;font-size:12px}
+ body.j119-research .maparea .maptop{top:62px!important}
+ body.j119-research .maparea .mobileFilter{top:10px;left:8px;min-height:44px}
+ body.j119-research .maparea .j172-tools,
+ body.j119-research .maparea.j172-full-map .j172-tools{bottom:max(100px,calc(env(safe-area-inset-bottom,0px) + 100px))!important}
+ body.j119-research .maparea .evidence{bottom:40px;max-width:calc(100% - 14px);pointer-events:none}
+ body.j119-research .maparea .mapcredit{bottom:5px;max-width:calc(100% - 12px);line-height:1.4}
+}
+
+/* Evidence belongs in the normal page flow, not above map controls. Day imagery
+   is in-game artwork; the research pins, not every basemap, are provisional. */
+body.j119-research #researchConfidence{background:#2b193b;color:#ffe0a5;border-bottom:1px solid #c19b75;padding:6px 12px;font:750 11px/1.4 system-ui;text-align:center}

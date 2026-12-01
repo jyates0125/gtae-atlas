@@ -56,7 +56,12 @@ with ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=str(ROOT/'publi
    expect(page.locator('#viWeaponCards a[target="_blank"]')).to_have_count(0)
    context.route('https://vi.gtax.dev/images/weapons/**',lambda route:route.fulfill(status=200,content_type='image/png',body=PIXEL))
    exhibit=page.locator('#forgeArmory')
-   exhibit.get_by_label('Game reference').select_option('girardi-es9')
+   original_display=page.evaluate("localStorage.getItem('team-jura-forge-armory-vi-v1')")
+   card.get_by_role('button',name=__import__('re').compile('Open .* in My Armory')).click()
+   expect(exhibit.get_by_label('Game reference')).to_have_value('girardi-es9')
+   expect(exhibit.get_by_label('Game reference')).to_be_focused()
+   assert page.evaluate("localStorage.getItem('team-jura-forge-armory-vi-v1')")==original_display
+   expect(exhibit.locator('.fa-status')).to_contain_text('choose Add to display')
    exhibit.get_by_role('button',name='Add to display').click()
    slot=exhibit.locator('.fa-slot')
    expect(slot.locator('.fa-reference')).to_have_attribute('data-visual','family',timeout=15000)
@@ -68,6 +73,10 @@ with ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=str(ROOT/'publi
    page.reload()
    expect(slot.get_by_label('Original display pattern')).to_have_value('amber',timeout=15000)
    expect(slot.get_by_label('Display accent / appearance idea')).to_have_value('gold')
+   before=page.evaluate("localStorage.getItem('team-jura-forge-armory-vi-v1')")
+   card.get_by_role('button',name=__import__('re').compile('Open .* in My Armory')).click()
+   expect(exhibit.get_by_role('button',name='Already displayed')).to_be_disabled()
+   assert page.evaluate("localStorage.getItem('team-jura-forge-armory-vi-v1')")==before
    assert page.evaluate("localStorage.getItem('team-jura-forge-armory-online-v1')") is None
    page.locator('#viWeaponSearch').fill('Switchblade')
    pending.locator('.viweapon-media').scroll_into_view_if_needed()
@@ -122,6 +131,39 @@ with ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=str(ROOT/'publi
    page.locator('#viWeaponClear').click()
    expect(page.locator('[data-weapon-id="cold-war-556"]')).to_have_count(1)
    expect(page.locator('#viWeaponNotCollected')).not_to_be_checked()
+   # Two tabs must preserve independent notes, reject same-item conflicts and retain local drafts.
+   note_key='teamjura-vi-weapon-notes-v1'
+   page.locator('#viWeaponSearch').fill('Girardi ES9')
+   card.locator('summary').click()
+   card.locator('textarea').fill('First tab draft')
+   second=context.new_page()
+   second.goto(base+'atlas90-weapons6.html?q=Girardi%20ES9')
+   other=second.locator('[data-weapon-id="girardi-es9"]')
+   expect(other).to_have_count(1,timeout=15000)
+   other.locator('summary').click()
+   other.locator('textarea').fill('Second tab saved note')
+   other.locator('.viweapon-note-save').click()
+   expect(second.locator('#viWeaponStatus')).to_contain_text('Saved your note')
+   card.locator('.viweapon-note-save').click()
+   expect(page.locator('#viWeaponStatus')).to_contain_text('changed in another tab')
+   expect(card.locator('textarea')).to_have_value('First tab draft')
+   assert page.evaluate("(key)=>JSON.parse(localStorage.getItem(key)).notes['girardi-es9']",note_key)=='Second tab saved note'
+   second.locator('#viWeaponSearch').fill('Switchblade')
+   other2=second.locator('[data-weapon-id="switchblade"]')
+   other2.locator('summary').click()
+   other2.locator('textarea').fill('Independent note')
+   other2.locator('.viweapon-note-save').click()
+   expect(second.locator('#viWeaponStatus')).to_contain_text('Saved your note')
+   card.locator('.viweapon-note').click()
+   assert page.evaluate("(key)=>JSON.parse(localStorage.getItem(key)).notes['switchblade']",note_key)=='Independent note'
+   expect(card.locator('textarea')).to_have_value('First tab draft')
+   second.close()
+   page.evaluate("(key)=>localStorage.setItem(key,'bad-notes-json')",note_key)
+   card.locator('.viweapon-note-save').click()
+   expect(page.locator('#viWeaponStatus')).to_contain_text('Existing saved data was not replaced')
+   assert page.evaluate("(key)=>localStorage.getItem(key)",note_key)=='bad-notes-json'
+   page.evaluate("(key)=>localStorage.removeItem(key)",note_key)
+   page.locator('#viWeaponClear').click()
    # Damaged storage is unknown, never falsely classified as missing.
    key='team-jura-vi-weapon-collected-v1'
    page.evaluate('(key)=>localStorage.setItem(key, "bad-json")',key)

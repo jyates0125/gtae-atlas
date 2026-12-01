@@ -4,3 +4,5 @@
 .jo-profile{display:flex;flex-wrap:wrap;gap:12px;align-items:end;padding:12px;border:1px solid #795c85;border-radius:12px;margin:12px 0}.jo-profile label{display:grid;gap:5px;min-width:0;flex:1 1 240px}.jo-profile a{min-height:44px;display:inline-flex;align-items:center}.jo-profile p{flex:1 1 100%;margin:0;color:#e3d4eb}.jo-profile select{width:100%}
 
 .jo-filter-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0}.jo-empty{grid-column:1/-1;padding:12px;border:1px solid #ffffff25;border-radius:12px}.jo-empty p{margin:0 0 10px}
+
+.jo-outing{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin:16px 0;padding:16px;border:1px solid #bd946c;border-radius:15px;background:linear-gradient(130deg,#50334f,#2d213c);overflow-wrap:anywhere}.jo-outing>div{min-width:0;flex:1 1 230px}.jo-outing h3{color:#ffe2ad;margin:.3em 0;font-size:clamp(1.2rem,3vw,1.6rem)}.jo-outing p{margin:.35em 0;color:#eee0ee}.jo-outing button:not(:disabled){background:#634052;border-color:#e2b77f;color:#fff7e8;font-weight:700}

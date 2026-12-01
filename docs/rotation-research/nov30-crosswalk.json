@@ -1,0 +1,269 @@
+{
+  "schema": 1,
+  "snapshotCommit": "96da538c144cede297e8005b9c4a2130e5a60b3b",
+  "mode": "shadow-only",
+  "sourceAlgorithm": {
+    "repo": "ShinyWasabi/GTAO-Bot",
+    "commit": "8394e090afa584938c8e9a63a55b22e2803a51e0",
+    "license": "ISC",
+    "epoch": "2019-04-23T06:00:00Z",
+    "cycleDays": 84
+  },
+  "crosswalk": [
+    {
+      "activity": "gun-van",
+      "canonicalId": "gun-van-little-seoul-478-742",
+      "aliases": {
+        "gtamap.net": 25,
+        "gtamap.io": 16
+      },
+      "x": -478,
+      "y": -741.5,
+      "observation": "Nov 30 comparison; candidate source numbering",
+      "status": "candidate-crosswalk",
+      "sources": [
+        "https://gtamap.net/gta-online/daily/gun-van",
+        "https://gtamap.io/gta-online/daily/gun-van/"
+      ]
+    },
+    {
+      "activity": "street-dealers",
+      "canonicalId": "street-dealers-gtamap-3",
+      "aliases": {
+        "gtamap.net": 35,
+        "gtamap.io": 3
+      },
+      "x": 178.3,
+      "y": 3086.3,
+      "observation": "Nov 30 comparison; candidate source numbering",
+      "status": "candidate-crosswalk",
+      "sources": [
+        "https://gtamap.net/gta-online/daily/street-dealers",
+        "https://gtamap.io/gta-online/daily/street-dealers/"
+      ]
+    },
+    {
+      "activity": "street-dealers",
+      "canonicalId": "street-dealers-gtamap-27",
+      "aliases": {
+        "gtamap.net": 38,
+        "gtamap.io": 27
+      },
+      "x": 2588,
+      "y": 433.7,
+      "observation": "Nov 30 comparison; candidate source numbering",
+      "status": "candidate-crosswalk",
+      "sources": [
+        "https://gtamap.net/gta-online/daily/street-dealers",
+        "https://gtamap.io/gta-online/daily/street-dealers/"
+      ]
+    },
+    {
+      "activity": "street-dealers",
+      "canonicalId": "street-dealers-gtamap-38",
+      "aliases": {
+        "gtamap.net": 12,
+        "gtamap.io": 38
+      },
+      "x": 198.7,
+      "y": -167.1,
+      "observation": "Nov 30 comparison; candidate source numbering",
+      "status": "candidate-crosswalk",
+      "sources": [
+        "https://gtamap.net/gta-online/daily/street-dealers",
+        "https://gtamap.io/gta-online/daily/street-dealers/"
+      ]
+    },
+    {
+      "activity": "hidden-caches",
+      "canonicalId": "hidden-caches-gtamap-86",
+      "aliases": {
+        "gtamap.net": 51,
+        "gtamap.io": 86
+      },
+      "x": 3153,
+      "y": -261.3,
+      "observation": "Nov 30 comparison; candidate source numbering",
+      "status": "candidate-crosswalk",
+      "sources": [
+        "https://gtamap.net/gta-online/daily/hidden-caches",
+        "https://gtamap.io/gta-online/daily/hidden-caches/"
+      ]
+    },
+    {
+      "activity": "hidden-caches",
+      "canonicalId": "hidden-caches-gtamap-87",
+      "aliases": {
+        "gtamap.net": 52,
+        "gtamap.io": 87
+      },
+      "x": 3192.4,
+      "y": -367.9,
+      "observation": "Nov 30 comparison; candidate source numbering",
+      "status": "candidate-crosswalk",
+      "sources": [
+        "https://gtamap.net/gta-online/daily/hidden-caches",
+        "https://gtamap.io/gta-online/daily/hidden-caches/"
+      ]
+    },
+    {
+      "activity": "hidden-caches",
+      "canonicalId": "hidden-caches-gtamap-89",
+      "aliases": {
+        "gtamap.net": 53,
+        "gtamap.io": 89
+      },
+      "x": 3178.7,
+      "y": -988.7,
+      "observation": "Nov 30 comparison; candidate source numbering",
+      "status": "candidate-crosswalk",
+      "sources": [
+        "https://gtamap.net/gta-online/daily/hidden-caches",
+        "https://gtamap.io/gta-online/daily/hidden-caches/"
+      ]
+    },
+    {
+      "activity": "hidden-caches",
+      "canonicalId": "hidden-caches-gtamap-90",
+      "aliases": {
+        "gtamap.net": 54,
+        "gtamap.io": 90
+      },
+      "x": 2701.9,
+      "y": -1365.8,
+      "observation": "Nov 30 comparison; candidate source numbering",
+      "status": "candidate-crosswalk",
+      "sources": [
+        "https://gtamap.net/gta-online/daily/hidden-caches",
+        "https://gtamap.io/gta-online/daily/hidden-caches/"
+      ]
+    },
+    {
+      "activity": "hidden-caches",
+      "canonicalId": "hidden-caches-gtamap-91",
+      "aliases": {
+        "gtamap.net": 55,
+        "gtamap.io": 91
+      },
+      "x": 3045.4,
+      "y": -1683,
+      "observation": "Nov 30 comparison; candidate source numbering",
+      "status": "candidate-crosswalk",
+      "sources": [
+        "https://gtamap.net/gta-online/daily/hidden-caches",
+        "https://gtamap.io/gta-online/daily/hidden-caches/"
+      ]
+    },
+    {
+      "activity": "hidden-caches",
+      "canonicalId": "hidden-caches-gtamap-92",
+      "aliases": {
+        "gtamap.net": 56,
+        "gtamap.io": 92
+      },
+      "x": 2952.8,
+      "y": -2313.1,
+      "observation": "Nov 30 comparison; candidate source numbering",
+      "status": "candidate-crosswalk",
+      "sources": [
+        "https://gtamap.net/gta-online/daily/hidden-caches",
+        "https://gtamap.io/gta-online/daily/hidden-caches/"
+      ]
+    },
+    {
+      "activity": "hidden-caches",
+      "canonicalId": "hidden-caches-gtamap-94",
+      "aliases": {
+        "gtamap.net": 57,
+        "gtamap.io": 94
+      },
+      "x": 2361.2,
+      "y": -2728.1,
+      "observation": "Nov 30 comparison; candidate source numbering",
+      "status": "candidate-crosswalk",
+      "sources": [
+        "https://gtamap.net/gta-online/daily/hidden-caches",
+        "https://gtamap.io/gta-online/daily/hidden-caches/"
+      ]
+    },
+    {
+      "activity": "hidden-caches",
+      "canonicalId": "hidden-caches-gtamap-95",
+      "aliases": {
+        "gtamap.net": 58,
+        "gtamap.io": 95
+      },
+      "x": 1824,
+      "y": -2973.2,
+      "observation": "Nov 30 comparison; candidate source numbering",
+      "status": "candidate-crosswalk",
+      "sources": [
+        "https://gtamap.net/gta-online/daily/hidden-caches",
+        "https://gtamap.io/gta-online/daily/hidden-caches/"
+      ]
+    },
+    {
+      "activity": "hidden-caches",
+      "canonicalId": "hidden-caches-gtamap-12",
+      "aliases": {
+        "gtamap.net": 59,
+        "gtamap.io": 12
+      },
+      "x": -575.7,
+      "y": -3132.9,
+      "observation": "Nov 30 comparison; candidate source numbering",
+      "status": "candidate-crosswalk",
+      "sources": [
+        "https://gtamap.net/gta-online/daily/hidden-caches",
+        "https://gtamap.io/gta-online/daily/hidden-caches/"
+      ]
+    },
+    {
+      "activity": "hidden-caches",
+      "canonicalId": "hidden-caches-gtamap-17",
+      "aliases": {
+        "gtamap.net": 60,
+        "gtamap.io": 17
+      },
+      "x": -1873,
+      "y": -2087.9,
+      "observation": "Nov 30 comparison; candidate source numbering",
+      "status": "candidate-crosswalk",
+      "sources": [
+        "https://gtamap.net/gta-online/daily/hidden-caches",
+        "https://gtamap.io/gta-online/daily/hidden-caches/"
+      ]
+    }
+  ],
+  "observed": {
+    "date": "2026-11-30",
+    "gun-van": [
+      25
+    ],
+    "street-dealers": [
+      35,
+      38,
+      12
+    ],
+    "hidden-caches": [
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60
+    ]
+  },
+  "unresolved": [
+    "Street dealer 06 UTC seed versus 07 UTC publication boundary",
+    "Cayo chest numbering and older table version",
+    "LS tag region mismatch",
+    "Skydive physical identity crosswalk",
+    "Smoke products independent calculation"
+  ],
+  "confidence": "candidate mapping only; not gameplay verified"
+}
