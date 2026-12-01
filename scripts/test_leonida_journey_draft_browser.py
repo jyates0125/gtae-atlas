@@ -43,6 +43,13 @@ with running_server(partial(Quiet,directory=str(ROOT/'public'))) as server:
             page.goto(base+'guides.html#vi-chapter-3',wait_until='domcontentloaded')
             for n,anchor in enumerate(('vi-prologue',*(f'vi-chapter-{i}' for i in range(1,6)))):
                 expect(page.locator('#'+anchor).get_by_role('link',name='Record this stage in my journal')).to_have_attribute('href',f'./atlas-activities.html?mode=vi&stage={n}#viJourney')
+            expect(page.locator('.gvi-quickstart a')).to_have_count(3)
+            expect(page.locator('.gvi-stage-pager')).to_have_count(6)
+            expect(page.locator('.gvi-field-note')).to_have_count(6)
+            assert page.locator('.gvi-chapter details[open]').count()==0
+            page.locator('#vi-chapter-2 .gvi-stage-pager a[href="#vi-chapter-3"]').click()
+            expect(page).to_have_url(base+'guides.html#vi-chapter-3')
+            assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+2')
             page.locator('#vi-chapter-3').get_by_role('link',name='Record this stage in my journal').click()
             expect(page.locator('#vj-stage-message')).to_contain_text('Chapter 3')
             expect(page.locator('#vj-stage-apply')).to_be_disabled()
@@ -60,7 +67,7 @@ with running_server(partial(Quiet,directory=str(ROOT/'public'))) as server:
             expect(page.locator('#vj-stage-suggestion')).to_be_hidden()
             assert page.evaluate('(k)=>localStorage.getItem(k)',KEY)==saved
             draft=page.locator('#vj-draft-download')
-            expect(draft).to_be_hidden()
+            expect(draft).to_be_visible()
             page.locator('#vj-goal').fill('Find the next location')
             page.locator('#vj-spoilers').check()
             page.locator('#vj-notes').fill('Private test note')
