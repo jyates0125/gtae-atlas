@@ -5,6 +5,7 @@ from http.server import SimpleHTTPRequestHandler,ThreadingHTTPServer
 from playwright.sync_api import sync_playwright,expect
 ROOT=Path(__file__).resolve().parents[1]
 class Quiet(SimpleHTTPRequestHandler):
+    extensions_map={**SimpleHTTPRequestHandler.extensions_map,'.js':'text/javascript','.mjs':'text/javascript','.glb':'model/gltf-binary'}
     def log_message(self,*args): pass
 class Server(ThreadingHTTPServer):
     daemon_threads=False
@@ -19,13 +20,14 @@ with Server(('127.0.0.1',0),partial(Quiet,directory=str(ROOT/'public'))) as serv
     worker.start()
     try:
         with sync_playwright() as pw:
-            browser=pw.chromium.launch(channel='msedge' if os.getenv('ATLAS_BROWSER')=='msedge' else None)
+            browser=pw.chromium.launch(channel='msedge' if os.getenv('ATLAS_BROWSER')=='msedge' else None,args=['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader'])
             for width in (390,1440):
                 ctx=browser.new_context(viewport={'width':width,'height':844})
                 ctx.route('https://**/*',lambda r:r.abort())
                 data={'team-jura-atlas90-collection-v1':{'schema':1,'owned':{'vehicles5:adder':True,'vehicles5-story:buffalo':True,'vehicles6:vi_banshee':True}},'team-jura-atlas93-garage-v1':{'schema':1,'vehicles':{'sultan':{'note':'Dream build'},'adder':{'garage':'Nightclub'}}},'team-jura-atlas101-concept-presets-v1':{'schema':1,'builds':{'cheetah':{'model':'cheetah','paint':'#aa8844','name':'Workshop idea'}}}}
                 ctx.add_init_script('Object.entries('+json.dumps(data)+').forEach(([k,v])=>localStorage.setItem(k,JSON.stringify(v)))')
                 p=ctx.new_page()
+                p.on('console',lambda msg: print(msg.text,flush=True) if 'Ganado viewer:' in msg.text else None)
                 p.goto(f'http://127.0.0.1:{server.server_port}/atlas-forge-collections.html')
                 rows=p.locator('#forgeCollectionRows .fc-entry')
                 expect(rows).to_have_count(5,timeout=20000)
@@ -121,9 +123,48 @@ with Server(('127.0.0.1',0),partial(Quiet,directory=str(ROOT/'public'))) as serv
                 expect(p.locator('[data-workshop-category="engine"]')).not_to_be_visible()
                 assert p.evaluate('()=>JSON.stringify(Object.fromEntries(Object.keys(localStorage).sort().map(k=>[k,localStorage.getItem(k)])))')==before
                 p.goto(f'http://127.0.0.1:{server.server_port}/atlas-vehicle-configurator.html?world=vi&model=vi_ganado_retro')
-                expect(p.locator('#forgeAssetStatus')).to_have_text('ELARIO RECONSTRUCTION · REVIEW PENDING',timeout=20000)
+                expect(p.locator('#forgeAssetStatus')).to_have_text('ELARIO SIGNATURE · INTERACTIVE 3D',timeout=30000)
+                canvas=p.locator('#concept3d canvas')
+                expect(canvas).to_be_visible()
+                expect(p.locator('#modelSelect option').first).to_have_attribute('value','vi_ganado_retro')
+                expect(p.locator('#modelSelect option').nth(1)).to_have_attribute('value','vi_cheetah95')
+                original=canvas.screenshot()
+                p.locator('#primaryNamed').select_option('#285fb7')
+                changed=canvas.screenshot()
+                assert original!=changed,'Primary selection must change actual rendered pixels'
+                p.locator('#secondaryNamed').select_option('#c3282b')
+                assert canvas.screenshot()!=changed,'Secondary selection must change actual rendered pixels'
+                p.locator('#secondaryFinish').select_option('stealth')
+                expect(p.locator('#designAccent')).to_have_value('#c3282b')
+                p.locator('#signature-rim').select_option('gold')
+                p.locator('#signature-lights').select_option('on')
+                before_wheel=canvas.screenshot()
+                p.locator('#signature-wheels').select_option('mesh')
+                assert canvas.screenshot()!=before_wheel,'Actual wheel-face geometry must change the render'
+                before_stance=canvas.screenshot()
+                p.locator('#signature-stance').select_option('raised')
+                assert canvas.screenshot()!=before_stance,'Actual suspension preview must change the render'
+                before_kit=canvas.screenshot()
+                p.locator('#signature-kit').select_option('track')
+                assert canvas.screenshot()!=before_kit,'Actual body accessory must change the render'
+                p.locator('#buildName').fill('Signature custom')
+                p.locator('#saveBuild').click()
+                p.reload()
+                expect(p.locator('#forgeAssetStatus')).to_have_text('ELARIO SIGNATURE · INTERACTIVE 3D',timeout=30000)
+                expect(p.locator('#signature-wheels')).to_have_value('mesh')
+                expect(p.locator('#signature-stance')).to_have_value('raised')
+                expect(p.locator('#signature-kit')).to_have_value('track')
+                expect(p.locator('#secondaryNamed')).to_have_value('#c3282b')
+                expect(p.locator('#secondaryFinish')).to_have_value('stealth')
+                evidence=ROOT/'qa-evidence'/'ganado-signature'
+                evidence.mkdir(parents=True,exist_ok=True)
+                p.locator('#vehicle-showroom').screenshot(path=str(evidence/f'custom-{width}.png'))
+                p.locator('#resetBuild').click()
+                expect(p.locator('#forgeAssetStatus')).to_have_text('ELARIO SIGNATURE · INTERACTIVE 3D',timeout=30000)
+                expect(p.locator('#signature-wheels')).to_have_value('classic')
+                p.locator('#vehicle-showroom').screenshot(path=str(evidence/f'original-{width}.png'))
                 if width==390:
-                    assert p.locator('#vehicle-picker').bounding_box()['y']<p.locator('#vehicle-showroom').bounding_box()['y']<p.locator('#build-controls').bounding_box()['y']
+                    assert p.locator('#vehicle-showroom').bounding_box()['y']<p.locator('#build-controls').bounding_box()['y']<p.locator('#vehicle-picker').bounding_box()['y']
                 assert p.evaluate('document.documentElement.scrollWidth<=innerWidth+2')
                 ctx.close()
             browser.close()
