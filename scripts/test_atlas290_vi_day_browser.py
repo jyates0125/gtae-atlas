@@ -85,12 +85,20 @@ try:
             assert not page.locator("#atlasCanvas").is_hidden()
             # Full GTADB index is independently searchable, including records
             # without calibrated coordinates. Never invent pins for these.
-            page.locator("#j290-vi-ledger").evaluate("(el) => el.open = true")
+            assert page.locator("#atlasFilterDrawer #j290-vi-ledger").count()==1
+            assert page.locator('header a[href="./atlas-research.html"].navmap').count()==0
+            page.locator('a.j95-brand-link[href="#j290-vi-ledger"]').evaluate("(el)=>el.click()")
+            expect(page.locator("#j290-vi-ledger")).to_have_js_property("open",True)
+            expect(page.locator("#atlasFilterDrawer")).to_have_js_property("open",True)
             expect(page.locator("#j290-count")).to_contain_text(
                 "4,600 records", timeout=25000
             )
             expect(page.locator("#j290-count")).to_contain_text("4,501 provisional X/Y")
             expect(page.locator("#j290-count")).to_contain_text("99 unpositioned")
+            page.locator("#search").fill("Vice Regal")
+            expect(page.locator("#j290-search")).to_have_value("Vice Regal")
+            page.locator("#search").fill("")
+            expect(page.locator("#j290-search")).to_have_value("")
             page.locator("#j290-kind").select_option("search-only")
             expect(page.locator("#j290-pages")).to_contain_text("99 matching")
             assert page.locator(".j290-entry").count()==24

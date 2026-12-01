@@ -13,7 +13,7 @@ function setupVi(){
  const top=make('div','j95-eyebrow','ELARIO STUDIOS / TEAM JURA ATLAS');
  const label=make('strong','','LEONIDA · UNVERIFIED COMMUNITY RESEARCH');
  const desc=make('p','', 'Map pins represent licensed source/community research, not independently confirmed GTA VI gameplay. Map views do not certify coordinate accuracy.');
- const link=make('a','j95-brand-link','◈ Research evidence · within this map');link.href='#j4755-evidence-library';link.addEventListener('click',()=>{const target=$('j4755-evidence-library');if(target){$('atlasFilterDrawer').open=true;target.open=true}});
+ const link=make('a','j95-brand-link','◈ Research evidence · within this map');link.href='#j290-vi-ledger';
  const status=make('small','j95-dataset-health','Checking mapped community records…');status.setAttribute('role','status');
  section.append(top,label,desc,link,status);
  const anchor=$('atlasFilterDrawer')||aside.querySelector('.named-layer-section');
