@@ -1,6 +1,6 @@
 /* The full artwork is shown only after successful loading. Archive stays after season. */
 (()=>{'use strict';
- const seasons={thanksgiving:{starts:Date.parse('2026-11-26T06:00:00Z'),expires:Date.parse('2026-12-01T06:00:00Z')},december:{starts:Date.parse('2026-12-01T06:00:00Z'),expires:Date.parse('2027-01-03T06:00:00Z')}};
+ const seasons={thanksgiving:{starts:Date.parse('2026-11-26T06:00:00Z'),expires:Date.parse('2026-12-01T06:00:00Z')},december:{starts:Date.parse('2026-12-01T06:00:00Z'),expires:Date.parse('2027-01-03T06:00:00Z')},'christmas-art':{starts:Date.parse('2026-12-01T06:00:00Z'),expires:Infinity}};
  const now=Date.now();
  const editions=[
  {id:'winter',start:'2026-12-01T06:00:00Z',end:'2026-12-12T06:00:00Z',greeting:'Happy Holidays',sub:'From our crew to yours.',message:'May this season bring new adventures, time with the people you love, and inspiration for the worlds we build together.',date:'DECEMBER · 2026'},
@@ -23,16 +23,32 @@
    const welcome=figure.dataset.elarioSeasonalCard==='welcome';
    const season=seasons[figure.dataset.elarioSeason];if(!season)continue;
    if(welcome&&(now<season.starts||now>=season.expires))continue;
-   if(!welcome&&figure.dataset.elarioSeason==='december'&&now<season.starts)continue;
+   if(!welcome&&figure.dataset.elarioSeason!=='thanksgiving'&&now<season.starts)continue;
    const img=figure.querySelector('img');
    if(!img||!img.dataset.src)continue;
-   const reveal=()=>{if(!img.naturalWidth)return;figure.hidden=false;
+   const reveal=(loaded=img)=>{if(!loaded.naturalWidth)return;figure.hidden=false;
      if(welcome){const hero=figure.closest('.j130-public-hero');if(hero){hero.dataset.elarioSeasonal='active';hero.dataset.elarioSeason=figure.dataset.elarioSeason;}}
      else{const archive=figure.closest('.elario-creative-archive');if(archive)archive.hidden=false;}
    };
-   img.addEventListener('load',reveal,{once:true});
-   img.addEventListener('error',()=>{figure.hidden=true;},{once:true});
-   img.src=img.dataset.src;
-   if(img.complete&&img.naturalWidth)reveal();
+   const loadOrdinary=()=>{
+     img.addEventListener('load',()=>reveal(),{once:true});
+     img.addEventListener('error',()=>{figure.hidden=true;},{once:true});
+     img.src=img.dataset.src;
+     if(img.complete&&img.naturalWidth)reveal();
+   };
+   if(welcome&&figure.dataset.elarioSeason==='december'&&current?.id==='christmas'){
+     // The approved illustration takes precedence during the Christmas edition.
+     // Missing or unexpected image dimensions retain the tested winter scene.
+     const poster=new Image(1672,941);
+     poster.alt="Merry Christmas from Elario Studios. An original illuminated winter valley and festive village under a violet night sky. Many Crews. One Vision.";
+     poster.addEventListener('load',()=>{
+       if(poster.naturalWidth!==1672||poster.naturalHeight!==941){loadOrdinary();return;}
+       figure.querySelector('.elario-winter-scene').replaceWith(poster);
+       figure.querySelector('figcaption').innerHTML="<strong>Elario Studios™ · Seasonal Original 0002 · Illustrated Christmas</strong><br>© 2026 Elario Studios and applicable rights holders. All rights reserved in protectable original contributions.<br>Human-directed, AI-assisted artwork · <a href=\"./atlas-policies.html#reuse\">Rights &amp; reuse</a>";
+       reveal(poster);
+     },{once:true});
+     poster.addEventListener('error',loadOrdinary,{once:true});
+     poster.src="./art/elario-christmas-2026.webp";
+   }else loadOrdinary();
  }
 })();
