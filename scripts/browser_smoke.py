@@ -1349,7 +1349,8 @@ async def smoke():
                                         failures.append('Garage must preserve honest reference-only workshop mode')
                                     if await showroom.locator('canvas').count()!=0 or await showroom.locator('.j99-3d-controls').is_visible():
                                         failures.append('Garage exposed substitute geometry or inactive camera controls')
-                                    if not await showroom.locator('.j256-rights').is_visible() or 'not replaced with a generic 3D body' not in (await showroom.locator('.j256-rights').inner_text()):
+                                    notice=await showroom.locator('.j256-rights').inner_text()
+                                    if not await showroom.locator('.j256-rights').is_visible() or not all(term in notice for term in ('3D model pending', 'build plan')):
                                         failures.append('Reference-only Garage disclaimer missing')
                                     if not await showroom.locator('[data-forge-external-reference]').is_visible():
                                         failures.append('Garage external reference link missing')
