@@ -1,14 +1,14 @@
 {
   "schema": 1,
   "resource": "public GTAE shared integration",
-  "state": "held",
-  "owner": "Team Jura attended integration",
-  "token": "manual-jura-sprint-1796099382778",
-  "acquiredAtUtc": "2026-12-01T04:29:43.927Z",
-  "reviewAfterUtc": "2026-12-01T04:39:43.927Z",
+  "state": "free",
+  "owner": null,
+  "token": null,
+  "acquiredAtUtc": null,
+  "reviewAfterUtc": null,
   "notes": "Coordination ref only. Never merge into product branches. Acquire with a non-forced expected-head update to a direct child; reread token. Release only own token. Review-after is a stale-warning, not permission to steal.",
-  "previousToken": "manual-production412-1ecb2d",
-  "lastReleaseUtc": "2026-12-01T03:06:17.849Z",
+  "previousToken": "manual-jura-sprint-1796099382778",
+  "lastReleaseUtc": "2026-12-01T04:29:52.757Z",
   "lastProbe": "competing update rejected",
   "lastReleaseReceipt": "{\"success\":true}"
 }
