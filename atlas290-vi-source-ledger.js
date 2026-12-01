@@ -101,7 +101,20 @@ function followActiveWorld(){
  if(active)box.hidden=active!=='6';
 }
 document.addEventListener('jura:legend-updated',followActiveWorld);
-box.addEventListener('toggle',()=>{if(box.open&&!box.hidden)load()});
+const mainSearch=$('search'),drawer=$('atlasFilterDrawer');
+function openEvidence(){
+ if(box.hidden)return;
+ if(drawer)drawer.open=true;
+ $('sidebar')?.classList.remove('mobile-collapsed');
+ box.open=true;
+ box.scrollIntoView({block:'start',behavior:'auto'});
+ box.querySelector('summary')?.focus({preventScroll:true});
+}
+document.addEventListener('click',event=>{const link=event.target.closest?.('a[href="#j290-vi-ledger"]');if(link){event.preventDefault();openEvidence()}});
+window.addEventListener('hashchange',()=>{if(location.hash==='#j290-vi-ledger')openEvidence()});
+box.addEventListener('toggle',()=>{if(box.open&&!box.hidden){if(drawer)drawer.open=true;if(mainSearch?.value&&!search.value){search.value=mainSearch.value;page=0;render()}load()}});
+mainSearch?.addEventListener('input',()=>{if(box.open&&!box.hidden){search.value=mainSearch.value;page=0;render()}});
+if(location.hash==='#j290-vi-ledger')openEvidence();
 followActiveWorld();
 for(const input of [search,kind,tagSelect])input.addEventListener(input===search?'input':'change',()=>{page=0;render()});
 prev.addEventListener('click',()=>{if(page>0){page--;render()}});
