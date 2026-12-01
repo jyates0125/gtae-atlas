@@ -281,7 +281,7 @@ function selectModel(model){if(!models.includes(model))return;const changing=cur
  const fallback=div==='marine'?'./art/elario-watercraft-showroom.webp':div==='aviation'?'./art/jura155-vi.webp':'./art/jura161-vehicles6.webp';
  const note=$('referenceNote');
  function explain(text){note.textContent=text;const source=document.createElement('a');source.href=VI_RECORDS[model]?.sourceUrl||VI_SOURCE;source.target='_blank';source.rel='noopener noreferrer';source.textContent=VI_RECORDS[model]?.sourceUrl?' View model-specific evidence.':' View official screenshot gallery.';note.append(source);}
- function missing(){if(current!==model)return;img.onload=null;img.onerror=null;img.dataset.referenceKind='concept';img.src=fallback;img.alt='Original Elario '+div+' exhibition scene, not the exact '+title(model);explain('Vehicle image pending. Elario showroom artwork.');}
+ function missing(){if(current!==model)return;img.onload=null;img.onerror=null;img.dataset.referenceKind='concept';img.src=fallback;img.alt='Original Elario '+div+' exhibition scene, not the exact '+title(model);explain('Vehicle image pending. Showroom artwork, not this vehicle.');}
  img.onload=null;img.onerror=null;
  if(visual){img.dataset.referenceKind='pending';img.alt=visual.label+' for '+title(model);img.onload=()=>{if(current!==model)return;img.dataset.referenceKind=visual.kind;explain(visual.label+' for '+title(model)+'. Vehicle reference; 3D availability is shown below.');};img.onerror=missing;img.src=visual.url;explain('Loading a model-specific visual reference…');}else missing();
  $('addToGarage').hidden=true;
