@@ -30,3 +30,7 @@ Frozen release #343 (89e8f74d5e5e87815d100b02ce576bc2b0a61907) passed all six wo
 
 ## November 30 — #373 production receipt
 Owner-approved release #373 merged main efa68068c69940e3072ff251df7ebcfa4b72c97d; candidate exact checks passed and main ancestry synchronized. Direct chat transport did not independently verify served identity. This read-only diagnostic PR runs the existing production probes using the current main checkout, anonymous HTTP and Chromium mobile viewport against actual public feed, never fixture or preview. Its per-map receipt separates deployment identity from actual feed and consumer observations. No secret, deployment, hosting policy, public main or feed write. A failed probe records the real stage and does not by itself establish missing permissions. Review exact job evidence; only assert actual successful checks. Retain previous verified release as history.
+
+
+## December 1 UTC — #412 live identity follow-up
+Production #412 merged at `fea3f63c8038fa9ba18129117d5d1ec47e087157`. Owner previously reported matching Cloudflare dashboard revision; anonymous direct chat transport could not fetch the identity JSON. This documentation-only trigger requests the existing read-only verifier against current protected main, without modifying the live site or feed. Await actual workflow receipt; do not treat this note as deployment verification. New release #424 remains frozen and unmerged.
