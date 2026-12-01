@@ -23,6 +23,7 @@
   for (const [id,terms] of [['vi-vehicle-guide','cars vehicles registration garage Moses'],['vi-weapon-guide','weapons guns gear up equipment armory'],['vi-factions','crews gangs factions operations']]) {
     const section = document.getElementById(id); if (section) guides.push({text:section.querySelector('h3').textContent,terms:normalize(terms),href:'#'+id});
   }
+  for (const section of document.querySelectorAll("[data-library-terms]")) guides.push({text:section.querySelector("h3").textContent,terms:normalize(section.dataset.libraryTerms),href:"#"+section.id});
   function revealTarget() { const target = document.getElementById(location.hash.slice(1)); if (!target) return; const details = target.closest('details'); if (details) { details.open = true; target.scrollIntoView({block:'start'}); } }
   window.addEventListener('hashchange',revealTarget);
   revealTarget();
