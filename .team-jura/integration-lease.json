@@ -1,14 +1,14 @@
 {
   "schema": 1,
   "resource": "public GTAE shared integration",
-  "state": "held",
-  "owner": "manual Aura engineering",
-  "token": "manual-jura-dec01-armory-guard-bb0d336",
-  "acquiredAtUtc": "2026-12-01T04:54:59.063Z",
-  "reviewAfterUtc": "2026-12-01T05:04:59.063Z",
+  "state": "free",
+  "owner": null,
+  "token": null,
+  "acquiredAtUtc": null,
+  "reviewAfterUtc": null,
   "notes": "Coordination ref only. Never merge into product branches. Acquire with a non-forced expected-head update to a direct child; reread token. Release only own token. Review-after is a stale-warning, not permission to steal.",
-  "previousToken": "manual-jura-dec01-garage-66e903f-retry",
-  "lastReleaseUtc": "2026-12-01T04:50:48.165Z",
+  "previousToken": "manual-jura-dec01-armory-guard-bb0d336",
+  "lastReleaseUtc": "2026-12-01T04:55:11.607Z",
   "lastProbe": "competing update rejected",
   "lastReleaseReceipt": "{\"success\":true}"
 }
