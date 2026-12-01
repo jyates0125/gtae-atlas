@@ -22,9 +22,9 @@ jobs:
       - run: |
           node --check atlas101-configurator.js
           node --check atlas256-forge-geometry.js
-          node --check forge-public/ganado-viewer.mjs
+          node --check forge-public/ganado-viewer.js
           echo 'de7b4ab2ef338ff97155de4b6189ede98038be940953802f6db1068b216c55c6  assets/forge/ganado-utility-01.glb' | sha256sum -c
-          echo 'e1d2202c74d51d36152d1792baba537f1defa49e3623eb1974a099faefbfb473  forge-public/three-forge.mjs' | sha256sum -c
+          echo 'e1d2202c74d51d36152d1792baba537f1defa49e3623eb1974a099faefbfb473  forge-public/three-forge.js' | sha256sum -c
           node scripts/build-cloudflare.cjs
           python scripts/audit_published.py
       - run: python -m pip install playwright==1.58.0

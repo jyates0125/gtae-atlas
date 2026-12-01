@@ -1,4 +1,4 @@
-import * as T from './three-forge.mjs';
+import * as T from './three-forge.js';
 const SHA='de7b4ab2ef338ff97155de4b6189ede98038be940953802f6db1068b216c55c6';
 const roof=new Set(['Roof','Windshield_frame_L','Windshield_frame_R','Rear_window_frame_L','Rear_window_frame_R','Front_pillar_L','Front_pillar_R','Rear_pillar_L','Rear_pillar_R']);
 export async function mount(root,{isCurrent,onChange}){
