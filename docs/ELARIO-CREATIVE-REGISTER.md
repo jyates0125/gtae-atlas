@@ -12,3 +12,7 @@ November 26, 2026 · Initial public-safe index. Original files are retained sepa
 Rights: preserve rights lawfully held, relevant provider terms and applicable third-party rights. Purely AI-generated elements may not be copyrightable; no claim of exclusive rights, ownership transfer, trademark clearance or registration is implied. Original artwork references are not independently cleared vector masters. Document verified human-authored modifications and actual rights before commercialization.
 
 Seasonal release: Thanksgiving card proposed for temporary welcome display and permanent studio archive, not a permanent replacement for the approved cinematic guest entry. Preserve guest link, disabled sign-in, approved base artwork, accessibility and safe rollback. Actual asset upload, mobile review and release verification remain required.
+
+
+## CREATIVE-0002 — December Holidays 2026
+Original HTML/CSS seasonal composition using the existing Elario crest, authored winter-night scene and accessible greeting text. No new external images or new game content; no animation or additional network dependencies. Temporary welcome display from December 1 00:00 Central to January 1 00:00 Central; studio archive remains available after the season. Preserve CREATIVE-0001 unchanged. Guest entry, disabled sign-in and base welcome remain unchanged; failure to load crest leaves ordinary hero intact. Exact browser, release and owner visual review still required. Original web composition does not imply registered IP or clearance of prior assets.
