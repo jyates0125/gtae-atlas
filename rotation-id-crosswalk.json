@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updatedAtUtc": "2026-11-30T17:05:54.568Z",
+  "updatedAtUtc": "2026-12-01T10:18:33.000Z",
   "notes": "Reviewed per-marker aliases, not interchangeable source numbers. Preserve canonical IDs across resets; do not map by list order or ambiguous district alone. Smoke selected positions crossmatched Nov 27; #23 tennis and #26 Cockingend have different broad zone labels on GTAMap.io. Third landmark reference https://techwiser.com/gta-online-smoke-on-the-water-product-locations-and-rewards/. Source-reported selections, not gameplay verified. Skydives require independent disambiguation of Mount Chiliad and source numbering; Cayo stashes need island-specific map support. Nov 30: four existing Gun Van canonical locations reconciled between GTAMap.io and GTA Boss. Different ordinals are intentional. No daily selection, coordinate, or confidence changes.",
   "entries": [
     {
@@ -202,6 +202,20 @@
         "gtaBoss": "Gun Van #25 Little Seoul"
       },
       "reviewNote": "Source numbering crossmatched by geographic landmark; existing catalog coordinates preserved; not independently gameplay verified."
+    },
+    {
+      "id": "gun-van-murrieta-heights-1137-1359",
+      "activityId": "gun-van",
+      "name": "Gun Van · Murrieta Heights",
+      "x": 1137.4,
+      "y": -1358.7,
+      "sourceUrl": "https://gtamap.io/pt/gta-online/daily/",
+      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/gun-van",
+      "confidence": "source-crosschecked",
+      "aliases": {
+        "gtamapIo": "Gun Van #14",
+        "gtaBoss": "Gun Van #13 Murrieta Heights"
+      }
     }
   ]
 }

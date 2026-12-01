@@ -3,14 +3,14 @@
   "rotations": {
     "gun-van": {
       "activeIds": [
-        "gun-van-little-seoul-478-742"
+        "gun-van-murrieta-heights-1137-1359"
       ],
-      "checkedAtUtc": "2026-11-30T06:00:00.000Z",
-      "validUntilUtc": "2026-12-01T06:00:00.000Z",
-      "source": "https://gtamap.io/gta-online/daily/",
-      "comparisonSource": "https://gtamap.net/gta-online/daily/gun-van",
+      "checkedAtUtc": "2026-12-01T06:00:00.000Z",
+      "validUntilUtc": "2026-12-02T06:00:00.000Z",
+      "source": "https://gtamap.io/pt/gta-online/daily/",
+      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/gun-van",
       "confidence": "calculated_unconfirmed_in_game",
-      "sourceObservation": "Nov 30 GTAMap.io #16 and GTAMap.net #25 match XY; GTA Boss confirms Little Seoul."
+      "sourceObservation": "Dec 1 dated GTAMap.io Portuguese page #14 coordinates and GTA Boss #13 Murrieta Heights agree geographically."
     },
     "shipwreck": {
       "activeIds": [
@@ -1208,6 +1208,16 @@
       "comparisonSource": "https://www.gtaboss.gg/gta-5-online/dailies",
       "confidence": "approximate",
       "sourceObservation": "GTA Boss Nov 30 #22; GTAMap.io named activation coordinates; GTALens permanent identity crosswalk, not current activity confirmation."
+    },
+    {
+      "id": "gun-van-murrieta-heights-1137-1359",
+      "activityId": "gun-van",
+      "name": "Gun Van · Murrieta Heights",
+      "x": 1137.4,
+      "y": -1358.7,
+      "sourceUrl": "https://gtamap.io/pt/gta-online/daily/",
+      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/gun-van",
+      "confidence": "source-crosschecked"
     }
   ],
   "islandCatalog": [
