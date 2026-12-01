@@ -85,7 +85,10 @@ try:
    assert page.evaluate("!new URL(location.href).searchParams.has('place')")
    if width==390 and not page.locator('#rail').evaluate("(e)=>e.classList.contains('open')"):
     page.locator('#toggleRail').click()
-   page.locator('#routeList .route-entry').nth(1).get_by_role('button',name='Move stop up',exact=False).click()
+   up=page.locator('#routeList .route-entry').nth(1).get_by_role('button',name='Move stop up',exact=False)
+   up.scroll_into_view_if_needed()
+   assert up.evaluate("e=>{const r=e.getBoundingClientRect(),t=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);return t===e||e.contains(t)}"),'Route control blocked by map toolbar'
+   up.click()
    assert page.evaluate("window.TeamJuraResearch95.route().map(r=>r.id)")==ids[::-1]
    page.locator('#routeReverse').click()
    assert page.evaluate("window.TeamJuraResearch95.route().map(r=>r.id)")==ids
@@ -93,7 +96,7 @@ try:
    assert page.evaluate("window.TeamJuraResearch95.route().map(r=>r.id)")==ids[1:]
    page.locator('#routeClear').click()
    expect(page.locator('#routeCSV')).to_be_disabled()
-   if width==390: page.locator('#toggleRail').click()
+   if width==390: page.locator('#railClose').click()
    page.locator('#home').click()
    page.locator('#j172-bright').click()
    assert 'brightness(1.12)' in page.locator('#map').evaluate('(e)=>getComputedStyle(e).filter')

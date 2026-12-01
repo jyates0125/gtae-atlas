@@ -3,3 +3,6 @@
 
 /* Keep selected place controls above overlapping zoom buttons on all research layouts. */
 body.j119-research .maparea .place{z-index:8}body.j119-research .maparea .place .close{min-width:44px;min-height:44px}
+
+/* Separate drawer stacking from the map toolbar; controls must never intercept a rail button. */
+body.j119-research .workspace>.rail{position:relative;z-index:18;min-width:0;min-height:0}body.j119-research .rail-close{display:none;min-height:44px;margin-bottom:10px}body.j119-research .rail.open .rail-close{display:block}@media(max-width:760px){body.j119-research .workspace>.rail{position:absolute;top:0;bottom:0;z-index:30}body.j119-research .rail.open .rail-close{display:block}}
