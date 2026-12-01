@@ -93,6 +93,8 @@ try:
         assert page.locator('.j180-chest.j4740-chest-inactive:visible').count()==17,'Inactive pins remain visible and distinct'
         assert page.locator('.j180-chest-row.j393-inactive:enabled').count()==17,'Inactive entries remain inspectable'
         assert page.locator('.j180-chest-row.j393-inactive>span:nth-child(2)').first.evaluate("(e)=>getComputedStyle(e).textDecorationLine.includes('line-through')")
+        assert page.locator('.j180-chest-row[data-availability="inactive"] .j180-chest-name').evaluate_all("nodes=>nodes.length===17&&nodes.every(e=>getComputedStyle(e).textDecorationLine.includes('line-through'))")
+        assert page.locator('.j180-chest-row[data-availability="active"] .j180-chest-name').evaluate_all("nodes=>nodes.length===2&&nodes.every(e=>getComputedStyle(e).textDecorationLine==='none')")
         page.get_by_role('button',name='Today’s two',exact=True).click()
         page.locator('.j180-chest-row.j393-inactive').first.click()
         assert 'not selected this cycle' in page.locator('.j180-daily-status').inner_text()
