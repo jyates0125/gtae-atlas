@@ -59,7 +59,7 @@ for page in ('atlas.html','atlas-online.html','atlas-vi.html'):
     assert match, page
     core_versions.append(match[1])
 assert len(set(core_versions))==1, core_versions
-assert "./atlas-research.js?v=4749-research" in (D/'atlas-research.html').read_text()
+assert "./atlas-research.js?v=4754-route" in (D/'atlas-research.html').read_text()
 print('Atlas static regression PASS: GTADB VI Day plus distinct Scaly and Loki community maps, navigation, keys and links')
 
 # Universe database, showroom and gallery integration regression.
