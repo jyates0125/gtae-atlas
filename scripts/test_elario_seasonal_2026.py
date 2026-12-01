@@ -21,21 +21,38 @@ try:
         browser=p.chromium.launch(channel="msedge" if os.getenv("ATLAS_BROWSER")=="msedge" else None)
         for width,height in [(390,844),(1440,900)]:
             for stamp,active,missing in [
-                ("2026-11-30T23:59:59-06:00",True,False),
-                ("2026-12-01T00:00:00-06:00",False,False),
-                ("2026-11-29T12:00:00-06:00",False,True)]:
+                ("2026-11-30T23:59:59-06:00","thanksgiving",False),
+                ("2026-12-01T00:00:00-06:00","december",False),
+                ("2026-12-12T00:00:00-06:00","december",False),
+                ("2026-12-25T12:00:00-06:00","december",False),
+                ("2026-12-31T23:59:59-06:00","december",False),
+                ("2027-01-01T00:00:00-06:00","december",False),
+                ("2027-01-03T00:00:00-06:00",None,False),
+                ("2026-11-29T12:00:00-06:00",None,True),
+                ("2026-12-10T12:00:00-06:00",None,True)]:
                 ctx=browser.new_context(viewport={"width":width,"height":height})
                 ctx.route("https://**/*",lambda route:route.abort())
-                if missing: ctx.route("**/art/elario-thanksgiving-2026.webp",lambda route:route.fulfill(status=404,body=""))
+                if missing: ctx.route("**/art/"+("elario-thanksgiving-2026.webp" if "-11-" in stamp else "elario-crest.svg"),lambda route:route.fulfill(status=404,body=""))
                 page=ctx.new_page()
                 page.clock.set_fixed_time(datetime.fromisoformat(stamp))
                 page.goto(base+"index.html",wait_until="load")
                 hero=page.locator(".j130-public-hero")
-                card=page.locator('[data-elario-seasonal-card="welcome"]')
+                cards=page.locator('[data-elario-seasonal-card="welcome"]')
+                card=cards.locator("xpath=self::*[@data-elario-season='"+str(active)+"']")
                 if active:
                     expect(card).to_be_visible()
                     expect(hero).to_have_attribute("data-elario-seasonal","active")
-                    assert card.locator("img").evaluate("(img)=>img.naturalWidth===1448&&img.naturalHeight===1086")
+                    expect(hero).to_have_attribute("data-elario-season",active)
+                    expect(cards.filter(visible=True)).to_have_count(1)
+                    if active=="thanksgiving":
+                        assert card.locator("img").evaluate("(img)=>img.naturalWidth===1448&&img.naturalHeight===1086")
+                    else:
+                        day=datetime.fromisoformat(stamp).date().isoformat()
+                        expected=("winter","Happy Holidays") if day<"2026-12-12" else ("festive","Season of Wonder") if day<"2026-12-24" else ("christmas","Merry Christmas") if day<"2026-12-27" else ("newyear","Happy New Year")
+                        expect(card).to_have_attribute("data-elario-edition",expected[0])
+                        expect(card).to_contain_text(expected[1])
+                        expect(card).to_contain_text("Seasonal Original 0002")
+                        assert card.locator("img").evaluate("(img)=>img.naturalWidth>0")
                     # Visibility alone does not detect an opaque positioned hero pseudo-element.
                     img=card.locator("img")
                     img.scroll_into_view_if_needed()
@@ -44,7 +61,7 @@ try:
                     expect(card).to_contain_text("Elario Studios™")
                     expect(card).to_contain_text("© 2026")
                 else:
-                    expect(card).to_be_hidden()
+                    expect(cards.filter(visible=True)).to_have_count(0)
                     assert "atlas97-proposed-loki-scaly-hero.webp" in hero.evaluate("(e)=>getComputedStyle(e,'::before').backgroundImage")
                 expect(page.locator(".j4728-signin")).to_be_disabled()
                 expect(page.locator("a.action.primary")).to_have_attribute("href","./atlas-dashboard.html")
@@ -52,8 +69,11 @@ try:
                 assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+2")
                 if not missing and not active:
                     page.goto(base+"elario.html",wait_until="load")
-                    expect(page.locator(".elario-creative-archive")).to_be_visible()
-                    expect(page.locator('[data-elario-seasonal-card="archive"] img')).to_be_visible()
+                    expect(page.locator(".elario-creative-archive")).to_have_count(2)
+                    expect(page.locator('[data-elario-seasonal-card="archive"][data-elario-season="thanksgiving"] img')).to_be_visible()
+                    expect(page.locator('[data-elario-seasonal-card="archive"][data-elario-season="december"]')).to_have_count(4)
+                    for archived in page.locator('[data-elario-seasonal-card="archive"][data-elario-season="december"]').all():
+                        expect(archived).to_be_visible()
                     assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+2")
                 ctx.close()
                 print("PASS",width,stamp,missing,flush=True)
