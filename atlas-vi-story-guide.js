@@ -14,8 +14,8 @@
     guides.push({text: stage, terms: normalize(stage + ' ' + title), href: '#' + chapter.id});
     for (const mission of chapter.querySelectorAll('[data-vi-missions] a')) {
       const name = mission.textContent.replace(/\s*↗\s*$/, '').trim();
-      const slug = new URL(mission.href).pathname.match(/gta-6-(.+)-walkthrough\/$/);
-      const local = slug && document.getElementById('vi-mission-' + slug[1]);
+      const hash = mission.getAttribute('href');
+      const local = hash && hash.startsWith('#vi-mission-') && document.getElementById(hash.slice(1));
       guides.push({text: name + ' · ' + stage + (local ? '' : ' ↗'), terms: normalize(name), href: local ? '#' + local.id : null, source: local ? null : mission});
     }
   }
