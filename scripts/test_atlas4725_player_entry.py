@@ -33,3 +33,18 @@ for name in ("atlas.html","atlas-online.html","atlas-vi.html"):
 for name in ("atlas-forge-collections.html","atlas-vehicle-configurator.html"):
     assert 'href="./atlas93-garage.html"' in (ROOT/name).read_text(encoding="utf-8"),name
 print(f"PASS {len(pages)} indexed pages: canonical My Garage links; management still reachable; optional map packs")
+
+# The shared compatibility helpers must not reintroduce retired task destinations.
+connect=(ROOT/'atlas97-connect.js').read_text(encoding='utf-8')
+flow=(ROOT/'atlas98-flow.js').read_text(encoding='utf-8')
+global_nav=(ROOT/'atlas93-global.js').read_text(encoding='utf-8')
+assert './atlas97-journey.html' not in connect
+assert "a.href='./maps.html'" in connect and "button.href='./maps.html'" in connect
+assert "['Today’s activities','atlas-online.html#j393-online-activity-slot']" in flow
+assert "['Leonida evidence','atlas-vi.html#j290-vi-ledger']" in flow
+assert "['VI Research','atlas-research.html']" not in flow
+assert "'⚡ Atlas Dispatch','atlas93-dispatch.html'" not in global_nav
+assert "'⚡ Dispatch','atlas93-dispatch.html'" not in global_nav
+assert global_nav.count("'⚡ Online activities','atlas-online.html#j393-online-activity-slot'")==4
+assert "'ATLAS 9.3'" not in global_nav
+print('PASS shared compatibility navigation points to current destinations; existing recovery and saves retained')
