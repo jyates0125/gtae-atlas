@@ -54,8 +54,20 @@ try:
    expect(page.locator('#heistCount')).to_have_text('4 of 15 workspaces')
    page.locator('#heistSearch').fill('kortz')
    expect(page.locator('#heistCount')).to_have_text('1 of 15 workspaces')
+   expect(resume.locator('.j297-resume-card')).to_have_count(1)
    page.locator('#heistReset').click()
    expect(page.locator('#heistCount')).to_have_text('15 of 15 workspaces')
+   page.locator('#heistSeries').select_option('DOOMSDAY')
+   expect(page.locator('#heistCount')).to_have_text('3 of 15 workspaces')
+   expect(resume.locator('.j297-resume-card')).to_have_count(1)
+   page.locator('#heistSearch').fill('not-a-mission')
+   expect(page.locator('#heistEmpty')).to_be_visible()
+   expect(resume).to_be_hidden()
+   page.locator('#heistReset').click()
+   expect(page.locator('#heistSeries')).to_have_value('all')
+   expect(page.locator('#heistCount')).to_have_text('15 of 15 workspaces')
+   expect(page.locator('#heistEmpty')).to_be_hidden()
+   expect(resume.locator('.j297-resume-card')).to_have_count(4)
    if width==390:
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+1"),'Heist HQ phone overflow'
    for heist in IDS:

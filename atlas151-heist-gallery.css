@@ -40,3 +40,5 @@ body.j119-heists .cards .card:hover .j151-heist-cover{filter:brightness(1.1)}
 .j297-resume-card span{margin-top:auto;color:#ffe0a0;font:750 12px/1.4 system-ui}
 .j297-resume-card:hover{border-color:#ffe0a0;background:#402750}
 .j297-resume-card:focus-visible{outline:3px solid #ffe3a8;outline-offset:3px}
+
+.heist-finder select,.heist-finder button,.j297-resume-more{min-height:44px;max-width:100%;padding:9px 12px;border:1px solid #ab83a4;border-radius:9px;background:#28183b;color:#ffe2ab;font:inherit}.heist-finder input[type=search]{min-height:44px}.heist-finder :focus-visible,.j297-resume-more:focus-visible{outline:3px solid #ffe3a8;outline-offset:2px}.j297-resume-more{margin-top:12px;cursor:pointer}.j297-resume-more[hidden],#heistEmpty[hidden]{display:none!important}@media(max-width:580px){.heist-finder label:not(:has(input[type=checkbox])){flex:1 1 100%;display:grid;min-width:0}.heist-finder input[type=search],.heist-finder select{width:100%}}

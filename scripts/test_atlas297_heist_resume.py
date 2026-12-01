@@ -9,6 +9,7 @@ css=(root/'atlas151-heist-gallery.css').read_text(encoding='utf-8')
 routes=set(re.findall(r'href="\./heist-([a-z0-9-]+)\.html"',html))
 assert len(routes)==15,('Expected all distinct workspace routes',sorted(routes))
 assert 'id="heistStarted"> Saved progress' in html
+assert 'id="heistSeries"' in html and 'id="heistEmpty"' in html
 for token in ('teamjura-heist-plan-v1:','teamjura-heist-focus-v1:','j297-heist-resume','j297-resume-card','p.hasProgress','safeJson','fields.filter'):
     assert token in directory, token
 assert 'localStorage.setItem' not in directory and 'localStorage.removeItem' not in directory

@@ -69,7 +69,7 @@ const staticLinks=[
  ['GTA VI Vehicles','atlas90-vehicles6.html','cars Grotti Vapid'],
  ['GTA VI Weapons','atlas90-weapons6.html','guns equipment pistol'],
  ['All Characters','atlas-characters.html','protagonists NPC people cast'],
- ['GTA VI Research','atlas-research.html','provisional community mapped research'],
+ ['Research Library','atlas98-landmarks.html','GTA VI research knowledge real-world inspirations landmarks Ask GTAE',['Research','Research Library','GTA VI Research','Ask GTAE','Landmark Library']],
  ['My Garage','atlas-forge-collections.html','personal saved vehicles'],
  ['All records','atlas-database.html?kind=all&game=all','database catalog'],
  ['Guides','guides.html','walkthroughs'],
