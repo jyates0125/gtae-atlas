@@ -128,12 +128,16 @@ function setup(){const main=document.querySelector('main.layout');if(!main)retur
  const count=node('p','j96-count','Loading saved parking instances…');count.id='j96-count';const list=node('div');list.id='j96-ledger';ledger.append(count,list);grid.append(ledger);main.append(root);
  capGarage.onchange=render;
  importInput.onchange=async()=>{const file=importInput.files?.[0];if(!file)return;try{if(file.size>2_000_000)throw Error('File exceeds 2MB');const data=JSON.parse(await file.text());if(data?.app!=='team-jura-atlas96-parking'||data.schema!==1||!Array.isArray(data.slots)||data.slots.length>4000)throw Error('Unrecognized parking backup');
-  const rows=data.slots.filter(s=>s&&typeof s.id==='string'&&s.id.length<=90&&validModel(s.model)).map(s=>({id:s.id,model:s.model,garage:clean(s.garage,56),floor:clean(s.floor,32),bay:clean(s.bay,32),plate:clean(s.plate,20),notes:clean(s.notes,900),added:clean(s.added,40),...(s.legacyKey===s.model?{legacyKey:s.model}:{})}));
-  if(!confirm('Merge '+rows.length+' valid parked instances into this browser? Existing instance IDs are preserved.'))return;
-  const slots=state.slots.slice(),capacities=Object.assign(Object.create(null),state.capacities);
-  const used=new Set(slots.map(s=>s.id));let inserted=0;for(const r of rows){if(used.has(r.id)||slots.length>=4000)continue;used.add(r.id);slots.push(r);inserted++}
-  if(data.capacities&&typeof data.capacities==='object')for(const [k,v] of Object.entries(data.capacities)){if(k.length<=56&&Number.isInteger(v)&&v>=1&&v<=500)capacities[k]=v}
-  if(!persist({...state,slots,capacities}))return;render();status('Imported '+inserted+' new parking instances. Earlier garage and catalog records remain intact.');
+  if(!data.slots.every(s=>isRecord(s)&&typeof s.id==='string'&&s.id.length>0&&s.id.length<=90&&validModel(s.model))||new Set(data.slots.map(s=>s.id)).size!==data.slots.length)throw Error('Invalid or duplicate parking record IDs; no records imported');
+  const rows=data.slots.map(s=>({id:s.id,model:s.model,garage:clean(s.garage,56),floor:clean(s.floor,32),bay:clean(s.bay,32),plate:clean(s.plate,20),notes:clean(s.notes,900),added:clean(s.added,40),...(s.legacyKey===s.model?{legacyKey:s.model}:{})}));
+  const used=new Set(state.slots.map(s=>s.id)),incoming=rows.filter(r=>!used.has(r.id));
+  if(state.slots.length+incoming.length>4000)throw Error('Not enough parking spaces; no records imported');
+  const capacities=Object.assign(Object.create(null),state.capacities);
+  let capacityAdded=0;
+  if(data.capacities!==undefined){if(!isRecord(data.capacities))throw Error('Invalid planned capacities');for(const [k,v] of Object.entries(data.capacities)){if(!k||k!==clean(k,56)||!Number.isInteger(v)||v<1||v>500)throw Error('Invalid planned capacity');if(!Object.hasOwn(capacities,k)){capacities[k]=v;capacityAdded++}}}
+  if(!incoming.length&&!capacityAdded){status('No new parking records or capacities. Existing records preserved.');return}
+  if(!confirm('Merge '+incoming.length+' new parked instances and '+capacityAdded+' new capacity settings? Existing records and capacities are preserved.'))return;
+  if(!persist({...state,slots:[...state.slots,...incoming],capacities}))return;render();status('Imported '+incoming.length+' new parking instances and '+capacityAdded+' capacity settings. Existing records preserved.');
  }catch(err){status('Import failed: '+err.message)}finally{importInput.value=''}};
  const nativeList=$('garageList');if(nativeList)new MutationObserver(()=>{const g=garage.value;const gs=garages();if(gs.includes(g)||g==='')addGarageOpts()}).observe(nativeList,{childList:true,subtree:true});
  fetch('./atlas90-seed.json').then(r=>{if(!r.ok)throw Error('Catalog HTTP '+r.status);return r.json()}).then(initModels).catch(err=>status('Vehicle catalog unavailable: '+err.message));render();

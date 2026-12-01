@@ -196,6 +196,32 @@ try:
         expect(notice).to_contain_text('Model ownership could not be saved')
         expect(ledger).to_contain_text('INDEPENDENT')
         assert page.evaluate('key=>localStorage.getItem(key)',S)=='{damaged-collection'
+        # Recovery merges missing instance IDs and capacity settings, never old values.
+        page.locator('#j96-capacity').fill('27')
+        page.get_by_role('button',name='Save planned capacity').click()
+        expect(notice).to_contain_text('Planned capacity updated')
+        old_parking=page.evaluate('key=>JSON.parse(localStorage.getItem(key))',parking_key)
+        recovery={'schema':1,'app':'team-jura-atlas96-parking',
+                  'slots':[dict(old_parking['slots'][0],plate='OLD'),
+                           {'id':'recovered-unique','model':'jetmax','plate':'RECOVERED'}],
+                  'capacities':{'Main Garage':3,'Legacy Bay':12}}
+        upload=page.locator('#j96-parking input[type=file]')
+        def import_parking(payload):
+            upload.set_input_files({'name':'parking.json','mimeType':'application/json',
+                                    'buffer':json.dumps(payload).encode('utf-8')})
+        import_parking(recovery)
+        expect(notice).to_contain_text('Imported 1 new parking instances and 1 capacity settings')
+        result=page.evaluate('key=>JSON.parse(localStorage.getItem(key))',parking_key)
+        assert result['slots'][:2]==old_parking['slots']
+        assert result['slots'][2]['plate']=='RECOVERED'
+        assert result['capacities']=={'Main Garage':27,'Legacy Bay':12}
+        raw=page.evaluate('key=>localStorage.getItem(key)',parking_key)
+        import_parking(recovery)
+        expect(notice).to_contain_text('No new parking records')
+        assert page.evaluate('key=>localStorage.getItem(key)',parking_key)==raw
+        import_parking(dict(recovery,slots=[recovery['slots'][1],recovery['slots'][1]]))
+        expect(notice).to_contain_text('Invalid or duplicate parking record IDs')
+        assert page.evaluate('key=>localStorage.getItem(key)',parking_key)==raw
         context.close()
         browser.close()
 finally:
