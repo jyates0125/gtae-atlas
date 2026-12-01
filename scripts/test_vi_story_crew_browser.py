@@ -54,6 +54,14 @@ with Server(('127.0.0.1',0),partial(Quiet,directory=str(ROOT/'public'))) as serv
                 expect(p.locator('#vi-chapter-2 details')).to_have_attribute('open','')
                 expect(p.locator('#vi-mission-whats-in-the-bag ol li')).to_have_count(3)
                 expect(p.locator('#vi-mission-whats-in-the-bag')).to_be_visible()
+                # Clicking the same fragment must reopen a manually closed spoiler.
+                p.locator('#vi-chapter-2 summary').click()
+                expect(p.locator('#vi-chapter-2 details')).not_to_have_attribute('open','')
+                expect(p).to_have_url(base+'guides.html#vi-mission-whats-in-the-bag')
+                matches.click()
+                expect(p.locator('#vi-chapter-2 details')).to_have_attribute('open','')
+                expect(p.locator('#vi-mission-whats-in-the-bag')).to_be_in_viewport()
+
                 expect(p.locator('.gvi-walkthrough')).to_have_count(18)
                 expect(p.locator('[data-vi-missions] a[href^="#vi-mission-"]')).to_have_count(18)
                 finder.fill('take a vehicle to moses')

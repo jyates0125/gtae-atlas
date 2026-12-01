@@ -51,6 +51,15 @@
       : count + (count === 1 ? ' matching guide.' : ' matching guides.');
   }
 
+  // Same-fragment links do not fire hashchange. Reopen an intentionally
+  // selected mission after its spoiler disclosure was manually closed.
+  document.addEventListener('click', event => {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const link = event.target.closest?.('a[href^="#"]');
+    if (!link || link.getAttribute('href') !== location.hash ||
+        !link.closest('#vi-guide-finder, #vi-story-guides')) return;
+    revealTarget();
+  });
   input.addEventListener('input', search);
   window.addEventListener('pageshow', search);
   finder.hidden = false;
