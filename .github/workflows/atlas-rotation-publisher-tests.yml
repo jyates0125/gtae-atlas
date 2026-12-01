@@ -1,0 +1,30 @@
+name: GTAE - rotation publisher executable tests
+on:
+  pull_request:
+    branches: [development]
+    paths:
+      - 'scripts/rotation_publish_core.cjs'
+      - 'scripts/publish_rotation_feed.cjs'
+      - 'scripts/test_rotation_publish_core.cjs'
+      - 'scripts/prepare_rotation_batch.cjs'
+      - 'scripts/audit_rotation_feed.cjs'
+      - 'atlas-conditions.js'
+      - '.github/workflows/atlas-rotation-publisher-tests.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  publisher-tests:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --check scripts/publish_rotation_feed.cjs
+      - run: node scripts/test_prepare_rotation_batch.cjs
+      - run: node scripts/test_rotation_publish_core.cjs
