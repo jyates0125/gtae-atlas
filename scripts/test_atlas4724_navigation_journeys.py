@@ -129,8 +129,9 @@ try:
                 expect(drawer.locator('a[href*="atlas-online.html?event=cayo-stashes"]')).to_have_count(0)
                 drawer.locator("#j132-search").fill("Welcome")
                 expect(drawer.locator('a[href="./index.html"]')).to_have_count(0)
-                drawer.locator("#j132-search").fill("garage")
-                expect(drawer.locator('a[href="./atlas-forge-collections.html"]')).to_have_count(1)
+                for term in ("garage","Forge","My Forge","Elario Forge","Forge Showroom"):
+                    drawer.locator("#j132-search").fill(term)
+                    expect(drawer.locator('a[href="./atlas-forge-collections.html"]')).to_have_count(1)
                 drawer.locator("#j132-search").fill("GTA VI")
                 expect(drawer.locator('a[href="./atlas-vi.html"]')).to_have_count(1)
                 drawer.locator(".j132-close").click()

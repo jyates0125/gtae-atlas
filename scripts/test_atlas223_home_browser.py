@@ -170,6 +170,106 @@ try:
     expect(page.locator('#j223-search-results a').first).to_have_attribute('href',href)
     if width==1440:
      assert page.request.get(base+href.removeprefix('./'),timeout=15000).status==200
+   # FORGE is a first-class branded destination, not an unknown database query.
+   for term in ('Forge','My Forge','Elario Forge','My Garage','Forge Garage','Forge Showroom'):
+    page.locator('#j223-search-input').fill(term)
+    expect(page.locator('#j223-search-results a').first).to_have_attribute('href','./atlas-forge-collections.html')
+   # Prove the actual Search button opens the canonical destination, not a generic search.
+   page.locator('#j223-search-input').fill('My Forge')
+   page.locator('#j223-search-form button[type="submit"]').click()
+   expect(page).to_have_url(re.compile(r'/atlas-forge-collections\.html
+   for term,href in [
+    ('Cayo','heist-cayo-perico.html'),('Casino heist','heist-diamond-casino.html'),
+    ('Act 1','heist-doomsday-act-1.html'),('Bogdan Problem','heist-doomsday-act-2.html'),
+    ('Doomsday Act 3','heist-doomsday-act-3.html'),('Fleeca','heist-fleeca.html'),
+    ('Prison Break','heist-prison-break.html'),('Humane Labs','heist-humane-labs.html'),
+    ('Series A','heist-series-a.html'),('Pacific Standard','heist-pacific-standard.html'),
+    ('Cluckin Bell','heist-cluckin-bell.html'),('Salvage Yard','heist-salvage-yard.html'),
+    ('Auto Shop','heist-auto-shop.html'),('VIP Contract','heist-agency-vip.html'),
+    ('Kortz Center research','heist-kortz-center.html'),
+    ('GTA 5 Story cars','atlas90-vehicles5.html?world=story'),
+    ('GTA Online cars','atlas90-vehicles5.html?world=online'),
+    ('GTA 5 Story guns','atlas90-weapons.html?world=story'),
+    ('GTA Online guns','atlas90-weapons.html')]:
+    page.locator('#j223-search-input').fill(term)
+    expect(page.locator('#j223-search-results a').first).to_have_attribute('href','./'+href)
+    if width==1440:
+     assert page.request.get(base+href,timeout=15000).status==200
+   page.locator('#j223-search-input').fill('online')
+   suggest=page.locator('#j223-search-results a')
+   expect(suggest.first).to_be_visible(timeout=15000)
+   assert any('online' in a.get_attribute('href').lower() for a in suggest.all())
+   page.keyboard.press('Escape')
+   assert page.locator('#j223-search-results').is_hidden()
+   concepts=page.locator('#j223-cast-rail img[data-art="concept"]')
+   expect(concepts).to_have_count(5,timeout=15000)
+   for img in concepts.all():
+    img.scroll_into_view_if_needed()
+    img.evaluate("el => el.decode()")
+    assert img.evaluate("el => el.naturalWidth > 0")
+   expect(page.locator('#j223-cast-rail .j223-cast-credit')).to_have_text(['Fan concept']*5)
+   for key,choice in (('official','official'),('community','community'),('unverified','unverified')):
+    card=page.locator('.j223-evidence-card[data-j223-evidence="%s"]'%key)
+    card.locator('button[data-j223-grade="%s"]'%choice).click()
+    assert card.locator('.j223-evidence-feedback').get_attribute('class').find('j223-correct')>=0
+   assert not errors,errors
+   if width<=390:
+    overflow=page.evaluate('document.documentElement.scrollWidth-innerWidth')
+    if overflow>1:
+     offenders=page.evaluate("""() => [...document.querySelectorAll('body *')].map(el=>({tag:el.tagName,cls:String(el.className).slice(0,90),width:Math.round(el.getBoundingClientRect().width),right:Math.round(el.getBoundingClientRect().right)})).filter(x=>x.right>innerWidth+2&&x.width>0).sort((a,b)=>b.right-a.right).slice(0,12)""")
+     print('OVERFLOW DIAGNOSTICS',width,offenders,flush=True)
+    assert overflow<=1,('Dashboard horizontal overflow',width,overflow)
+    expect(page.locator('.topbar .menu-toggle')).to_have_count(0)
+    menu=page.locator('#j132-nav-toggle')
+    expect(menu).to_have_count(1)
+    expect(menu).to_be_visible()
+    menu.click()
+    expect(page.locator('#j132-nav-drawer')).to_be_visible()
+    expect(menu).to_have_attribute('aria-expanded','true')
+    page.locator('#j132-nav-drawer .j132-close').click()
+    expect(page.locator('#j132-nav-drawer')).to_be_hidden()
+    expect(menu).to_have_attribute('aria-expanded','false')
+    expect(menu).to_be_focused()
+   out=R/'qa-evidence'/engine;out.mkdir(parents=True,exist_ok=True)
+   page.screenshot(path=str(out/('atlas223-home-'+str(width)+'.png')),full_page=False,animations='disabled',timeout=20000)
+   print('PASS GTAE 22.3 '+engine+' '+str(width)+': seven worlds, thirteen shortcuts, searchable characters, source links and no overflow',flush=True)
+   ctx.close()
+  # Explicit recovery path: all essential navigation, search, and progress survive with no cinematic downloads.
+  ctx=browser.new_context(viewport={'width':390,'height':844},reduced_motion='reduce')
+  page=ctx.new_page();art=[]
+  page.on('request',lambda req:art.append(req.url) if '/art/' in req.url and '.webp' in req.url else None)
+  page.goto(base+'atlas-dashboard.html?lite=1',wait_until='domcontentloaded',timeout=60000)
+  expect(page.locator('html')).to_have_attribute('data-j4750-mode','lite')
+  expect(page.locator('.j223-world-card')).to_have_count(7)
+  expect(page.locator('#featuredGrid .world-card')).to_have_count(4)
+  expect(page.locator('#j223-cast-rail a')).to_have_count(5)
+  expect(page.locator('#j132-nav-toggle')).to_be_visible()
+  assert page.locator('img[data-j4750-src][src]').count()==0
+  assert page.locator('#featuredGrid img,#j223-cast-rail img').count()==0
+  assert 'url(' not in page.locator('.j223-hero').evaluate('(el)=>getComputedStyle(el).backgroundImage')
+  page.locator('#j223-search-input').fill('Gun Van')
+  expect(page.locator('#j223-search-results a[href="./atlas-online.html?event=gun-van#j393-online-activity-slot"]')).to_have_count(1)
+  page.locator('#j223-search-input').fill('Lucia')
+  expect(page.locator('#j223-search-results a').first).to_be_visible()
+  page.evaluate("localStorage.setItem('team-jura-atlas81-hq-v1',JSON.stringify({items:{test:{done:true}}}))")
+  page.reload(wait_until='domcontentloaded')
+  expect(page.locator('#progressCollections')).to_have_text('1')
+  assert page.evaluate("JSON.parse(localStorage.getItem('team-jura-atlas81-hq-v1')).items.test.done")
+  for card in page.locator('.j223-world-card,#featuredGrid .world-card,.j158-nine-card').all():
+   card.scroll_into_view_if_needed()
+  page.wait_for_load_state('networkidle')
+  assert not art,art
+  assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
+  expect(page.locator('#j4750-mode-link')).to_have_attribute('href','./atlas-dashboard.html')
+  page.locator('#j4750-mode-link').click()
+  expect(page.locator('html')).to_have_attribute('data-j4750-mode','full')
+  expect(page.locator('.j223-world-card img').first).to_have_attribute('src',re.compile(r'\.webp$'))
+  ctx.close()
+  browser.close()
+finally:
+ server.shutdown()
+))
+   page.go_back(wait_until='domcontentloaded')
    # Existing heist workspaces must be reachable directly, not via generic HQ.
    for term,href in [
     ('Cayo','heist-cayo-perico.html'),('Casino heist','heist-diamond-casino.html'),

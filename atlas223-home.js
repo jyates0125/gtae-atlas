@@ -70,7 +70,7 @@ const staticLinks=[
  ['GTA VI Weapons','atlas90-weapons6.html','guns equipment pistol'],
  ['All Characters','atlas-characters.html','protagonists NPC people cast'],
  ['Research Library','atlas98-landmarks.html','GTA VI research knowledge real-world inspirations landmarks Ask GTAE',['Research','Research Library','GTA VI Research','Ask GTAE','Landmark Library']],
- ['My Garage','atlas-forge-collections.html','personal saved vehicles'],
+ ['My Garage · Elario FORGE','atlas-forge-collections.html','personal saved vehicles my forge garage showroom collection', ['Forge','My Forge','Elario Forge','My Garage','Forge Garage','Forge Showroom']],
  ['All records','atlas-database.html?kind=all&game=all','database catalog'],
  ['Guides','guides.html','walkthroughs'],
  ['Activities','atlas-activities.html','events'],
