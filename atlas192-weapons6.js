@@ -103,7 +103,7 @@ function render(preserveCards=false,refreshNotes=false){
   const noted=make('button','viweapon-note',state.seen[r.id]?'✓ Added to my notes':'+ Mark reviewed');
   noted.type='button';noted.setAttribute('aria-pressed',String(!!state.seen[r.id]));
   noted.addEventListener('click',()=>{const ok=save(next=>{if(next.seen[r.id])delete next.seen[r.id];else next.seen[r.id]=true});if(ok){render(true,true);announce('Personal review updated.')}});
-  const collect=make('button','viweapon-collect',collected[r.id]?'✓ Collected':'+ Collect');collect.type='button';collect.setAttribute('aria-pressed',String(!!collected[r.id]));collect.disabled=collectionBlocked;collect.onclick=()=>toggleCollected(r.id);actions.append(collect,noted);const exhibit=make('button','viweapon-note','Open in My Armory');exhibit.type='button';exhibit.dataset.faSelect=r.id;exhibit.setAttribute('aria-label','Open '+r.name+' in My Armory');actions.append(exhibit);
+  const collect=make('button','viweapon-collect',collected[r.id]?'✓ Collected':'+ Collect');collect.type='button';collect.setAttribute('aria-pressed',String(!!collected[r.id]));collect.disabled=collectionBlocked;collect.onclick=()=>toggleCollected(r.id);actions.append(collect,noted);const exhibit=make('button','viweapon-display','Open in My Armory');exhibit.type='button';exhibit.dataset.faSelect=r.id;exhibit.setAttribute('aria-label','Open '+r.name+' in My Armory');actions.append(exhibit);
   if(r.officialEdition?.source==='https://www.rockstargames.com/VI/editions/ultimate-edition'&&typeof r.officialEdition.label==='string'){
    card.append(make('p','viweapon-evidence',r.officialEdition.label));
   }

@@ -70,3 +70,5 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
 .viweapon-card-top{min-height:40px;align-content:start}.viweapon-card h3{min-height:2.4em}
 .viweapon-credits-link{margin:0 0 12px;text-align:right;font-size:12px}
 @media(max-width:650px){.viweapon-card h3{min-height:0}.viweapon-card-top{min-height:0}}
+
+.viweapon-actions .viweapon-display{min-height:44px;padding:8px 12px;border-radius:9px;border:1px solid #b28dc9;background:#38224d;color:#ffdfac;font:inherit;font-weight:700;cursor:pointer}.viweapon-display:focus-visible{outline:3px solid #ffd69b;outline-offset:2px}
