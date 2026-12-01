@@ -1,3 +1,6 @@
+## December 1 UTC — #427 integrated; successor ready for validation
+- #427 exact c12c14ce291e11292cdc7f13a3209ccf5184d9df passed all 12 workflows, including VI guide/crew Chromium and Edge; merged development 35eb52935d51780e1c815064f3eb4333746b31d4, zero tree differences. Lease released and read back free at 7c6739ebe0814e2ba5586d771080a3bec5658ccf. New successor uses the same application baseline, adds four mission and four field guides with topic-linked attribution. Current production c010b636e2d6e513e3c672195110e31bc76b391b remains verified and unchanged. Exact successor CI and owner production acceptance pending. Continue original guide research in bounded batches, avoid restarting frozen validation.
+
 ## December 1 UTC — stacked guide expansion saved
 - Parent #427 exact c12c14ce291e11292cdc7f13a3209ccf5184d9df remains frozen during CI. Successor adds four early story walkthroughs and four field guides (garages, diving, card sets, manual saves), links unlock prerequisites and corrects Gear Up shop reference. Research reviewed November 30; source counts differ on total garage storage and prices depend on discount. No fabricated locations or direct gameplay claim. Do not open the development PR until #427 passes and integrates; reconcile successor if needed. No live or automation changes.
 
