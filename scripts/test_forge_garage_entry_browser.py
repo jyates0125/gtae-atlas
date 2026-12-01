@@ -135,6 +135,31 @@ with Server(('127.0.0.1',0),partial(Quiet,directory=str(ROOT/'public'))) as serv
                 expect(p.locator('#designAccent')).to_have_value('#c3282b')
                 p.locator('#signature-rim').select_option('gold')
                 p.locator('#signature-lights').select_option('on')
+                before_wheel=canvas.screenshot()
+                p.locator('#signature-wheels').select_option('mesh')
+                assert canvas.screenshot()!=before_wheel,'Actual wheel-face geometry must change the render'
+                before_stance=canvas.screenshot()
+                p.locator('#signature-stance').select_option('raised')
+                assert canvas.screenshot()!=before_stance,'Actual suspension preview must change the render'
+                before_kit=canvas.screenshot()
+                p.locator('#signature-kit').select_option('track')
+                assert canvas.screenshot()!=before_kit,'Actual body accessory must change the render'
+                p.locator('#buildName').fill('Signature custom')
+                p.locator('#saveBuild').click()
+                p.reload()
+                expect(p.locator('#forgeAssetStatus')).to_have_text('ELARIO SIGNATURE · INTERACTIVE 3D',timeout=30000)
+                expect(p.locator('#signature-wheels')).to_have_value('mesh')
+                expect(p.locator('#signature-stance')).to_have_value('raised')
+                expect(p.locator('#signature-kit')).to_have_value('track')
+                expect(p.locator('#secondaryNamed')).to_have_value('#c3282b')
+                expect(p.locator('#secondaryFinish')).to_have_value('stealth')
+                evidence=ROOT/'qa-evidence'/'ganado-signature'
+                evidence.mkdir(parents=True,exist_ok=True)
+                p.locator('#vehicle-showroom').screenshot(path=str(evidence/f'custom-{width}.png'))
+                p.locator('#resetBuild').click()
+                expect(p.locator('#forgeAssetStatus')).to_have_text('ELARIO SIGNATURE · INTERACTIVE 3D',timeout=30000)
+                expect(p.locator('#signature-wheels')).to_have_value('classic')
+                p.locator('#vehicle-showroom').screenshot(path=str(evidence/f'original-{width}.png'))
                 if width==390:
                     assert p.locator('#vehicle-picker').bounding_box()['y']<p.locator('#vehicle-showroom').bounding_box()['y']<p.locator('#build-controls').bounding_box()['y']
                 assert p.evaluate('document.documentElement.scrollWidth<=innerWidth+2')
