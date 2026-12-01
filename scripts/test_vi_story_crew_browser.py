@@ -83,6 +83,13 @@ with Server(('127.0.0.1',0),partial(Quiet,directory=str(ROOT/'public'))) as serv
                     expect(local).to_have_attribute('href','#vi-mission-'+slug)
                     local.click()
                     expect(p.locator('#vi-mission-'+slug+' ol li')).to_have_count(3)
+                directory=p.locator('#vi-guide-garage-directory')
+                expect(directory.locator('[data-guide-garage]')).to_have_count(13)
+                expect(directory.locator('[data-guide-garage=mitchell]')).to_contain_text('$4,000')
+                expect(directory.locator('[data-guide-garage=thompson]')).to_contain_text('Company Cars')
+                expect(directory.locator('[data-guide-garage=southside]')).to_contain_text('1010 Murals')
+                expect(directory.locator('input,button')).to_have_count(0)
+                assert p.evaluate("localStorage.getItem('team-jura-vi-garage-properties-v1')") is None
                 expect(p.locator('#vi-library-workshops .gvi-faction')).to_have_count(14)
                 expect(p.locator('#vi-library-workshops .gvi-faction',has_text='Ultimate Edition')).to_have_count(2)
                 links=p.locator('#vi-library-workshops [data-workshop-landmark]')

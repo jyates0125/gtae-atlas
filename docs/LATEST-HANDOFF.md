@@ -1,3 +1,6 @@
+## December 1 UTC — shared property guide successor
+- Parent #429 f4e2045d934fb3d89b4d147c2b1b42a40f4236fe remains frozen for validation. Guide now consumes existing atlas451-vi-garages.js catalog, displaying all 13 property records, eight purchases with reported costs, four story unlocks and one collection reward. Read-only on guides; existing checklist behavior and storage key preserved. GTADB garage name audit found generic parking garages but no exact property matches, so no new property pins. Test assertions for catalog contents and no guide storage writes. Do not promote this successor before parent integration and exact relevant validation. No live changes.
+
 ## December 1 UTC — existing workshop landmark integration
 - Owner pointed to existing landmark data. Seven named workshop pins and Watkins reused by canonical GTADB IDs, provisional coordinates retained; L1493 unpositioned, no substitute coordinate inferred. Original map payload untouched. First #429 browser run failed because global faction count also counted 14 workshop cards; scoped assertion to actual faction section. Added workshop ID/position/held-state checks and real map deep-link selection test. Exact successor CI pending. No production changes.
 
