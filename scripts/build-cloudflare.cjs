@@ -13,6 +13,7 @@ const primaryGuards = require('./atlas352-primary-security-redirects.cjs');
 const skipDirs = new Set(['.git','.github','.venv','node_modules','tests','tools','scripts','reference','reference-pack','optional','private-lab','atlas-lab-private','research-private','user-exports','qa-evidence','public','__pycache__','docs','.playwright','.cache']);
 const allowExt = new Set(['.html','.css','.js','.json','.csv','.svg','.png','.jpg','.jpeg','.webp','.gif','.ico','.woff','.woff2','.mp4','.webm','.mp3','.ogg','.wav','.bin','.txt','.md','.xml','.webmanifest','.wasm','.glb','.gltf','.avif']);
 const excludeNames = new Set(['MANIFEST-SHA256.txt','.env','.env.local','atlas-build-identity.json','atlas132-page-directory.json','INSTALL-TO-DEVELOPMENT.ps1','package-lock.json','package.json']);
+const publicModules=new Set(['forge-public/ganado-viewer.mjs','forge-public/three-forge.mjs']);
 const specials = new Set(['_headers','_redirects','.nojekyll']);
 function walk(dir, prefix='') {
   const list=[];
@@ -22,7 +23,7 @@ function walk(dir, prefix='') {
     if(entry.isDirectory()) {
       if(skipDirs.has(entry.name)) continue;
       list.push(...walk(path.join(dir,entry.name),rel));
-    } else if(entry.isFile() && !excludeNames.has(entry.name) && (specials.has(entry.name) || allowExt.has(path.extname(entry.name).toLowerCase()))) {
+    } else if(entry.isFile() && !excludeNames.has(entry.name) && (specials.has(entry.name) || publicModules.has(rel) || allowExt.has(path.extname(entry.name).toLowerCase()))) {
       if (entry.name.startsWith('.env') || entry.name.startsWith('test-') || entry.name.endsWith('.test.js')) continue;
       list.push(rel);
     }

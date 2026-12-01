@@ -19,6 +19,11 @@ for(const r of approvedReleaseRecords){
  register(r.assetPath,r.sha256);
  for(const m of r.optionMappings)if(m.method==='whole-model')register(m.variantPath,m.variantSha256);
 }
+// Original Elario concept delivery, distinct from the verified game-asset registry.
+// Owner-directed #453 scoped transfer; actual public renderer passed the 390/1440
+// browser test. No game-exact identity, native or final production acceptance claim.
+const originalConcept={path:'assets/forge/ganado-utility-01.glb',sha256:'de7b4ab2ef338ff97155de4b6189ede98038be940953802f6db1068b216c55c6'};
+if(present.has(originalConcept.path))register(originalConcept.path,originalConcept.sha256);
 for(const p of present)demand(approved.has(p),'unapproved asset '+p);
 for(const [p,sha] of approved){
  demand(present.has(p),'missing approved asset '+p);

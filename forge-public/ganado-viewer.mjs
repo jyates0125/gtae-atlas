@@ -2,7 +2,7 @@ import * as T from './three-forge.mjs';
 const SHA='de7b4ab2ef338ff97155de4b6189ede98038be940953802f6db1068b216c55c6';
 const roof=new Set(['Roof','Windshield_frame_L','Windshield_frame_R','Rear_window_frame_L','Rear_window_frame_R','Front_pillar_L','Front_pillar_R','Rear_pillar_L','Rear_pillar_R']);
 export async function mount(root,{isCurrent,onChange}){
- const r=await fetch(new URL('./ganado-utility-01.glb',import.meta.url));if(!r.ok)throw Error('Model unavailable');
+ const r=await fetch(new URL('../assets/forge/ganado-utility-01.glb',import.meta.url));if(!r.ok)throw Error('Model unavailable');
  const bytes=await r.arrayBuffer(),hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),x=>x.toString(16).padStart(2,'0')).join('');if(hash!==SHA)throw Error('Asset integrity');
  const model=(await new T.GLTFLoader().parseAsync(bytes,'')).scene;
  if(!isCurrent())return {dispose(){}};

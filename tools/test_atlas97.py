@@ -11,7 +11,9 @@ def run():
  assert 'art/atlas86-scaly-approved.webp' in html and 'art/atlas86-loki-approved.webp' in html
  assert 'GTA VI locations remain unverified community research' in html
  assert 'team-jura-atlas97-last-workspace-v1' in js
- assert 'atlas97-journey.html' in js and 'j89-menu' in js
+ # Preserve the menu and guest recovery contract while requiring the current game directory.
+ assert 'j89-menu' in js and "a.href='./maps.html'" in js and "button.href='./maps.html'" in js
+ assert './atlas97-journey.html' not in js and (ROOT/'maps.html').is_file()
  assert 'team-jura-atlas90-collection-v1' in (ROOT/'atlas97-journey.js').read_text('utf-8')
  assert (ROOT/'art/atlas97-proposed-loki-scaly-hero.webp').stat().st_size>10000
  assert 'def patch_cluster_engine' in (ROOT/'tools/apply_atlas96.py').read_text('utf-8')
