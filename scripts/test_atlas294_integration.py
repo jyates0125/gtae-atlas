@@ -9,7 +9,7 @@ checks={
     'Garage save blocked', 'j226-garage-back',
   ),
   'atlas222-characters.js':(
-    'const hit=requested && data.find', 'matchesName', 'search.value=q',
+    'const hit=requested && data.find', '!filteredRoster().includes(hit)', 'search.value=q',
     'showProfile(dialog,hit)',
   ),
   'atlas101-configurator.js':('source', 'garage'),
