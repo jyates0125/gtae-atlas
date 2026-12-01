@@ -34,3 +34,7 @@ Owner-approved release #373 merged main efa68068c69940e3072ff251df7ebcfa4b72c97d
 
 ## December 1 UTC — #412 live identity follow-up
 Production #412 merged at `fea3f63c8038fa9ba18129117d5d1ec47e087157`. Owner previously reported matching Cloudflare dashboard revision; anonymous direct chat transport could not fetch the identity JSON. This documentation-only trigger requests the existing read-only verifier against current protected main, without modifying the live site or feed. Await actual workflow receipt; do not treat this note as deployment verification. New release #424 remains frozen and unmerged.
+
+
+## December 1 UTC — #424 production promotion
+Owner approved #424. Exact candidate `5620e9c1ae8bbcc5cde0836a93ffeee758a2346c` passed all seven jobs of 46579342052; validated package artifact 15455320750. Main `c010b636e2d6e513e3c672195110e31bc76b391b` matches tested tracked files exactly. Rollback `fea3f63c8038fa9ba18129117d5d1ec47e087157`. The prior production revision was independently verified HTTP 200 in run 46579422417. Await actual anonymous served SHA for the new revision; do not infer deployment from the merge. Owner acceptance is not independent physical-device testing.
