@@ -90,6 +90,17 @@ with Server(('127.0.0.1',0),partial(Quiet,directory=str(ROOT/'public'))) as serv
                 expect(directory.locator('[data-guide-garage=southside]')).to_contain_text('1010 Murals')
                 expect(directory.locator('input,button')).to_have_count(0)
                 assert p.evaluate("localStorage.getItem('team-jura-vi-garage-properties-v1')") is None
+                assert directory.locator('section').count()==3
+                assert [group.locator('[data-guide-garage]').count() for group in directory.locator('section').all()]==[8,4,1]
+                assert len(set(directory.locator('[data-guide-garage]').evaluate_all('(cards)=>cards.map(c=>c.dataset.guideGarage)')))==13
+                # Opening the read-only guide must preserve a real existing ownership record byte-for-byte.
+                property_key='team-jura-vi-garage-properties-v1'
+                property_save=json.dumps({"schema":1,"owned":{"mitchell":True,"southside":True}})
+                p.evaluate("([key,value])=>localStorage.setItem(key,value)",[property_key,property_save])
+                p.reload()
+                expect(directory.locator('[data-guide-garage]')).to_have_count(13)
+                assert p.evaluate("key=>localStorage.getItem(key)",property_key)==property_save
+                p.evaluate("key=>localStorage.removeItem(key)",property_key)
                 expect(p.locator('#vi-library-workshops .gvi-faction')).to_have_count(14)
                 expect(p.locator('#vi-library-workshops .gvi-faction',has_text='Ultimate Edition')).to_have_count(2)
                 links=p.locator('#vi-library-workshops [data-workshop-landmark]')
