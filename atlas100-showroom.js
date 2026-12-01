@@ -29,7 +29,9 @@ function init(){
  ['♟ Characters','atlas-characters.html?game='+edition],
  ['✿ Animals','atlas-animals.html?game='+edition],
  ['◈ Collectibles','atlas-collectibles.html?game='+edition],
- ['▣ My Garage','atlas-forge-collections.html'],
+ ...(document.body.dataset.gallery==='weapons'
+  ? [['▣ My Armory collection','atlas-forge-collections.html?world='+edition+'&kind=armory#collection']]
+  : [['▣ My Garage','atlas-forge-collections.html?world='+(edition==='online'?'v':edition)+(edition==='story'?'&kind=garage':'')+'#collection']]),
  ...(edition==='story'?[]:[['◈ '+(edition==='vi'?'Open Leonida workshop':'Open Online workshop'),edition==='vi'?'atlas-vehicle-configurator.html?world=vi':'atlas-vehicle-configurator.html']])
  ];
  for(const [label,href]of related){const a=make('a','',label);a.href='./'+href;links.append(a)}

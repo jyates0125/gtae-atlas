@@ -77,6 +77,18 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(SimpleHTTPRequestHandler, dir
                     compare_button = page.locator('#j90Cards button').filter(has_text='+ Compare').first
                     compare_button.click()
                     expect(page.locator('#j90Compare')).to_be_visible()
+                garage = showroom.get_by_role('link', name='My Garage')
+                collection_world = 'v' if scope == 'online' else scope
+                collection_kind = 'garage' if scope == 'story' else 'all'
+                destination = './atlas-forge-collections.html?world=' + collection_world
+                if scope == 'story':
+                    destination += '&kind=garage'
+                expect(garage).to_have_attribute('href', destination + '#collection')
+                with page.expect_navigation():
+                    garage.click()
+                expect(page.locator('#forgeCollectionWorld')).to_have_value(collection_world)
+                expect(page.locator('#forgeCollectionKind')).to_have_value(collection_kind)
+                page.go_back(wait_until='domcontentloaded')
                 top_cast = page.locator('.j90-nav').get_by_role('link', name='Characters')
                 assert top_cast.evaluate("a => new URL(a.href).searchParams.get('game')") == scope
                 forge = showroom.locator('a[href*="atlas-vehicle-configurator.html"]')
@@ -86,6 +98,14 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(SimpleHTTPRequestHandler, dir
                 else:
                     expect(forge).to_have_count(1)
                     expect(forge).to_have_attribute('href', './atlas-vehicle-configurator.html' + ('?world=vi' if scope == 'vi' else ''))
+            for scope in ('story', 'online'):
+                page.goto(origin + 'atlas90-weapons.html?world=' + scope, wait_until='domcontentloaded')
+                armory = page.locator('.j100-showroom-links').get_by_role('link', name='My Armory collection')
+                expect(armory).to_have_attribute('href', './atlas-forge-collections.html?world=' + scope + '&kind=armory#collection')
+                with page.expect_navigation():
+                    armory.click()
+                expect(page.locator('#forgeCollectionWorld')).to_have_value(scope)
+                expect(page.locator('#forgeCollectionKind')).to_have_value('armory')
             page.goto(origin + 'atlas.html', wait_until='domcontentloaded')
             for _, scope, button, armory, vehicles in [worlds[1], worlds[2], worlds[0]]:
                 # Responsive layouts may hide the original controls behind the map menu.
