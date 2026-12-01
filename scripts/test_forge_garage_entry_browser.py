@@ -127,6 +127,7 @@ with Server(('127.0.0.1',0),partial(Quiet,directory=str(ROOT/'public'))) as serv
                 canvas=p.locator('#concept3d canvas')
                 expect(canvas).to_be_visible()
                 expect(p.locator('#modelSelect option').first).to_have_attribute('value','vi_ganado_retro')
+                expect(p.locator('#modelSelect option').nth(1)).to_have_attribute('value','vi_cheetah95')
                 original=canvas.screenshot()
                 p.locator('#primaryNamed').select_option('#285fb7')
                 changed=canvas.screenshot()
@@ -163,7 +164,7 @@ with Server(('127.0.0.1',0),partial(Quiet,directory=str(ROOT/'public'))) as serv
                 expect(p.locator('#signature-wheels')).to_have_value('classic')
                 p.locator('#vehicle-showroom').screenshot(path=str(evidence/f'original-{width}.png'))
                 if width==390:
-                    assert p.locator('#vehicle-picker').bounding_box()['y']<p.locator('#vehicle-showroom').bounding_box()['y']<p.locator('#build-controls').bounding_box()['y']
+                    assert p.locator('#vehicle-showroom').bounding_box()['y']<p.locator('#build-controls').bounding_box()['y']<p.locator('#vehicle-picker').bounding_box()['y']
                 assert p.evaluate('document.documentElement.scrollWidth<=innerWidth+2')
                 ctx.close()
             browser.close()
