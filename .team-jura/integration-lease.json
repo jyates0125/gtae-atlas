@@ -1,14 +1,14 @@
 {
   "schema": 1,
   "resource": "public GTAE shared integration",
-  "state": "held",
-  "owner": "manual Aura engineering",
-  "token": "manual-jura-dec01-reconcile-425-cf2bdc9",
-  "acquiredAtUtc": "2026-12-01T05:18:59.746Z",
-  "reviewAfterUtc": "2026-12-01T05:28:59.746Z",
+  "state": "free",
+  "owner": null,
+  "token": null,
+  "acquiredAtUtc": null,
+  "reviewAfterUtc": null,
   "notes": "Coordination ref only. Never merge into product branches. Acquire with a non-forced expected-head update to a direct child; reread token. Release only own token. Review-after is a stale-warning, not permission to steal.",
-  "previousToken": "manual-jura-dec01-production-424-5620e9c",
-  "lastReleaseUtc": "2026-12-01T05:16:45.133Z",
+  "previousToken": "manual-jura-dec01-reconcile-425-cf2bdc9",
+  "lastReleaseUtc": "2026-12-01T05:19:12.634Z",
   "lastProbe": "competing update rejected",
   "lastReleaseReceipt": "{\"success\":true}"
 }
