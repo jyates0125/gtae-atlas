@@ -243,7 +243,7 @@ function mountReference(target,opts={}){
  for(const key of ['forgeTriangles','forgeReflection','forgeEnvironment','forgeVisualPlatform','forgeSharedVisual'])delete target.dataset[key];
  target.dataset.forgeStatus='reference';target.dataset.forgeFidelity='reference-only';target.dataset.forgeRenderer='reference';
  const title=E('strong','ELARIO FORGE · '+String(opts.name||model));
- const note=E('p','No accepted model-specific interactive asset is available yet. The vehicle reference is not replaced with a generic 3D body. Recorded workshop choices are planning only until the exact parts can be rendered.');
+ const note=E('p','3D model pending. Save workshop choices as a build plan.');
  note.className='j256-rights';
  target.append(title,note);
  // Explicit external reference, not an embedded or locally hosted mesh. Never send private build details.
@@ -251,7 +251,7 @@ function mountReference(target,opts={}){
  const ref=E('a',vi?'Official Leonida reference gallery ↗':Object.hasOwn(references,model)?'Open this vehicle in GTADB 3D viewer ↗':'Browse GTADB vehicle viewer ↗');
  ref.href=vi?'https://www.rockstargames.com/VI/media/screenshots':'https://gtadb.net/gta-online/vehicle-configurator/'+(Object.hasOwn(references,model)?'?vehicle='+references[model]:'');
  ref.target='_blank';ref.rel='noopener noreferrer';ref.referrerPolicy='no-referrer';ref.className='j99-studio-link';ref.dataset.forgeExternalReference='true';target.append(ref);
- const externalNotice=E('small',vi?'Official visual evidence; not an interactive Forge model.':'External GTADB viewer. Its preview features may differ from actual game options; edits there do not sync into your private Forge builds.');target.append(externalNotice);
+ const externalNotice=E('small',vi?'Official vehicle references.':'External GTADB viewer. Its preview features may differ from actual game options; edits there do not sync into your private Forge builds.');target.append(externalNotice);
  if(opts.readOnly===true){
   const image=E('img');image.loading='lazy';image.decoding='async';image.style.cssText='display:block;width:100%;max-height:300px;object-fit:contain';
   const fallback=()=>{image.onerror=null;image.src='./art/jura161-vehicles.webp';image.alt='Original Elario showroom illustration, not this vehicle';};
