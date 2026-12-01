@@ -40,13 +40,25 @@ with running_server(partial(Quiet,directory=str(ROOT/'public'))) as server:
             ctx=browser.new_context(viewport={'width':width,'height':844},accept_downloads=True)
             ctx.route('https://**/*',lambda r:r.abort())
             page=ctx.new_page()
-            page.goto(base+'atlas-activities.html?mode=vi',wait_until='domcontentloaded')
+            page.goto(base+'guides.html#vi-chapter-3',wait_until='domcontentloaded')
+            for n,anchor in enumerate(('vi-prologue',*(f'vi-chapter-{i}' for i in range(1,6)))):
+                expect(page.locator('#'+anchor).get_by_role('link',name='Record this stage in my journal')).to_have_attribute('href',f'./atlas-activities.html?mode=vi&stage={n}#viJourney')
+            page.locator('#vi-chapter-3').get_by_role('link',name='Record this stage in my journal').click()
+            expect(page.locator('#vj-stage-message')).to_contain_text('Chapter 3')
+            expect(page.locator('#vj-stage-apply')).to_be_disabled()
+            assert page.evaluate('(k)=>localStorage.getItem(k)',KEY) is None
             expect(page.locator('#viJourney')).to_be_visible()
             page.locator('#vj-new').fill('Run one')
             page.locator('#vj-add').click()
             expect(page.locator('#vj-status')).to_have_text('New independent journey created.')
             saved=page.evaluate('(k)=>localStorage.getItem(k)',KEY)
             profile=json.loads(saved)['active']
+            expect(page.locator('#vj-stage-apply')).to_be_enabled()
+            expect(page.locator('#vj-chapter')).to_have_value('')
+            page.locator('#vj-stage-apply').click()
+            expect(page.locator('#vj-chapter')).to_have_value('Chapter 3')
+            expect(page.locator('#vj-stage-suggestion')).to_be_hidden()
+            assert page.evaluate('(k)=>localStorage.getItem(k)',KEY)==saved
             draft=page.locator('#vj-draft-download')
             expect(draft).to_be_hidden()
             page.locator('#vj-goal').fill('Find the next location')
@@ -62,6 +74,7 @@ with running_server(partial(Quiet,directory=str(ROOT/'public'))) as server:
             assert data['kind']=='leonida-unsaved-journey-recovery'
             assert data['profile']==profile and data['fields']['notes']=='Private test note'
             assert data['fields']['goal']=='Find the next location'
+            assert data['fields']['chapter']=='Chapter 3'
             assert page.evaluate('(k)=>localStorage.getItem(k)',KEY)==saved
             # Reload cancel preserves the draft. Successful save removes the guard.
             page.once('dialog',lambda dialog:dialog.dismiss())
@@ -82,6 +95,17 @@ with running_server(partial(Quiet,directory=str(ROOT/'public'))) as server:
             expect(draft).to_be_hidden()
             assert page.evaluate("()=>window.dispatchEvent(new Event('beforeunload',{cancelable:true}))")
             assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
+            before=page.evaluate('(k)=>localStorage.getItem(k)',KEY)
+            for query in ('stage=bad','stage=6','stage=1&stage=2'):
+                page.goto(base+'atlas-activities.html?mode=vi&'+query,wait_until='domcontentloaded')
+                expect(page.locator('#vj-stage-suggestion')).to_be_hidden()
+                expect(page.locator('#vj-chapter')).to_have_value('Chapter 3')
+            page.goto(base+'atlas-activities.html?mode=vi&stage=2',wait_until='domcontentloaded')
+            expect(page.locator('#vj-stage-message')).to_contain_text('Chapter 2')
+            expect(page.locator('#vj-chapter')).to_have_value('Chapter 3')
+            page.locator('#vj-stage-dismiss').click()
+            expect(page.locator('#vj-stage-suggestion')).to_be_hidden()
+            assert page.evaluate('(k)=>localStorage.getItem(k)',KEY)==before
             ctx.close()
         browser.close()
 print('PASS Leonida journey draft guard, explicit private draft download, save and discard on phone and desktop')
