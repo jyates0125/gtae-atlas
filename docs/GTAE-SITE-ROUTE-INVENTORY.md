@@ -39,7 +39,7 @@ November 26, 2026. Proposed classification of all 81 root public HTML routes lis
 - `atlas90-vehicles5.html` — GTA V & Online Vehicles | GTAE — GTA Explorer
 - `atlas90-vehicles6.html` — GTA VI Vehicle Research | GTAE — GTA Explorer
 - `atlas90-weapons.html` — GTA Weapons & Armory | GTAE — GTA Explorer
-- `atlas90-weapons6.html` — GTA VI Weapon Research · GTAE — GTA Explorer | Elario Studios
+- `atlas90-weapons6.html` — GTA VI Leonida Armory · GTAE — GTA Explorer | Elario Studios
 - `atlas93-garage.html` — Garage Management | GTAE — GTA Explorer · Elario Studios
 - `guides.html` — Guides & Sources · GTAE — GTA Explorer | Elario Studios
 - `hunt-hq.html` — Collection Hunt HQ · GTAE — GTA Explorer | Elario Studios
@@ -105,3 +105,7 @@ November 26, 2026. Proposed classification of all 81 root public HTML routes lis
 - `online-explorer.html` — GTA Online Alternate Explorer · GTAE — GTA Explorer | Elario Studios
 
 Next: audit actual outgoing links, shared navigation, content flow and player tasks for each classification. Keep overlapping hubs as compatible secondary routes until canonical replacements have passed navigation tests. No wholesale page removal.
+
+## December 1 — current player-facing wording audit
+- Baseline development `8a1afdf7d3716213656dafa9b265625bc5971676`; production candidate #444 remains frozen and #445 is a separate Garage candidate. Reviewed welcome, three modern maps, guide, Garage, FORGE, VI Armory, page directory, database and wildlife source. This is a scoped source audit, not complete rendered review of 81 routes.
+- Update Leonida Armory page and indexed title, world navigation, loading text and database/wildlife vehicle links to player-facing catalog wording. Keep individual evidence limitations, local progress, approved artwork and legacy research destinations. Existing source contract extended; exact CI pending. Next reconcile shared shortcut/showroom labels and vehicle title after #445 to avoid overlapping edits, audit current visual assets and remaining route families. No production, rotation, account or asset changes.
