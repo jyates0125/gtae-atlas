@@ -55,7 +55,7 @@ try:
     page.evaluate("() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))")
     assert first_cast.evaluate('el => el === document.activeElement'),'Index replaced focused cast link'
     search_box.fill('Index Fixture')
-    expect(page.locator('#j223-search-results a')).to_contain_text(['Index Fixture'])
+    expect(page.locator('#j223-search-results a').filter(has_text='Index Fixture').first).to_be_visible()
     search_box.press('Escape')
     expect(search_box).to_be_focused()
    # The 13 tools must be accessible but not overwhelm the initial phone view.
@@ -164,12 +164,19 @@ try:
     ('GTA VC','./map-hub.html?game=vc'),('VCS','./map-hub.html?game=vcs'),
     ('LCS','./map-hub.html?game=lcs'),('CTW','./map-hub.html?game=ctw'),
     ('TLAD','./atlas-iv.html?scope=tlad'),('TBOGT','./atlas-iv.html?scope=tbogt'),
-    ('GTA 6 HQ','./leonida-hq.html'),('playthrough journal','./atlas-activities.html?mode=vi'),
+    ('GTA 6 HQ','./atlas-vi.html'),('playthrough journal','./atlas-activities.html?mode=vi'),
     ('VI collectibles','./atlas-collectibles.html?game=vi#leonidaDiscovery')]:
     page.locator('#j223-search-input').fill(term)
     expect(page.locator('#j223-search-results a').first).to_have_attribute('href',href)
     if width==1440:
      assert page.request.get(base+href.removeprefix('./'),timeout=15000).status==200
+   for term,href in [('Forge','atlas-forge-collections.html'),('My Forge','atlas-forge-collections.html'),('Elario Forge','atlas-forge-collections.html'),('Cheat codes','atlas-cheats.html'),('Workshop','atlas-vehicle-configurator.html'),('Backup','atlas-account.html'),('Wildlife','atlas-animals.html'),('Businesses','atlas-database.html?kind=business&game=all'),('Passport','atlas-passport.html')]:
+    page.locator('#j223-search-input').fill(term)
+    expect(page.locator('#j223-search-results a').first).to_have_attribute('href','./'+href)
+   # Search actual bundled catalog records, not only page labels.
+   for term,kind in [('Girardi ES9','weapon'),('Adder','vehicle'),('Spaceship Parts','collectible'),('Combat Pistol','weapon')]:
+    page.locator('#j223-search-input').fill(term)
+    expect(page.locator('#j223-search-results a[href*="kind='+kind+'"]').first).to_be_visible(timeout=25000)
    # Existing heist workspaces must be reachable directly, not via generic HQ.
    for term,href in [
     ('Cayo','heist-cayo-perico.html'),('Casino heist','heist-diamond-casino.html'),
@@ -226,6 +233,14 @@ try:
    out=R/'qa-evidence'/engine;out.mkdir(parents=True,exist_ok=True)
    page.screenshot(path=str(out/('atlas223-home-'+str(width)+'.png')),full_page=False,animations='disabled',timeout=20000)
    print('PASS GTAE 22.3 '+engine+' '+str(width)+': seven worlds, thirteen shortcuts, searchable characters, source links and no overflow',flush=True)
+   # Test submit in a separate page after portrait and layout acceptance:
+   # navigating away mid-test cancels lazy image transfers in Edge.
+   search_page=ctx.new_page()
+   search_page.goto(base+'atlas-dashboard.html?lite=1',wait_until='domcontentloaded')
+   search_page.locator('#j223-search-input').fill('My Forge')
+   search_page.locator('#j223-search-form button[type="submit"]').click()
+   expect(search_page).to_have_url(re.compile(r'/atlas-forge-collections\.html$'))
+   search_page.close()
    ctx.close()
   # Explicit recovery path: all essential navigation, search, and progress survive with no cinematic downloads.
   ctx=browser.new_context(viewport={'width':390,'height':844},reduced_motion='reduce')
