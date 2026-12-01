@@ -17,3 +17,5 @@
 #vi-guide-search::placeholder { color: #d8c7df; }
 #vi-guide-search:focus-visible { outline: 3px solid #ffd69c; outline-offset: 3px; }
 #vi-guide-search-status:empty, #vi-guide-search-results:empty { margin: 0; }
+
+.gvi-walkthrough{padding:14px;margin:14px 0;border:1px solid #9977a8;border-radius:10px;background:#291d35;scroll-margin-top:24px}.gvi-walkthrough h5{font-size:1.15rem;color:#ffce93;margin:0 0 8px}.gvi-walkthrough .gvi-meta{font-size:.88rem;color:#e7cbb0}.gvi-guide ol{padding-left:1.4rem;line-height:1.55;color:#f3e9f7}.gvi-guide li{margin:.55rem 0}.gvi-walkthrough a{display:inline-flex;min-height:44px;align-items:center}.gvi-faction-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px}.gvi-faction{padding:12px;border:1px solid #81658d;border-radius:10px;scroll-margin-top:24px}.gvi-faction h4{font-size:1rem}.gvi-faction p{font-size:.9rem;margin:5px 0}.gvi-faction:target,.gvi-walkthrough:target{outline:2px solid #ffd69c}
