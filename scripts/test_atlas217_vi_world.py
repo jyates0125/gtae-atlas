@@ -36,6 +36,6 @@ for game,art in expected.items():
  assert (R/'art'/art).is_file(),art
 assert 'data-j97-world="vi" href="./atlas-vi.html"' in start
 assert 'data-j97-world="cayo" href="./heist-cayo-perico.html"' in start
-assert 'atlas97-proposed-loki-scaly-hero.webp' in (R/'atlas97-journey.css').read_text()
-assert all('atlas217' not in (R/page).read_text() for page in ('atlas.html','atlas-online.html'))
+assert 'atlas97-proposed-loki-scaly-hero.webp' in (R/'atlas97-journey.css').read_text(encoding='utf-8')
+assert all('atlas217' not in (R/page).read_text(encoding='utf-8') for page in ('atlas.html','atlas-online.html'))
 print('PASS Atlas 21.7: connected VI map index, official source leads, 4 cinematic Start Here covers, world isolation')
