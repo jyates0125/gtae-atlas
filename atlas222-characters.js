@@ -212,10 +212,9 @@ async function start(){
   history.replaceState(history.state,'',u);
  };
  const syncDatabase=()=>{const el=$('filterGame');if(el&&el.value!==scope){el.value=scope;el.dispatchEvent(new Event('change',{bubbles:true}))}};
- const draw=()=>{
+ const filteredRoster=()=>{
   const s=searchText(q);
   const scoped=data.filter(r=>(scope==='all'||r.scope===scope)&&(scope!=='classic'||edition==='all'||r.game===edition));
-  editionLabel.hidden=scope!=='classic';
   // A character-name or alias query is a direct lookup. Do not clutter it with
   // other characters whose biography merely mentions that person's name.
   const nameMatches=s?scoped.filter(r=>[r.name,...(r.aliases||[])].some(x=>identityMatch(x,s))||
@@ -228,7 +227,11 @@ async function start(){
   };
   rows.sort((a,b)=>(s?rank(a)-rank(b):0)||
     (a.group==='Protagonist'?0:1)-(b.group==='Protagonist'?0:1)||a.name.localeCompare(b.name));
-  const display=art==='all'?rows:rows.filter(r=>art==='concept'?hasLocalConcept(r):!hasLocalConcept(r));
+  return art==='all'?rows:rows.filter(r=>art==='concept'?hasLocalConcept(r):!hasLocalConcept(r));
+ };
+ const draw=()=>{
+  editionLabel.hidden=scope!=='classic';
+  const display=filteredRoster();
   visibleCharacters=display;
   grid.replaceChildren();for(const r of display)grid.append(card(r));
   if(!display.length)grid.append(make('p','j222-empty','No appearances match these filters. Choose All appearances or reset to browse again.'));
@@ -268,12 +271,9 @@ async function start(){
   if(hit){
    if(scope!=='all'&&scope!==hit.scope){scope=hit.scope;syncDatabase()}
    if(hit.scope==='classic'&&edition!=='all'&&edition!==hit.game){edition=hit.game;editionSelect.value=edition}
-   // A shared link should not open a modal above an empty filtered grid.
-   // Preserve a useful name lookup only when the current search excludes it.
-   const term=searchText(q);
-   const matchesName=[hit.name,...(hit.aliases||[])].some(x=>identityMatch(x,term));
-   if(term&&!matchesName){q=hit.name;search.value=q}
    if(art!=='all'&&(art==='concept')!==hasLocalConcept(hit))art='all';
+   // Keep a region, performer or role search when the appearance belongs to it.
+   if(q.trim()&&!filteredRoster().includes(hit)){q=hit.name;search.value=q}
    draw();persist();showProfile(dialog,hit);return
   }
   if(requested){url.searchParams.delete('profile');history.replaceState(history.state,'',url)}
