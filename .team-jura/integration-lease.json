@@ -1,14 +1,14 @@
 {
   "schema": 1,
   "resource": "public GTAE shared integration",
-  "state": "held",
-  "owner": "manual Aura",
-  "token": "manual-dec01-unified405",
-  "acquiredAtUtc": "2026-12-01T01:03:38.072Z",
-  "reviewAfterUtc": "2026-12-01T01:13:38.072Z",
+  "state": "free",
+  "owner": null,
+  "token": null,
+  "acquiredAtUtc": null,
+  "reviewAfterUtc": null,
   "notes": "Coordination ref only. Never merge into product branches. Acquire with a non-forced expected-head update to a direct child; reread token. Release only own token. Review-after is a stale-warning, not permission to steal.",
-  "previousToken": "manual-dec01-library406",
-  "lastReleaseUtc": "2026-12-01T00:54:53.380Z",
+  "previousToken": "manual-dec01-unified405",
+  "lastReleaseUtc": "2026-12-01T01:03:59.422Z",
   "lastProbe": "competing update rejected",
-  "lastReleaseReceipt": "#406 integrated be653447ca71cfd8977e7ea6308a9649f1bc80c9; three workflows, five jobs, 0 file differences."
+  "lastReleaseReceipt": "#405 integrated 1fecb68f656e9398861468d03315c155bb836eff; 24 workflows, 31 jobs, 0 file differences."
 }
