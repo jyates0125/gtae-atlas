@@ -10,8 +10,20 @@ js=(r/'atlas302-cayo-legacy-rescue.js').read_text(encoding='utf-8')
 css=(r/'atlas302-cayo-legacy-rescue.css').read_text(encoding='utf-8')
 assert html.count('atlas302-cayo-legacy-rescue.js?v=302')==1
 assert html.count('atlas302-cayo-legacy-rescue.css?v=302')==1
-assert 'heist-pages.js?v=4747&amp;daily=383' in html
-assert 'atlas220-cayo-recovery.js?v=4747&amp;daily=383' in html
+# Verify one compatible numeric revision per loader; do not pin a historical cache key.
+from html import unescape
+from urllib.parse import urlsplit, parse_qs
+scripts=[urlsplit(unescape(src)) for src in re.findall(r'<script\b[^>]*\bsrc="([^"]+)"',html)]
+versions=[]
+for name in ('heist-pages.js','atlas220-cayo-recovery.js'):
+    matches=[u for u in scripts if u.path=='./'+name]
+    assert len(matches)==1,name
+    query=parse_qs(matches[0].query)
+    v=query.get('v',[])
+    assert len(v)==1 and v[0].isdigit() and int(v[0])>=4748,name
+    assert query.get('daily')==['383'],name
+    versions.append(v[0])
+assert versions[0]==versions[1], 'Normal and recovery loaders must agree'
 # Verify exactly one versioned loader for each asset, independently of its
 # cache revision. Both assets must use the same compatible revision.
 phase_js=re.findall(r"phases\.src='\./atlas298-heist-map-kit\.js\?v=(298(?:-[a-z0-9]+)?)'",page)
