@@ -5,6 +5,7 @@ on:
     paths:
       - 'atlas101-configurator.js'
       - 'atlas93-garage.js'
+      - 'atlas96-garage.js'
       - 'scripts/test_atlas295_garage_safety.py'
       - 'scripts/test_atlas295_garage_multitab_browser.py'
       - '.github/workflows/atlas295-garage-preservation.yml'
@@ -40,6 +41,7 @@ jobs:
           python scripts/test_atlas295_garage_safety.py
           python -m py_compile scripts/test_atlas295_garage_multitab_browser.py
           node --check atlas93-garage.js
+          node --check atlas96-garage.js
       - name: Build and audit actual Cloudflare payload
         if: steps.scope.outputs.run == 'true'
         run: |

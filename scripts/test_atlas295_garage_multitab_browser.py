@@ -142,6 +142,86 @@ try:
         legacy_meta=page.evaluate("g => JSON.parse(localStorage.getItem(g))",G)
         assert legacy_meta['garages']==['Main Garage','Legacy Bay']
         assert legacy_meta['vehicles']['jetmax']['note']=='Legacy model'
+        # The parking ledger commits edits only after the device accepts them.
+        parking_key='team-jura-atlas96-parking-v1'
+        ledger=page.locator('#j96-ledger')
+        notice=page.locator('#j96-message')
+        page.locator('#j96-model').select_option('jetmax')
+        page.locator('#j96-plate').fill('FIRST')
+        page.locator('#j96-save').click()
+        expect(ledger).to_contain_text('FIRST')
+        original=page.evaluate('key=>localStorage.getItem(key)',parking_key)
+        page.on('dialog',lambda dialog:dialog.accept())
+        page.evaluate("""key=>{
+          const write=Storage.prototype.setItem;
+          Storage.prototype.setItem=function(k,v){
+            if(k===key)throw new DOMException('Full','QuotaExceededError');
+            return write.call(this,k,v);
+          };
+        }""",parking_key)
+        ledger.get_by_role('button',name='Remove').click()
+        expect(notice).to_contain_text('could not be saved')
+        expect(ledger).to_contain_text('FIRST')
+        page.locator('#j96-capacity').fill('27')
+        page.get_by_role('button',name='Save planned capacity').click()
+        expect(notice).to_contain_text('could not be saved')
+        page.locator('#j96-plate').fill('SECOND')
+        page.locator('#j96-save').click()
+        expect(notice).to_contain_text('could not be saved')
+        assert page.evaluate('key=>localStorage.getItem(key)',parking_key)==original
+        with page.expect_download() as parking_event:
+            page.get_by_role('button',name='Export parking slots').click()
+        exported=json.loads(Path(parking_event.value.path()).read_text(encoding='utf-8'))
+        assert [row['plate'] for row in exported['slots']]==['FIRST']
+        assert exported['capacities']==json.loads(original)['capacities']
+
+        # Simulate another tab finishing its write immediately before this edit.
+        page.reload(wait_until='domcontentloaded')
+        expect(ledger).to_contain_text('FIRST')
+        newer=page.evaluate("""key=>{
+          const saved=JSON.parse(localStorage.getItem(key));
+          saved.slots[0].plate='NEWEST';
+          const next=JSON.stringify(saved);
+          localStorage.setItem(key,next);return next;
+        }""",parking_key)
+        ledger.get_by_role('button',name='Remove').click()
+        expect(notice).to_contain_text('changed in another tab')
+        assert page.evaluate('key=>localStorage.getItem(key)',parking_key)==newer
+        page.reload(wait_until='domcontentloaded')
+        expect(ledger).to_contain_text('NEWEST')
+        page.evaluate("key=>localStorage.setItem(key,'{damaged-collection')",S)
+        page.locator('#j96-model').select_option('jetmax')
+        page.locator('#j96-plate').fill('INDEPENDENT')
+        page.locator('#j96-save').click()
+        expect(notice).to_contain_text('Model ownership could not be saved')
+        expect(ledger).to_contain_text('INDEPENDENT')
+        assert page.evaluate('key=>localStorage.getItem(key)',S)=='{damaged-collection'
+        # Recovery merges missing instance IDs and capacity settings, never old values.
+        page.locator('#j96-capacity').fill('27')
+        page.get_by_role('button',name='Save planned capacity').click()
+        expect(notice).to_contain_text('Planned capacity updated')
+        old_parking=page.evaluate('key=>JSON.parse(localStorage.getItem(key))',parking_key)
+        recovery={'schema':1,'app':'team-jura-atlas96-parking',
+                  'slots':[dict(old_parking['slots'][0],plate='OLD'),
+                           {'id':'recovered-unique','model':'jetmax','plate':'RECOVERED'}],
+                  'capacities':{'Main Garage':3,'Legacy Bay':12}}
+        upload=page.locator('#j96-parking input[type=file]')
+        def import_parking(payload):
+            upload.set_input_files({'name':'parking.json','mimeType':'application/json',
+                                    'buffer':json.dumps(payload).encode('utf-8')})
+        import_parking(recovery)
+        expect(notice).to_contain_text('Imported 1 new parking instances and 1 capacity settings')
+        result=page.evaluate('key=>JSON.parse(localStorage.getItem(key))',parking_key)
+        assert result['slots'][:2]==old_parking['slots']
+        assert result['slots'][2]['plate']=='RECOVERED'
+        assert result['capacities']=={'Main Garage':27,'Legacy Bay':12}
+        raw=page.evaluate('key=>localStorage.getItem(key)',parking_key)
+        import_parking(recovery)
+        expect(notice).to_contain_text('No new parking records')
+        assert page.evaluate('key=>localStorage.getItem(key)',parking_key)==raw
+        import_parking(dict(recovery,slots=[recovery['slots'][1],recovery['slots'][1]]))
+        expect(notice).to_contain_text('Invalid or duplicate parking record IDs')
+        assert page.evaluate('key=>localStorage.getItem(key)',parking_key)==raw
         context.close()
         browser.close()
 finally:
