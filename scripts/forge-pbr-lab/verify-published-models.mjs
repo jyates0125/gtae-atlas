@@ -19,6 +19,8 @@ for(const r of approvedReleaseRecords){
  register(r.assetPath,r.sha256);
  for(const m of r.optionMappings)if(m.method==='whole-model')register(m.variantPath,m.variantSha256);
 }
+// Scoped independent creator concept, distinct from verified game records. Owner-authorized model-only candidate; exact bytes and license retained, browser review required before release.
+register('assets/forge/concepts/wedge.glb','317b97bf981a1abb9ffde86e2847bf969cc41945dd6822c4d0872ce498d3e793');
 for(const p of present)demand(approved.has(p),'unapproved asset '+p);
 for(const [p,sha] of approved){
  demand(present.has(p),'missing approved asset '+p);
