@@ -42,4 +42,14 @@ a.equal(rows.find(x=>x.detailedId==='build002').subtitle,'Bravado Banshee · HSW
 a.equal(rows.find(x=>x.detailedId==='build003').subtitle,'Bravado Banshee 900R');
 a.ok(rows.every(x=>!x.preview&&!x.owned));
 a.deepEqual(garage.collect({detailed:{schema:1,builds:[{}]}}),[]);
+data.set('team-jura-atlas93-garage-v1',JSON.stringify({garages:['Office Garage','Nightclub']}));
+data.set('team-jura-vi-garage-properties-v1',JSON.stringify({schema:1,owned:{paradise:true}}));
+a.deepEqual(api.availableProperties(store,'v-online').map(x=>x.name),['Office Garage','Nightclub']);
+a.deepEqual(api.availableProperties(store,'vi',[['paradise','Paradise Garage'],['other','Other']]),[{world:'vi',id:'paradise',name:'Paradise Garage'}]);
+const session={...store,removeItem:k=>data.delete(k)},handoff='elario-detailed-build-handoff-v1';
+data.set(handoff,JSON.stringify({id:'build004',world:'vi',model:'vi_banshee',variant:'standard'}));
+a.equal(api.consumeHandoff(session,'v-online','banshee','standard'),null);
+a.ok(data.has(handoff));
+a.equal(api.consumeHandoff(session,'vi','vi_banshee','standard'),'build004');
+a.equal(data.has(handoff),false);
 console.log('PASS exact 21-control round trip, separate game and variant identities, independent named builds, garage assignment, backup, invalid and stale writes');
