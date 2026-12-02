@@ -6,8 +6,8 @@ const KEY='elario-forge-detailed-builds-v1',SCHEMA=1,LIMIT=500;
 const plain=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
 const text=(x,n)=>typeof x==='string'&&x.trim()&&x.trim().length<=n?x.trim():null;
 const color=x=>typeof x==='string'&&/^#[0-9a-f]{6}$/i.test(x);
-const identity=Object.freeze({'v-online':Object.freeze(['banshee']),'vi':Object.freeze(['vi_banshee'])});
-const modelOK=(world,model)=>Object.hasOwn(identity,world)&&identity[world].includes(model);
+const identity=Object.freeze({'v-story':Object.freeze({banshee:Object.freeze(['standard'])}),'v-online':Object.freeze({banshee:Object.freeze(['standard','hsw']),banshee2:Object.freeze(['900r']),banshee3:Object.freeze(['standard','hsw'])}),'vi':Object.freeze({vi_banshee:Object.freeze(['standard'])})});
+const modelOK=(world,model,variant)=>Object.hasOwn(identity,world)&&Object.hasOwn(identity[world],model)&&(variant===undefined||identity[world][model].includes(variant));
 const fields=Object.freeze(['primary','secondary','rim','primaryFinish','secondaryFinish','rimFinish','pattern','rimStyle','tireLettering','smokeColor','headlampColor','headlampMode','headlampIntensity','underglowColor','underglowMode','underglowIntensity','smokeDensity','neonFront','neonRear','neonLeft','neonRight']);
 const colors=['primary','secondary','rim','smokeColor','headlampColor','underglowColor'];
 const finishes=['primaryFinish','secondaryFinish','rimFinish'];
@@ -31,15 +31,15 @@ function property(p,world){
  return {world,id:p.id.trim(),name:p.name.trim()};
 }
 function record(x){
- if(!plain(x)||!validId(x.id)||!modelOK(x.world,x.model)||!text(x.name,72)||x.renderer!=='banshee-detailed-v1'||!timestamp(x.createdAt)||!timestamp(x.updatedAt))throw Error('Invalid detailed build record');
- return {id:x.id,world:x.world,model:x.model,name:x.name.trim(),renderer:x.renderer,settings:settings(x.settings),property:property(x.property,x.world),createdAt:x.createdAt,updatedAt:x.updatedAt};
+ if(!plain(x)||!validId(x.id)||!modelOK(x.world,x.model,x.variant)||typeof x.variant!=='string'||!text(x.name,72)||x.renderer!=='banshee-detailed-v1'||!timestamp(x.createdAt)||!timestamp(x.updatedAt))throw Error('Invalid detailed build record');
+ return {id:x.id,world:x.world,model:x.model,variant:x.variant,name:x.name.trim(),renderer:x.renderer,settings:settings(x.settings),property:property(x.property,x.world),createdAt:x.createdAt,updatedAt:x.updatedAt};
 }
 function decode(raw){
  if(raw===null)return {schema:SCHEMA,builds:[]};
  const obj=typeof raw==='string'?JSON.parse(raw):raw;
  if(!plain(obj)||obj.schema!==SCHEMA||!Array.isArray(obj.builds)||obj.builds.length>LIMIT)throw Error('Invalid detailed build store; export existing bytes before recovery');
  const builds=obj.builds.map(record);
- if(new Set(builds.map(x=>x.id)).size!==builds.length||new Set(builds.map(x=>JSON.stringify([x.world,x.model,x.name.toLowerCase()]))).size!==builds.length)throw Error('Duplicate detailed builds');
+ if(new Set(builds.map(x=>x.id)).size!==builds.length||new Set(builds.map(x=>JSON.stringify([x.world,x.model,x.variant,x.name.toLowerCase()]))).size!==builds.length)throw Error('Duplicate detailed builds');
  return {schema:SCHEMA,builds};
 }
 function read(store){return decode(store.getItem(KEY))}
@@ -69,11 +69,11 @@ function remove(store,id,expectedUpdatedAt){
 function importBackup(store,payload){
  const incoming=decode(payload);
  return commit(store,s=>{
-  const ids=new Set(s.builds.map(x=>x.id)),names=new Set(s.builds.map(x=>JSON.stringify([x.world,x.model,x.name.toLowerCase()])));
-  const additions=incoming.builds.filter(x=>!ids.has(x.id)&&!names.has(JSON.stringify([x.world,x.model,x.name.toLowerCase()])));
+  const ids=new Set(s.builds.map(x=>x.id)),names=new Set(s.builds.map(x=>JSON.stringify([x.world,x.model,x.variant,x.name.toLowerCase()])));
+  const additions=incoming.builds.filter(x=>!ids.has(x.id)&&!names.has(JSON.stringify([x.world,x.model,x.variant,x.name.toLowerCase()])));
   return {schema:SCHEMA,builds:[...s.builds,...additions]};
  });
 }
-function list(store,world,model){return read(store).builds.filter(x=>(!world||x.world===world)&&(!model||x.model===model))}
-return Object.freeze({KEY,fields,modelOK,settings,decode,read,list,saveNew,edit,remove,importBackup});
+function list(store,world,model,variant){return read(store).builds.filter(x=>(!world||x.world===world)&&(!model||x.model===model)&&(!variant||x.variant===variant))}
+return Object.freeze({KEY,fields,identity,modelOK,settings,decode,read,list,saveNew,edit,remove,importBackup});
 });
