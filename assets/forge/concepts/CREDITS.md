@@ -1,0 +1,1 @@
+80s Wedge by drcollect, https://github.com/drcollect/collect-cars/tree/9b8eb87431d86cc9c9b4a8c89c1d402d978e337c — CC BY 4.0 https://creativecommons.org/licenses/by/4.0/. Original model bytes unchanged. FORGE creative color controls are reversible viewer changes. Independent concept, not a GTA game asset.
