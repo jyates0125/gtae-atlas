@@ -1,0 +1,23 @@
+name: VI picture batch focused checks
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'atlas4714-vi-vehicle-visuals.js'
+      - 'scripts/test_vi_picture_batch_01.py'
+permissions:
+  contents: read
+jobs:
+  pictures:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          node --check atlas90-gallery.js
+          node --check atlas4714-vi-vehicle-visuals.js
+          python3 scripts/test_vi_picture_batch_01.py
+          node scripts/build-cloudflare.cjs
+          python3 scripts/audit_published.py

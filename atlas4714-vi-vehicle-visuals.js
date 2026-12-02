@@ -90,6 +90,24 @@ const records=Object.freeze({
     "source": "https://vi.gtax.dev/vehicles/tailgater-s",
     "label": "GTA VI community visual reference",
     "kind": "community"
+  },
+  "vi_ganado70": {
+    "url": "https://vi.gtax.dev/images/vehicles/large/51cda5aadee9ffdd.webp",
+    "source": "https://vi.gtax.dev/vehicles/ganado-70",
+    "label": "GTA VI community visual reference",
+    "kind": "community"
+  },
+  "vi_elegy_90": {
+    "url": "https://vi.gtax.dev/images/vehicles/large/859097083ac977dd.webp",
+    "source": "https://vi.gtax.dev/vehicles/elegy-90",
+    "label": "GTA VI community visual reference",
+    "kind": "community"
+  },
+  "vi_buccaneer": {
+    "url": "https://vi.gtax.dev/images/vehicles/large/b1258009c048d171.webp",
+    "source": "https://vi.gtax.dev/vehicles/buccaneer",
+    "label": "GTA VI community visual reference",
+    "kind": "community"
   }
 });
 window.JuraViVehicleVisuals=Object.freeze({get(id){return Object.hasOwn(records,id)?Object.freeze({...records[id]}):null},entries(){return Object.entries(records).map(([id,v])=>[id,{...v}])}});
