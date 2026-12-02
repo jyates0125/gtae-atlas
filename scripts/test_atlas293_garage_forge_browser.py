@@ -37,7 +37,9 @@ try:
         before = page.evaluate("([g,f]) => [localStorage.getItem(g),localStorage.getItem(f)]", [garage_key, forge_key])
         page.goto(base + '/atlas-forge-collections.html', wait_until='domcontentloaded')
         expect(page.locator('h1')).to_have_text('MY GARAGE.')
-        expect(page.locator('.hero-links a[href="./atlas-vehicle-configurator.html"]')).to_be_visible()
+        expect(page.locator('.c-hero .hero-links a[href="./atlas-vehicle-configurator.html"]')).to_be_visible()
+        expect(page.locator('nav[aria-label="Garage next and return"] a[href="./atlas-vehicle-configurator.html"]')).to_be_visible()
+        expect(page.locator('nav[aria-label="Garage next and return"] a[href="./atlas-vehicle-configurator.html?world=vi"]')).to_be_visible()
         expect(page.locator('.fc-destinations a[href="./atlas93-garage.html"]')).to_be_visible()
         for width in (390, 1440):
             page.set_viewport_size({'width':width,'height':844})

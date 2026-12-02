@@ -1,0 +1,33 @@
+name: FORGE guest journey navigation
+on:
+  pull_request:
+    branches: [development]
+    paths:
+      - 'atlas-forge-collections.html'
+      - 'atlas-vehicle-configurator.html'
+      - 'index.html'
+      - 'atlas-credits.html'
+      - 'atlas-collectibles.html'
+      - 'atlas-database.html'
+      - 'atlas-stats.html'
+      - 'atlas90-vehicles5.html'
+      - 'atlas90-vehicles6.html'
+      - 'atlas90-weapons.html'
+      - 'atlas93-garage.html'
+      - 'atlas.html'
+      - 'atlas-online.html'
+      - 'atlas-vi.html'
+      - 'atlas-dashboard.html'
+      - 'scripts/test_forge_guest_navigation.py'
+      - '.github/workflows/forge-guest-navigation.yml'
+permissions:
+  contents: read
+jobs:
+  navigation:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python scripts/test_forge_guest_navigation.py
