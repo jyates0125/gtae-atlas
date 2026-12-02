@@ -1,0 +1,19 @@
+name: FORGE detailed build storage
+on:
+  pull_request:
+    branches: [development]
+    paths:
+      - 'atlas-forge-detailed-builds.js'
+      - 'scripts/test_forge_detailed_builds.cjs'
+      - '.github/workflows/forge-detailed-builds.yml'
+permissions:
+  contents: read
+jobs:
+  storage:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --check atlas-forge-detailed-builds.js && node scripts/test_forge_detailed_builds.cjs
