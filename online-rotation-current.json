@@ -64,22 +64,22 @@
     },
     "hidden-caches": {
       "activeIds": [
-        "hidden-caches-gtamap-26",
-        "hidden-caches-gtamap-43",
-        "hidden-caches-gtamap-46",
-        "hidden-caches-gtamap-52",
-        "hidden-caches-gtamap-66",
-        "hidden-caches-gtamap-67",
-        "hidden-caches-gtamap-68",
-        "hidden-caches-gtamap-70",
-        "hidden-caches-gtamap-76",
-        "hidden-caches-gtamap-79"
+        "hidden-caches-gtamap-5",
+        "hidden-caches-gtamap-7",
+        "hidden-caches-gtamap-10",
+        "hidden-caches-gtamap-41",
+        "hidden-caches-gtamap-44",
+        "hidden-caches-gtamap-55",
+        "hidden-caches-gtamap-56",
+        "hidden-caches-gtamap-81",
+        "hidden-caches-gtamap-84",
+        "hidden-caches-gtamap-93"
       ],
-      "checkedAtUtc": "2026-12-01T06:00:00.000Z",
-      "validUntilUtc": "2026-12-02T06:00:00.000Z",
+      "checkedAtUtc": "2026-12-02T06:00:00.000Z",
+      "validUntilUtc": "2026-12-03T06:00:00.000Z",
       "source": "https://gtamap.io/gta-online/daily/hidden-caches/",
       "confidence": "calculated_unconfirmed_in_game",
-      "sourceObservation": "Dec 1 dated GTAMap.io calculated selection; individual factual coordinate references; new positions approximate pending independent exact-location confirmation."
+      "sourceObservation": "Dec 2 dated source reports ten current selections; stable IDs matched by coordinate where present. Single-source references approximate, not independently gameplay verified."
     },
     "smoke-products": {
       "activeIds": [
@@ -135,7 +135,7 @@
   },
   "checkedAtUtc": "2026-12-02T07:00:00.000Z",
   "status": "partial-current-calculated-not-gameplay-verified",
-  "notes": "Dec 2 partial refresh: Gun Van, Street Dealers, LS Tags and Shipwreck. Five prior expired groups retained for historical reference only; awaiting current evidence or stable ID reconciliation. No gameplay verification.",
+  "notes": "Dec 2 partial refresh: Gun Van, Street Dealers, LS Tags, Shipwreck and Hidden Caches. Four expired groups retained for historical reference only. No gameplay verification.",
   "supportedGroups": [
     "cayo-chests",
     "gun-van",
@@ -1507,6 +1507,96 @@
       "sourceUrl": "https://gtamap.io/gta-online/daily/shipwreck/",
       "comparisonSource": "https://www.gtaboss.gg/gta-5-online/shipwreck",
       "confidence": "source-crosschecked"
+    },
+    {
+      "id": "hidden-caches-gtamap-5",
+      "activityId": "hidden-caches",
+      "name": "Hidden Cache · Terminal",
+      "x": 668.4,
+      "y": -3173.1,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/hidden-caches/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "hidden-caches-gtamap-7",
+      "activityId": "hidden-caches",
+      "name": "Hidden Cache · Elysian Island canal",
+      "x": 423.3,
+      "y": -2864.3,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/hidden-caches/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "hidden-caches-gtamap-10",
+      "activityId": "hidden-caches",
+      "name": "Hidden Cache · Elysian Island offshore",
+      "x": -29.2,
+      "y": -3484.2,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/hidden-caches/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "hidden-caches-gtamap-41",
+      "activityId": "hidden-caches",
+      "name": "Hidden Cache · Raton Canyon",
+      "x": -2318.3,
+      "y": 4976.1,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/hidden-caches/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "hidden-caches-gtamap-44",
+      "activityId": "hidden-caches",
+      "name": "Hidden Cache · Paleto Cove",
+      "x": -1551.1,
+      "y": 5558.5,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/hidden-caches/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "hidden-caches-gtamap-55",
+      "activityId": "hidden-caches",
+      "name": "Hidden Cache · Procopio Beach",
+      "x": 806.9,
+      "y": 6846.9,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/hidden-caches/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "hidden-caches-gtamap-56",
+      "activityId": "hidden-caches",
+      "name": "Hidden Cache · Mount Chiliad offshore",
+      "x": 1061.5,
+      "y": 7157.5,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/hidden-caches/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "hidden-caches-gtamap-81",
+      "activityId": "hidden-caches",
+      "name": "Hidden Cache · Tataviam Mountains",
+      "x": 2981.1,
+      "y": 843.8,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/hidden-caches/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "hidden-caches-gtamap-84",
+      "activityId": "hidden-caches",
+      "name": "Hidden Cache · Tataviam Truckstop offshore",
+      "x": 3451.9,
+      "y": 278,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/hidden-caches/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "hidden-caches-gtamap-93",
+      "activityId": "hidden-caches",
+      "name": "Hidden Cache · Palomino Highlands",
+      "x": 2446.6,
+      "y": -2413.4,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/hidden-caches/",
+      "confidence": "approximate"
     }
   ],
   "islandCatalog": [
