@@ -60,21 +60,23 @@ try:
                         if expected[0]!="newyear" and missing!="poster":
                             expect(card.locator("img")).to_have_attribute("src","./art/elario-christmas-2026.webp")
                             assert card.locator("img").evaluate("(img)=>img.naturalWidth===1672&&img.naturalHeight===941")
-                            expect(card).to_contain_text("Illustrated Christmas")
+                            expect(card.locator("img")).to_have_attribute("alt", "Merry Christmas from Elario Studios. An original illuminated winter valley and festive village under a violet night sky. Many Crews. One Vision.")
                         else:
                             expect(card).to_contain_text(expected[1])
-                        expect(card).to_contain_text("Seasonal Original 0002")
                         assert card.locator("img").evaluate("(img)=>img.naturalWidth>0")
                     # Visibility alone does not detect an opaque positioned hero pseudo-element.
                     img=card.locator("img")
                     img.scroll_into_view_if_needed()
                     assert img.evaluate("""img=>{const r=img.getBoundingClientRect();const x=r.left+r.width/2,y=r.top+r.height/2;return document.elementFromPoint(x,y)===img}"""), "Seasonal artwork covered by another layer"
                     assert card.evaluate("(e)=>getComputedStyle(e).position==='relative' && Number(getComputedStyle(e).zIndex)>=1"), "Artwork must paint above hero background"
-                    expect(card).to_contain_text("Elario Studios™")
-                    expect(card).to_contain_text("© 2026")
+                    expect(card.locator("figcaption")).to_have_count(0)
+                    expect(card.get_by_role("link",name="Artwork credits")).to_have_count(0)
                 else:
                     expect(cards.filter(visible=True)).to_have_count(0)
                     assert "atlas97-proposed-loki-scaly-hero.webp" in hero.evaluate("(e)=>getComputedStyle(e,'::before').backgroundImage")
+                expect(page.locator("header .brand-crown")).to_have_attribute("src","./art/elario-crest.svg")
+                expect(page.locator("header .brand-crown")).to_be_visible()
+                expect(page.locator(".footer a[href='./atlas-credits.html']")).to_be_visible()
                 expect(page.locator(".j4728-signin")).to_be_disabled()
                 expect(page.locator("a.action.primary")).to_have_attribute("href","./atlas-dashboard.html")
                 expect(page.locator("a.action.primary")).to_be_visible()
@@ -101,6 +103,11 @@ try:
                     for archived in page.locator('[data-elario-seasonal-card="archive"][data-elario-season="december"]').all():
                         expect(archived).to_be_visible()
                     assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+2")
+                    page.goto(base+"atlas-credits.html#elario-builds-artwork",wait_until="load")
+                    section=page.locator("#elario-builds-artwork")
+                    expect(section).to_contain_text("AI assistance")
+                    expect(section).to_contain_text("Seasonal Original 0001")
+                    expect(section).to_contain_text("Seasonal Original 0002")
                 ctx.close()
                 print("PASS",width,stamp,missing,flush=True)
         browser.close()

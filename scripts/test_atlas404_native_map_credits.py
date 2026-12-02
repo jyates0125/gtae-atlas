@@ -20,12 +20,14 @@ for world in ['sa','iv']:
     assert 'Sources &amp; credits' in (ROOT/name).read_text()
 sa=page('atlas-sa.html');iv=page('atlas-iv.html')
 for link in ['https://github.com/Toliak/San-Andreas-vector-map','https://dev.prineside.com/en/']:
-    assert link in sa.href and link in credits.href
+    assert link not in sa.href and link in credits.href
 for link in ['https://github.com/rolux/gtadb.org','https://creativecommons.org/licenses/by/4.0/','https://github.com/whampson/pigeon-locator','https://opensource.org/license/mit']:
-    assert link in iv.href
+    assert link in credits.href
 assert 'https://github.com/whampson/pigeon-locator/blob/de21b7df7ec8b10dfe5abe7290d894efbfc1bd11/LICENSE' in credits.href
 assert 'https://github.com/Flentric/SA.MapCollectibles/blob/main/source/CollectibleCoords.h' in credits.href
+assert 'GTA IV map tiles &amp; landmark data:' not in (ROOT/'atlas-iv.html').read_text()
+assert 'Vector map: <a' not in (ROOT/'atlas-sa.html').read_text()
 assert 'Imported location pack format' in (ROOT/'atlas-sa.html').read_text()
 for p in ['atlas-sa.html','atlas-iv.html','atlas-credits.html']:
     assert (ROOT/'public'/p).is_file()
-print('PASS native SA/IV compact central source links, visible attribution and import guidance')
+print('PASS native SA/IV compact central source links, central attribution and import guidance')
