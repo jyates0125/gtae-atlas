@@ -1,0 +1,21 @@
+name: Character and wildlife player journey
+on:
+  pull_request:
+    branches: [development]
+    paths:
+      - 'atlas-characters.html'
+      - 'atlas-animals.html'
+      - 'atlas-credits.html'
+      - 'scripts/test_character_wildlife_journey.py'
+      - '.github/workflows/character-wildlife-journey.yml'
+permissions:
+  contents: read
+jobs:
+  navigation:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python scripts/test_character_wildlife_journey.py
