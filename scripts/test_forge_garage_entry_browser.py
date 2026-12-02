@@ -27,6 +27,11 @@ with Server(('127.0.0.1',0),partial(Quiet,directory=str(ROOT/'public'))) as serv
                 ctx.add_init_script('Object.entries('+json.dumps(data)+').forEach(([k,v])=>localStorage.setItem(k,JSON.stringify(v)))')
                 p=ctx.new_page()
                 p.goto(f'http://127.0.0.1:{server.server_port}/atlas-forge-collections.html')
+                featured=p.locator('#forge-featured-banshee')
+                expect(featured).to_be_visible()
+                expect(featured.locator('a')).to_have_count(4)
+                expect(featured.get_by_role('link',name='Try GTA VI Banshee in FORGE')).to_have_attribute('href','./atlas-vehicle-configurator.html?world=vi&model=vi_banshee#vehicle-showroom')
+                assert featured.bounding_box()['y']<p.locator('#fc-journey-title').bounding_box()['y']
                 rows=p.locator('#forgeCollectionRows .fc-entry')
                 expect(rows).to_have_count(5,timeout=20000)
                 before=p.evaluate('()=>JSON.stringify(Object.fromEntries(Object.keys(localStorage).sort().map(k=>[k,localStorage.getItem(k)])))')
@@ -49,6 +54,9 @@ with Server(('127.0.0.1',0),partial(Quiet,directory=str(ROOT/'public'))) as serv
                 assert p.evaluate('()=>JSON.stringify(Object.fromEntries(Object.keys(localStorage).sort().map(k=>[k,localStorage.getItem(k)])))')==before
                 assert p.evaluate('document.documentElement.scrollWidth<=innerWidth+2')
                 p.goto(f'http://127.0.0.1:{server.server_port}/atlas-vehicle-configurator.html?model=adder')
+                expect(p.locator('#forge-featured-picker')).to_be_visible()
+                assert p.locator('#forge-featured-picker').bounding_box()['y']<p.locator('#modelSelect').bounding_box()['y']
+                assert p.locator('#modelSelect option').evaluate_all('(opts)=>opts.every((o,i)=>i===0||opts[i-1].text.localeCompare(o.text)<=0)'), 'Existing model list must remain alphabetical'
                 expect(p.locator('#forgeSavedAcross option')).to_have_count(2,timeout=20000)
                 p.locator('#forgeSavedAcross').select_option(index=1)
                 p.locator('#forgeOpenSavedAcross').click()
