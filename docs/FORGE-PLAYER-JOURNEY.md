@@ -1,0 +1,5 @@
+# FORGE player journey — owner decision, 2026-12-01
+
+Vehicle Library → My Garage → My FORGE 2150. The library remains the canonical vehicle reference/catalog; My Garage presents self-reported owned vehicles and saved designs; My FORGE is the sole customization destination, retaining existing URLs and saved data compatibility. Direct library-to-FORGE entry is allowed for unowned designs. Use actual model-specific photos where available, replace interactive placeholders with licensed mapped concept assets, clearly label approximate reconstructions, and use Loki Concepts only for independent unmatched designs. Keep GTA Story, Online and VI identities and storage separate. Do not imply independent concepts are verified game meshes. Existing game-specific options and credits remain distinct from studio creative choices.
+
+Current implementation: first five licensed concepts and embedded Cheetah Wedge preview in PR #458. The full catalog-to-model mapping, complete studio-channel persistence, native visual acceptance and production release are still outstanding.
