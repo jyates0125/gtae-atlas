@@ -1,14 +1,14 @@
 {
   "schema": 1,
   "resource": "public GTAE shared integration",
-  "state": "held",
-  "owner": "Team Jura inline builder test",
-  "token": "manual-builder-inline-463-bc2d4ce",
-  "acquiredAtUtc": "2026-12-02T04:47:00Z",
-  "reviewAfterUtc": "2026-12-02T05:02:00Z",
+  "state": "free",
+  "owner": null,
+  "token": null,
+  "acquiredAtUtc": null,
+  "reviewAfterUtc": null,
   "notes": "Coordination ref only. Never merge into product branches. Acquire with a non-forced expected-head update to a direct child; reread token. Release only own token. Review-after is a stale-warning, not permission to steal.",
-  "previousToken": "manual-forge459-showroom-light-41e03d5",
-  "lastReleaseUtc": "2026-12-02T02:34:11.434Z",
+  "previousToken": "manual-builder-inline-463-bc2d4ce",
+  "lastReleaseUtc": "2026-12-02T04:48:00Z",
   "lastProbe": "competing update rejected",
-  "lastReleaseReceipt": "Release #459 lighting repair d13a14107b73d2b94637b8ec7c3caff7b0bf3d82; full validation and fresh native review required"
+  "lastReleaseReceipt": "PR #463 merged 9d02c88e474802c55607e829a2ff2fd30ad361c1; candidate tree match true"
 }
