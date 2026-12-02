@@ -2,11 +2,11 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
 const ctx={window:{}};vm.runInNewContext(fs.readFileSync('atlas4714-vi-vehicle-visuals.js','utf8'),ctx);
 const registry=ctx.window.JuraViVehicleVisuals,ids=new Set(JSON.parse(fs.readFileSync('atlas90-seed.json')).vi.map(x=>x.forgeId));
-assert.equal(registry.entries().length,268);assert.equal(registry.get('__proto__'),null);
+assert.equal(registry.entries().length,278);assert.equal(registry.get('__proto__'),null);
 for(const [id,v] of registry.entries()){assert(ids.has(id));assert.match(v.url,/^https:\/\//);assert.match(v.source,/^https:\/\//);assert(v.label);}
 assert.equal(registry.get('vi_vitello').source,'https://gtawiki.app/vehicles/pegassi-vitello');assert.equal(registry.get('vi_thrax').source,'https://gtawiki.app/vehicles/truffade-thrax');
-const missing=JSON.parse(fs.readFileSync('docs/evidence/vi-missing-picture-ids-dec01.json')).missing;assert.equal(missing.length,10);for(const r of missing){assert(ids.has(r.id));assert.equal(registry.get(r.id),null);}
-const gallery=fs.readFileSync('atlas90-gallery.js','utf8');assert(gallery.includes('img.src=r.viVisual.url'));assert(gallery.includes("Matching vehicle picture unavailable"));assert(!gallery.includes('View vehicle picture ↗'));console.log('268 card image references and 10 uncovered IDs: contracts pass');
+const missing=JSON.parse(fs.readFileSync('docs/evidence/vi-missing-picture-ids-dec01.json')).missing;assert.equal(missing.length,0);for(const r of missing){assert(ids.has(r.id));assert.equal(registry.get(r.id),null);}
+const gallery=fs.readFileSync('atlas90-gallery.js','utf8');assert(gallery.includes('img.src=r.viVisual.url'));assert(gallery.includes("Matching vehicle picture unavailable"));assert(!gallery.includes('View vehicle picture ↗'));console.log('278 card image references and 0 uncovered IDs: contracts pass');
 assert.equal(registry.get('vi_animus').url,'https://gtarookie.com/images/gta-6/vehicles/sedans/obey-animus.jpg');
 assert.equal(registry.get('vi_bison_3800').url,'https://gtarookie.com/images/gta-6/vehicles/pickups/bravado-bison-3800.jpg');
 assert.equal(registry.get('vi_shifter').url,'https://gtarookie.com/images/gta-6/vehicles/vans/vapid-shifter.jpg');
@@ -96,3 +96,14 @@ assert.equal(registry.get('vi_allander_taxi').url,"https://gta6wiki.eu/media/veh
 assert.equal(registry.get('vi_sheriff_suv').url,"https://gtavicecityhub.com/assets/img/vehicles/sheriff-suv.webp");
 assert.equal(registry.get('vi_sovereign_107_police').url,"https://www.gtabase.com/images/jch-optimize/ng/images_gta-5_vehicles_emergency_main_police-bike.webp");
 assert(registry.get('vi_sovereign_107_police').label.includes('GTA V Police Bike reference'));
+assert.equal(registry.get('vi_alpha').url,"https://cdn.jsdelivr.net/gh/Stuyk/gtav-image-archive@main/vehicles/alpha.webp");
+assert.equal(registry.get('vi_cheetah_classic').url,"https://cdn.jsdelivr.net/gh/Stuyk/gtav-image-archive@main/vehicles/cheetah2.webp");
+assert.equal(registry.get('vi_blaze').url,"https://cdn.jsdelivr.net/gh/Stuyk/gtav-image-archive@main/vehicles/blazer.webp");
+assert.equal(registry.get('vi_feltzer').url,"https://cdn.jsdelivr.net/gh/Stuyk/gtav-image-archive@main/vehicles/feltzer2.webp");
+assert.equal(registry.get('vi_gauntlet').url,"https://cdn.jsdelivr.net/gh/Stuyk/gtav-image-archive@main/vehicles/gauntlet.webp");
+assert.equal(registry.get('vi_kuruma').url,"https://cdn.jsdelivr.net/gh/Stuyk/gtav-image-archive@main/vehicles/kuruma.webp");
+assert.equal(registry.get('vi_tampa').url,"https://cdn.jsdelivr.net/gh/Stuyk/gtav-image-archive@main/vehicles/tampa.webp");
+assert.equal(registry.get('vi_washington').url,"https://cdn.jsdelivr.net/gh/Stuyk/gtav-image-archive@main/vehicles/washington.webp");
+assert.equal(registry.get('vi_dinghy_2_seater_').url,"https://cdn.jsdelivr.net/gh/Stuyk/gtav-image-archive@main/vehicles/dinghy2.webp");
+assert.equal(registry.get('vi_oceanic').url,"https://gtwfilesie.grandtheftwiki.com/Oceanic-GTAVC-front.jpg");
+for(const id of ["vi_alpha","vi_cheetah_classic","vi_blaze","vi_feltzer","vi_gauntlet","vi_kuruma","vi_tampa","vi_washington","vi_dinghy_2_seater_","vi_oceanic"]) assert.match(registry.get(id).label,/GTA V|GTA Vice City/);

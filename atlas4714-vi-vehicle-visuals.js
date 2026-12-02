@@ -1608,6 +1608,66 @@ const records=Object.freeze({
     "source": "https://www.gtabase.com/vehicles/gta-6/sovereign-107",
     "label": "GTA V Police Bike reference · cross-game model; GTA VI appearance not yet pictured · Rockstar Games via GTABase",
     "kind": "community"
+  },
+  "vi_alpha": {
+    "url": "https://cdn.jsdelivr.net/gh/Stuyk/gtav-image-archive@main/vehicles/alpha.webp",
+    "source": "https://github.com/Stuyk/gtav-image-archive/blob/main/vehicles/alpha.webp",
+    "label": "GTA V Albany Alpha · interim reference, not proof of GTA VI appearance · Rockstar Games via Stuyk GTA V Image Archive",
+    "kind": "community"
+  },
+  "vi_cheetah_classic": {
+    "url": "https://cdn.jsdelivr.net/gh/Stuyk/gtav-image-archive@main/vehicles/cheetah2.webp",
+    "source": "https://github.com/Stuyk/gtav-image-archive/blob/main/vehicles/cheetah2.webp",
+    "label": "GTA V Grotti Cheetah Classic · interim reference, not proof of GTA VI appearance · Rockstar Games via Stuyk GTA V Image Archive",
+    "kind": "community"
+  },
+  "vi_blaze": {
+    "url": "https://cdn.jsdelivr.net/gh/Stuyk/gtav-image-archive@main/vehicles/blazer.webp",
+    "source": "https://github.com/Stuyk/gtav-image-archive/blob/main/vehicles/blazer.webp",
+    "label": "GTA V Nagasaki Blazer (research-name match tentative) · interim reference, not proof of GTA VI appearance · Rockstar Games via Stuyk GTA V Image Archive",
+    "kind": "community"
+  },
+  "vi_feltzer": {
+    "url": "https://cdn.jsdelivr.net/gh/Stuyk/gtav-image-archive@main/vehicles/feltzer2.webp",
+    "source": "https://github.com/Stuyk/gtav-image-archive/blob/main/vehicles/feltzer2.webp",
+    "label": "GTA V Benefactor Feltzer · interim reference, not proof of GTA VI appearance · Rockstar Games via Stuyk GTA V Image Archive",
+    "kind": "community"
+  },
+  "vi_gauntlet": {
+    "url": "https://cdn.jsdelivr.net/gh/Stuyk/gtav-image-archive@main/vehicles/gauntlet.webp",
+    "source": "https://github.com/Stuyk/gtav-image-archive/blob/main/vehicles/gauntlet.webp",
+    "label": "GTA V Bravado Gauntlet · interim reference, not proof of GTA VI appearance · Rockstar Games via Stuyk GTA V Image Archive",
+    "kind": "community"
+  },
+  "vi_kuruma": {
+    "url": "https://cdn.jsdelivr.net/gh/Stuyk/gtav-image-archive@main/vehicles/kuruma.webp",
+    "source": "https://github.com/Stuyk/gtav-image-archive/blob/main/vehicles/kuruma.webp",
+    "label": "GTA V Karin Kuruma · interim reference, not proof of GTA VI appearance · Rockstar Games via Stuyk GTA V Image Archive",
+    "kind": "community"
+  },
+  "vi_tampa": {
+    "url": "https://cdn.jsdelivr.net/gh/Stuyk/gtav-image-archive@main/vehicles/tampa.webp",
+    "source": "https://github.com/Stuyk/gtav-image-archive/blob/main/vehicles/tampa.webp",
+    "label": "GTA V Declasse Tampa · interim reference, not proof of GTA VI appearance · Rockstar Games via Stuyk GTA V Image Archive",
+    "kind": "community"
+  },
+  "vi_washington": {
+    "url": "https://cdn.jsdelivr.net/gh/Stuyk/gtav-image-archive@main/vehicles/washington.webp",
+    "source": "https://github.com/Stuyk/gtav-image-archive/blob/main/vehicles/washington.webp",
+    "label": "GTA V Albany Washington · interim reference, not proof of GTA VI appearance · Rockstar Games via Stuyk GTA V Image Archive",
+    "kind": "community"
+  },
+  "vi_dinghy_2_seater_": {
+    "url": "https://cdn.jsdelivr.net/gh/Stuyk/gtav-image-archive@main/vehicles/dinghy2.webp",
+    "source": "https://github.com/Stuyk/gtav-image-archive/blob/main/vehicles/dinghy2.webp",
+    "label": "GTA V Nagasaki Dinghy 2-seater (VI identity not established) · interim reference, not proof of GTA VI appearance · Rockstar Games via Stuyk GTA V Image Archive",
+    "kind": "community"
+  },
+  "vi_oceanic": {
+    "url": "https://gtwfilesie.grandtheftwiki.com/Oceanic-GTAVC-front.jpg",
+    "source": "https://www.grandtheftwiki.com/File:Oceanic-GTAVC-front.jpg",
+    "label": "GTA Vice City Oceanic · historical reference, related VI Stanier '55 listed separately · Rockstar Games via Grand Theft Wiki",
+    "kind": "community"
   }
 });
 window.JuraViVehicleVisuals=Object.freeze({get(id){return Object.hasOwn(records,id)?Object.freeze({...records[id]}):null},entries(){return Object.entries(records).map(([id,v])=>[id,{...v}])}});
