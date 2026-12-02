@@ -71,7 +71,12 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(SimpleHTTPRequestHandler, dir
                 page.goto(origin + vehicles, wait_until='domcontentloaded')
                 vehicle_cards = page.locator('#j90Cards .j90-card h3')
                 expect(vehicle_cards.first).to_be_visible()
-                assert page.evaluate("""() => {const names=[...document.querySelectorAll('#j90Cards .j90-card h3')].map(n=>n.textContent);return names.length>1 && names.every((n,i)=>!i||names[i-1].localeCompare(n,'en',{numeric:true,sensitivity:'base'})<=0)}"""), 'Pictured vehicle catalog must be A–Z before pagination'
+                assert page.evaluate("""() => {const cards=[...document.querySelectorAll('#j90Cards .j90-card')];const featured=cards.filter(c=>c.dataset.forgeInteractive==='true');const other=cards.filter(c=>c.dataset.forgeInteractive!=='true');const names=other.map(c=>c.querySelector('h3').textContent);return names.length>1 && featured.every((c,i)=>cards[i]===c) && names.every((n,i)=>!i||names[i-1].localeCompare(n,'en',{numeric:true,sensitivity:'base'})<=0)}"""), 'Interactive cards first; remaining pictured catalog A–Z before pagination'
+                if scope == 'vi':
+                    expect(page.locator('#j90Cards .j90-card').first).to_have_attribute('data-forge-interactive','true')
+                    expect(page.locator('#j90Cards .j90-card').first.locator('h3')).to_contain_text('Cheetah')
+                else:
+                    expect(page.locator('#j90Cards [data-forge-interactive="true"]')).to_have_count(0)
                 showroom = page.locator('.j100-showroom-links')
                 expect(showroom.get_by_role('link', name='Characters')).to_have_attribute('href', './atlas-characters.html?game=' + scope)
                 if scope == 'story':

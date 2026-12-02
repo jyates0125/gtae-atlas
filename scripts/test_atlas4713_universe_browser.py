@@ -83,7 +83,11 @@ with ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=str(ROOT/'publi
     page.locator('#forgeDivision').select_option('pictured')
     assert page.locator('#modelSelect option').count()>=10
     page.goto(base+'atlas90-vehicles6.html?q=Manchez')
-    expect(page.locator('.j90-card').first).to_have_attribute('data-image-state','vi-reference',timeout=15000)
+    card=page.locator('#j90Cards .j90-card').filter(has=page.get_by_role('heading',name=__import__('re').compile('Manchez',__import__('re').I)))
+    expect(card).to_have_count(1,timeout=15000)
+    card.locator('img').scroll_into_view_if_needed()
+    expect(card).to_have_attribute('data-image-state','vi-reference',timeout=15000)
+    assert card.locator('img').evaluate('(img)=>img.complete&&img.naturalWidth>0')
     page.goto(base+'atlas-database.html?kind=vehicle&game=vi&q=Manchez')
     manchez=page.locator('.u-card').filter(has=page.get_by_role('button',name='Maibatsu Manchez',exact=True))
     expect(manchez).to_have_count(1,timeout=15000)
