@@ -121,5 +121,30 @@ function mountWorkshop({document,host,store,world,model,variant,properties=[],in
  if(initialId)try{load(initialId)}catch(err){status.textContent=String(err.message||err)}
  return Object.freeze({load});
 }
-return Object.freeze({KEY,fields,identity,modelOK,settings,decode,read,list,saveNew,edit,remove,importBackup,capture,restore,labelFor,mountWorkshop});
+// Property names are resolved from existing guest property stores; no ownership is inferred.
+// Stable VI property IDs survive label changes. Online names follow the existing Garage manager.
+function availableProperties(store,world,viProperties=[]){
+ const out=[];
+ if(world==='v-online'){
+  const raw=store.getItem('team-jura-atlas93-garage-v1');
+  const meta=raw===null?{garages:['Main Garage','Office Garage','Nightclub']}:JSON.parse(raw);
+  if(!plain(meta)||!Array.isArray(meta.garages)||!meta.garages.every(x=>text(x,56)))throw Error('Garage locations need recovery');
+  for(const name of [...new Set(meta.garages)])out.push({world,id:name,name});
+ }else if(world==='vi'){
+  const raw=store.getItem('team-jura-vi-garage-properties-v1');
+  const meta=raw===null?{schema:1,owned:{}}:JSON.parse(raw);
+  if(!plain(meta)||meta.schema!==1||!plain(meta.owned))throw Error('Leonida properties need recovery');
+  for(const row of viProperties)if(Array.isArray(row)&&meta.owned[row[0]]===true)out.push(property({world,id:row[0],name:row[1]},world));
+ }
+ return out;
+}
+function consumeHandoff(session,world,model,variant){
+ const key='elario-detailed-build-handoff-v1',raw=session.getItem(key);
+ if(raw===null)return null;
+ const h=JSON.parse(raw);
+ if(!plain(h)||!validId(h.id)||!modelOK(h.world,h.model,h.variant))throw Error('Invalid saved build handoff');
+ if(h.world!==world||h.model!==model||h.variant!==variant)return null;
+ session.removeItem(key);return h.id;
+}
+return Object.freeze({KEY,fields,identity,modelOK,settings,decode,read,list,saveNew,edit,remove,importBackup,capture,restore,labelFor,mountWorkshop,availableProperties,consumeHandoff});
 });
