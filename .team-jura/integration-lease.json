@@ -1,14 +1,14 @@
 {
   "schema": 1,
   "resource": "public GTAE shared integration",
-  "state": "held",
-  "owner": "manual Aura FORGE #458",
-  "token": "manual-jura-forge458-f393ab5",
-  "acquiredAtUtc": "2026-12-02T01:59:47.949Z",
-  "reviewAfterUtc": "2026-12-02T02:09:47.949Z",
+  "state": "free",
+  "owner": null,
+  "token": null,
+  "acquiredAtUtc": null,
+  "reviewAfterUtc": null,
   "notes": "Coordination ref only. Never merge into product branches. Acquire with a non-forced expected-head update to a direct child; reread token. Release only own token. Review-after is a stale-warning, not permission to steal.",
-  "previousToken": "manual-jura-sync455-47c9c62",
-  "lastReleaseUtc": "2026-12-02T00:33:49.053Z",
+  "previousToken": "manual-jura-forge458-f393ab5",
+  "lastReleaseUtc": "2026-12-02T02:00:13.429Z",
   "lastProbe": "competing update rejected",
-  "lastReleaseReceipt": "#455 merged c4a58d126c9991713106c5896f2363c776f44b84; exact candidate tree true; main ancestry true"
+  "lastReleaseReceipt": "#458 integrated to development 8505033adabeed10ec7d5f70f009d3df5025fe84; original candidate 31 workflows success"
 }
