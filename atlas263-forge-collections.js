@@ -31,8 +31,31 @@ function summarize(world,model,kind,entry,name){
   lights:typeof d.lights==='boolean'?(d.lights?'On':'Off'):'Not saved'
  });
 }
+// Compare exact detailed settings only within the same model, world and variant.
+const detailedLabels=Object.freeze({
+ primary:'Primary paint',secondary:'Secondary paint',rim:'Rim color',
+ primaryFinish:'Primary finish',secondaryFinish:'Secondary finish',rimFinish:'Rim finish',
+ pattern:'Paint pattern',rimStyle:'Rim style',tireLettering:'Tire lettering',
+ smokeColor:'Tire smoke color',headlampColor:'Headlamp color',headlampMode:'Headlamps',
+ headlampIntensity:'Headlamp intensity',underglowColor:'Underglow color',underglowMode:'Underglow',
+ underglowIntensity:'Underglow intensity',smokeDensity:'Smoke density',
+ neonFront:'Front neon',neonRear:'Rear neon',neonLeft:'Left neon',neonRight:'Right neon'
+});
+function detailedValue(key,value){
+ if(['headlampIntensity','underglowIntensity','smokeDensity'].includes(key))return value+'%';
+ if(['neonFront','neonRear','neonLeft','neonRight'].includes(key))return value==='true'?'On':'Off';
+ return value===''?'None':value;
+}
+function summarizeDetailed(world,item){
+ return Object.freeze({key:'detailed:'+item.id,world,model:item.model,variant:item.variant,kind:'detailed',title:item.name,modelName:detailed.labelFor(item.world,item.model,item.variant),settings:Object.freeze({...item.settings})});
+}
+function canCompare(a,b){
+ return !!(a&&b&&a.world===b.world&&a.model===b.model&&
+  (a.kind==='detailed'||b.kind==='detailed'?a.kind==='detailed'&&b.kind==='detailed'&&a.variant===b.variant:true));
+}
 function compareFields(a,b){
- if(!a||!b||a.key===b.key||a.world!==b.world||a.model!==b.model)return null;
+ if(!canCompare(a,b)||a.key===b.key)return null;
+ if(a.kind==='detailed')return detailed.fields.map(key=>[detailedLabels[key],key,detailedValue(key,a.settings[key]),detailedValue(key,b.settings[key])]);
  const fields=[['Body', 'body'],['Showroom environment','environment'],['Surface finish','finish'],['Accent','accent'],['Ride height','stance'],['Aero / deck styling','kit'],['Wheel design','wheels'],['Wheel finish','rim'],['Racing stripe','stripe'],['Original livery','livery'],['Livery RGB','liveryColor'],['Concept lighting','lights']];
  return [['Paint','paint',a.paint,b.paint],...fields.map(([label,key])=>[label,key,a[key],b[key]])]
   .filter(([label,key,left,right])=>label==='Paint'||left!=='Not saved'||right!=='Not saved');
@@ -45,7 +68,7 @@ function collect(stores,weaponNames={}){
  if(stores.detailed&&detailed){
   try{for(const item of detailed.decode(stores.detailed).builds){
    const world=item.world==='v-online'?'v':item.world==='v-story'?'story':'vi';
-   rows.push({world,kind:'vehicle',model:item.model,title:item.name,subtitle:detailed.labelFor(item.world,item.model,item.variant),detail:'Saved detailed build · '+(item.property?.name||'Unassigned'),paint:item.settings.primary,detailedId:item.id,detailedIdentity:{world:item.world,model:item.model,variant:item.variant},href:'./atlas-vehicle-configurator.html?'+(world==='vi'?'world=vi&':world==='story'?'world=story&':'')+'model='+encodeURIComponent(item.model)+'&variant='+encodeURIComponent(item.variant)+'&source=collection#vehicle-showroom'});
+   rows.push({world,kind:'vehicle',model:item.model,title:item.name,subtitle:detailed.labelFor(item.world,item.model,item.variant),detail:'Saved detailed build · '+(item.property?.name||'Unassigned'),paint:item.settings.primary,compare:summarizeDetailed(world,item),detailedId:item.id,detailedIdentity:{world:item.world,model:item.model,variant:item.variant},href:'./atlas-vehicle-configurator.html?'+(world==='vi'?'world=vi&':world==='story'?'world=story&':'')+'model='+encodeURIComponent(item.model)+'&variant='+encodeURIComponent(item.variant)+'&source=collection#vehicle-showroom'});
   }}catch{/* Preserve unreadable source; browser reports a separate recovery message. */}
  }
  for(const world of ['v','vi']){
@@ -139,7 +162,7 @@ function start(w){const d=w.document;async function init(){
   comparePanel.hidden=active.length===0;
   compareBody.replaceChildren();
   compareClear.disabled=active.length===0;
-  if(!active.length){compareStatus.textContent='Choose two saved Forge vehicle designs for the same model to compare their recorded concept settings.';return}
+  if(!active.length){compareStatus.textContent='Choose two saved Forge designs for the same model, world and compatible variant to compare their recorded settings.';return}
   if(active.length===1){
    compareStatus.textContent='1 of 2 designs selected · '+active[0].modelName+'. Choose another saved design of this model.';
    compareBody.append(make('p','Only saved fields are compared; missing values are never invented.'));
@@ -158,7 +181,7 @@ function start(w){const d=w.document;async function init(){
    const tr=make('tr'),head=make('th',name);head.scope='row';tr.append(head);
    for(const value of [left,right]){
     const cell=make('td');
-    if((key==='paint'||key==='accent'||key==='liveryColor')&&/^#[0-9a-f]{6}$/i.test(value)){
+    if(['paint','accent','liveryColor','primary','secondary','rim','smokeColor','headlampColor','underglowColor'].includes(key)&&/^#[0-9a-f]{6}$/i.test(value)){
      const chip=make('span',undefined,'fc-mini-paint');chip.style.setProperty('--fc-paint',value);chip.setAttribute('aria-hidden','true');cell.append(chip);
     }
     cell.append(make('span',value));tr.append(cell);
@@ -189,6 +212,9 @@ function start(w){const d=w.document;async function init(){
     });
    }
    if(row.detailedId){
+    const details=make('details');details.append(make('summary','Review all 21 saved settings'));
+    const values=make('dl');for(const key of detailed.fields){values.append(make('dt',detailedLabels[key]),make('dd',detailedValue(key,row.compare.settings[key])))}
+    details.append(values);card.append(details);
     // Do not route a detailed save to a non-interactive legacy fallback.
     const route=w.ElarioDetailedViewerRoutes?.routeFor?.(row.detailedIdentity);
     if(!route){
@@ -224,8 +250,8 @@ function start(w){const d=w.document;async function init(){
      if(selected.includes(key))selected=selected.filter(x=>x!==key);
      else{
       const previous=rows.find(x=>x.compare?.key===selected[0])?.compare;
-      if(previous&&(previous.world!==row.compare.world||previous.model!==row.compare.model)){
-       selected=[key];comparisonHint='Comparison is restricted to the same vehicle and world. ';
+      if(previous&&!canCompare(previous,row.compare)){
+       selected=[key];comparisonHint='Comparison is restricted to the same vehicle, world and compatible build type/variant. ';
       }else if(selected.length>=2)selected=[selected[1],key];
       else selected.push(key);
      }
