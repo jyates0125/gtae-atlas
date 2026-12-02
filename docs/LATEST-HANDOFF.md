@@ -1,3 +1,6 @@
+## December 2 — extend existing VI controls, not showroom
+- Owner confirms main FORGE design is authoritative; no new showroom or 3D work. Extend existing workshop catalog with Sultan paint/rim finishes, Burrito paint/transmission/turbo, Dominator Buggy engine/snorkel and Ganado Stage 2. Six VI models now have detailed records; no inferred armor or cross-game options. Preserve both paint pickers, storage, pictures and existing Online controls. 35 additional focused assertions passed; syntax checked. CI/native review pending; rotation lane unchanged.
+
 ## December 2 — VI workshop coverage
 - Owner iPhone screenshots showed the Stanier lacks model-specific workshop menus; native secondary paint picker remains functional. Add eight Banshee groups (16 community-reported choices) and three Stanier planning categories with unknown prices and explicit specialist guidance. Preserve existing game separation, paint controls, saves and reference imagery. No 3D activation or rotation changes. 47 focused in-memory JS assertions passed for catalog, selection, normalization, cross-model rejection and unchanged Adder groups. Browser and exact-head CI pending. No production release until applicable gates pass.
 
