@@ -1410,6 +1410,84 @@ const records=Object.freeze({
     "source": "https://gamesdb.gg/gta-6/vehicles/ubermacht-fcr-1000",
     "label": "GTA VI vehicle image · Rockstar Games via GamesDB",
     "kind": "community"
+  },
+  "vi_infernus": {
+    "url": "https://gamesdb.gg/gta-6/images/game/vehicles/96-pegassi-infernus.webp",
+    "source": "https://gamesdb.gg/gta-6/vehicles/96-pegassi-infernus",
+    "label": "GTA VI vehicle image · Rockstar Games via GamesDB",
+    "kind": "community"
+  },
+  "vi_sentinel": {
+    "url": "https://gamesdb.gg/gta-6/images/game/vehicles/85-ubermacht-sentinel.webp",
+    "source": "https://gamesdb.gg/gta-6/vehicles/85-ubermacht-sentinel",
+    "label": "GTA VI vehicle image · Rockstar Games via GamesDB",
+    "kind": "community"
+  },
+  "vi_spritz": {
+    "url": "https://gamesdb.gg/gta-6/images/game/vehicles/benefactor-spritz.webp",
+    "source": "https://gamesdb.gg/gta-6/vehicles/benefactor-spritz",
+    "label": "GTA VI vehicle image · Rockstar Games via GamesDB",
+    "kind": "community"
+  },
+  "vi_trotter_95": {
+    "url": "https://gamesdb.gg/gta-6/images/game/vehicles/95-willard-trotter.webp",
+    "source": "https://gamesdb.gg/gta-6/vehicles/95-willard-trotter",
+    "label": "GTA VI vehicle image · Rockstar Games via GamesDB",
+    "kind": "community"
+  },
+  "vi_boomazoom": {
+    "url": "https://gamesdb.gg/gta-6/images/game/vehicles/maibatsu-boomazoom.webp",
+    "source": "https://gamesdb.gg/gta-6/vehicles/maibatsu-boomazoom",
+    "label": "GTA VI vehicle image · Rockstar Games via GamesDB",
+    "kind": "community"
+  },
+  "vi_immortal_bmx": {
+    "url": "https://gamesdb.gg/gta-6/images/game/vehicles/immortal-bmx.webp",
+    "source": "https://gamesdb.gg/gta-6/vehicles/immortal-bmx",
+    "label": "GTA VI vehicle image · Rockstar Games via GamesDB",
+    "kind": "community"
+  },
+  "vi_ghost_cruiser": {
+    "url": "https://gamesdb.gg/gta-6/images/game/vehicles/ghost-cruiser.webp",
+    "source": "https://gamesdb.gg/gta-6/vehicles/ghost-cruiser",
+    "label": "GTA VI vehicle image · Rockstar Games via GamesDB",
+    "kind": "community"
+  },
+  "vi_millionaire_bmx": {
+    "url": "https://gamesdb.gg/gta-6/images/game/vehicles/millionaire-bmx.webp",
+    "source": "https://gamesdb.gg/gta-6/vehicles/millionaire-bmx",
+    "label": "GTA VI vehicle image · Rockstar Games via GamesDB",
+    "kind": "community"
+  },
+  "vi_pumper": {
+    "url": "https://gtarookie.com/images/gta-6/vehicles/emergency/mtl-pumper.jpg",
+    "source": "https://gtarookie.com/gta-6/vehicles/emergency/mtl-pumper/",
+    "label": "GTA VI in-game vehicle-list screenshot · Rockstar Games via GTA Rookie",
+    "kind": "community"
+  },
+  "vi_candyman_scorcher": {
+    "url": "https://gtarookie.com/images/gta-6/vehicles/standout-pedal-power/candyman-scorcher.jpg",
+    "source": "https://gtarookie.com/gta-6/vehicles/standout-pedal-power/candyman-scorcher/",
+    "label": "GTA VI in-game vehicle-list screenshot · Rockstar Games via GTA Rookie",
+    "kind": "community"
+  },
+  "vi_venturas_blvd_elegy90": {
+    "url": "https://gta6playertracker.com/media/official/site/benefit-car.webp",
+    "source": "https://gta6playertracker.com/en/encyclopedia/cars/annis-venturas-blvd-elegy",
+    "label": "Official Rockstar GTA+ vehicle image via GTA VI Tracker",
+    "kind": "official"
+  },
+  "vi_riata_70": {
+    "url": "https://www.gtavicecityhub.com/assets/img/vehicles/riata-classic.webp",
+    "source": "https://www.gtavicecityhub.com/vehicles/riata-classic",
+    "label": "Official Rockstar screenshot · partial view, reported identity via GTA VI Vice City Hub",
+    "kind": "community"
+  },
+  "vi_transgressor_67": {
+    "url": "https://static.allthings.how/wp-content/uploads/2026/11/gta-6-vehicle-axanthic-transgressor.jpg",
+    "source": "https://allthings.how/gta-6-transgressor-location/",
+    "label": "GTA VI Wyman restored Axanthic variant · Rockstar Games via All Things How",
+    "kind": "community"
   }
 });
 window.JuraViVehicleVisuals=Object.freeze({get(id){return Object.hasOwn(records,id)?Object.freeze({...records[id]}):null},entries(){return Object.entries(records).map(([id,v])=>[id,{...v}])}});

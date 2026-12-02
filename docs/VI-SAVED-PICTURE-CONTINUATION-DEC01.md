@@ -25,3 +25,7 @@ Nine individual source-page image links opened and inspected: Chavos XS, Feroci 
 
 ## Independent image batch — GamesDB
 Ten individual vehicle detail pages and their image files opened and visually inspected. Consistent isolated vehicle views, 512×256. Atlas catalog IDs, names, variant boundaries and saved progress remain unchanged. No external stats, descriptions or IDs imported. Image credits use each source page. 235 references, 43 uncovered. No production, rotation or 3D changes. Browser rendering remains subject to CI and preview verification.
+
+
+## Release preparation — additional individually opened image files
+13 image files opened and visually inspected on their individual model sources. 10 clean in-game vehicle images (Infernus, Sentinel, Spritz, Trotter, Boomazoom, Immortal BMX, Ghost Cruiser, Millionaire BMX, Pumper, Candyman Scorcher); official GTA+ Elegy image; partial official Riata view; restored Axanthic Transgressor variant explicitly labeled. 248 references, 30 unmatched. Preserve original Atlas names, IDs, gameplay evidence and save keys. User plans site update after this batch; production still unchanged. Need exact-head browser checks and release-only comparison to prevent paused 3D changes from entering main.

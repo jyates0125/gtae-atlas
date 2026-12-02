@@ -1,7 +1,7 @@
 {
   "catalog": 278,
   "existingReferenceCount": 178,
-  "newAlternateSourceCount": 57,
+  "newAlternateSourceCount": 70,
   "missing": [
     {
       "id": "vi_alpha",
@@ -29,19 +29,9 @@
       "brand": "Bravado"
     },
     {
-      "id": "vi_infernus",
-      "name": "Infernus",
-      "brand": "Pegassi"
-    },
-    {
       "id": "vi_kuruma",
       "name": "Kuruma",
       "brand": "Karin"
-    },
-    {
-      "id": "vi_sentinel",
-      "name": "Sentinel",
-      "brand": "Übermacht"
     },
     {
       "id": "vi_tampa",
@@ -52,31 +42,6 @@
       "id": "vi_washington",
       "name": "Washington",
       "brand": "Albany"
-    },
-    {
-      "id": "vi_candyman_scorcher",
-      "name": "Del Perro Candyman Scorcher",
-      "brand": "Del Perro"
-    },
-    {
-      "id": "vi_ghost_cruiser",
-      "name": "Walter Ghost Cruiser",
-      "brand": "Walter"
-    },
-    {
-      "id": "vi_immortal_bmx",
-      "name": "Tuff Immortal BMX",
-      "brand": "Tuff"
-    },
-    {
-      "id": "vi_millionaire_bmx",
-      "name": "Tuff Millionaire BMX",
-      "brand": "Tuff"
-    },
-    {
-      "id": "vi_venturas_blvd_elegy90",
-      "name": "’90 Annis Venturas BLVD Elegy",
-      "brand": "Annis"
     },
     {
       "id": "vi_airboat",
@@ -149,44 +114,14 @@
       "brand": "Vapid"
     },
     {
-      "id": "vi_transgressor_67",
-      "name": "'67 Sirius Transgressor",
-      "brand": "Sirius"
-    },
-    {
-      "id": "vi_spritz",
-      "name": "Benefactor Spritz",
-      "brand": "Benefactor"
-    },
-    {
-      "id": "vi_riata_70",
-      "name": "Vapid Riata '70",
-      "brand": "Vapid"
-    },
-    {
       "id": "vi_bison_900_95_monster",
       "name": "Bravado Bison 900 '95 Monster",
       "brand": "Bravado"
     },
     {
-      "id": "vi_trotter_95",
-      "name": "Willard Trotter '95",
-      "brand": "Willard"
-    },
-    {
-      "id": "vi_boomazoom",
-      "name": "Maibatsu Boomazoom",
-      "brand": "Maibatsu"
-    },
-    {
       "id": "vi_d7700",
       "name": "Declasse D7700",
       "brand": "Declasse"
-    },
-    {
-      "id": "vi_pumper",
-      "name": "MTL Pumper",
-      "brand": "MTL"
     },
     {
       "id": "vi_sovereign_107_police",
