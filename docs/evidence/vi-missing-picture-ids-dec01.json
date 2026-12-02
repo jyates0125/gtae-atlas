@@ -1,7 +1,7 @@
 {
   "catalog": 278,
   "existingReferenceCount": 178,
-  "newAlternateSourceCount": 87,
+  "newAlternateSourceCount": 89,
   "missing": [
     {
       "id": "vi_alpha",
@@ -54,19 +54,9 @@
       "brand": null
     },
     {
-      "id": "vi_sheriff_suv",
-      "name": "Declasse Sheriff SUV",
-      "brand": "Declasse"
-    },
-    {
       "id": "vi_sovereign_107_police",
       "name": "Western Sovereign 107 Police",
       "brand": "Western"
-    },
-    {
-      "id": "vi_allander_taxi",
-      "name": "Karin Allander Taxi",
-      "brand": "Karin"
     }
   ]
 }

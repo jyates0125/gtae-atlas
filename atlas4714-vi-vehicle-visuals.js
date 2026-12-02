@@ -1590,6 +1590,18 @@ const records=Object.freeze({
     "source": "https://www.gta6car.wiki/vehicles/creado",
     "label": "Rockstar trailer reference · Creado community name; identity unverified",
     "kind": "community"
+  },
+  "vi_allander_taxi": {
+    "url": "https://gta6wiki.eu/media/veh-karin-allander-taxi.webp",
+    "source": "https://gta6wiki.eu/vehicles/karin-allander-taxi/",
+    "label": "GTA VI in-game taxi screenshot · Rockstar Games via GTA6WIKI and GTA Wiki",
+    "kind": "community"
+  },
+  "vi_sheriff_suv": {
+    "url": "https://gtavicecityhub.com/assets/img/vehicles/sheriff-suv.webp",
+    "source": "https://gtavicecityhub.com/vehicles/sheriff-suv",
+    "label": "Rockstar launch trailer screenshot · partial rear view, reported identity via GTA VI Vice City Hub",
+    "kind": "community"
   }
 });
 window.JuraViVehicleVisuals=Object.freeze({get(id){return Object.hasOwn(records,id)?Object.freeze({...records[id]}):null},entries(){return Object.entries(records).map(([id,v])=>[id,{...v}])}});
