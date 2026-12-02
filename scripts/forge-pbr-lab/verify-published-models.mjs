@@ -19,6 +19,17 @@ for(const r of approvedReleaseRecords){
  register(r.assetPath,r.sha256);
  for(const m of r.optionMappings)if(m.method==='whole-model')register(m.variantPath,m.variantSha256);
 }
+// Independent, source-pinned studio collection. No entry here establishes GTA identity.
+const conceptPins=Object.freeze({"hypercar":"f13a02e005e163fd6e0c589432336ba45ede1a6d273591fdb7b5a467b3444e31","wedge":"50d8511bffa7cf17f136073ff1f8fc8824149e2e86543938d2879e91430f4693","rally":"c3515f7650ab9d6a415b6e56733702194ea9f910846a806eceaa7196b7482eb4","endurance":"a9ab851396e410d11d4aedb32c1922d961faeaa6aa41b31404ef5e870fec4662","streamliner":"fef50277831f29049fc638a5e63b513dd731129c25704bda05669303f1e3a52f"});
+const studio=JSON.parse(readFileSync(resolve('forge-concepts/models.json'),'utf8'));
+demand(studio.schema===1&&Array.isArray(studio.models)&&studio.models.length===Object.keys(conceptPins).length,'invalid concept manifest');
+const seenConcepts=new Set();
+for(const m of studio.models){
+ demand(Object.hasOwn(conceptPins,m.id)&&!seenConcepts.has(m.id),'unknown or duplicate concept');
+ seenConcepts.add(m.id);
+ demand(m.scope==='studio-concept'&&m.identityVerified===false&&m.author==='drcollect'&&m.license==='CC-BY-4.0'&&m.assetPath==='assets/forge/concepts/'+m.id+'.glb'&&m.sha256===conceptPins[m.id]&&m.source==='https://github.com/drcollect/collect-cars/blob/9b8eb87431d86cc9c9b4a8c89c1d402d978e337c/models/'+m.id+'.glb','concept provenance mismatch');
+ register(m.assetPath,m.sha256);
+}
 for(const p of present)demand(approved.has(p),'unapproved asset '+p);
 for(const [p,sha] of approved){
  demand(present.has(p),'missing approved asset '+p);
