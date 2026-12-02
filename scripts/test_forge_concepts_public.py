@@ -40,6 +40,18 @@ try:
                         assert page.evaluate('forgeReview.signature()')==base
                 assert not errors,errors
                 print('PASS',width,id)
+            page.goto(url+'atlas-vehicle-configurator.html?world=vi&model=vi_cheetah95')
+            expect(page.locator('#openLokiPreview')).to_be_visible(timeout=60000)
+            expect(page.locator('#referenceImage')).to_be_visible()
+            page.locator('#openLokiPreview').click()
+            expect(page.locator('#lokiMount')).to_have_attribute('data-state','ready',timeout=60000)
+            expect(page.locator('#lokiMount')).to_have_attribute('data-model','wedge')
+            expect(page.locator('#referenceImage')).to_be_visible()
+            page.locator('#lokiMount #paint').evaluate('(el)=>{el.value="#aabbcc";el.dispatchEvent(new Event("input"))}')
+            expect(page.locator('#paintColor')).to_have_value('#aabbcc')
+            page.locator('#closeLokiPreview').click()
+            expect(page.locator('#lokiEmbedded')).to_be_hidden()
+            expect(page.locator('#concept3d')).to_be_visible()
             ctx.close()
         browser.close()
 finally:server.shutdown()
