@@ -6,7 +6,7 @@ const KEY='elario-forge-detailed-builds-v1',SCHEMA=1,LIMIT=500;
 const plain=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
 const text=(x,n)=>typeof x==='string'&&x.trim()&&x.trim().length<=n?x.trim():null;
 const color=x=>typeof x==='string'&&/^#[0-9a-f]{6}$/i.test(x);
-const identity=Object.freeze({'v-online':Object.freeze(['banshee','banshee2','banshee3']),'vi':Object.freeze(['vi_banshee'])});
+const identity=Object.freeze({'v-online':Object.freeze(['banshee']),'vi':Object.freeze(['vi_banshee'])});
 const modelOK=(world,model)=>Object.hasOwn(identity,world)&&identity[world].includes(model);
 const fields=Object.freeze(['primary','secondary','rim','primaryFinish','secondaryFinish','rimFinish','pattern','rimStyle','tireLettering','smokeColor','headlampColor','headlampMode','headlampIntensity','underglowColor','underglowMode','underglowIntensity','smokeDensity','neonFront','neonRear','neonLeft','neonRight']);
 const colors=['primary','secondary','rim','smokeColor','headlampColor','underglowColor'];
