@@ -36,12 +36,18 @@ assert './atlas-forge-collections.html' in workshop.navs['Workshop next and retu
 assert '#vehicle-picker' in workshop.navs['Workshop next and return']
 assert '#build-controls' in workshop.navs['Workshop next and return']
 assert '#forge-featured-banshee' in garage.navs['Continue or leave FORGE']
-models=set()
+# Legacy model links may intentionally open the workshop at its default position.
+# Every explicit model fragment must exist; the featured links must target the showroom.
+featured={}
 for href in garage.links:
     u=urlsplit(href);q=parse_qs(u.query)
     if u.path.endswith('atlas-vehicle-configurator.html') and 'model' in q:
-        models.add(q['model'][0]);assert u.fragment in workshop.ids
-assert {'vi_banshee','banshee','banshee2','banshee3'}<=models
+        assert (ROOT/u.path).is_file(),href
+        if u.fragment:
+            assert u.fragment in workshop.ids,href
+        if u.fragment=='vehicle-showroom':
+            featured[q['model'][0]]=q.get('world',['online'])[0]
+assert featured=={'vi_banshee':'vi','banshee':'online','banshee2':'online','banshee3':'online'},featured
 print('PASS guest entry, featured variants, world routes, workspace return and exit anchors')
 
 credits=Page('atlas-credits.html')
