@@ -1,0 +1,497 @@
+{
+  "catalog": 278,
+  "existingReferenceCount": 178,
+  "newAlternateSourceCount": 2,
+  "missing": [
+    {
+      "id": "vi_alpha",
+      "name": "Alpha",
+      "brand": "Albany"
+    },
+    {
+      "id": "vi_cheetah_classic",
+      "name": "Cheetah Classic",
+      "brand": "Grotti"
+    },
+    {
+      "id": "vi_baller",
+      "name": "Baller",
+      "brand": "Gallivanter"
+    },
+    {
+      "id": "vi_blaze",
+      "name": "Blaze",
+      "brand": "Nagasaki"
+    },
+    {
+      "id": "vi_feltzer",
+      "name": "Feltzer",
+      "brand": "Benefactor"
+    },
+    {
+      "id": "vi_gauntlet",
+      "name": "Gauntlet",
+      "brand": "Bravado"
+    },
+    {
+      "id": "vi_infernus",
+      "name": "Infernus",
+      "brand": "Pegassi"
+    },
+    {
+      "id": "vi_kuruma",
+      "name": "Kuruma",
+      "brand": "Karin"
+    },
+    {
+      "id": "vi_sentinel",
+      "name": "Sentinel",
+      "brand": "Übermacht"
+    },
+    {
+      "id": "vi_tampa",
+      "name": "Tampa",
+      "brand": "Declasse"
+    },
+    {
+      "id": "vi_washington",
+      "name": "Washington",
+      "brand": "Albany"
+    },
+    {
+      "id": "vi_vamos",
+      "name": "Declasse Vamos",
+      "brand": "Declasse"
+    },
+    {
+      "id": "vi_aerobike",
+      "name": "Endurex Aerobike",
+      "brand": "Endurex"
+    },
+    {
+      "id": "vi_candyman_scorcher",
+      "name": "Del Perro Candyman Scorcher",
+      "brand": "Del Perro"
+    },
+    {
+      "id": "vi_ghost_cruiser",
+      "name": "Walter Ghost Cruiser",
+      "brand": "Walter"
+    },
+    {
+      "id": "vi_immortal_bmx",
+      "name": "Tuff Immortal BMX",
+      "brand": "Tuff"
+    },
+    {
+      "id": "vi_millionaire_bmx",
+      "name": "Tuff Millionaire BMX",
+      "brand": "Tuff"
+    },
+    {
+      "id": "vi_nimbe",
+      "name": "Nagasaki Nimbe",
+      "brand": "Nagasaki"
+    },
+    {
+      "id": "vi_ragno",
+      "name": "Taci Ragno",
+      "brand": "Taci"
+    },
+    {
+      "id": "vi_fan_e",
+      "name": "Shift-E Fan-E",
+      "brand": "Shift-E"
+    },
+    {
+      "id": "vi_zoot_electric_scooter",
+      "name": "ZOOT electric scooter",
+      "brand": null
+    },
+    {
+      "id": "vi_sovereign_107",
+      "name": "Western Sovereign 107",
+      "brand": "Western"
+    },
+    {
+      "id": "vi_zombie_bobber",
+      "name": "Western Zombie Bobber",
+      "brand": "Western"
+    },
+    {
+      "id": "vi_sfb_1000",
+      "name": "Nagasaki SFB 1000",
+      "brand": "Nagasaki"
+    },
+    {
+      "id": "vi_venturas_blvd_elegy90",
+      "name": "’90 Annis Venturas BLVD Elegy",
+      "brand": "Annis"
+    },
+    {
+      "id": "vi_airboat",
+      "name": "Airboat",
+      "brand": null
+    },
+    {
+      "id": "vi_buffalo_stx_pursuit",
+      "name": "Bravado Buffalo STX Pursuit",
+      "brand": "Bravado"
+    },
+    {
+      "id": "vi_bus",
+      "name": "Bus",
+      "brand": null
+    },
+    {
+      "id": "vi_creado",
+      "name": "Vapid Creado",
+      "brand": "Vapid"
+    },
+    {
+      "id": "vi_dinghy_2_seater_",
+      "name": "Nagasaki Dinghy (2-seater)",
+      "brand": "Nagasaki"
+    },
+    {
+      "id": "vi_elegy_retro_custom",
+      "name": "Annis Elegy Retro Custom",
+      "brand": "Annis"
+    },
+    {
+      "id": "vi_impaler_lx",
+      "name": "Declasse Impaler LX",
+      "brand": "Declasse"
+    },
+    {
+      "id": "vi_lure_predator",
+      "name": "Lure Predator",
+      "brand": null
+    },
+    {
+      "id": "vi_oceanic",
+      "name": "Oceanic",
+      "brand": null
+    },
+    {
+      "id": "vi_police_buffalo_cruiser",
+      "name": "Bravado Police Buffalo Cruiser",
+      "brand": "Bravado"
+    },
+    {
+      "id": "vi_police_cruiser_interceptor_",
+      "name": "Vapid Police Cruiser (Interceptor)",
+      "brand": "Vapid"
+    },
+    {
+      "id": "vi_sabre_turbo",
+      "name": "Declasse Sabre Turbo",
+      "brand": "Declasse"
+    },
+    {
+      "id": "vi_sheriff_suv",
+      "name": "Declasse Sheriff SUV",
+      "brand": "Declasse"
+    },
+    {
+      "id": "vi_taxi",
+      "name": "Vapid Taxi",
+      "brand": "Vapid"
+    },
+    {
+      "id": "vi_tow_truck_small_",
+      "name": "Vapid Tow Truck (Small)",
+      "brand": "Vapid"
+    },
+    {
+      "id": "vi_youga",
+      "name": "Bravado Youga",
+      "brand": "Bravado"
+    },
+    {
+      "id": "vi_allander",
+      "name": "Karin Allander",
+      "brand": "Karin"
+    },
+    {
+      "id": "vi_bison_3800",
+      "name": "Bravado Bison 3800",
+      "brand": "Bravado"
+    },
+    {
+      "id": "vi_transgressor_67",
+      "name": "'67 Sirius Transgressor",
+      "brand": "Sirius"
+    },
+    {
+      "id": "vi_sungrazer_61",
+      "name": "'61 Sirius Sungrazer",
+      "brand": "Sirius"
+    },
+    {
+      "id": "vi_spritz",
+      "name": "Benefactor Spritz",
+      "brand": "Benefactor"
+    },
+    {
+      "id": "vi_greta",
+      "name": "BF Greta",
+      "brand": "BF"
+    },
+    {
+      "id": "vi_bogan",
+      "name": "Bravado Bogan",
+      "brand": "Bravado"
+    },
+    {
+      "id": "vi_gresley_xt",
+      "name": "Bravado Gresley XT",
+      "brand": "Bravado"
+    },
+    {
+      "id": "vi_akane",
+      "name": "Declasse Akane",
+      "brand": "Declasse"
+    },
+    {
+      "id": "vi_apoc",
+      "name": "Übermacht Apoc",
+      "brand": "Übermacht"
+    },
+    {
+      "id": "vi_arcturus_93",
+      "name": "Dundreary Arcturus '93",
+      "brand": "Dundreary"
+    },
+    {
+      "id": "vi_lasso_90",
+      "name": "Willard Lasso '90",
+      "brand": "Willard"
+    },
+    {
+      "id": "vi_animus",
+      "name": "Obey Animus",
+      "brand": "Obey"
+    },
+    {
+      "id": "vi_chavos_xs",
+      "name": "Dinka Chavos XS",
+      "brand": "Dinka"
+    },
+    {
+      "id": "vi_feroci_98",
+      "name": "Karin Feroci '98",
+      "brand": "Karin"
+    },
+    {
+      "id": "vi_grouse_92",
+      "name": "Willard Grouse '92",
+      "brand": "Willard"
+    },
+    {
+      "id": "vi_schafter_s",
+      "name": "Benefactor Schafter S",
+      "brand": "Benefactor"
+    },
+    {
+      "id": "vi_transient",
+      "name": "Willard Transient",
+      "brand": "Willard"
+    },
+    {
+      "id": "vi_devanity_59",
+      "name": "Albany DeVanity '59",
+      "brand": "Albany"
+    },
+    {
+      "id": "vi_hustler_32",
+      "name": "Vapid Hustler '32",
+      "brand": "Vapid"
+    },
+    {
+      "id": "vi_comet_88",
+      "name": "Pfister Comet '88",
+      "brand": "Pfister"
+    },
+    {
+      "id": "vi_mamba_gt_64",
+      "name": "Declasse Mamba GT '64",
+      "brand": "Declasse"
+    },
+    {
+      "id": "vi_riata_70",
+      "name": "Vapid Riata '70",
+      "brand": "Vapid"
+    },
+    {
+      "id": "vi_blast",
+      "name": "Mer-Can Blast",
+      "brand": "Mer-Can"
+    },
+    {
+      "id": "vi_bison_900_95_monster",
+      "name": "Bravado Bison 900 '95 Monster",
+      "brand": "Bravado"
+    },
+    {
+      "id": "vi_swamp_blaster",
+      "name": "Swamp Blaster",
+      "brand": null
+    },
+    {
+      "id": "vi_montagne_pickup",
+      "name": "Vapid Montagne Pickup",
+      "brand": "Vapid"
+    },
+    {
+      "id": "vi_sandking_xt",
+      "name": "Vapid Sandking XT",
+      "brand": "Vapid"
+    },
+    {
+      "id": "vi_crawler_82",
+      "name": "Canis Crawler '82",
+      "brand": "Canis"
+    },
+    {
+      "id": "vi_moocher_83",
+      "name": "Willard Moocher '83",
+      "brand": "Willard"
+    },
+    {
+      "id": "vi_shuttle",
+      "name": "Vapid Shuttle",
+      "brand": "Vapid"
+    },
+    {
+      "id": "vi_sojourn",
+      "name": "Bravado Sojourn",
+      "brand": "Bravado"
+    },
+    {
+      "id": "vi_trotter_95",
+      "name": "Willard Trotter '95",
+      "brand": "Willard"
+    },
+    {
+      "id": "vi_cliffhanger_72",
+      "name": "Western Cliffhanger '72",
+      "brand": "Western"
+    },
+    {
+      "id": "vi_fcr_1000",
+      "name": "Übermacht FCR 1000",
+      "brand": "Übermacht"
+    },
+    {
+      "id": "vi_boomazoom",
+      "name": "Maibatsu Boomazoom",
+      "brand": "Maibatsu"
+    },
+    {
+      "id": "vi_d7700",
+      "name": "Declasse D7700",
+      "brand": "Declasse"
+    },
+    {
+      "id": "vi_montagne_pickup_lifeguard_",
+      "name": "Vapid Montagne Pickup (Lifeguard)",
+      "brand": "Vapid"
+    },
+    {
+      "id": "vi_montagne_police",
+      "name": "Vapid Montagne Police",
+      "brand": "Vapid"
+    },
+    {
+      "id": "vi_pumper",
+      "name": "MTL Pumper",
+      "brand": "MTL"
+    },
+    {
+      "id": "vi_sovereign_107_police",
+      "name": "Western Sovereign 107 Police",
+      "brand": "Western"
+    },
+    {
+      "id": "vi_allander_taxi",
+      "name": "Karin Allander Taxi",
+      "brand": "Karin"
+    },
+    {
+      "id": "vi_golfer_32",
+      "name": "Vapid Golfer '32",
+      "brand": "Vapid"
+    },
+    {
+      "id": "vi_lifta",
+      "name": "HVY Lifta",
+      "brand": "HVY"
+    },
+    {
+      "id": "vi_bulldozer",
+      "name": "HVY Bulldozer",
+      "brand": "HVY"
+    },
+    {
+      "id": "vi_como",
+      "name": "Dingus Como",
+      "brand": "Dingus"
+    },
+    {
+      "id": "vi_300_h",
+      "name": "Lapwing 300-H",
+      "brand": "Lapwing"
+    },
+    {
+      "id": "vi_volatus",
+      "name": "Buckingham Volatus",
+      "brand": "Buckingham"
+    },
+    {
+      "id": "vi_dominator_65",
+      "name": "'65 Vapid Dominator",
+      "brand": "Vapid"
+    },
+    {
+      "id": "vi_stallion_68",
+      "name": "'68 Classique Stallion",
+      "brand": "Classique"
+    },
+    {
+      "id": "vi_reclaimer_70",
+      "name": "'70 Vapid Reclaimer",
+      "brand": "Vapid"
+    },
+    {
+      "id": "vi_riata",
+      "name": "Vapid Riata",
+      "brand": "Vapid"
+    },
+    {
+      "id": "vi_penumbra_ff_97",
+      "name": "'97 Maibatsu Penumbra FF",
+      "brand": "Maibatsu"
+    },
+    {
+      "id": "vi_injection_73",
+      "name": "'73 BF Injection",
+      "brand": "BF"
+    },
+    {
+      "id": "vi_wastelander",
+      "name": "HVY Wastelander",
+      "brand": "HVY"
+    },
+    {
+      "id": "vi_shifter",
+      "name": "Vapid Shifter",
+      "brand": "Vapid"
+    },
+    {
+      "id": "vi_aphid",
+      "name": "Bravado Aphid",
+      "brand": "Bravado"
+    }
+  ]
+}

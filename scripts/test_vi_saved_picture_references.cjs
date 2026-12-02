@@ -2,8 +2,8 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
 const ctx={window:{}};vm.runInNewContext(fs.readFileSync('atlas4714-vi-vehicle-visuals.js','utf8'),ctx);
 const registry=ctx.window.JuraViVehicleVisuals,ids=new Set(JSON.parse(fs.readFileSync('atlas90-seed.json')).vi.map(x=>x.forgeId));
-assert.equal(registry.entries().length,15);assert.equal(registry.picturePages().length,163);assert.equal(registry.picturePage('__proto__'),null);
-for(const [id,url] of registry.picturePages()){assert(ids.has(id));assert.match(url,/^https:\/\/vi\.gtax\.dev\/vehicles\/[a-z0-9-]+$/);assert.equal(registry.get(id),null);assert.equal(registry.picturePage(id),url);}
-assert.equal(registry.picturePage('vi_ganado70'),'https://vi.gtax.dev/vehicles/ganado-70');
-const gallery=fs.readFileSync('atlas90-gallery.js','utf8');assert(gallery.includes('picturePageLink(r)'));assert(gallery.includes('vehicle.viPicturePage=window.JuraViVehicleVisuals?.picturePage(x.forgeId)'));
-console.log('163 outbound picture references, 15 preserved inline records; ID and URL contracts pass');
+assert.equal(registry.entries().length,180);assert.equal(registry.get('__proto__'),null);
+for(const [id,v] of registry.entries()){assert(ids.has(id));assert.match(v.url,/^https:\/\//);assert.match(v.source,/^https:\/\//);assert(v.label);}
+assert.equal(registry.get('vi_vitello').source,'https://gtawiki.app/vehicles/pegassi-vitello');assert.equal(registry.get('vi_thrax').source,'https://gtawiki.app/vehicles/truffade-thrax');
+const missing=JSON.parse(fs.readFileSync('docs/evidence/vi-missing-picture-ids-dec01.json')).missing;assert.equal(missing.length,98);for(const r of missing){assert(ids.has(r.id));assert.equal(registry.get(r.id),null);}
+const gallery=fs.readFileSync('atlas90-gallery.js','utf8');assert(gallery.includes('img.src=r.viVisual.url'));assert(gallery.includes("Matching vehicle picture unavailable"));assert(!gallery.includes('View vehicle picture ↗'));console.log('180 card image references and 98 uncovered IDs: contracts pass');

@@ -1,4 +1,4 @@
-/* Atlas 47.1.4: reviewed links, not imported game geometry. */
+/* Previously saved image URL references; no downloaded images or acquisition crawler. */
 (()=>{'use strict';
 const records=Object.freeze({
   "vi_manchez": {
@@ -90,173 +90,997 @@ const records=Object.freeze({
     "source": "https://vi.gtax.dev/vehicles/tailgater-s",
     "label": "GTA VI community visual reference",
     "kind": "community"
+  },
+  "vi_ganado70": {
+    "url": "https://vi.gtax.dev/images/vehicles/large/51cda5aadee9ffdd.webp",
+    "source": "https://vi.gtax.dev/vehicles/ganado-70",
+    "label": "GTA VI community visual reference",
+    "kind": "community"
+  },
+  "vi_elegy_90": {
+    "url": "https://vi.gtax.dev/images/vehicles/large/859097083ac977dd.webp",
+    "source": "https://vi.gtax.dev/vehicles/elegy-90",
+    "label": "GTA VI community visual reference",
+    "kind": "community"
+  },
+  "vi_buccaneer": {
+    "url": "https://vi.gtax.dev/images/vehicles/large/b1258009c048d171.webp",
+    "source": "https://vi.gtax.dev/vehicles/buccaneer",
+    "label": "GTA VI community visual reference",
+    "kind": "community"
+  },
+  "vi_coquette": {
+    "url": "https://vi.gtax.dev/images/vehicles/large/34b1189106dd4a79.webp",
+    "source": "https://vi.gtax.dev/vehicles/coquette",
+    "label": "GTA VI community visual reference",
+    "kind": "community"
+  },
+  "vi_coquette_d10": {
+    "url": "https://vi.gtax.dev/images/vehicles/large/7cde02d2c3d25d18.webp",
+    "source": "https://vi.gtax.dev/vehicles/coquette-d10",
+    "label": "GTA VI community visual reference",
+    "kind": "community"
+  },
+  "vi_emerus": {
+    "url": "https://vi.gtax.dev/images/vehicles/large/dd2fd04febe387f1.webp",
+    "source": "https://vi.gtax.dev/vehicles/emerus",
+    "label": "GTA VI community visual reference",
+    "kind": "community"
+  },
+  "vi_dominator_asp": {
+    "url": "https://vi.gtax.dev/images/vehicles/large/754ff2bf85bd7732.webp",
+    "source": "https://vi.gtax.dev/vehicles/dominator-asp",
+    "label": "GTA VI community visual reference",
+    "kind": "community"
+  },
+  "vi_buffalo_stx": {
+    "url": "https://vi.gtax.dev/images/vehicles/large/7413ed2a9f58a14b.webp",
+    "source": "https://vi.gtax.dev/vehicles/buffalo-stx",
+    "label": "GTA VI community visual reference",
+    "kind": "community"
+  },
+  "vi_manana": {
+    "url": "https://vi.gtax.dev/images/vehicles/29094d3c0fae30cc.webp",
+    "source": "https://vi.gtax.dev/vehicles/manana",
+    "label": "GTA VI community visual reference",
+    "kind": "community"
+  },
+  "vi_tempesta": {
+    "url": "https://vi.gtax.dev/images/vehicles/3b7f1dfca147b9b1.webp",
+    "source": "https://vi.gtax.dev/vehicles/tempesta",
+    "label": "GTA VI community visual reference",
+    "kind": "community"
+  },
+  "vi_aleutian": {
+    "url": "https://vi.gtax.dev/images/vehicles/f072bcdf7254da10.webp",
+    "source": "https://vi.gtax.dev/vehicles/aleutian",
+    "label": "GTA VI community visual reference",
+    "kind": "community"
+  },
+  "vi_alvino_v1": {
+    "url": "https://vi.gtax.dev/images/vehicles/186e60d4d71e81b4.webp",
+    "source": "https://vi.gtax.dev/vehicles/alvino-v1",
+    "label": "GTA VI community visual reference",
+    "kind": "community"
+  },
+  "vi_astron": {
+    "url": "https://vi.gtax.dev/images/vehicles/47e5a1e9ce2e38da.webp",
+    "source": "https://vi.gtax.dev/vehicles/astron",
+    "label": "GTA VI community visual reference",
+    "kind": "community"
+  },
+  "vi_avarus": {
+    "url": "https://vi.gtax.dev/images/vehicles/5f99b29ca094a4cd.webp",
+    "source": "https://vi.gtax.dev/vehicles/avarus",
+    "label": "GTA VI community visual reference",
+    "kind": "community"
+  },
+  "vi_baller_ii": {
+    "url": "https://vi.gtax.dev/images/vehicles/aaf300536fc8359a.webp",
+    "source": "https://vi.gtax.dev/vehicles/baller-ii",
+    "label": "GTA VI community visual reference",
+    "kind": "community"
+  },
+  "vi_bison": {
+    "url": "https://vi.gtax.dev/images/vehicles/09886c10836a3d01.webp",
+    "source": "https://vi.gtax.dev/vehicles/bison",
+    "label": "GTA VI community visual reference",
+    "kind": "community"
+  },
+  "vi_blazer": {
+    "url": "https://vi.gtax.dev/images/vehicles/4b9d5a94ab8727ec.webp",
+    "source": "https://vi.gtax.dev/vehicles/blazer",
+    "label": "GTA VI community visual reference",
+    "kind": "community"
+  },
+  "vi_blista_compact": {
+    "url": "https://vi.gtax.dev/images/vehicles/146c152451f5d280.webp",
+    "source": "https://vi.gtax.dev/vehicles/blista-compact",
+    "label": "GTA VI community visual reference",
+    "kind": "community"
+  },
+  "vi_bobcat_xl": {
+    "url": "https://vi.gtax.dev/images/vehicles/6e296f5b96bfe614.webp",
+    "source": "https://vi.gtax.dev/vehicles/bobcat-xl",
+    "label": "GTA VI community visual reference",
+    "kind": "community"
+  },
+  "vi_boxville": {
+    "url": "https://vi.gtax.dev/images/vehicles/409822a358017110.webp",
+    "source": "https://vi.gtax.dev/vehicles/boxville",
+    "label": "GTA VI community visual reference",
+    "kind": "community"
+  },
+  "vi_buffalo": {
+    "url": "https://vi.gtax.dev/images/vehicles/f8e3fcfe1ba326f8.webp",
+    "source": "https://vi.gtax.dev/vehicles/buffalo",
+    "label": "GTA VI community visual reference",
+    "kind": "community"
+  },
+  "vi_deviant": {
+    "url": "https://vi.gtax.dev/images/vehicles/24f7ab48f464c563.webp",
+    "source": "https://vi.gtax.dev/vehicles/deviant",
+    "label": "GTA VI community visual reference",
+    "kind": "community"
+  },
+  "vi_zorrusso": {
+    "url": "https://vi.gtax.dev/images/vehicles/f0c04b762b27671b.webp",
+    "source": "https://vi.gtax.dev/vehicles/zorrusso",
+    "label": "GTA VI community visual reference",
+    "kind": "community"
+  },
+  "vi_dominator": {
+    "url": "https://vi.gtax.dev/images/vehicles/8eb970bbd503aae5.webp",
+    "source": "https://vi.gtax.dev/vehicles/dominator",
+    "label": "GTA VI community visual reference",
+    "kind": "community"
+  },
+  "vi_faggio": {
+    "url": "https://vi.gtax.dev/images/vehicles/d45ea308b1132a81.webp",
+    "source": "https://vi.gtax.dev/vehicles/faggio",
+    "label": "GTA VI community visual reference",
+    "kind": "community"
+  },
+  "vi_phoenix": {
+    "url": "https://vi.gtax.dev/images/vehicles/d56a9975e7af1345.webp",
+    "source": "https://vi.gtax.dev/vehicles/phoenix",
+    "label": "GTA VI community visual reference",
+    "kind": "community"
+  },
+  "vi_ruiner": {
+    "url": "https://vi.gtax.dev/images/vehicles/26f48408186e5285.webp",
+    "source": "https://vi.gtax.dev/vehicles/ruiner",
+    "label": "GTA VI community visual reference",
+    "kind": "community"
+  },
+  "vi_sultan": {
+    "url": "https://vi.gtax.dev/images/vehicles/2f326239ca7cd363.webp",
+    "source": "https://vi.gtax.dev/vehicles/sultan",
+    "label": "GTA VI community visual reference",
+    "kind": "community"
+  },
+  "vi_sugoi": {
+    "url": "https://vi.gtax.dev/images/vehicles/0e428bc0400a233f.webp",
+    "source": "https://vi.gtax.dev/vehicles/sugoi",
+    "label": "GTA VI community visual reference",
+    "kind": "community"
+  },
+  "vi_stanier_modern": {
+    "url": "https://vi.gtax.dev/images/vehicles/3a9f280c9a48a568.webp",
+    "source": "https://vi.gtax.dev/vehicles/stanier",
+    "label": "GTA VI community visual reference",
+    "kind": "community"
+  },
+  "vi_sentinel_xs": {
+    "url": "https://vi.gtax.dev/images/vehicles/0bd323dc6744f789.webp",
+    "source": "https://vi.gtax.dev/vehicles/sentinel-xs",
+    "label": "GTA VI community visual reference",
+    "kind": "community"
+  },
+  "vi_dodo": {
+    "url": "https://vi.gtax.dev/images/vehicles/a321db43dcf98a9f.webp",
+    "source": "https://vi.gtax.dev/vehicles/dodo",
+    "label": "GTA VI community visual reference",
+    "kind": "community"
+  },
+  "vi_luxor": {
+    "url": "https://vi.gtax.dev/images/vehicles/2a7e361274bc8679.webp",
+    "source": "https://vi.gtax.dev/vehicles/luxor",
+    "label": "GTA VI community visual reference",
+    "kind": "community"
+  },
+  "vi_shamal": {
+    "url": "https://vi.gtax.dev/images/vehicles/faa27997e4b3661a.webp",
+    "source": "https://vi.gtax.dev/vehicles/shamal",
+    "label": "GTA VI community visual reference",
+    "kind": "community"
+  },
+  "vi_swift": {
+    "url": "https://vi.gtax.dev/images/vehicles/1e81dc0df7bb8ff8.webp",
+    "source": "https://vi.gtax.dev/vehicles/swift",
+    "label": "GTA VI community visual reference",
+    "kind": "community"
+  },
+  "vi_dinghy": {
+    "url": "https://vi.gtax.dev/images/vehicles/2678368985b3382f.webp",
+    "source": "https://vi.gtax.dev/vehicles/dinghy",
+    "label": "GTA VI community visual reference",
+    "kind": "community"
+  },
+  "vi_seashark": {
+    "url": "https://vi.gtax.dev/images/vehicles/f5c026bb7cbfa79d.webp",
+    "source": "https://vi.gtax.dev/vehicles/seashark",
+    "label": "GTA VI community visual reference",
+    "kind": "community"
+  },
+  "vi_tropic": {
+    "url": "https://vi.gtax.dev/images/vehicles/24853b55b081b716.webp",
+    "source": "https://vi.gtax.dev/vehicles/tropic",
+    "label": "GTA VI community visual reference",
+    "kind": "community"
+  },
+  "vi_speeder": {
+    "url": "https://vi.gtax.dev/images/vehicles/042f3bab23cab387.webp",
+    "source": "https://vi.gtax.dev/vehicles/speeder",
+    "label": "GTA VI community visual reference",
+    "kind": "community"
+  },
+  "vi_double_t": {
+    "url": "https://vi.gtax.dev/images/vehicles/65860b5daf9ec1c4.webp",
+    "source": "https://vi.gtax.dev/vehicles/double-t",
+    "label": "GTA VI community visual reference",
+    "kind": "community"
+  },
+  "vi_lectro": {
+    "url": "https://vi.gtax.dev/images/vehicles/e20812e0f3e5bddc.webp",
+    "source": "https://vi.gtax.dev/vehicles/lectro",
+    "label": "GTA VI community visual reference",
+    "kind": "community"
+  },
+  "vi_sanchez": {
+    "url": "https://vi.gtax.dev/images/vehicles/df9c0665905d7290.webp",
+    "source": "https://vi.gtax.dev/vehicles/sanchez",
+    "label": "GTA VI community visual reference",
+    "kind": "community"
+  },
+  "vi_nightblade": {
+    "url": "https://vi.gtax.dev/images/vehicles/cce6127add9f49a6.webp",
+    "source": "https://vi.gtax.dev/vehicles/nightblade",
+    "label": "GTA VI community visual reference",
+    "kind": "community"
+  },
+  "vi_cypher": {
+    "url": "https://vi.gtax.dev/images/vehicles/16d63e1e47e951ae.webp",
+    "source": "https://vi.gtax.dev/vehicles/cypher",
+    "label": "GTA VI community visual reference",
+    "kind": "community"
+  },
+  "vi_dorado": {
+    "url": "https://vi.gtax.dev/images/vehicles/ad876e9af0b44d1b.webp",
+    "source": "https://vi.gtax.dev/vehicles/dorado",
+    "label": "GTA VI community visual reference",
+    "kind": "community"
+  },
+  "vi_jubilee": {
+    "url": "https://vi.gtax.dev/images/vehicles/9a331cc1a8128a07.webp",
+    "source": "https://vi.gtax.dev/vehicles/jubilee",
+    "label": "GTA VI community visual reference",
+    "kind": "community"
+  },
+  "vi_kamacho": {
+    "url": "https://vi.gtax.dev/images/vehicles/a235039e27309779.webp",
+    "source": "https://vi.gtax.dev/vehicles/kamacho",
+    "label": "GTA VI community visual reference",
+    "kind": "community"
+  },
+  "vi_terminus": {
+    "url": "https://vi.gtax.dev/images/vehicles/d800a0634d20d5e0.webp",
+    "source": "https://vi.gtax.dev/vehicles/terminus",
+    "label": "GTA VI community visual reference",
+    "kind": "community"
+  },
+  "vi_carbonizzare": {
+    "url": "https://vi.gtax.dev/images/vehicles/32b466a7c917e683.webp",
+    "source": "https://vi.gtax.dev/vehicles/carbonizzare",
+    "label": "GTA VI community visual reference",
+    "kind": "community"
+  },
+  "vi_itali_gto": {
+    "url": "https://vi.gtax.dev/images/vehicles/9d27d1ab6093f25c.webp",
+    "source": "https://vi.gtax.dev/vehicles/itali-gto",
+    "label": "GTA VI community visual reference",
+    "kind": "community"
+  },
+  "vi_itali_rsx": {
+    "url": "https://vi.gtax.dev/images/vehicles/8d448854c562fefe.webp",
+    "source": "https://vi.gtax.dev/vehicles/itali-rsx",
+    "label": "GTA VI community visual reference",
+    "kind": "community"
+  },
+  "vi_bmx": {
+    "url": "https://vi.gtax.dev/images/vehicles/e81957f9973cb674.webp",
+    "source": "https://vi.gtax.dev/vehicles/bmx",
+    "label": "GTA VI community visual reference",
+    "kind": "community"
+  },
+  "vi_cruiser": {
+    "url": "https://vi.gtax.dev/images/vehicles/bcd7250dfc9494a6.webp",
+    "source": "https://vi.gtax.dev/vehicles/cruiser",
+    "label": "GTA VI community visual reference",
+    "kind": "community"
+  },
+  "vi_scorcher": {
+    "url": "https://vi.gtax.dev/images/vehicles/15650096cbec0164.webp",
+    "source": "https://vi.gtax.dev/vehicles/scorcher",
+    "label": "GTA VI community visual reference",
+    "kind": "community"
+  },
+  "vi_lombike": {
+    "url": "https://vi.gtax.dev/images/vehicles/ae08db2ba99c7871.webp",
+    "source": "https://vi.gtax.dev/vehicles/lombike",
+    "label": "GTA VI community visual reference",
+    "kind": "community"
+  },
+  "vi_carbon_rs": {
+    "url": "https://vi.gtax.dev/images/vehicles/ad1f430a70550792.webp",
+    "source": "https://vi.gtax.dev/vehicles/carbon-rs",
+    "label": "GTA VI community visual reference",
+    "kind": "community"
+  },
+  "vi_buccaneer_custom": {
+    "url": "https://vi.gtax.dev/images/vehicles/f205a907fddee2ce.webp",
+    "source": "https://vi.gtax.dev/vehicles/buccaneer-custom",
+    "label": "GTA VI community visual reference",
+    "kind": "community"
+  },
+  "vi_jugular": {
+    "url": "https://vi.gtax.dev/images/vehicles/7a7ba6bac3b28f80.webp",
+    "source": "https://vi.gtax.dev/vehicles/jugular",
+    "label": "GTA VI community visual reference",
+    "kind": "community"
+  },
+  "vi_blimp": {
+    "url": "https://vi.gtax.dev/images/vehicles/a4edbf2a61e1bc63.webp",
+    "source": "https://vi.gtax.dev/vehicles/blimp",
+    "label": "GTA VI community visual reference",
+    "kind": "community"
+  },
+  "vi_burrito": {
+    "url": "https://vi.gtax.dev/images/vehicles/58feecf789a57db6.webp",
+    "source": "https://vi.gtax.dev/vehicles/burrito",
+    "label": "GTA VI community visual reference",
+    "kind": "community"
+  },
+  "vi_buzzard_attack_chopper": {
+    "url": "https://vi.gtax.dev/images/vehicles/1a348b978fd4f5de.webp",
+    "source": "https://vi.gtax.dev/vehicles/buzzard-attack-chopper",
+    "label": "GTA VI community visual reference",
+    "kind": "community"
+  },
+  "vi_caracara": {
+    "url": "https://vi.gtax.dev/images/vehicles/0acc7284058c120b.webp",
+    "source": "https://vi.gtax.dev/vehicles/caracara",
+    "label": "GTA VI community visual reference",
+    "kind": "community"
+  },
+  "vi_caracara_4x4": {
+    "url": "https://vi.gtax.dev/images/vehicles/056505dafab02984.webp",
+    "source": "https://vi.gtax.dev/vehicles/caracara-4x4",
+    "label": "GTA VI community visual reference",
+    "kind": "community"
+  },
+  "vi_chino": {
+    "url": "https://vi.gtax.dev/images/vehicles/4d8acb038835cd5c.webp",
+    "source": "https://vi.gtax.dev/vehicles/chino",
+    "label": "GTA VI community visual reference",
+    "kind": "community"
+  },
+  "vi_comet_retro_custom": {
+    "url": "https://vi.gtax.dev/images/vehicles/129f3937aee9c1dd.webp",
+    "source": "https://vi.gtax.dev/vehicles/comet-retro-custom",
+    "label": "GTA VI community visual reference",
+    "kind": "community"
+  },
+  "vi_comet_s2_cabrio": {
+    "url": "https://vi.gtax.dev/images/vehicles/f952c91b59d25a9a.webp",
+    "source": "https://vi.gtax.dev/vehicles/comet-s2-cabrio",
+    "label": "GTA VI community visual reference",
+    "kind": "community"
+  },
+  "vi_contender": {
+    "url": "https://vi.gtax.dev/images/vehicles/25e819aecfd1f785.webp",
+    "source": "https://vi.gtax.dev/vehicles/contender",
+    "label": "GTA VI community visual reference",
+    "kind": "community"
+  },
+  "vi_dashound": {
+    "url": "https://vi.gtax.dev/images/vehicles/45969f13cb2ab06b.webp",
+    "source": "https://vi.gtax.dev/vehicles/dashound",
+    "label": "GTA VI community visual reference",
+    "kind": "community"
+  },
+  "vi_dominator_gtx": {
+    "url": "https://vi.gtax.dev/images/vehicles/f3ad08dd5939c49a.webp",
+    "source": "https://vi.gtax.dev/vehicles/dominator-gtx",
+    "label": "GTA VI community visual reference",
+    "kind": "community"
+  },
+  "vi_dubsta": {
+    "url": "https://vi.gtax.dev/images/vehicles/2cf1adeb54d63d38.webp",
+    "source": "https://vi.gtax.dev/vehicles/dubsta",
+    "label": "GTA VI community visual reference",
+    "kind": "community"
+  },
+  "vi_duster": {
+    "url": "https://vi.gtax.dev/images/vehicles/c3790c0c3950e052.webp",
+    "source": "https://vi.gtax.dev/vehicles/duster",
+    "label": "GTA VI community visual reference",
+    "kind": "community"
+  },
+  "vi_emperor": {
+    "url": "https://vi.gtax.dev/images/vehicles/42f961f6742c117c.webp",
+    "source": "https://vi.gtax.dev/vehicles/emperor",
+    "label": "GTA VI community visual reference",
+    "kind": "community"
+  },
+  "vi_freight_train": {
+    "url": "https://vi.gtax.dev/images/vehicles/86a4de3b7c652820.webp",
+    "source": "https://vi.gtax.dev/vehicles/freight-train",
+    "label": "GTA VI community visual reference",
+    "kind": "community"
+  },
+  "vi_futo": {
+    "url": "https://vi.gtax.dev/images/vehicles/52a7bc4e52eb65d9.webp",
+    "source": "https://vi.gtax.dev/vehicles/futo",
+    "label": "GTA VI community visual reference",
+    "kind": "community"
+  },
+  "vi_gauntlet_classic": {
+    "url": "https://vi.gtax.dev/images/vehicles/653e5b51cc09b1f2.webp",
+    "source": "https://vi.gtax.dev/vehicles/gauntlet-classic",
+    "label": "GTA VI community visual reference",
+    "kind": "community"
+  },
+  "vi_gauntlet_hellfire": {
+    "url": "https://vi.gtax.dev/images/vehicles/9d010bf43862a187.webp",
+    "source": "https://vi.gtax.dev/vehicles/gauntlet-hellfire",
+    "label": "GTA VI community visual reference",
+    "kind": "community"
+  },
+  "vi_granger": {
+    "url": "https://vi.gtax.dev/images/vehicles/495da8e0a0ed4b29.webp",
+    "source": "https://vi.gtax.dev/vehicles/granger",
+    "label": "GTA VI community visual reference",
+    "kind": "community"
+  },
+  "vi_granger_3600lx": {
+    "url": "https://vi.gtax.dev/images/vehicles/7b70f671e3f1f333.webp",
+    "source": "https://vi.gtax.dev/vehicles/granger-3600lx",
+    "label": "GTA VI community visual reference",
+    "kind": "community"
+  },
+  "vi_growler": {
+    "url": "https://vi.gtax.dev/images/vehicles/b8398a4791376ad2.webp",
+    "source": "https://vi.gtax.dev/vehicles/growler",
+    "label": "GTA VI community visual reference",
+    "kind": "community"
+  },
+  "vi_hellion": {
+    "url": "https://vi.gtax.dev/images/vehicles/760fe270eb9db0b7.webp",
+    "source": "https://vi.gtax.dev/vehicles/hellion",
+    "label": "GTA VI community visual reference",
+    "kind": "community"
+  },
+  "vi_impaler_sz": {
+    "url": "https://vi.gtax.dev/images/vehicles/532e341937f319cc.webp",
+    "source": "https://vi.gtax.dev/vehicles/impaler-sz",
+    "label": "GTA VI community visual reference",
+    "kind": "community"
+  },
+  "vi_intruder": {
+    "url": "https://vi.gtax.dev/images/vehicles/fb5ad2a360640134.webp",
+    "source": "https://vi.gtax.dev/vehicles/intruder",
+    "label": "GTA VI community visual reference",
+    "kind": "community"
+  },
+  "vi_jet": {
+    "url": "https://vi.gtax.dev/images/vehicles/c27db87935382163.webp",
+    "source": "https://vi.gtax.dev/vehicles/jet",
+    "label": "GTA VI community visual reference",
+    "kind": "community"
+  },
+  "vi_journey": {
+    "url": "https://vi.gtax.dev/images/vehicles/a9e1565ccbba4261.webp",
+    "source": "https://vi.gtax.dev/vehicles/journey",
+    "label": "GTA VI community visual reference",
+    "kind": "community"
+  },
+  "vi_landstalker_xl": {
+    "url": "https://vi.gtax.dev/images/vehicles/9c1db93800892235.webp",
+    "source": "https://vi.gtax.dev/vehicles/landstalker-xl",
+    "label": "GTA VI community visual reference",
+    "kind": "community"
+  },
+  "vi_liberator": {
+    "url": "https://vi.gtax.dev/images/vehicles/ca30900a42aa3a91.webp",
+    "source": "https://vi.gtax.dev/vehicles/liberator",
+    "label": "GTA VI community visual reference",
+    "kind": "community"
+  },
+  "vi_mammatus": {
+    "url": "https://vi.gtax.dev/images/vehicles/5714628adad1135e.webp",
+    "source": "https://vi.gtax.dev/vehicles/mammatus",
+    "label": "GTA VI community visual reference",
+    "kind": "community"
+  },
+  "vi_marquis": {
+    "url": "https://vi.gtax.dev/images/vehicles/4f87be812d876c4a.webp",
+    "source": "https://vi.gtax.dev/vehicles/marquis",
+    "label": "GTA VI community visual reference",
+    "kind": "community"
+  },
+  "vi_mesa": {
+    "url": "https://vi.gtax.dev/images/vehicles/92624168995f4672.webp",
+    "source": "https://vi.gtax.dev/vehicles/mesa",
+    "label": "GTA VI community visual reference",
+    "kind": "community"
+  },
+  "vi_mule": {
+    "url": "https://vi.gtax.dev/images/vehicles/04a43631bdb735fd.webp",
+    "source": "https://vi.gtax.dev/vehicles/mule",
+    "label": "GTA VI community visual reference",
+    "kind": "community"
+  },
+  "vi_novak": {
+    "url": "https://vi.gtax.dev/images/vehicles/9a016be26af7f29e.webp",
+    "source": "https://vi.gtax.dev/vehicles/novak",
+    "label": "GTA VI community visual reference",
+    "kind": "community"
+  },
+  "vi_omnis_e_gt": {
+    "url": "https://vi.gtax.dev/images/vehicles/7f87d472fef12db8.webp",
+    "source": "https://vi.gtax.dev/vehicles/omnis-e-gt",
+    "label": "GTA VI community visual reference",
+    "kind": "community"
+  },
+  "vi_outlaw": {
+    "url": "https://vi.gtax.dev/images/vehicles/446804b030db7063.webp",
+    "source": "https://vi.gtax.dev/vehicles/outlaw",
+    "label": "GTA VI community visual reference",
+    "kind": "community"
+  },
+  "vi_packer": {
+    "url": "https://vi.gtax.dev/images/vehicles/d364c1b7a438ff73.webp",
+    "source": "https://vi.gtax.dev/vehicles/packer",
+    "label": "GTA VI community visual reference",
+    "kind": "community"
+  },
+  "vi_paragon_r": {
+    "url": "https://vi.gtax.dev/images/vehicles/386893798282aa01.webp",
+    "source": "https://vi.gtax.dev/vehicles/paragon-r",
+    "label": "GTA VI community visual reference",
+    "kind": "community"
+  },
+  "vi_penumbra": {
+    "url": "https://vi.gtax.dev/images/vehicles/064f09c9cbee8297.webp",
+    "source": "https://vi.gtax.dev/vehicles/penumbra",
+    "label": "GTA VI community visual reference",
+    "kind": "community"
+  },
+  "vi_phantom": {
+    "url": "https://vi.gtax.dev/images/vehicles/cc7c07dae631b3ad.webp",
+    "source": "https://vi.gtax.dev/vehicles/phantom",
+    "label": "GTA VI community visual reference",
+    "kind": "community"
+  },
+  "vi_pmp_700": {
+    "url": "https://vi.gtax.dev/images/vehicles/4ca59c86208d4c5f.webp",
+    "source": "https://vi.gtax.dev/vehicles/pmp-700",
+    "label": "GTA VI community visual reference",
+    "kind": "community"
+  },
+  "vi_police_cruiser_stanier_le_": {
+    "url": "https://vi.gtax.dev/images/vehicles/b8d7eed82ef451b7.webp",
+    "source": "https://vi.gtax.dev/vehicles/police-cruiser-stanier-le",
+    "label": "GTA VI community visual reference",
+    "kind": "community"
+  },
+  "vi_police_gauntlet_interceptor": {
+    "url": "https://vi.gtax.dev/images/vehicles/c2372afb356e4b25.webp",
+    "source": "https://vi.gtax.dev/vehicles/police-gauntlet-interceptor",
+    "label": "GTA VI community visual reference",
+    "kind": "community"
+  },
+  "vi_police_maverick": {
+    "url": "https://vi.gtax.dev/images/vehicles/522431d326ef99b8.webp",
+    "source": "https://vi.gtax.dev/vehicles/police-maverick",
+    "label": "GTA VI community visual reference",
+    "kind": "community"
+  },
+  "vi_police_riot": {
+    "url": "https://vi.gtax.dev/images/vehicles/9c4660d399e6d6e7.webp",
+    "source": "https://vi.gtax.dev/vehicles/police-riot",
+    "label": "GTA VI community visual reference",
+    "kind": "community"
+  },
+  "vi_primo": {
+    "url": "https://vi.gtax.dev/images/vehicles/53f7d57f90897f21.webp",
+    "source": "https://vi.gtax.dev/vehicles/primo",
+    "label": "GTA VI community visual reference",
+    "kind": "community"
+  },
+  "vi_rancher": {
+    "url": "https://vi.gtax.dev/images/vehicles/9614fdfe1458425c.webp",
+    "source": "https://vi.gtax.dev/vehicles/rancher",
+    "label": "GTA VI community visual reference",
+    "kind": "community"
+  },
+  "vi_rebel": {
+    "url": "https://vi.gtax.dev/images/vehicles/020455403ce8df31.webp",
+    "source": "https://vi.gtax.dev/vehicles/rebel",
+    "label": "GTA VI community visual reference",
+    "kind": "community"
+  },
+  "vi_rebla_gts": {
+    "url": "https://vi.gtax.dev/images/vehicles/2abb90aab1b6ba16.webp",
+    "source": "https://vi.gtax.dev/vehicles/rebla-gts",
+    "label": "GTA VI community visual reference",
+    "kind": "community"
+  },
+  "vi_rental_shuttle_bus": {
+    "url": "https://vi.gtax.dev/images/vehicles/267917b29122980d.webp",
+    "source": "https://vi.gtax.dev/vehicles/rental-shuttle-bus",
+    "label": "GTA VI community visual reference",
+    "kind": "community"
+  },
+  "vi_rubble": {
+    "url": "https://vi.gtax.dev/images/vehicles/fcf61394b6d24d9f.webp",
+    "source": "https://vi.gtax.dev/vehicles/rubble",
+    "label": "GTA VI community visual reference",
+    "kind": "community"
+  },
+  "vi_rumpo": {
+    "url": "https://vi.gtax.dev/images/vehicles/24e0bbc02a3c5790.webp",
+    "source": "https://vi.gtax.dev/vehicles/rumpo",
+    "label": "GTA VI community visual reference",
+    "kind": "community"
+  },
+  "vi_sandking_xl": {
+    "url": "https://vi.gtax.dev/images/vehicles/7d08785bc7ddd6c5.webp",
+    "source": "https://vi.gtax.dev/vehicles/sandking-xl",
+    "label": "GTA VI community visual reference",
+    "kind": "community"
+  },
+  "vi_schafter_v12": {
+    "url": "https://vi.gtax.dev/images/vehicles/406a15958bb3ce6d.webp",
+    "source": "https://vi.gtax.dev/vehicles/schafter-v12",
+    "label": "GTA VI community visual reference",
+    "kind": "community"
+  },
+  "vi_sea_sparrow": {
+    "url": "https://vi.gtax.dev/images/vehicles/d8e255c53061e102.webp",
+    "source": "https://vi.gtax.dev/vehicles/sea-sparrow",
+    "label": "GTA VI community visual reference",
+    "kind": "community"
+  },
+  "vi_seminole_frontier": {
+    "url": "https://vi.gtax.dev/images/vehicles/ed0db4164aac68d4.webp",
+    "source": "https://vi.gtax.dev/vehicles/seminole-frontier",
+    "label": "GTA VI community visual reference",
+    "kind": "community"
+  },
+  "vi_sentinel_classic": {
+    "url": "https://vi.gtax.dev/images/vehicles/e0b2521babdc3187.webp",
+    "source": "https://vi.gtax.dev/vehicles/sentinel-classic",
+    "label": "GTA VI community visual reference",
+    "kind": "community"
+  },
+  "vi_slamvan": {
+    "url": "https://vi.gtax.dev/images/vehicles/91a8f36902312d69.webp",
+    "source": "https://vi.gtax.dev/vehicles/slamvan",
+    "label": "GTA VI community visual reference",
+    "kind": "community"
+  },
+  "vi_sovereign": {
+    "url": "https://vi.gtax.dev/images/vehicles/2327da476e7a6036.webp",
+    "source": "https://vi.gtax.dev/vehicles/sovereign",
+    "label": "GTA VI community visual reference",
+    "kind": "community"
+  },
+  "vi_speedo": {
+    "url": "https://vi.gtax.dev/images/vehicles/cf984d0b4d3e4506.webp",
+    "source": "https://vi.gtax.dev/vehicles/speedo",
+    "label": "GTA VI community visual reference",
+    "kind": "community"
+  },
+  "vi_stratum": {
+    "url": "https://vi.gtax.dev/images/vehicles/9dfc9b1f3d8283a6.webp",
+    "source": "https://vi.gtax.dev/vehicles/stratum",
+    "label": "GTA VI community visual reference",
+    "kind": "community"
+  },
+  "vi_supervolito": {
+    "url": "https://vi.gtax.dev/images/vehicles/774cbdee4e48a882.webp",
+    "source": "https://vi.gtax.dev/vehicles/supervolito",
+    "label": "GTA VI community visual reference",
+    "kind": "community"
+  },
+  "vi_tailgater": {
+    "url": "https://vi.gtax.dev/images/vehicles/99ddb91b2d26a0e8.webp",
+    "source": "https://vi.gtax.dev/vehicles/tailgater",
+    "label": "GTA VI community visual reference",
+    "kind": "community"
+  },
+  "vi_toros": {
+    "url": "https://vi.gtax.dev/images/vehicles/c30b2807cd18d318.webp",
+    "source": "https://vi.gtax.dev/vehicles/toros",
+    "label": "GTA VI community visual reference",
+    "kind": "community"
+  },
+  "vi_tulip": {
+    "url": "https://vi.gtax.dev/images/vehicles/9fba572a3f5c9cad.webp",
+    "source": "https://vi.gtax.dev/vehicles/tulip",
+    "label": "GTA VI community visual reference",
+    "kind": "community"
+  },
+  "vi_tulip_m_100": {
+    "url": "https://vi.gtax.dev/images/vehicles/37710adf4e6d93aa.webp",
+    "source": "https://vi.gtax.dev/vehicles/tulip-m-100",
+    "label": "GTA VI community visual reference",
+    "kind": "community"
+  },
+  "vi_vectre": {
+    "url": "https://vi.gtax.dev/images/vehicles/e1d01733e559a166.webp",
+    "source": "https://vi.gtax.dev/vehicles/vectre",
+    "label": "GTA VI community visual reference",
+    "kind": "community"
+  },
+  "vi_verus": {
+    "url": "https://vi.gtax.dev/images/vehicles/a4bac01f543debde.webp",
+    "source": "https://vi.gtax.dev/vehicles/verus",
+    "label": "GTA VI community visual reference",
+    "kind": "community"
+  },
+  "vi_vigero_zx_convertible": {
+    "url": "https://vi.gtax.dev/images/vehicles/a9e8ef1e057ea538.webp",
+    "source": "https://vi.gtax.dev/vehicles/vigero-zx-convertible",
+    "label": "GTA VI community visual reference",
+    "kind": "community"
+  },
+  "vi_walton_l35": {
+    "url": "https://vi.gtax.dev/images/vehicles/7a89a2d96784bf23.webp",
+    "source": "https://vi.gtax.dev/vehicles/walton-l35",
+    "label": "GTA VI community visual reference",
+    "kind": "community"
+  },
+  "vi_windsor": {
+    "url": "https://vi.gtax.dev/images/vehicles/53e0c1a8fd5c5b5e.webp",
+    "source": "https://vi.gtax.dev/vehicles/windsor",
+    "label": "GTA VI community visual reference",
+    "kind": "community"
+  },
+  "vi_yosemite_1500": {
+    "url": "https://vi.gtax.dev/images/vehicles/9e4e63985d3a0269.webp",
+    "source": "https://vi.gtax.dev/vehicles/yosemite-1500",
+    "label": "GTA VI community visual reference",
+    "kind": "community"
+  },
+  "vi_youga_classic": {
+    "url": "https://vi.gtax.dev/images/vehicles/aaf7c3ed06f3e83f.webp",
+    "source": "https://vi.gtax.dev/vehicles/youga-classic",
+    "label": "GTA VI community visual reference",
+    "kind": "community"
+  },
+  "vi_zombie_chopper": {
+    "url": "https://vi.gtax.dev/images/vehicles/7b8943614baee438.webp",
+    "source": "https://vi.gtax.dev/vehicles/zombie-chopper",
+    "label": "GTA VI community visual reference",
+    "kind": "community"
+  },
+  "vi_bison_900_95": {
+    "url": "https://vi.gtax.dev/images/vehicles/60cbd4cf164bc372.webp",
+    "source": "https://vi.gtax.dev/vehicles/bison-900-95",
+    "label": "GTA VI community visual reference",
+    "kind": "community"
+  },
+  "vi_asterope_gz": {
+    "url": "https://vi.gtax.dev/images/vehicles/3514f513cc36d410.webp",
+    "source": "https://vi.gtax.dev/vehicles/asterope-gz",
+    "label": "GTA VI community visual reference",
+    "kind": "community"
+  },
+  "vi_xls": {
+    "url": "https://vi.gtax.dev/images/vehicles/0c62b6f21f54f107.webp",
+    "source": "https://vi.gtax.dev/vehicles/xls",
+    "label": "GTA VI community visual reference",
+    "kind": "community"
+  },
+  "vi_baller_st_d": {
+    "url": "https://vi.gtax.dev/images/vehicles/48ef2f9930a3ef44.webp",
+    "source": "https://vi.gtax.dev/vehicles/baller-st-d",
+    "label": "GTA VI community visual reference",
+    "kind": "community"
+  },
+  "vi_fr36": {
+    "url": "https://vi.gtax.dev/images/vehicles/36c0379f7b416517.webp",
+    "source": "https://vi.gtax.dev/vehicles/fr36",
+    "label": "GTA VI community visual reference",
+    "kind": "community"
+  },
+  "vi_8f_drafter": {
+    "url": "https://vi.gtax.dev/images/vehicles/2bf02fae97f40632.webp",
+    "source": "https://vi.gtax.dev/vehicles/8f-drafter",
+    "label": "GTA VI community visual reference",
+    "kind": "community"
+  },
+  "vi_neon": {
+    "url": "https://vi.gtax.dev/images/vehicles/8dcbf351b697cf38.webp",
+    "source": "https://vi.gtax.dev/vehicles/neon",
+    "label": "GTA VI community visual reference",
+    "kind": "community"
+  },
+  "vi_windsor_drop": {
+    "url": "https://vi.gtax.dev/images/vehicles/e88e26ba2d71aa98.webp",
+    "source": "https://vi.gtax.dev/vehicles/windsor-drop",
+    "label": "GTA VI community visual reference",
+    "kind": "community"
+  },
+  "vi_lowline": {
+    "url": "https://vi.gtax.dev/images/vehicles/7bd49a35381da9b4.webp",
+    "source": "https://vi.gtax.dev/vehicles/lowline",
+    "label": "GTA VI community visual reference",
+    "kind": "community"
+  },
+  "vi_parkland_71": {
+    "url": "https://vi.gtax.dev/images/vehicles/7d80f7d4654911cf.webp",
+    "source": "https://vi.gtax.dev/vehicles/parkland-71",
+    "label": "GTA VI community visual reference",
+    "kind": "community"
+  },
+  "vi_bobcat_500_55": {
+    "url": "https://vi.gtax.dev/images/vehicles/96392151be7d72f6.webp",
+    "source": "https://vi.gtax.dev/vehicles/bobcat-500-55",
+    "label": "GTA VI community visual reference",
+    "kind": "community"
+  },
+  "vi_dominator_gt": {
+    "url": "https://vi.gtax.dev/images/vehicles/a29fd5cd29845bef.webp",
+    "source": "https://vi.gtax.dev/vehicles/dominator-gt",
+    "label": "GTA VI community visual reference",
+    "kind": "community"
+  },
+  "vi_yosemite_67": {
+    "url": "https://vi.gtax.dev/images/vehicles/8fc34b0398db8d62.webp",
+    "source": "https://vi.gtax.dev/vehicles/yosemite-67",
+    "label": "GTA VI community visual reference",
+    "kind": "community"
+  },
+  "vi_raiden": {
+    "url": "https://vi.gtax.dev/images/vehicles/ef093d77b8a0c4ea.webp",
+    "source": "https://vi.gtax.dev/vehicles/raiden",
+    "label": "GTA VI community visual reference",
+    "kind": "community"
+  },
+  "vi_v_str": {
+    "url": "https://vi.gtax.dev/images/vehicles/293daa600b44458f.webp",
+    "source": "https://vi.gtax.dev/vehicles/v-str",
+    "label": "GTA VI community visual reference",
+    "kind": "community"
+  },
+  "vi_cavalcade_xl": {
+    "url": "https://vi.gtax.dev/images/vehicles/c18983f0ffa99b05.webp",
+    "source": "https://vi.gtax.dev/vehicles/cavalcade-xl",
+    "label": "GTA VI community visual reference",
+    "kind": "community"
+  },
+  "vi_montagne": {
+    "url": "https://vi.gtax.dev/images/vehicles/0354b6705f4dc078.webp",
+    "source": "https://vi.gtax.dev/vehicles/montagne",
+    "label": "GTA VI community visual reference",
+    "kind": "community"
+  },
+  "vi_bandito_77": {
+    "url": "https://vi.gtax.dev/images/vehicles/b7a0f5ee1d9e9ef3.webp",
+    "source": "https://vi.gtax.dev/vehicles/bandito-77",
+    "label": "GTA VI community visual reference",
+    "kind": "community"
+  },
+  "vi_youga_xl_79": {
+    "url": "https://vi.gtax.dev/images/vehicles/8aafd0329746db6e.webp",
+    "source": "https://vi.gtax.dev/vehicles/youga-xl-79",
+    "label": "GTA VI community visual reference",
+    "kind": "community"
+  },
+  "vi_esskey": {
+    "url": "https://vi.gtax.dev/images/vehicles/a279cec65cd4bb7b.webp",
+    "source": "https://vi.gtax.dev/vehicles/esskey",
+    "label": "GTA VI community visual reference",
+    "kind": "community"
+  },
+  "vi_biff": {
+    "url": "https://vi.gtax.dev/images/vehicles/5e4216628a43c996.webp",
+    "source": "https://vi.gtax.dev/vehicles/biff",
+    "label": "GTA VI community visual reference",
+    "kind": "community"
+  },
+  "vi_hauler": {
+    "url": "https://vi.gtax.dev/images/vehicles/298d1fcb615add48.webp",
+    "source": "https://vi.gtax.dev/vehicles/hauler",
+    "label": "GTA VI community visual reference",
+    "kind": "community"
+  },
+  "vi_ambulance_90s": {
+    "url": "https://vi.gtax.dev/images/vehicles/dfca7a1fa98c0b73.webp",
+    "source": "https://vi.gtax.dev/vehicles/ambulance-90s",
+    "label": "GTA VI community visual reference",
+    "kind": "community"
+  },
+  "vi_bison_1800_police": {
+    "url": "https://vi.gtax.dev/images/vehicles/8c5ca8379b4a1cf5.webp",
+    "source": "https://vi.gtax.dev/vehicles/bison-1800-police",
+    "label": "GTA VI community visual reference",
+    "kind": "community"
+  },
+  "vi_granger_police": {
+    "url": "https://vi.gtax.dev/images/vehicles/000652bf7d2fff63.webp",
+    "source": "https://vi.gtax.dev/vehicles/granger-police",
+    "label": "GTA VI community visual reference",
+    "kind": "community"
+  },
+  "vi_granger_taxi": {
+    "url": "https://vi.gtax.dev/images/vehicles/1154ce5bcbb28afd.webp",
+    "source": "https://vi.gtax.dev/vehicles/granger-taxi",
+    "label": "GTA VI community visual reference",
+    "kind": "community"
+  },
+  "vi_airtug": {
+    "url": "https://vi.gtax.dev/images/vehicles/524bcd3de0205c74.webp",
+    "source": "https://vi.gtax.dev/vehicles/airtug",
+    "label": "GTA VI community visual reference",
+    "kind": "community"
+  },
+  "vi_dump": {
+    "url": "https://vi.gtax.dev/images/vehicles/7b6edd513e128dc6.webp",
+    "source": "https://vi.gtax.dev/vehicles/dump",
+    "label": "GTA VI community visual reference",
+    "kind": "community"
+  },
+  "vi_mallard": {
+    "url": "https://vi.gtax.dev/images/vehicles/e966bf5887efad5e.webp",
+    "source": "https://vi.gtax.dev/vehicles/mallard",
+    "label": "GTA VI community visual reference",
+    "kind": "community"
+  },
+  "vi_valkyrie": {
+    "url": "https://vi.gtax.dev/images/vehicles/7b342838e599faa3.webp",
+    "source": "https://vi.gtax.dev/vehicles/valkyrie",
+    "label": "GTA VI community visual reference",
+    "kind": "community"
+  },
+  "vi_picador_72": {
+    "url": "https://vi.gtax.dev/images/vehicles/32575b143e782277.webp",
+    "source": "https://vi.gtax.dev/vehicles/picador",
+    "label": "GTA VI community visual reference",
+    "kind": "community"
+  },
+  "vi_reclaimer": {
+    "url": "https://vi.gtax.dev/images/vehicles/a1b64482a56748a2.webp",
+    "source": "https://vi.gtax.dev/vehicles/reclaimer",
+    "label": "GTA VI community visual reference",
+    "kind": "community"
+  },
+  "vi_vitello": {
+    "url": "https://gtawiki.app/media/vehicles/pegassi-vitello.webp?w=3840",
+    "source": "https://gtawiki.app/vehicles/pegassi-vitello",
+    "label": "GTA VI screenshot · Rockstar Games via GTA Wiki",
+    "kind": "community"
+  },
+  "vi_thrax": {
+    "url": "https://gtawiki.app/media/vehicles/truffade-thrax.webp?w=3840",
+    "source": "https://gtawiki.app/vehicles/truffade-thrax",
+    "label": "GTA VI screenshot · Rockstar Games via GTA Wiki · reported identity",
+    "kind": "community"
   }
 });
-// Previously gathered external picture-page references. No new image requests.
-const picturePages=Object.freeze({
-  "vi_ganado70": "https://vi.gtax.dev/vehicles/ganado-70",
-  "vi_elegy_90": "https://vi.gtax.dev/vehicles/elegy-90",
-  "vi_buccaneer": "https://vi.gtax.dev/vehicles/buccaneer",
-  "vi_coquette": "https://vi.gtax.dev/vehicles/coquette",
-  "vi_coquette_d10": "https://vi.gtax.dev/vehicles/coquette-d10",
-  "vi_emerus": "https://vi.gtax.dev/vehicles/emerus",
-  "vi_dominator_asp": "https://vi.gtax.dev/vehicles/dominator-asp",
-  "vi_buffalo_stx": "https://vi.gtax.dev/vehicles/buffalo-stx",
-  "vi_manana": "https://vi.gtax.dev/vehicles/manana",
-  "vi_tempesta": "https://vi.gtax.dev/vehicles/tempesta",
-  "vi_aleutian": "https://vi.gtax.dev/vehicles/aleutian",
-  "vi_alvino_v1": "https://vi.gtax.dev/vehicles/alvino-v1",
-  "vi_astron": "https://vi.gtax.dev/vehicles/astron",
-  "vi_avarus": "https://vi.gtax.dev/vehicles/avarus",
-  "vi_baller_ii": "https://vi.gtax.dev/vehicles/baller-ii",
-  "vi_bison": "https://vi.gtax.dev/vehicles/bison",
-  "vi_blazer": "https://vi.gtax.dev/vehicles/blazer",
-  "vi_blista_compact": "https://vi.gtax.dev/vehicles/blista-compact",
-  "vi_bobcat_xl": "https://vi.gtax.dev/vehicles/bobcat-xl",
-  "vi_boxville": "https://vi.gtax.dev/vehicles/boxville",
-  "vi_buffalo": "https://vi.gtax.dev/vehicles/buffalo",
-  "vi_deviant": "https://vi.gtax.dev/vehicles/deviant",
-  "vi_zorrusso": "https://vi.gtax.dev/vehicles/zorrusso",
-  "vi_dominator": "https://vi.gtax.dev/vehicles/dominator",
-  "vi_faggio": "https://vi.gtax.dev/vehicles/faggio",
-  "vi_phoenix": "https://vi.gtax.dev/vehicles/phoenix",
-  "vi_ruiner": "https://vi.gtax.dev/vehicles/ruiner",
-  "vi_sultan": "https://vi.gtax.dev/vehicles/sultan",
-  "vi_sugoi": "https://vi.gtax.dev/vehicles/sugoi",
-  "vi_stanier_modern": "https://vi.gtax.dev/vehicles/stanier",
-  "vi_sentinel_xs": "https://vi.gtax.dev/vehicles/sentinel-xs",
-  "vi_dodo": "https://vi.gtax.dev/vehicles/dodo",
-  "vi_luxor": "https://vi.gtax.dev/vehicles/luxor",
-  "vi_shamal": "https://vi.gtax.dev/vehicles/shamal",
-  "vi_swift": "https://vi.gtax.dev/vehicles/swift",
-  "vi_dinghy": "https://vi.gtax.dev/vehicles/dinghy",
-  "vi_seashark": "https://vi.gtax.dev/vehicles/seashark",
-  "vi_tropic": "https://vi.gtax.dev/vehicles/tropic",
-  "vi_speeder": "https://vi.gtax.dev/vehicles/speeder",
-  "vi_double_t": "https://vi.gtax.dev/vehicles/double-t",
-  "vi_lectro": "https://vi.gtax.dev/vehicles/lectro",
-  "vi_sanchez": "https://vi.gtax.dev/vehicles/sanchez",
-  "vi_nightblade": "https://vi.gtax.dev/vehicles/nightblade",
-  "vi_cypher": "https://vi.gtax.dev/vehicles/cypher",
-  "vi_dorado": "https://vi.gtax.dev/vehicles/dorado",
-  "vi_jubilee": "https://vi.gtax.dev/vehicles/jubilee",
-  "vi_kamacho": "https://vi.gtax.dev/vehicles/kamacho",
-  "vi_terminus": "https://vi.gtax.dev/vehicles/terminus",
-  "vi_carbonizzare": "https://vi.gtax.dev/vehicles/carbonizzare",
-  "vi_itali_gto": "https://vi.gtax.dev/vehicles/itali-gto",
-  "vi_itali_rsx": "https://vi.gtax.dev/vehicles/itali-rsx",
-  "vi_bmx": "https://vi.gtax.dev/vehicles/bmx",
-  "vi_cruiser": "https://vi.gtax.dev/vehicles/cruiser",
-  "vi_scorcher": "https://vi.gtax.dev/vehicles/scorcher",
-  "vi_lombike": "https://vi.gtax.dev/vehicles/lombike",
-  "vi_carbon_rs": "https://vi.gtax.dev/vehicles/carbon-rs",
-  "vi_buccaneer_custom": "https://vi.gtax.dev/vehicles/buccaneer-custom",
-  "vi_jugular": "https://vi.gtax.dev/vehicles/jugular",
-  "vi_blimp": "https://vi.gtax.dev/vehicles/blimp",
-  "vi_burrito": "https://vi.gtax.dev/vehicles/burrito",
-  "vi_buzzard_attack_chopper": "https://vi.gtax.dev/vehicles/buzzard-attack-chopper",
-  "vi_caracara": "https://vi.gtax.dev/vehicles/caracara",
-  "vi_caracara_4x4": "https://vi.gtax.dev/vehicles/caracara-4x4",
-  "vi_chino": "https://vi.gtax.dev/vehicles/chino",
-  "vi_comet_retro_custom": "https://vi.gtax.dev/vehicles/comet-retro-custom",
-  "vi_comet_s2_cabrio": "https://vi.gtax.dev/vehicles/comet-s2-cabrio",
-  "vi_contender": "https://vi.gtax.dev/vehicles/contender",
-  "vi_dashound": "https://vi.gtax.dev/vehicles/dashound",
-  "vi_dominator_gtx": "https://vi.gtax.dev/vehicles/dominator-gtx",
-  "vi_dubsta": "https://vi.gtax.dev/vehicles/dubsta",
-  "vi_duster": "https://vi.gtax.dev/vehicles/duster",
-  "vi_emperor": "https://vi.gtax.dev/vehicles/emperor",
-  "vi_freight_train": "https://vi.gtax.dev/vehicles/freight-train",
-  "vi_futo": "https://vi.gtax.dev/vehicles/futo",
-  "vi_gauntlet_classic": "https://vi.gtax.dev/vehicles/gauntlet-classic",
-  "vi_gauntlet_hellfire": "https://vi.gtax.dev/vehicles/gauntlet-hellfire",
-  "vi_granger": "https://vi.gtax.dev/vehicles/granger",
-  "vi_granger_3600lx": "https://vi.gtax.dev/vehicles/granger-3600lx",
-  "vi_growler": "https://vi.gtax.dev/vehicles/growler",
-  "vi_hellion": "https://vi.gtax.dev/vehicles/hellion",
-  "vi_impaler_sz": "https://vi.gtax.dev/vehicles/impaler-sz",
-  "vi_intruder": "https://vi.gtax.dev/vehicles/intruder",
-  "vi_jet": "https://vi.gtax.dev/vehicles/jet",
-  "vi_journey": "https://vi.gtax.dev/vehicles/journey",
-  "vi_landstalker_xl": "https://vi.gtax.dev/vehicles/landstalker-xl",
-  "vi_liberator": "https://vi.gtax.dev/vehicles/liberator",
-  "vi_mammatus": "https://vi.gtax.dev/vehicles/mammatus",
-  "vi_marquis": "https://vi.gtax.dev/vehicles/marquis",
-  "vi_mesa": "https://vi.gtax.dev/vehicles/mesa",
-  "vi_mule": "https://vi.gtax.dev/vehicles/mule",
-  "vi_novak": "https://vi.gtax.dev/vehicles/novak",
-  "vi_omnis_e_gt": "https://vi.gtax.dev/vehicles/omnis-e-gt",
-  "vi_outlaw": "https://vi.gtax.dev/vehicles/outlaw",
-  "vi_packer": "https://vi.gtax.dev/vehicles/packer",
-  "vi_paragon_r": "https://vi.gtax.dev/vehicles/paragon-r",
-  "vi_penumbra": "https://vi.gtax.dev/vehicles/penumbra",
-  "vi_phantom": "https://vi.gtax.dev/vehicles/phantom",
-  "vi_pmp_700": "https://vi.gtax.dev/vehicles/pmp-700",
-  "vi_police_cruiser_stanier_le_": "https://vi.gtax.dev/vehicles/police-cruiser-stanier-le",
-  "vi_police_gauntlet_interceptor": "https://vi.gtax.dev/vehicles/police-gauntlet-interceptor",
-  "vi_police_maverick": "https://vi.gtax.dev/vehicles/police-maverick",
-  "vi_police_riot": "https://vi.gtax.dev/vehicles/police-riot",
-  "vi_primo": "https://vi.gtax.dev/vehicles/primo",
-  "vi_rancher": "https://vi.gtax.dev/vehicles/rancher",
-  "vi_rebel": "https://vi.gtax.dev/vehicles/rebel",
-  "vi_rebla_gts": "https://vi.gtax.dev/vehicles/rebla-gts",
-  "vi_rental_shuttle_bus": "https://vi.gtax.dev/vehicles/rental-shuttle-bus",
-  "vi_rubble": "https://vi.gtax.dev/vehicles/rubble",
-  "vi_rumpo": "https://vi.gtax.dev/vehicles/rumpo",
-  "vi_sandking_xl": "https://vi.gtax.dev/vehicles/sandking-xl",
-  "vi_schafter_v12": "https://vi.gtax.dev/vehicles/schafter-v12",
-  "vi_sea_sparrow": "https://vi.gtax.dev/vehicles/sea-sparrow",
-  "vi_seminole_frontier": "https://vi.gtax.dev/vehicles/seminole-frontier",
-  "vi_sentinel_classic": "https://vi.gtax.dev/vehicles/sentinel-classic",
-  "vi_slamvan": "https://vi.gtax.dev/vehicles/slamvan",
-  "vi_sovereign": "https://vi.gtax.dev/vehicles/sovereign",
-  "vi_speedo": "https://vi.gtax.dev/vehicles/speedo",
-  "vi_stratum": "https://vi.gtax.dev/vehicles/stratum",
-  "vi_supervolito": "https://vi.gtax.dev/vehicles/supervolito",
-  "vi_tailgater": "https://vi.gtax.dev/vehicles/tailgater",
-  "vi_toros": "https://vi.gtax.dev/vehicles/toros",
-  "vi_tulip": "https://vi.gtax.dev/vehicles/tulip",
-  "vi_tulip_m_100": "https://vi.gtax.dev/vehicles/tulip-m-100",
-  "vi_vectre": "https://vi.gtax.dev/vehicles/vectre",
-  "vi_verus": "https://vi.gtax.dev/vehicles/verus",
-  "vi_vigero_zx_convertible": "https://vi.gtax.dev/vehicles/vigero-zx-convertible",
-  "vi_walton_l35": "https://vi.gtax.dev/vehicles/walton-l35",
-  "vi_windsor": "https://vi.gtax.dev/vehicles/windsor",
-  "vi_yosemite_1500": "https://vi.gtax.dev/vehicles/yosemite-1500",
-  "vi_youga_classic": "https://vi.gtax.dev/vehicles/youga-classic",
-  "vi_zombie_chopper": "https://vi.gtax.dev/vehicles/zombie-chopper",
-  "vi_bison_900_95": "https://vi.gtax.dev/vehicles/bison-900-95",
-  "vi_asterope_gz": "https://vi.gtax.dev/vehicles/asterope-gz",
-  "vi_xls": "https://vi.gtax.dev/vehicles/xls",
-  "vi_baller_st_d": "https://vi.gtax.dev/vehicles/baller-st-d",
-  "vi_fr36": "https://vi.gtax.dev/vehicles/fr36",
-  "vi_8f_drafter": "https://vi.gtax.dev/vehicles/8f-drafter",
-  "vi_neon": "https://vi.gtax.dev/vehicles/neon",
-  "vi_windsor_drop": "https://vi.gtax.dev/vehicles/windsor-drop",
-  "vi_lowline": "https://vi.gtax.dev/vehicles/lowline",
-  "vi_parkland_71": "https://vi.gtax.dev/vehicles/parkland-71",
-  "vi_bobcat_500_55": "https://vi.gtax.dev/vehicles/bobcat-500-55",
-  "vi_dominator_gt": "https://vi.gtax.dev/vehicles/dominator-gt",
-  "vi_yosemite_67": "https://vi.gtax.dev/vehicles/yosemite-67",
-  "vi_raiden": "https://vi.gtax.dev/vehicles/raiden",
-  "vi_v_str": "https://vi.gtax.dev/vehicles/v-str",
-  "vi_cavalcade_xl": "https://vi.gtax.dev/vehicles/cavalcade-xl",
-  "vi_montagne": "https://vi.gtax.dev/vehicles/montagne",
-  "vi_bandito_77": "https://vi.gtax.dev/vehicles/bandito-77",
-  "vi_youga_xl_79": "https://vi.gtax.dev/vehicles/youga-xl-79",
-  "vi_esskey": "https://vi.gtax.dev/vehicles/esskey",
-  "vi_biff": "https://vi.gtax.dev/vehicles/biff",
-  "vi_hauler": "https://vi.gtax.dev/vehicles/hauler",
-  "vi_ambulance_90s": "https://vi.gtax.dev/vehicles/ambulance-90s",
-  "vi_bison_1800_police": "https://vi.gtax.dev/vehicles/bison-1800-police",
-  "vi_granger_police": "https://vi.gtax.dev/vehicles/granger-police",
-  "vi_granger_taxi": "https://vi.gtax.dev/vehicles/granger-taxi",
-  "vi_airtug": "https://vi.gtax.dev/vehicles/airtug",
-  "vi_dump": "https://vi.gtax.dev/vehicles/dump",
-  "vi_mallard": "https://vi.gtax.dev/vehicles/mallard",
-  "vi_valkyrie": "https://vi.gtax.dev/vehicles/valkyrie",
-  "vi_picador_72": "https://vi.gtax.dev/vehicles/picador",
-  "vi_reclaimer": "https://vi.gtax.dev/vehicles/reclaimer"
-});
-window.JuraViVehicleVisuals=Object.freeze({picturePage(id){return Object.hasOwn(picturePages,id)?picturePages[id]:null},picturePages(){return Object.entries(picturePages)},get(id){return Object.hasOwn(records,id)?Object.freeze({...records[id]}):null},entries(){return Object.entries(records).map(([id,v])=>[id,{...v}])}});
+window.JuraViVehicleVisuals=Object.freeze({get(id){return Object.hasOwn(records,id)?Object.freeze({...records[id]}):null},entries(){return Object.entries(records).map(([id,v])=>[id,{...v}])}});
 })();
