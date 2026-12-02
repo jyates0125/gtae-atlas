@@ -1,0 +1,18 @@
+const assert=require('node:assert/strict');
+const {renameLocation}=require('../atlas254-garage-merge.js');
+const meta={schema:1,garages:['Main Garage','Office Garage','Nightclub'],vehicles:{banshee:{garage:'Office Garage',paint:'#123456',studioDesign:{lights:true},studioName:'Blue Banshee'},banshee2:{garage:'Office Garage',note:'keep'},adder:{garage:'Nightclub',favorite:true}},extra:{keep:true}};
+const original=JSON.stringify(meta);
+const renamed=renameLocation(meta,'Office Garage','Office Garage 2');
+assert.deepEqual(renamed.garages,['Main Garage','Office Garage 2','Nightclub']);
+for(const id of ['banshee','banshee2'])assert.deepEqual(renamed.vehicles[id],{...meta.vehicles[id],garage:'Office Garage 2'});
+assert.deepEqual(renamed.vehicles.adder,meta.vehicles.adder);
+assert.deepEqual(renamed.extra,meta.extra);
+assert.equal(JSON.stringify(meta),original);
+for(const [oldName,newName] of [['Main Garage','Other'],['Missing','Other'],['Office Garage','nightclub'],['Office Garage','  ']])assert.throws(()=>renameLocation(meta,oldName,newName));
+assert.throws(()=>renameLocation({...meta,vehicles:{bad:null}},'Office Garage','Other'));
+const fs=require('node:fs');
+const html=fs.readFileSync('atlas93-garage.html','utf8');
+for(const name of ['Office Garage','Nightclub','Auto Shop','Casino Penthouse','Facility','Hangar','Vehicle Warehouse — Special Vehicles'])assert.ok(html.includes('value="'+name+'"'),name);
+assert.ok(html.includes('list="garagePropertyTypes"'));
+assert.ok(fs.readFileSync('atlas-credits.html','utf8').includes('id="garage-property-types"'));
+console.log('PASS location rename, assignment retention, duplicate/invalid rejection and property picker');

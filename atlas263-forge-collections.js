@@ -1,6 +1,6 @@
 /* Elario Forge collection hub. Read-only projection of existing local stores. */
-(function(root,factory){const api=factory(typeof module==='object'&&module.exports?require('./atlas256-forge-geometry.js'):root?.JuraForge);if(typeof module==='object'&&module.exports)module.exports=api;else if(root)api.start(root)})(typeof window==='undefined'?null:window,function(forge){'use strict';
-const keys={v:'team-jura-atlas101-concept-presets-v1',vi:'team-jura-forge-vi-concept-presets-v1',garage:'team-jura-atlas93-garage-v1',owned:'team-jura-atlas90-collection-v1',story:'team-jura-forge-armory-story-v1',online:'team-jura-forge-armory-online-v1',viArmory:'team-jura-forge-armory-vi-v1'};
+(function(root,factory){const api=factory(typeof module==='object'&&module.exports?require('./atlas256-forge-geometry.js'):root?.JuraForge,typeof module==='object'&&module.exports?require('./atlas-forge-detailed-builds.js'):root?.ElarioDetailedBuilds);if(typeof module==='object'&&module.exports)module.exports=api;else if(root)api.start(root)})(typeof window==='undefined'?null:window,function(forge,detailed){'use strict';
+const keys={detailed:detailed?.KEY||'elario-forge-detailed-builds-v1',v:'team-jura-atlas101-concept-presets-v1',vi:'team-jura-forge-vi-concept-presets-v1',garage:'team-jura-atlas93-garage-v1',owned:'team-jura-atlas90-collection-v1',story:'team-jura-forge-armory-story-v1',online:'team-jura-forge-armory-online-v1',viArmory:'team-jura-forge-armory-vi-v1'};
 const viNames=Object.freeze(Object.fromEntries(Object.entries(forge?.viCatalog||{}).map(([id,row])=>[id,row.name])));
 const worldNames={v:'GTA V / Online',vi:'GTA VI · Leonida',story:'GTA V Story',online:'GTA Online'};
 const object=x=>x&&typeof x==='object'&&!Array.isArray(x);
@@ -40,6 +40,14 @@ function compareFields(a,b){
 
 function collect(stores,weaponNames={}){
  const rows=[];
+ // Detailed builds are projections of the same authoritative device-local store.
+ // Do not synthesize legacy geometry or imply in-game ownership.
+ if(stores.detailed&&detailed){
+  try{for(const item of detailed.decode(stores.detailed).builds){
+   const world=item.world==='v-online'?'v':item.world==='v-story'?'story':'vi';
+   rows.push({world,kind:'vehicle',model:item.model,title:item.name,subtitle:detailed.labelFor(item.world,item.model,item.variant),detail:'Saved detailed build · '+(item.property?.name||'Unassigned'),paint:item.settings.primary,detailedId:item.id,detailedIdentity:{world:item.world,model:item.model,variant:item.variant},href:'./atlas-vehicle-configurator.html?'+(world==='vi'?'world=vi&':world==='story'?'world=story&':'')+'model='+encodeURIComponent(item.model)+'&variant='+encodeURIComponent(item.variant)+'&source=collection#vehicle-showroom'});
+  }}catch{/* Preserve unreadable source; browser reports a separate recovery message. */}
+ }
  for(const world of ['v','vi']){
   const data=stores[world];if(!object(data)||data.schema!==1)continue;
   for(const [kind,source] of [['primary',data.builds],['named',data.variants]]){
@@ -180,6 +188,21 @@ function start(w){const d=w.document;async function init(){
      }
     });
    }
+   if(row.detailedId){
+    // Do not route a detailed save to a non-interactive legacy fallback.
+    const route=w.ElarioDetailedViewerRoutes?.routeFor?.(row.detailedIdentity);
+    if(!route){
+     a.removeAttribute('href');a.setAttribute('aria-disabled','true');
+     a.textContent='Detailed viewer pending';
+     card.append(make('p','Full build retained · matching interactive viewer pending.'));
+    }else{
+    a.href=route;
+    a.addEventListener('click',event=>{
+     try{w.sessionStorage.setItem('elario-detailed-build-handoff-v1',JSON.stringify({id:row.detailedId,...row.detailedIdentity}))}
+     catch{event.preventDefault();count.textContent='Saved build handoff blocked; original device save unchanged.'}
+    });
+    }
+   }
    card.append(a);
    // Only exact mapped model identities may open a workshop. Story ownership
    // must not be silently relabeled as GTA Online ownership.
@@ -216,7 +239,7 @@ function start(w){const d=w.document;async function init(){
   if(!matches.length)root.append(make('p',hiddenArmory?'No matching readable entries. Some VI Armory references are unavailable; your existing saves are preserved.':rows.length?'No saved entries match these filters.':'Your collection is ready. Save a vehicle concept or display a virtual item in Armory to see it here.','fc-empty'));
   drawComparison();
  }
- function refresh(){unavailable=false;const stores={};for(const [name,key] of Object.entries(keys))stores[name]=read(key);hiddenArmory=object(stores.viArmory)&&stores.viArmory.schema===1&&Array.isArray(stores.viArmory.items)?[...new Set(stores.viArmory.items)].slice(0,8).filter(id=>safeId(id)&&!Object.hasOwn(names,id)).length:0;rows=collect(stores,names);render()}
+ function refresh(){unavailable=false;const stores={};for(const [name,key] of Object.entries(keys))stores[name]=read(key);hiddenArmory=object(stores.viArmory)&&stores.viArmory.schema===1&&Array.isArray(stores.viArmory.items)?[...new Set(stores.viArmory.items)].slice(0,8).filter(id=>safeId(id)&&!Object.hasOwn(names,id)).length:0;if(stores.detailed&&detailed)try{detailed.decode(stores.detailed)}catch{unavailable=true}rows=collect(stores,names);render()}
  compareClear.addEventListener('click',()=>{selected=[];render();compareStatus.textContent='Comparison cleared. Your stored designs were not changed.'});
  for(const link of d.querySelectorAll('[data-fc-view]'))link.addEventListener('click',()=>{world.value='all';kind.value=link.dataset.fcView;search.value='';render();kind.focus({preventScroll:true})});
  search.addEventListener('input',render);world.addEventListener('change',render);kind.addEventListener('change',render);refreshButton.addEventListener('click',loadReferences);clear.addEventListener('click',()=>{search.value='';world.value='all';kind.value='all';render();search.focus()});w.addEventListener('storage',e=>{if(!e.key||Object.values(keys).includes(e.key))refresh()});w.addEventListener('pageshow',refresh);await loadReferences();

@@ -59,7 +59,7 @@ for name in ['atlas-forge-collections.html','atlas-vehicle-configurator.html']:
     assert 'https://github.com/DurtyFree/gta-v-data-dumps/tree/b65684e00f689fdec405c5f1055322c802d3c895' not in raw
 print('PASS Banshee attribution centralized on Credits; workshop status retained')
 
-# Catalog attribution is centralized; do not remove compact on-map license notices.
+# Catalog and map attribution are centralized; keep the navigation link and full notices.
 for name in ['atlas90-vehicles5.html','atlas90-vehicles6.html','atlas90-weapons.html','atlas93-garage.html','atlas-database.html','atlas-collectibles.html','atlas-vehicle-configurator.html']:
     page=Page(name)
     assert './atlas-credits.html#catalog-image-sources' in page.links,name
@@ -71,5 +71,7 @@ stats=Page('atlas-stats.html')
 for anchor in ['sales-2026-11-09','sales-2025-08-07']:
     assert './atlas-credits.html#'+anchor in stats.links and anchor in credits.ids
 for name in ['atlas.html','atlas-online.html','atlas-vi.html']:
-    assert 'aria-label="Map source attribution"' in (ROOT/name).read_text(),name
-print('PASS central catalog and sales attribution; compact map attribution retained')
+    assert 'aria-label="Map source attribution"' not in (ROOT/name).read_text(),name
+    assert './atlas-credits.html#licensed' in Page(name).links,name
+assert 'modern-map-views' in credits.ids
+print('PASS central catalog, sales and map attribution; navigation retained')
