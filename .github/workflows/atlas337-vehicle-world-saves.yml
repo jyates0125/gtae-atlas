@@ -4,6 +4,8 @@ on:
     branches: [feature/atlas294-integrated-staging-20261122, development]
     paths:
       - 'atlas90-gallery.js'
+      - 'atlas4714-vi-vehicle-visuals.js'
+      - 'scripts/test_vi_saved_picture_references.cjs'
       - 'atlas90-vehicles5.html'
       - 'atlas90-vehicles6.html'
       - 'atlas90-weapons.html'
@@ -36,6 +38,7 @@ jobs:
       - name: Check only related gallery source contracts
         run: |
           node --check atlas90-gallery.js
+          node scripts/test_vi_saved_picture_references.cjs
           node --check atlas100-showroom.js
           python scripts/test_atlas192_world_completion.py
           python scripts/test_universe_100.py
