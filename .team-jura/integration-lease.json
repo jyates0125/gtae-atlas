@@ -1,14 +1,14 @@
 {
   "schema": 1,
   "resource": "public GTAE shared integration",
-  "state": "held",
-  "owner": "manual Aura",
-  "token": "manual-jura-sync455-47c9c62",
-  "acquiredAtUtc": "2026-12-02T00:33:10.004Z",
-  "reviewAfterUtc": "2026-12-02T00:38:10.004Z",
+  "state": "free",
+  "owner": null,
+  "token": null,
+  "acquiredAtUtc": null,
+  "reviewAfterUtc": null,
   "notes": "Coordination ref only. Never merge into product branches. Acquire with a non-forced expected-head update to a direct child; reread token. Release only own token. Review-after is a stale-warning, not permission to steal.",
-  "previousToken": "manual-jura-dec01-release452-69bd46b",
-  "lastReleaseUtc": "2026-12-01T20:46:09.833Z",
+  "previousToken": "manual-jura-sync455-47c9c62",
+  "lastReleaseUtc": "2026-12-02T00:33:49.053Z",
   "lastProbe": "competing update rejected",
-  "lastReleaseReceipt": "#452 merged 70594202db2106c8aa518ac545a362b6b52b4c34; compare files 0; native Safari pending"
+  "lastReleaseReceipt": "#455 merged c4a58d126c9991713106c5896f2363c776f44b84; exact candidate tree true; main ancestry true"
 }
