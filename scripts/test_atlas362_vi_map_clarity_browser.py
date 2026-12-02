@@ -56,7 +56,7 @@ try:
       'Sidebar still spills underneath footer',geometry)
     assert page.locator('.j133-universal-footer .j131-social-grid button').count()>=5
    expect(page.locator('.credits-line')).to_have_count(0)
-   expect(page.locator('a[href="./atlas-credits.html#licensed"]')).to_be_attached()
+   expect(page.locator('nav[aria-label="Atlas pages"] a[href="./atlas-credits.html#licensed"]')).to_be_attached()
    expect(page.locator('#j362TerrainNotice')).to_be_hidden()
    page.locator('#jura3d').click(timeout=25000)
    expect(page.locator('#j362TerrainNotice')).to_be_visible(timeout=15000)
