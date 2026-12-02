@@ -37,3 +37,7 @@ Added two individually opened and visually inspected ESO Wiki image references (
 
 ## Eight individually inspected image files from wider source search
 Added Como, Lifta, Golfer, Bison Monster, Airboat, Elegy, Impaler and Buffalo STX Pursuit. Each image opened directly on Dec 1 and visually inspected. GTABase uses Elegy '90 and Impaler '80 labels for corresponding source pages; preserve Atlas IDs and names and disclose source name differences. Police screenshot is a likely identification, not confirmed. Allander Taxi source image is a placeholder and was rejected. 258 unique image references, 20 unresolved. Research leads for next pass: GTA6Toolkit, GTA6 Emergency, SixTrack and CutsceneWire (source-specific image credits and permissions). No production changes.
+
+
+## Dated source return index
+See [vehicle source index — December 1, 2026](evidence/vi-vehicle-source-index-2026-12-01.json) for the database links and future FORGE research leads. Preserve the shared image references; do not treat images as editable mesh assets. No FORGE implementation changes.

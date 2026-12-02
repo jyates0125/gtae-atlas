@@ -1,0 +1,67 @@
+{
+  "asOf": "2026-12-01",
+  "purpose": "Return-to-source index for Atlas and future FORGE reference research; image catalogs are not editable 3D model libraries.",
+  "sources": [
+    {
+      "name": "GTABase",
+      "url": "https://www.gtabase.com/gta-6/vehicles/",
+      "use": "Vehicle renders, model variants, gameplay specifications"
+    },
+    {
+      "name": "GamesDB",
+      "url": "https://gamesdb.gg/gta-6/vehicles",
+      "use": "Clean vehicle images and data"
+    },
+    {
+      "name": "GTA Rookie",
+      "url": "https://gtarookie.com/gta-6/vehicles/",
+      "use": "In-game vehicle-list screenshots and vehicle information"
+    },
+    {
+      "name": "GTA Club",
+      "url": "https://gtaclub.app/vehicles/",
+      "reportedCount": 654,
+      "use": "Expanded vehicle roster research"
+    },
+    {
+      "name": "GTADB.GG",
+      "url": "https://gtadb.gg/vehicles/",
+      "reportedCount": 597,
+      "use": "Expanded vehicle roster research; distinct from CC BY GTADB.ORG"
+    },
+    {
+      "name": "Leonida Waypoint",
+      "url": "https://leonidawaypoint.com/database/vehicles",
+      "reportedCount": 383,
+      "use": "Vehicle roster and gameplay data research"
+    },
+    {
+      "name": "GTA Scoop",
+      "url": "https://gtascoop.com/wiki/vehicles/",
+      "reportedCount": 368,
+      "use": "Additional vehicle variants and roster research"
+    },
+    {
+      "name": "GTA6 House",
+      "url": "https://gta6.house/library/vehicles",
+      "use": "Additional gameplay data and vehicle references"
+    },
+    {
+      "name": "GTA Wiki",
+      "url": "https://gtawiki.app/",
+      "use": "Model-specific screenshots"
+    },
+    {
+      "name": "GTADB.ORG",
+      "url": "https://github.com/rolux/gtadb.org",
+      "use": "Licensed map and landmark material per repository license; not a verified vehicle mesh source"
+    }
+  ],
+  "rules": [
+    "Keep Atlas names and IDs; source names are cross-reference only.",
+    "Prefer the best matching image, not wholesale replacement.",
+    "Check source-specific provenance and terms; distinguish screenshots, renders and editable mesh files.",
+    "Counts are historical search observations, not verified current totals or equivalent coverage.",
+    "FORGE expansion remains paused; preserve leads for later."
+  ]
+}
