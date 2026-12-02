@@ -59,6 +59,17 @@ try:
                         assert page.locator('canvas').screenshot()!=before
                         page.locator('#reset').click()
                         assert page.evaluate('forgeReview.signature()')==base
+                # Studio lighting affects rendered illumination, not vehicle materials.
+                lightbase=page.evaluate('forgeReview.showroomState()')
+                before=page.locator('canvas').screenshot()
+                page.locator('#showroomColor').evaluate('(el)=>{el.value="#ff6010";el.dispatchEvent(new Event("input"))}')
+                page.locator('#showroomPower').evaluate('(el)=>{el.value="35";el.dispatchEvent(new Event("input"))}')
+                state=page.evaluate('forgeReview.showroomState()')
+                assert state['color']=='ff6010' and state['key']<lightbase['key']
+                assert page.evaluate('forgeReview.signature()')==base
+                assert page.locator('canvas').screenshot()!=before
+                page.locator('#reset').click()
+                assert page.evaluate('forgeReview.showroomState()')==lightbase
                 assert not errors,errors
                 print('PASS',width,id)
             page.goto(url+'atlas-vehicle-configurator.html?world=vi&model=vi_cheetah95')
@@ -68,6 +79,10 @@ try:
             expect(page.locator('#lokiMount')).to_have_attribute('data-state','ready',timeout=60000)
             expect(page.locator('#lokiMount')).to_have_attribute('data-model','wedge')
             expect(page.locator('#referenceImage')).to_be_visible()
+            expect(page.locator('#lokiMount #showroomColor')).to_be_visible()
+            before=page.locator('#lokiMount canvas').screenshot()
+            page.locator('#lokiMount #showroomPower').evaluate('(el)=>{el.value="25";el.dispatchEvent(new Event("input"))}')
+            assert page.locator('#lokiMount canvas').screenshot()!=before
             page.locator('#lokiMount #paint').evaluate('(el)=>{el.value="#aabbcc";el.dispatchEvent(new Event("input"))}')
             expect(page.locator('#paintColor')).to_have_value('#aabbcc')
             page.locator('#closeLokiPreview').click()
