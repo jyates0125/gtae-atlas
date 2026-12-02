@@ -1350,6 +1350,66 @@ const records=Object.freeze({
     "source": "https://gtawiki.app/vehicles/vapid-montagne-pickup-lifeguard",
     "label": "GTA VI screenshot · partial vehicle view · Rockstar Games via GTA Wiki",
     "kind": "community"
+  },
+  "vi_devanity_59": {
+    "url": "https://gamesdb.gg/gta-6/images/game/vehicles/59-albany-devanity.webp",
+    "source": "https://gamesdb.gg/gta-6/vehicles/59-albany-devanity",
+    "label": "GTA VI vehicle image · Rockstar Games via GamesDB",
+    "kind": "community"
+  },
+  "vi_dominator_65": {
+    "url": "https://gamesdb.gg/gta-6/images/game/vehicles/65-vapid-dominator.webp",
+    "source": "https://gamesdb.gg/gta-6/vehicles/65-vapid-dominator",
+    "label": "GTA VI vehicle image · Rockstar Games via GamesDB",
+    "kind": "community"
+  },
+  "vi_swamp_blaster": {
+    "url": "https://gamesdb.gg/gta-6/images/game/vehicles/bravado-swamp-blaster.webp",
+    "source": "https://gamesdb.gg/gta-6/vehicles/bravado-swamp-blaster",
+    "label": "GTA VI vehicle image · Rockstar Games via GamesDB",
+    "kind": "community"
+  },
+  "vi_wastelander": {
+    "url": "https://gamesdb.gg/gta-6/images/game/vehicles/hvy-wastelander.webp",
+    "source": "https://gamesdb.gg/gta-6/vehicles/hvy-wastelander",
+    "label": "GTA VI vehicle image · Rockstar Games via GamesDB",
+    "kind": "community"
+  },
+  "vi_aphid": {
+    "url": "https://gamesdb.gg/gta-6/images/game/vehicles/bravado-aphid.webp",
+    "source": "https://gamesdb.gg/gta-6/vehicles/bravado-aphid",
+    "label": "GTA VI vehicle image · Rockstar Games via GamesDB",
+    "kind": "community"
+  },
+  "vi_aerobike": {
+    "url": "https://gamesdb.gg/gta-6/images/game/vehicles/endurex-aerobike.webp",
+    "source": "https://gamesdb.gg/gta-6/vehicles/endurex-aerobike",
+    "label": "GTA VI vehicle image · Rockstar Games via GamesDB",
+    "kind": "community"
+  },
+  "vi_sfb_1000": {
+    "url": "https://gamesdb.gg/gta-6/images/game/vehicles/nagasaki-sfb-1000.webp",
+    "source": "https://gamesdb.gg/gta-6/vehicles/nagasaki-sfb-1000",
+    "label": "GTA VI vehicle image · Rockstar Games via GamesDB",
+    "kind": "community"
+  },
+  "vi_fan_e": {
+    "url": "https://gamesdb.gg/gta-6/images/game/vehicles/shift-e-fan-e.webp",
+    "source": "https://gamesdb.gg/gta-6/vehicles/shift-e-fan-e",
+    "label": "GTA VI vehicle image · Rockstar Games via GamesDB",
+    "kind": "community"
+  },
+  "vi_ragno": {
+    "url": "https://gamesdb.gg/gta-6/images/game/vehicles/taci-ragno.webp",
+    "source": "https://gamesdb.gg/gta-6/vehicles/taci-ragno",
+    "label": "GTA VI vehicle image · Rockstar Games via GamesDB",
+    "kind": "community"
+  },
+  "vi_fcr_1000": {
+    "url": "https://gamesdb.gg/gta-6/images/game/vehicles/ubermacht-fcr-1000.webp",
+    "source": "https://gamesdb.gg/gta-6/vehicles/ubermacht-fcr-1000",
+    "label": "GTA VI vehicle image · Rockstar Games via GamesDB",
+    "kind": "community"
   }
 });
 window.JuraViVehicleVisuals=Object.freeze({get(id){return Object.hasOwn(records,id)?Object.freeze({...records[id]}):null},entries(){return Object.entries(records).map(([id,v])=>[id,{...v}])}});

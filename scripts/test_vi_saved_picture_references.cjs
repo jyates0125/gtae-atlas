@@ -2,11 +2,11 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
 const ctx={window:{}};vm.runInNewContext(fs.readFileSync('atlas4714-vi-vehicle-visuals.js','utf8'),ctx);
 const registry=ctx.window.JuraViVehicleVisuals,ids=new Set(JSON.parse(fs.readFileSync('atlas90-seed.json')).vi.map(x=>x.forgeId));
-assert.equal(registry.entries().length,225);assert.equal(registry.get('__proto__'),null);
+assert.equal(registry.entries().length,235);assert.equal(registry.get('__proto__'),null);
 for(const [id,v] of registry.entries()){assert(ids.has(id));assert.match(v.url,/^https:\/\//);assert.match(v.source,/^https:\/\//);assert(v.label);}
 assert.equal(registry.get('vi_vitello').source,'https://gtawiki.app/vehicles/pegassi-vitello');assert.equal(registry.get('vi_thrax').source,'https://gtawiki.app/vehicles/truffade-thrax');
-const missing=JSON.parse(fs.readFileSync('docs/evidence/vi-missing-picture-ids-dec01.json')).missing;assert.equal(missing.length,53);for(const r of missing){assert(ids.has(r.id));assert.equal(registry.get(r.id),null);}
-const gallery=fs.readFileSync('atlas90-gallery.js','utf8');assert(gallery.includes('img.src=r.viVisual.url'));assert(gallery.includes("Matching vehicle picture unavailable"));assert(!gallery.includes('View vehicle picture ↗'));console.log('225 card image references and 53 uncovered IDs: contracts pass');
+const missing=JSON.parse(fs.readFileSync('docs/evidence/vi-missing-picture-ids-dec01.json')).missing;assert.equal(missing.length,43);for(const r of missing){assert(ids.has(r.id));assert.equal(registry.get(r.id),null);}
+const gallery=fs.readFileSync('atlas90-gallery.js','utf8');assert(gallery.includes('img.src=r.viVisual.url'));assert(gallery.includes("Matching vehicle picture unavailable"));assert(!gallery.includes('View vehicle picture ↗'));console.log('235 card image references and 43 uncovered IDs: contracts pass');
 assert.equal(registry.get('vi_animus').url,'https://gtarookie.com/images/gta-6/vehicles/sedans/obey-animus.jpg');
 assert.equal(registry.get('vi_bison_3800').url,'https://gtarookie.com/images/gta-6/vehicles/pickups/bravado-bison-3800.jpg');
 assert.equal(registry.get('vi_shifter').url,'https://gtarookie.com/images/gta-6/vehicles/vans/vapid-shifter.jpg');
@@ -52,3 +52,13 @@ assert.equal(registry.get('vi_riata').url,"https://gtarookie.com/images/gta-6/ve
 assert.equal(registry.get('vi_zoot_electric_scooter').url,"https://gtawiki.app/media/vehicles/zoot.webp?w=3840");
 assert.equal(registry.get('vi_montagne_police').url,"https://gtawiki.app/media/vehicles/vapid-police-montagne.webp?w=3840");
 assert.equal(registry.get('vi_montagne_pickup_lifeguard_').url,"https://gtawiki.app/media/vehicles/vapid-montagne-pickup-lifeguard.webp?w=3840");
+assert.equal(registry.get('vi_devanity_59').url,'https://gamesdb.gg/gta-6/images/game/vehicles/59-albany-devanity.webp');
+assert.equal(registry.get('vi_dominator_65').url,'https://gamesdb.gg/gta-6/images/game/vehicles/65-vapid-dominator.webp');
+assert.equal(registry.get('vi_swamp_blaster').url,'https://gamesdb.gg/gta-6/images/game/vehicles/bravado-swamp-blaster.webp');
+assert.equal(registry.get('vi_wastelander').url,'https://gamesdb.gg/gta-6/images/game/vehicles/hvy-wastelander.webp');
+assert.equal(registry.get('vi_aphid').url,'https://gamesdb.gg/gta-6/images/game/vehicles/bravado-aphid.webp');
+assert.equal(registry.get('vi_aerobike').url,'https://gamesdb.gg/gta-6/images/game/vehicles/endurex-aerobike.webp');
+assert.equal(registry.get('vi_sfb_1000').url,'https://gamesdb.gg/gta-6/images/game/vehicles/nagasaki-sfb-1000.webp');
+assert.equal(registry.get('vi_fan_e').url,'https://gamesdb.gg/gta-6/images/game/vehicles/shift-e-fan-e.webp');
+assert.equal(registry.get('vi_ragno').url,'https://gamesdb.gg/gta-6/images/game/vehicles/taci-ragno.webp');
+assert.equal(registry.get('vi_fcr_1000').url,'https://gamesdb.gg/gta-6/images/game/vehicles/ubermacht-fcr-1000.webp');

@@ -21,3 +21,7 @@ Nine individual source-page image links opened and inspected: Chavos XS, Feroci 
 
 ## Next consolidated image batch
 13 individual image URLs opened and visually inspected against linked vehicle detail pages: 10 in-game vehicle-list pictures (Moocher, Shuttle, Sojourn, Youga, Comet '88, Volatus, Taxi, Baller, Sandking XT, Riata), and three screenshots (Zoot reported, Police Montagne and Lifeguard Montagne partial views). 225 references, 53 uncovered. Existing Atlas IDs retained, source attribution generated on Credits. No duplicate URLs. No additional source catalog copying or image binary import. Production/rotation/3D unchanged.
+
+
+## Independent image batch — GamesDB
+Ten individual vehicle detail pages and their image files opened and visually inspected. Consistent isolated vehicle views, 512×256. Atlas catalog IDs, names, variant boundaries and saved progress remain unchanged. No external stats, descriptions or IDs imported. Image credits use each source page. 235 references, 43 uncovered. No production, rotation or 3D changes. Browser rendering remains subject to CI and preview verification.
