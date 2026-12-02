@@ -6,3 +6,5 @@ Current implementation: first five licensed concepts and embedded Cheetah Wedge 
 
 ## Owner rollout priority
 Feature the five available models above the alphabetical catalog. Next acquisition: Bravado Banshee family, using separately identified game variants (including Banshee 900R/GTS where catalogued), not one merged record. After Banshee prioritize alphabetical coverage, A then B onward. Candidate donor: JUSTGAME, SRT Viper GTS with interior, https://sketchfab.com/3d-models/srt-viper-gts-with-interior-c4d4875b001b4f6eb3d572f71818c1a3 (CC Attribution displayed; acquisition and provenance not yet verified). Prefer actual usable licensed source binaries, do not publish extracted game meshes or label a real-world donor exact.
+
+Featured entry: five independent Loki concepts above the game-specific catalog and saved collections, with deep links into the existing viewer. They remain outside game catalog IDs, ownership counts and saved records. Browser regression checks both V worlds, VI, Garage and a direct model link; validation pending.
