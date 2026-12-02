@@ -64,9 +64,10 @@ def audit_customization(root):
             raise ValueError(f'{key}: invalid or duplicate color IDs')
     paint = colors['PrimarySecondaryColors']
     for row in paint:
-        if not isinstance(row.get('ColorHex'), str) or len(row['ColorHex']) != 8:
+        if not isinstance(row.get('ColorHex'), str) or len(row['ColorHex']) not in (6, 8):
             raise ValueError('Unexpected paint color encoding')
-        int(row['ColorHex'], 16)
+        if any(c not in '0123456789abcdefABCDEF' for c in row['ColorHex']):
+            raise ValueError('Non-hex paint color encoding')
     referenced = {name for v in vehicles for name in v.get('ModKits', [])}
     return {
         'vehicleCount': len(vehicles), 'kitCount': len(kits),
@@ -75,6 +76,7 @@ def audit_customization(root):
         'unresolvedKitReferenceCount': len(referenced - set(kit_by_name)),
         'bansheeFamily': family,
         'colorCounts': {key: len(colors[key]) for key in sorted(expected)},
+        'paintEncodingLengths': dict(sorted(Counter(str(len(r['ColorHex'])) for r in paint).items())),
         'paintMaterialTypeCounts': dict(sorted(Counter(r['MetallicId'] for r in paint).items())),
         'limits': 'aggregate audit only; no raw color table, meshes, textures, or source code published; mod types and stock/upgrade availability require independent confirmation',
     }
