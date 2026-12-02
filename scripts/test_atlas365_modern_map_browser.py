@@ -49,7 +49,7 @@ try:
     expect(page.locator('#mapTitle')).to_have_text(title,timeout=25000)
     expect(page.locator('#layer option')).not_to_have_count(0,timeout=25000)
     expect(page.locator('.map-wrap > .credits-line')).to_have_count(0)
-    expect(page.locator('a[href="./atlas-credits.html#licensed"]')).to_be_attached()
+    expect(page.locator('nav[aria-label="Atlas pages"] a[href="./atlas-credits.html#licensed"]')).to_be_attached()
     assert page.locator('a[data-j87-maps-link]').count()==1
     assert page.locator('nav[aria-label="Atlas pages"] a[data-j87-maps-link]').count()==1
     if route=='atlas-vi.html':
