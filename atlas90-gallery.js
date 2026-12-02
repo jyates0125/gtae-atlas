@@ -102,7 +102,6 @@ function imageFallback(r){
 function formatState(id){return STATE.owned[id]?'Collected':STATE.wishlist[id]?'Wishlisted':'Not tracked'}
 function setFlag(id,field,value){updateFlag(id,field,value)}
 function el(t,c,v){const n=document.createElement(t);if(c)n.className=c;if(v!==undefined)n.textContent=v;return n}
-const interactiveConceptFor=r=>r.kind==='vehicles6'&&window.JuraForge?.viModelFromOwnership?.(r.id)==='vi_cheetah95'?'wedge':null;
 function card(r){const root=el('article','j90-card'),photo=el('div','j90-photo');const img=document.createElement('img');const flags=el('div','j90-flags');let caption,photoStatus='Checking archive image…';
  root.dataset.recordId=r.id;
  if(r.kind==='vehicles6'){root.dataset.evidence=r.evidence;if(r.acquisition)root.dataset.acquisition=r.acquisition.kind;}
@@ -114,6 +113,10 @@ function card(r){const root=el('article','j90-card'),photo=el('div','j90-photo')
   if(caption)caption.textContent=captionText()+' · '+text;
  }
  function showConcept(){
+  if(r.kind==='vehicles6'){
+   img.onload=null;img.onerror=null;img.remove();photo.classList.add('j90-image-unavailable');setPhotoState('unavailable','Matching vehicle picture unavailable');
+   const warning=el('span','j90-image-warning','Picture unavailable · '+r.name);warning.setAttribute('role','status');photo.append(warning);return;
+  }
   img.onload=null;
   setPhotoState('concept','Illustrative concept · exact archive image unavailable');
   img.alt='Original Elario '+(r.group==='Boats'?'watercraft':r.kind==='weapons'?'weapon showcase':'vehicle showcase')+' concept art; not an exact game render of '+r.name;
@@ -129,8 +132,8 @@ function card(r){const root=el('article','j90-card'),photo=el('div','j90-photo')
   img.alt=r.viVisual.label+' for '+r.name;img.referrerPolicy='no-referrer';setPhotoState('pending','Checking model-specific picture…');img.onload=()=>setPhotoState('vi-reference',r.viVisual.label);img.onerror=showConcept;img.src=r.viVisual.url;
  }else if(r.image&&r.kind!=='vehicles6'){
   img.alt='Archive reference for '+r.name;setPhotoState('pending','Checking archive image…');img.onload=()=>setPhotoState('archive','Archive reference image');img.onerror=showConcept;img.src=r.image;
- }else {showConcept();if(r.kind==='vehicles6')setPhotoState('concept','Original Leonida concept · not a game screenshot');}
- photo.append(img);root.dataset.collected=String(!!STATE.owned[r.id]);flags.append(el('span',STATE.owned[r.id]?'j90-flag-done':'j90-flag-pending',STATE.owned[r.id]?'✓ COLLECTED':'NOT COLLECTED'));photo.append(flags);root.append(photo);
+ }else {showConcept();}
+ if(root.dataset.imageState!=='unavailable')photo.append(img);root.dataset.collected=String(!!STATE.owned[r.id]);flags.append(el('span',STATE.owned[r.id]?'j90-flag-done':'j90-flag-pending',STATE.owned[r.id]?'✓ COLLECTED':'NOT COLLECTED'));photo.append(flags);root.append(photo);
  const body=el('div','j90-card-body');body.append(el('div','j90-micro',r.brand?(r.brand+' · '+r.group):r.group),el('h3','',r.name));caption=el('p','j90-caption',captionText()+' · '+photoStatus);body.append(caption);if(r.acquisition)body.append(el('p','j90-acquisition',r.acquisition.label));const actions=el('div','j90-actions');const own=el('button','j90-collect-toggle',STATE.owned[r.id]?'✓ Collected':'+ Collect');own.type='button';own.setAttribute('aria-pressed',String(!!STATE.owned[r.id]));own.onclick=()=>setFlag(r.id,'owned',!STATE.owned[r.id]);const wish=el('button','',STATE.wishlist[r.id]?'★ Wanted':'☆ Wishlist');wish.type='button';wish.setAttribute('aria-pressed',String(!!STATE.wishlist[r.id]));wish.onclick=()=>setFlag(r.id,'wishlist',!STATE.wishlist[r.id]);const cmp=el('button','',compare.includes(r.id)?'✓ Compare':'+ Compare');cmp.type='button';cmp.setAttribute('aria-pressed',String(compare.includes(r.id)));cmp.disabled=compare.length>=3&&!compare.includes(r.id);cmp.onclick=()=>{compare=compare.includes(r.id)?compare.filter(i=>i!==r.id):compare.length<3?[...compare,r.id]:compare;render()};actions.append(own,wish,cmp);if(r.kind==='vehicles5'&&vehicleWorld==='online'&&/^[a-z0-9_]{1,65}$/.test(r.archive||'')){
  const park=el('a','j96-park-link','▣ Park in My Garage');
  park.href='./atlas93-garage.html?addModel='+encodeURIComponent(r.archive);
@@ -143,7 +146,6 @@ function card(r){const root=el('article','j90-card'),photo=el('div','j90-photo')
  if(r.kind==='vehicles6'){
   const model=window.JuraForge?.viModelFromOwnership?.(r.id);
   if(model){const forge=el('a','j96-park-link','◈ Open Leonida Forge');forge.href='./atlas-vehicle-configurator.html?world=vi&model='+encodeURIComponent(model);actions.append(forge)}
-  const concept=interactiveConceptFor(r);if(concept){root.dataset.forgeInteractive='true';flags.append(el('span','','3D CONCEPT AVAILABLE'));const preview=el('a','j96-park-link','◈ Explore Cheetah ’95 3D concept');preview.href='./forge-concepts.html?concept='+encodeURIComponent(concept)+'&reference='+encodeURIComponent(model);actions.append(preview);body.append(el('p','j90-caption','Approximate Loki Wedge visual study · not a verified game mesh.'));}
  }
  body.append(actions);const links=el('div','j90-card-links');const source=el('a','','Research source ↗');source.href=r.source;source.target='_blank';source.rel='noopener noreferrer';links.append(source);if(r.image&&r.kind!=='vehicles6'){const archive=el('a','','Artwork source ↗');archive.href='https://github.com/Stuyk/gtav-image-archive';archive.target='_blank';archive.rel='noopener noreferrer';links.append(archive)}body.append(links);root.append(body);return root}
 function renderComparison(){
@@ -152,7 +154,7 @@ function renderComparison(){
   const r=data.find(row=>row.id===id);if(!r)continue;
   const card=el('article','jura-compare-model');
   card.append(el('h3','',r.name));
-  if(r.kind==='vehicles6'&&r.viVisual){const pic=document.createElement('img');pic.alt=r.viVisual.label+' for '+r.name;pic.loading='lazy';pic.referrerPolicy='no-referrer';pic.style.cssText='display:block;width:100%;max-height:160px;object-fit:contain;border-radius:8px;background:#150d20';pic.onerror=()=>{pic.onerror=null;pic.src=imageFallback(r);pic.alt='Original category artwork, not exact vehicle'};pic.src=r.viVisual.url;card.append(pic);}
+  if(r.kind==='vehicles6'&&r.viVisual){const pic=document.createElement('img');pic.alt=r.viVisual.label+' for '+r.name;pic.loading='lazy';pic.referrerPolicy='no-referrer';pic.style.cssText='display:block;width:100%;max-height:160px;object-fit:contain;border-radius:8px;background:#150d20';pic.onerror=()=>{pic.onerror=null;pic.replaceWith(el('p','j90-caption','Matching vehicle picture unavailable'))};pic.src=r.viVisual.url;card.append(pic);}
   const details=el('dl','');
   function field(label,value){details.append(el('dt','',label),el('dd','',value))}
   field('Catalog class',r.group);
@@ -186,7 +188,7 @@ function filtered(){
   return (acquisition==='all'||r.acquisition?.kind===acquisition)&&(evidence==='all'||r.evidence===evidence)&&(klass==='all'||r.group===klass)&&(ownership==='all'||(ownership==='owned'?STATE.owned[r.id]:STATE.wishlist[r.id]))&&terms.every(term=>haystack.includes(term));
  });
 }
-function render(){const categories=[...new Set(data.map(r=>r.group))].sort();const select=$('j90Class');if(select.dataset.signature!==categories.join('|')){select.replaceChildren(new Option('All classes','all'));categories.forEach(c=>select.add(new Option(c,c)));select.dataset.signature=categories.join('|')}klass=categories.includes(klass)?klass:'all';select.value=klass;const rows=filtered();if(game!=='weapons')rows.sort((a,b)=>Number(!!interactiveConceptFor(b))-Number(!!interactiveConceptFor(a))||a.name.localeCompare(b.name,'en',{numeric:true,sensitivity:'base'})||a.id.localeCompare(b.id,'en'));page=Math.min(page,Math.max(0,Math.ceil(rows.length/PAGE)-1));
+function render(){const categories=[...new Set(data.map(r=>r.group))].sort();const select=$('j90Class');if(select.dataset.signature!==categories.join('|')){select.replaceChildren(new Option('All classes','all'));categories.forEach(c=>select.add(new Option(c,c)));select.dataset.signature=categories.join('|')}klass=categories.includes(klass)?klass:'all';select.value=klass;const rows=filtered();if(game!=='weapons')rows.sort((a,b)=>a.name.localeCompare(b.name,'en',{numeric:true,sensitivity:'base'})||a.id.localeCompare(b.id,'en'));page=Math.min(page,Math.max(0,Math.ceil(rows.length/PAGE)-1));
  $('j90Total').textContent=data.length.toLocaleString();$('j90Owned').textContent=data.filter(r=>STATE.owned[r.id]).length.toLocaleString();$('j90Wish').textContent=data.filter(r=>STATE.wishlist[r.id]).length.toLocaleString();$('j90Results').textContent=rows.length.toLocaleString()+' visible · '+(page+1)+' / '+Math.max(1,Math.ceil(rows.length/PAGE))+' pages';const root=$('j90Cards');root.replaceChildren();rows.slice(page*PAGE,(page+1)*PAGE).forEach(r=>root.append(card(r)));if(!rows.length)root.append(el('p','j90-empty','No records match. Try clearing a filter.'));$('j90Prev').disabled=page===0;$('j90Next').disabled=(page+1)*PAGE>=rows.length;renderComparison();syncLocation();
 }
 function initialize(seed){if(game==='weapons')data=seed.weapons.map(k=>make(k,'weapons',weaponNames[k]||''));else if(game==='vehicles5')data=seed.vehicles.filter(k=>vehicleWorld!=='story'||!(seed.onlineWorkshopVehicles||[]).includes(k)).map(k=>make(k,'vehicles5',vehicleWorld==='story'?'':window.JuraForge?.specialtyName?.(k)||''));else data=seed.vi.map(x=>{

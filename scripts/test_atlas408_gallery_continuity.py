@@ -24,8 +24,9 @@ with ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=str(PUBLIC))) a
         browser=pw.chromium.launch()
         for width in (390,1440):
             ctx=browser.new_context(viewport={'width':width,'height':844},reduced_motion='reduce')
+            allow_vi_picture=False
             def external(route):
-                if route.request.url.endswith('/vehicles/adder.webp'):
+                if route.request.url.endswith('/vehicles/adder.webp') or (allow_vi_picture and route.request.url.endswith('/003430200d87b219.webp')):
                     route.fulfill(status=200,content_type='image/png',body=PIXEL)
                 else: route.abort()
             ctx.route('https://**/*',external)
@@ -85,11 +86,20 @@ with ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=str(PUBLIC))) a
             expect(cards.locator('.j90-caption')).to_contain_text('Story Mode needs per-item checking')
             page.goto(origin+'atlas90-vehicles6.html?q=Dinka+Enduro')
             expect(cards).to_have_count(1,timeout=15000)
-            cards.locator('img').evaluate("(img)=>img.loading='eager'")
-            expect(cards).to_have_attribute('data-image-state','concept',timeout=15000)
-            expect(cards.locator('.j90-caption')).to_contain_text('exact archive image unavailable')
-            assert not cards.locator('img').get_attribute('src').startswith('https:')
+            # An aborted image may already have been removed by the error handler.
+            cards.locator('img').evaluate_all("imgs=>imgs.forEach(img=>img.loading='eager')")
+            expect(cards).to_have_attribute('data-image-state','unavailable',timeout=15000)
+            expect(cards.locator('.j90-caption')).to_contain_text('Matching vehicle picture unavailable')
+            expect(cards.locator('img')).to_have_count(0)
+            expect(cards.locator('.j90-image-warning')).to_contain_text('Picture unavailable')
             expect(cards.locator('.j90-caption')).to_have_count(1)
+            allow_vi_picture=True
+            page.reload()
+            expect(cards).to_have_count(1,timeout=15000)
+            cards.locator('img').evaluate("(img)=>img.loading='eager'")
+            expect(cards).to_have_attribute('data-image-state','vi-reference',timeout=15000)
+            expect(cards.locator('img')).to_have_attribute('src','https://vi.gtax.dev/images/vehicles/large/003430200d87b219.webp')
+            allow_vi_picture=False
             expect(cards.locator('.j90-acquisition')).to_contain_text('Registration candidate')
             page.goto(origin+'atlas90-vehicles6.html?acquisition=water-temporary')
             expect(cards).to_have_count(12,timeout=15000)
@@ -113,5 +123,5 @@ with ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=str(PUBLIC))) a
             assert query(page)=={}
             assert page.evaluate('(k)=>localStorage.getItem(k)',STORE)==saved
             ctx.close()
-            print(f'PASS Atlas 40.8 {width}: URL filters, reload, Online aliases, world isolation, image-state truth, VI concept',flush=True)
+            print(f'PASS Atlas 40.8 {width}: URL filters, reload, Online aliases, world isolation, image-state truth, VI unavailable and successful reference',flush=True)
         browser.close()

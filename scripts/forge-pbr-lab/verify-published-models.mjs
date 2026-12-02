@@ -19,27 +19,7 @@ for(const r of approvedReleaseRecords){
  register(r.assetPath,r.sha256);
  for(const m of r.optionMappings)if(m.method==='whole-model')register(m.variantPath,m.variantSha256);
 }
-// Explicit owner-authorized, source-licensed studio models, not game identities.
-const studioHashes=Object.freeze({
- hypercar:'f13a02e005e163fd6e0c589432336ba45ede1a6d273591fdb7b5a467b3444e31',
- wedge:'317b97bf981a1abb9ffde86e2847bf969cc41945dd6822c4d0872ce498d3e793',
- rally:'c3515f7650ab9d6a415b6e56733702194ea9f910846a806eceaa7196b7482eb4',
- endurance:'a9ab851396e410d11d4aedb32c1922d961faeaa6aa41b31404ef5e870fec4662',
- streamliner:'fef50277831f29049fc638a5e63b513dd731129c25704bda05669303f1e3a52f'
-});
-const studioRoot='assets/forge/concepts/';
-const studioMetadata=new Set(['CREDITS.md','LICENSE.txt','receipt.json','studio-channels.json'].map(p=>studioRoot+p));
-if(files.some(p=>p.startsWith(studioRoot))){
- const receipts=JSON.parse(readFileSync(resolve(studioRoot+'receipt.json'),'utf8'));
- const config=JSON.parse(readFileSync(resolve(studioRoot+'studio-channels.json'),'utf8'));
- demand(receipts.length===5&&new Set(receipts.map(m=>m.id)).size===5,'invalid studio receipt');
- demand(config.scope==='studio-only'&&config.sourceCommit==='9b8eb87431d86cc9c9b4a8c89c1d402d978e337c'&&Object.keys(config.gameMappings).length===0,'invalid studio scope');
- for(const r of receipts){demand(Object.hasOwn(studioHashes,r.id)&&r.fullSHA256===studioHashes[r.id]&&Object.hasOwn(config.models,r.id),'invalid studio asset receipt');register(studioRoot+r.id+'.glb',r.fullSHA256)}
- for(const p of studioMetadata)demand(present.has(p),'missing studio metadata '+p);
- const license=readFileSync(resolve(studioRoot+'LICENSE.txt'));
- demand(createHash('sha1').update('blob '+license.length+'\0').update(license).digest('hex')==='80ec292f2897ae16ae537a6a30b772ce0a57a253','changed source license');
-}
-for(const p of present)demand(approved.has(p)||studioMetadata.has(p),'unapproved asset '+p);
+for(const p of present)demand(approved.has(p),'unapproved asset '+p);
 for(const [p,sha] of approved){
  demand(present.has(p),'missing approved asset '+p);
  const bytes=readFileSync(resolve(p));
