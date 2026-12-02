@@ -1,0 +1,28 @@
+name: FORGE imported concept public acceptance
+on:
+  pull_request:
+    branches: [development,main]
+    paths: ['forge-public/**','assets/forge/concepts/**','atlas-vehicle-configurator.html','atlas-forge-collections.html','scripts/test_forge_imported_concepts.py','.github/workflows/forge-imported-concepts.yml']
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          node --check forge-public/concepts.js
+          node scripts/build-cloudflare.cjs
+          python scripts/audit_published.py
+      - run: python -m pip install playwright==1.58.0
+      - run: python -m playwright install --with-deps chromium
+      - run: python scripts/test_forge_imported_concepts.py
