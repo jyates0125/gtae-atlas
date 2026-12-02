@@ -108,6 +108,36 @@ const records=Object.freeze({
     "source": "https://vi.gtax.dev/vehicles/buccaneer",
     "label": "GTA VI community visual reference",
     "kind": "community"
+  },
+  "vi_coquette": {
+    "url": "https://vi.gtax.dev/images/vehicles/large/34b1189106dd4a79.webp",
+    "source": "https://vi.gtax.dev/vehicles/coquette",
+    "label": "GTA VI community visual reference",
+    "kind": "community"
+  },
+  "vi_coquette_d10": {
+    "url": "https://vi.gtax.dev/images/vehicles/large/7cde02d2c3d25d18.webp",
+    "source": "https://vi.gtax.dev/vehicles/coquette-d10",
+    "label": "GTA VI community visual reference",
+    "kind": "community"
+  },
+  "vi_emerus": {
+    "url": "https://vi.gtax.dev/images/vehicles/large/dd2fd04febe387f1.webp",
+    "source": "https://vi.gtax.dev/vehicles/emerus",
+    "label": "GTA VI community visual reference",
+    "kind": "community"
+  },
+  "vi_dominator_asp": {
+    "url": "https://vi.gtax.dev/images/vehicles/large/754ff2bf85bd7732.webp",
+    "source": "https://vi.gtax.dev/vehicles/dominator-asp",
+    "label": "GTA VI community visual reference",
+    "kind": "community"
+  },
+  "vi_buffalo_stx": {
+    "url": "https://vi.gtax.dev/images/vehicles/large/7413ed2a9f58a14b.webp",
+    "source": "https://vi.gtax.dev/vehicles/buffalo-stx",
+    "label": "GTA VI community visual reference",
+    "kind": "community"
   }
 });
 window.JuraViVehicleVisuals=Object.freeze({get(id){return Object.hasOwn(records,id)?Object.freeze({...records[id]}):null},entries(){return Object.entries(records).map(([id,v])=>[id,{...v}])}});
