@@ -1,7 +1,7 @@
 {
   "catalog": 278,
   "existingReferenceCount": 178,
-  "newAlternateSourceCount": 85,
+  "newAlternateSourceCount": 87,
   "missing": [
     {
       "id": "vi_alpha",
@@ -44,11 +44,6 @@
       "brand": "Albany"
     },
     {
-      "id": "vi_creado",
-      "name": "Vapid Creado",
-      "brand": "Vapid"
-    },
-    {
       "id": "vi_dinghy_2_seater_",
       "name": "Nagasaki Dinghy (2-seater)",
       "brand": "Nagasaki"
@@ -57,11 +52,6 @@
       "id": "vi_oceanic",
       "name": "Oceanic",
       "brand": null
-    },
-    {
-      "id": "vi_police_buffalo_cruiser",
-      "name": "Bravado Police Buffalo Cruiser",
-      "brand": "Bravado"
     },
     {
       "id": "vi_sheriff_suv",

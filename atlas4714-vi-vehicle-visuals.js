@@ -1578,6 +1578,18 @@ const records=Object.freeze({
     "source": "https://gta6motors.com/vehicles/lure-predator-l20s/",
     "label": "GTA VI In-game screenshot of L20S variant · Rockstar Games via GTA6 Motors",
     "kind": "community"
+  },
+  "vi_police_buffalo_cruiser": {
+    "url": "https://www.gtabase.com/images/gta-6/vehicles/temp/police-buffalo.jpg",
+    "source": "https://www.gtabase.com/gta-6/vehicles/police-cruiser-buffalo",
+    "label": "GTA VI partial police vehicle reference · Rockstar Games via GTABase",
+    "kind": "community"
+  },
+  "vi_creado": {
+    "url": "https://www.gta6car.wiki/_media/b07fdd14c4fc4a59ec4b-1280.webp",
+    "source": "https://www.gta6car.wiki/vehicles/creado",
+    "label": "Rockstar trailer reference · Creado community name; identity unverified",
+    "kind": "community"
   }
 });
 window.JuraViVehicleVisuals=Object.freeze({get(id){return Object.hasOwn(records,id)?Object.freeze({...records[id]}):null},entries(){return Object.entries(records).map(([id,v])=>[id,{...v}])}});

@@ -86,7 +86,8 @@ with ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=str(PUBLIC))) a
             expect(cards.locator('.j90-caption')).to_contain_text('Story Mode needs per-item checking')
             page.goto(origin+'atlas90-vehicles6.html?q=Dinka+Enduro')
             expect(cards).to_have_count(1,timeout=15000)
-            cards.locator('img').evaluate("(img)=>img.loading='eager'")
+            # An aborted image may already have been removed by the error handler.
+            cards.locator('img').evaluate_all("imgs=>imgs.forEach(img=>img.loading='eager')")
             expect(cards).to_have_attribute('data-image-state','unavailable',timeout=15000)
             expect(cards.locator('.j90-caption')).to_contain_text('Matching vehicle picture unavailable')
             expect(cards.locator('img')).to_have_count(0)
