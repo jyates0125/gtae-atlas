@@ -1272,6 +1272,84 @@ const records=Object.freeze({
     "source": "https://gtawiki.app/vehicles/nagasaki-nimbe",
     "label": "GTA VI screenshot · Rockstar Games via GTA Wiki · reported model identity",
     "kind": "community"
+  },
+  "vi_moocher_83": {
+    "url": "https://gtarookie.com/images/gta-6/vehicles/vans/83-willard-moocher.jpg",
+    "source": "https://gtarookie.com/gta-6/vehicles/vans/83-willard-moocher/",
+    "label": "GTA VI in-game vehicle-list screenshot · Rockstar Games via GTA Rookie",
+    "kind": "community"
+  },
+  "vi_shuttle": {
+    "url": "https://gtarookie.com/images/gta-6/vehicles/vans/vapid-shuttle.jpg",
+    "source": "https://gtarookie.com/gta-6/vehicles/vans/vapid-shuttle/",
+    "label": "GTA VI in-game vehicle-list screenshot · Rockstar Games via GTA Rookie",
+    "kind": "community"
+  },
+  "vi_sojourn": {
+    "url": "https://gtarookie.com/images/gta-6/vehicles/vans/bravado-sojourn.jpg",
+    "source": "https://gtarookie.com/gta-6/vehicles/vans/bravado-sojourn/",
+    "label": "GTA VI in-game vehicle-list screenshot · Rockstar Games via GTA Rookie",
+    "kind": "community"
+  },
+  "vi_youga": {
+    "url": "https://gtarookie.com/images/gta-6/vehicles/vans/74-bravado-youga.jpg",
+    "source": "https://gtarookie.com/gta-6/vehicles/vans/74-bravado-youga/",
+    "label": "GTA VI in-game vehicle-list screenshot · Rockstar Games via GTA Rookie",
+    "kind": "community"
+  },
+  "vi_comet_88": {
+    "url": "https://gtarookie.com/images/gta-6/vehicles/sports/88-pfister-comet.jpg",
+    "source": "https://gtarookie.com/gta-6/vehicles/sports/88-pfister-comet/",
+    "label": "GTA VI in-game vehicle-list screenshot · Rockstar Games via GTA Rookie",
+    "kind": "community"
+  },
+  "vi_volatus": {
+    "url": "https://gtarookie.com/images/gta-6/vehicles/aircraft/buckingham-volatus.jpg",
+    "source": "https://gtarookie.com/gta-6/vehicles/aircraft/buckingham-volatus/",
+    "label": "GTA VI in-game vehicle-list screenshot · Rockstar Games via GTA Rookie",
+    "kind": "community"
+  },
+  "vi_taxi": {
+    "url": "https://gtarookie.com/images/gta-6/vehicles/transport/taxi.jpg",
+    "source": "https://gtarookie.com/gta-6/vehicles/transport/taxi/",
+    "label": "GTA VI in-game vehicle-list screenshot · Rockstar Games via GTA Rookie",
+    "kind": "community"
+  },
+  "vi_baller": {
+    "url": "https://gtarookie.com/images/gta-6/vehicles/suvs/gallivanter-baller.jpg",
+    "source": "https://gtarookie.com/gta-6/vehicles/suvs/gallivanter-baller/",
+    "label": "GTA VI in-game vehicle-list screenshot · Rockstar Games via GTA Rookie",
+    "kind": "community"
+  },
+  "vi_sandking_xt": {
+    "url": "https://gtarookie.com/images/gta-6/vehicles/pickups/vapid-sandking-xt.jpg",
+    "source": "https://gtarookie.com/gta-6/vehicles/pickups/vapid-sandking-xt/",
+    "label": "GTA VI in-game vehicle-list screenshot · Rockstar Games via GTA Rookie",
+    "kind": "community"
+  },
+  "vi_riata": {
+    "url": "https://gtarookie.com/images/gta-6/vehicles/pickups/vapid-riata.jpg",
+    "source": "https://gtarookie.com/gta-6/vehicles/pickups/vapid-riata/",
+    "label": "GTA VI in-game vehicle-list screenshot · Rockstar Games via GTA Rookie",
+    "kind": "community"
+  },
+  "vi_zoot_electric_scooter": {
+    "url": "https://gtawiki.app/media/vehicles/zoot.webp?w=3840",
+    "source": "https://gtawiki.app/vehicles/zoot",
+    "label": "GTA VI screenshot · reported identity · Rockstar Games via GTA Wiki",
+    "kind": "community"
+  },
+  "vi_montagne_police": {
+    "url": "https://gtawiki.app/media/vehicles/vapid-police-montagne.webp?w=3840",
+    "source": "https://gtawiki.app/vehicles/vapid-police-montagne",
+    "label": "GTA VI screenshot · partial vehicle view · Rockstar Games via GTA Wiki",
+    "kind": "community"
+  },
+  "vi_montagne_pickup_lifeguard_": {
+    "url": "https://gtawiki.app/media/vehicles/vapid-montagne-pickup-lifeguard.webp?w=3840",
+    "source": "https://gtawiki.app/vehicles/vapid-montagne-pickup-lifeguard",
+    "label": "GTA VI screenshot · partial vehicle view · Rockstar Games via GTA Wiki",
+    "kind": "community"
   }
 });
 window.JuraViVehicleVisuals=Object.freeze({get(id){return Object.hasOwn(records,id)?Object.freeze({...records[id]}):null},entries(){return Object.entries(records).map(([id,v])=>[id,{...v}])}});

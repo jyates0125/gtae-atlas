@@ -1,7 +1,7 @@
 {
   "catalog": 278,
   "existingReferenceCount": 178,
-  "newAlternateSourceCount": 34,
+  "newAlternateSourceCount": 47,
   "missing": [
     {
       "id": "vi_alpha",
@@ -12,11 +12,6 @@
       "id": "vi_cheetah_classic",
       "name": "Cheetah Classic",
       "brand": "Grotti"
-    },
-    {
-      "id": "vi_baller",
-      "name": "Baller",
-      "brand": "Gallivanter"
     },
     {
       "id": "vi_blaze",
@@ -94,11 +89,6 @@
       "brand": "Shift-E"
     },
     {
-      "id": "vi_zoot_electric_scooter",
-      "name": "ZOOT electric scooter",
-      "brand": null
-    },
-    {
       "id": "vi_sfb_1000",
       "name": "Nagasaki SFB 1000",
       "brand": "Nagasaki"
@@ -174,19 +164,9 @@
       "brand": "Declasse"
     },
     {
-      "id": "vi_taxi",
-      "name": "Vapid Taxi",
-      "brand": "Vapid"
-    },
-    {
       "id": "vi_tow_truck_small_",
       "name": "Vapid Tow Truck (Small)",
       "brand": "Vapid"
-    },
-    {
-      "id": "vi_youga",
-      "name": "Bravado Youga",
-      "brand": "Bravado"
     },
     {
       "id": "vi_transgressor_67",
@@ -204,11 +184,6 @@
       "brand": "Albany"
     },
     {
-      "id": "vi_comet_88",
-      "name": "Pfister Comet '88",
-      "brand": "Pfister"
-    },
-    {
       "id": "vi_riata_70",
       "name": "Vapid Riata '70",
       "brand": "Vapid"
@@ -222,26 +197,6 @@
       "id": "vi_swamp_blaster",
       "name": "Swamp Blaster",
       "brand": null
-    },
-    {
-      "id": "vi_sandking_xt",
-      "name": "Vapid Sandking XT",
-      "brand": "Vapid"
-    },
-    {
-      "id": "vi_moocher_83",
-      "name": "Willard Moocher '83",
-      "brand": "Willard"
-    },
-    {
-      "id": "vi_shuttle",
-      "name": "Vapid Shuttle",
-      "brand": "Vapid"
-    },
-    {
-      "id": "vi_sojourn",
-      "name": "Bravado Sojourn",
-      "brand": "Bravado"
     },
     {
       "id": "vi_trotter_95",
@@ -262,16 +217,6 @@
       "id": "vi_d7700",
       "name": "Declasse D7700",
       "brand": "Declasse"
-    },
-    {
-      "id": "vi_montagne_pickup_lifeguard_",
-      "name": "Vapid Montagne Pickup (Lifeguard)",
-      "brand": "Vapid"
-    },
-    {
-      "id": "vi_montagne_police",
-      "name": "Vapid Montagne Police",
-      "brand": "Vapid"
     },
     {
       "id": "vi_pumper",
@@ -309,18 +254,8 @@
       "brand": "Lapwing"
     },
     {
-      "id": "vi_volatus",
-      "name": "Buckingham Volatus",
-      "brand": "Buckingham"
-    },
-    {
       "id": "vi_dominator_65",
       "name": "'65 Vapid Dominator",
-      "brand": "Vapid"
-    },
-    {
-      "id": "vi_riata",
-      "name": "Vapid Riata",
       "brand": "Vapid"
     },
     {

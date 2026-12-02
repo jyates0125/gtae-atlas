@@ -17,3 +17,7 @@ Nine individual source-page image links opened and inspected: Chavos XS, Feroci 
 
 ## Consolidated batch
 13 individually opened image URLs: 11 game-list screenshots plus two reported screenshot identities (Mamba GT and Nimbe). 212 references; 66 remaining. No asset binary copying or new data extraction scripts. Previous vehicle-worlds run failed from a truncated Python assertion; restored the complete exact source assertion and reset fixture state. CI must rerun before integration.
+
+
+## Next consolidated image batch
+13 individual image URLs opened and visually inspected against linked vehicle detail pages: 10 in-game vehicle-list pictures (Moocher, Shuttle, Sojourn, Youga, Comet '88, Volatus, Taxi, Baller, Sandking XT, Riata), and three screenshots (Zoot reported, Police Montagne and Lifeguard Montagne partial views). 225 references, 53 uncovered. Existing Atlas IDs retained, source attribution generated on Credits. No duplicate URLs. No additional source catalog copying or image binary import. Production/rotation/3D unchanged.
