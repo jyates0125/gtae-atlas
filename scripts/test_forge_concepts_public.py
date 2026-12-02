@@ -18,6 +18,18 @@ try:
             errors=[]
             ctx.route('**/*',lambda r:r.continue_() if r.request.url.startswith((url,'blob:','data:')) else r.abort())
             page=ctx.new_page();page.on('pageerror',lambda e:errors.append(str(e)))
+            for route in ('atlas90-vehicles5.html?world=story','atlas90-vehicles5.html?world=online','atlas90-vehicles6.html','atlas-forge-collections.html'):
+                page.goto(url+route)
+                expect(page.locator('#forgeFeatured [data-forge-feature]')).to_have_count(5)
+                for model in ('hypercar','wedge','rally','endurance','streamliner'):
+                    link=page.locator(f'[data-forge-feature="{model}"]')
+                    expect(link).to_be_visible()
+                    expect(link).to_have_attribute('href',f'./forge-concepts.html?concept={model}')
+                assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+2')
+            page.goto(url+'atlas90-vehicles6.html')
+            page.locator('[data-forge-feature="rally"]').click()
+            expect(page.locator('body')).to_have_attribute('data-model','rally',timeout=60000)
+            expect(page.locator('body')).to_have_attribute('data-state','ready',timeout=60000)
             page.goto(url+'atlas-forge-collections.html')
             expect(page.get_by_role('link',name='Explore FORGE Concepts · interactive studio vehicles')).to_be_visible()
             page.get_by_role('link',name='Explore FORGE Concepts · interactive studio vehicles').click()
