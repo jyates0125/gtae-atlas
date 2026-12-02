@@ -1,0 +1,51 @@
+name: One-time Banshee delivery assembly
+on:
+  push:
+    branches: [feature/forge-banshee-detailed-integration-dec02]
+    paths:
+      - 'docs/FORGE-BANSHEE-TRANSFER-ONCE.json'
+      - '.github/workflows/forge-banshee-transfer-once.yml'
+permissions:
+  contents: write
+jobs:
+  assemble:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Reassemble exact pinned browser delivery
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import base64, hashlib, json, os, pathlib, re, subprocess
+          receipt=json.loads(pathlib.Path('docs/FORGE-BANSHEE-TRANSFER-ONCE.json').read_text())
+          expected={'banshee-body.glb','banshee-rims.glb','viewer.js','wheel-bindings.json','THREE-LICENSE.txt'}
+          assert {r['name'] for r in receipt}==expected and len(receipt)==5
+          out=pathlib.Path('forge-detailed/banshee')
+          for row in receipt:
+              chunks=[]
+              for part in row['parts']:
+                  assert re.fullmatch('[0-9a-f]{40}',part)
+                  result=json.loads(subprocess.check_output(['gh','api','repos/'+os.environ['GITHUB_REPOSITORY']+'/git/blobs/'+part]))
+                  data=base64.b64decode(result['content'])
+                  assert hashlib.sha1(b'blob '+str(len(data)).encode()+b'\0'+data).hexdigest()==part
+                  chunks.append(data)
+              data=b''.join(chunks)
+              assert hashlib.sha256(data).hexdigest()==row['sha256']
+              assert hashlib.sha1(b'blob '+str(len(data)).encode()+b'\0'+data).hexdigest()==row['blob']
+              target=out/row['name']
+              assert not target.exists()
+              target.write_bytes(data)
+              print('Verified exact file:',row['name'],len(data),row['sha256'])
+          PY
+          node scripts/test_forge_banshee_routes.cjs
+          node scripts/test_forge_detailed_builds.cjs
+          node scripts/build-cloudflare.cjs
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add forge-detailed/banshee
+          git rm docs/FORGE-BANSHEE-TRANSFER-ONCE.json .github/workflows/forge-banshee-transfer-once.yml
+          git commit -m 'Install exact hash-verified Banshee browser delivery; retire one-time transfer'
+          git push origin HEAD:refs/heads/feature/forge-banshee-detailed-integration-dec02

@@ -1,0 +1,45 @@
+name: FORGE Banshee integrated browser concept
+on:
+  pull_request:
+    branches: [development, main]
+    paths:
+      - 'forge-detailed/**'
+      - 'atlas-forge-detailed-*.js'
+      - 'atlas-vehicle-configurator.html'
+      - 'atlas-forge-collections.html'
+      - 'atlas451-vi-garages.js'
+      - 'scripts/forge-pbr-lab/**'
+      - 'scripts/test_forge_banshee*'
+      - '.github/workflows/forge-banshee-public.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  actual-model:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          node scripts/test_forge_banshee_routes.cjs
+          node scripts/test_forge_detailed_builds.cjs
+          node scripts/build-cloudflare.cjs
+      - run: |
+          pip install playwright==1.58.0
+          python -m playwright install --with-deps chromium
+          python scripts/test_forge_banshee_integration.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: forge-banshee-integrated-browser
+          path: qa-evidence/forge-banshee/
+          if-no-files-found: warn
+          retention-days: 14

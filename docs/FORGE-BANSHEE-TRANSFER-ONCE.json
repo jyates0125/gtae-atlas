@@ -1,0 +1,62 @@
+[
+  {
+    "name": "banshee-body.glb",
+    "blob": "54d4ad6cbe428b76105b1a940988f81f757a9b02",
+    "sha256": "9820150d74ca8d46a425663799411d5b7d40f18e16930f9d79f07ce8f2d0ccd1",
+    "parts": [
+      "ddf646c7e32aace28fa7eac00e34dae94989e9dc",
+      "491caf441c6ae22820f911d1be068eac2f002506",
+      "c350611b1c4de239be3b82890ce838da3e4c6f77",
+      "14071193e1a3b7fc02377d1738d801c659b3858d",
+      "1e499463fc5bb51b9593c26737d5ce17790654a0",
+      "6bd195e4ccabbd0b6d51eecf522801659c8c751c",
+      "5064fe014f1a0b4dd113e93be9113c8755377660",
+      "c0d211130bbcf863e2df8e2de691b59ab0ca06a9",
+      "35a900cfba828090bd4e32f053e3eb8adbfe3a85",
+      "520dbed2138be8a90bab5e77899085cb0248ee41",
+      "0932bfb715855baa0030f81ed9a62fe1f252ace7",
+      "3ca43d1ce84d3b2c399ce365216362541e77cee2",
+      "b986799bb3a44d3de2ac3ff7cfae307a295aa71c",
+      "901dd37ef5cf69ce7a47bcd1dfc6d684572a8971",
+      "2c6d7cfa84e0335da10b47350a65f9e6637bbbb9",
+      "97cee0ced1de954a63e39fa9954d39ee13b29914",
+      "8dc594008516b15cfff98a6c4275d22ef00280f4"
+    ]
+  },
+  {
+    "name": "banshee-rims.glb",
+    "blob": "a922e5d183614f3929c5fe55c706e16e35b05383",
+    "sha256": "3bd7fa6ff16b5570e28c224da435050369c9e7bd6de56e06eb2441ea32e52e5c",
+    "parts": [
+      "e13b657d209fe9ed94806639acbe821e0289b389",
+      "6591d6e68774fe7ee659a0da1266313f524ba2c6",
+      "002fa7664d197dfec0a7c345aaa6be259d9acad8",
+      "7d2e344aacd7c8076f33cbd3810fab24c24b73fa"
+    ]
+  },
+  {
+    "name": "viewer.js",
+    "blob": "f47594dd993b20b1bd60972af33332567c416d7f",
+    "sha256": "35dc9f5fa0dbdb1bcbb33343d6be1109e97ef69bae3f7d68fdd6281d8902362a",
+    "parts": [
+      "ec4e327e7c68c34ad8bac195fe30c43e4786f68f",
+      "ad1290ce29c00d76f5bf318bd03e88793c13080b"
+    ]
+  },
+  {
+    "name": "wheel-bindings.json",
+    "blob": "82cc768a2bd387b8affd4116362ebb2dec0e741b",
+    "sha256": "0c778f978c6fd92c78baafa7d1cca640ceab98fe06b88683f0805a521f42f9b0",
+    "parts": [
+      "82cc768a2bd387b8affd4116362ebb2dec0e741b"
+    ]
+  },
+  {
+    "name": "THREE-LICENSE.txt",
+    "blob": "8ada2a5f982916b0ba4b7a0aa7de347587e745d7",
+    "sha256": "8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc",
+    "parts": [
+      "8ada2a5f982916b0ba4b7a0aa7de347587e745d7"
+    ]
+  }
+]
