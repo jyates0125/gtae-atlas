@@ -1,14 +1,14 @@
 {
   "schema": 1,
   "resource": "public GTAE shared integration",
-  "state": "held",
-  "owner": "manual Aura",
-  "token": "manual-470-b56a180-2026-12-02T19:57:45.124Z",
-  "acquiredAtUtc": "2026-12-02T19:57:45.124Z",
-  "reviewAfterUtc": "2026-12-02T20:07:45.124Z",
+  "state": "free",
+  "owner": null,
+  "token": null,
+  "acquiredAtUtc": null,
+  "reviewAfterUtc": null,
   "notes": "Coordination ref only. Never merge into product branches. Acquire with a non-forced expected-head update to a direct child; reread token. Release only own token. Review-after is a stale-warning, not permission to steal.",
-  "previousToken": "manual-468-7a65e80",
-  "lastReleaseUtc": "2026-12-02T15:29:59.748Z",
+  "previousToken": "manual-470-b56a180-2026-12-02T19:57:45.124Z",
+  "lastReleaseUtc": "2026-12-02T19:58:08.601Z",
   "lastProbe": "competing update rejected",
-  "lastReleaseReceipt": "PR #468 merged e6115bab5cb5f3e6e891ebb975fcdfcb381e4fa1; candidate comparison changed files 0"
+  "lastReleaseReceipt": "{\"sha\":\"dca928dd2b92df24cec695f2ade11e84eb892bcb\",\"merged\":true,\"message\":\"Pull Request successfully merged\"}"
 }
