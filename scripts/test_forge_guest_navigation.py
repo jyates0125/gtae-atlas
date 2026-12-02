@@ -43,3 +43,12 @@ for href in garage.links:
         models.add(q['model'][0]);assert u.fragment in workshop.ids
 assert {'vi_banshee','banshee','banshee2','banshee3'}<=models
 print('PASS guest entry, featured variants, world routes, workspace return and exit anchors')
+
+credits=Page('atlas-credits.html')
+assert 'forge-banshee-source-notes' in credits.ids
+assert './atlas-credits.html#forge-banshee-source-notes' in workshop.links
+for name in ['atlas-forge-collections.html','atlas-vehicle-configurator.html']:
+    raw=(ROOT/name).read_text()
+    assert 'https://leonidex.com/guides/gta-6-mod-shops-guide' not in raw
+    assert 'https://github.com/DurtyFree/gta-v-data-dumps/tree/b65684e00f689fdec405c5f1055322c802d3c895' not in raw
+print('PASS Banshee attribution centralized on Credits; workshop status retained')
