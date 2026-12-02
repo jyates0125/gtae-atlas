@@ -1,7 +1,7 @@
 {
   "catalog": 278,
   "existingReferenceCount": 178,
-  "newAlternateSourceCount": 70,
+  "newAlternateSourceCount": 72,
   "missing": [
     {
       "id": "vi_alpha",
@@ -52,11 +52,6 @@
       "id": "vi_buffalo_stx_pursuit",
       "name": "Bravado Buffalo STX Pursuit",
       "brand": "Bravado"
-    },
-    {
-      "id": "vi_bus",
-      "name": "Bus",
-      "brand": null
     },
     {
       "id": "vi_creado",
@@ -117,11 +112,6 @@
       "id": "vi_bison_900_95_monster",
       "name": "Bravado Bison 900 '95 Monster",
       "brand": "Bravado"
-    },
-    {
-      "id": "vi_d7700",
-      "name": "Declasse D7700",
-      "brand": "Declasse"
     },
     {
       "id": "vi_sovereign_107_police",

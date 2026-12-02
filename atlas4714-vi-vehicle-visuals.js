@@ -1488,6 +1488,18 @@ const records=Object.freeze({
     "source": "https://allthings.how/gta-6-transgressor-location/",
     "label": "GTA VI Wyman restored Axanthic variant · Rockstar Games via All Things How",
     "kind": "community"
+  },
+  "vi_d7700": {
+    "url": "https://img.eso-ui.com/9/9d/Gta-vi_vehicle_d7700.webp",
+    "source": "https://wiki.eso-ui.com/index.php/GTA_6:D7700",
+    "label": "GTA VI vehicle reference · Rockstar Games via ESO Wiki",
+    "kind": "community"
+  },
+  "vi_bus": {
+    "url": "https://img.eso-ui.com/c/cc/Gta-vi_vehicle_bus.webp",
+    "source": "https://wiki.eso-ui.com/index.php/GTA_6:Bus",
+    "label": "GTA VI vehicle reference · Rockstar Games via ESO Wiki",
+    "kind": "community"
   }
 });
 window.JuraViVehicleVisuals=Object.freeze({get(id){return Object.hasOwn(records,id)?Object.freeze({...records[id]}):null},entries(){return Object.entries(records).map(([id,v])=>[id,{...v}])}});

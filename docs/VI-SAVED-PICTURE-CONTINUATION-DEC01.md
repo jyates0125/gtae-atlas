@@ -29,3 +29,7 @@ Ten individual vehicle detail pages and their image files opened and visually in
 
 ## Release preparation — additional individually opened image files
 13 image files opened and visually inspected on their individual model sources. 10 clean in-game vehicle images (Infernus, Sentinel, Spritz, Trotter, Boomazoom, Immortal BMX, Ghost Cruiser, Millionaire BMX, Pumper, Candyman Scorcher); official GTA+ Elegy image; partial official Riata view; restored Axanthic Transgressor variant explicitly labeled. 248 references, 30 unmatched. Preserve original Atlas names, IDs, gameplay evidence and save keys. User plans site update after this batch; production still unchanged. Need exact-head browser checks and release-only comparison to prevent paused 3D changes from entering main.
+
+
+## Site update checkpoint
+Added two individually opened and visually inspected ESO Wiki image references (D7700 and Bus). 250 unique image URLs, 28 unresolved. Removed stray duplicated Python test suffix after browser.close() that caused CI syntax failures. Keep the Atlas names, IDs and saved collection state. Later improve weaker images and collect source-backed registration costs, sell values, spawn locations, chapter unlocks and customization eligibility. Do not infer absent fields or mix V/VI. No FORGE expansion or rotation changes. Public deployment unchanged; exact-head CI pending.
