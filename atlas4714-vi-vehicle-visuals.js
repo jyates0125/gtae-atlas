@@ -1104,6 +1104,42 @@ const records=Object.freeze({
     "source": "https://gtarookie.com/gta-6/vehicles/suvs/82-canis-crawler/",
     "label": "GTA VI in-game vehicle-list screenshot · Rockstar Games via GTA Rookie",
     "kind": "community"
+  },
+  "vi_akane": {
+    "url": "https://gtarookie.com/images/gta-6/vehicles/coupes/declasse-akane.jpg",
+    "source": "https://gtarookie.com/gta-6/vehicles/coupes/declasse-akane/",
+    "label": "GTA VI in-game vehicle-list screenshot · Rockstar Games via GTA Rookie",
+    "kind": "community"
+  },
+  "vi_apoc": {
+    "url": "https://gtarookie.com/images/gta-6/vehicles/coupes/ubermacht-apoc.jpg",
+    "source": "https://gtarookie.com/gta-6/vehicles/coupes/ubermacht-apoc/",
+    "label": "GTA VI in-game vehicle-list screenshot · Rockstar Games via GTA Rookie",
+    "kind": "community"
+  },
+  "vi_arcturus_93": {
+    "url": "https://gtarookie.com/images/gta-6/vehicles/coupes/93-dundreary-arcturus.jpg",
+    "source": "https://gtarookie.com/gta-6/vehicles/coupes/93-dundreary-arcturus/",
+    "label": "GTA VI in-game vehicle-list screenshot · Rockstar Games via GTA Rookie",
+    "kind": "community"
+  },
+  "vi_allander": {
+    "url": "https://gtarookie.com/images/gta-6/vehicles/suvs/karin-allander.jpg",
+    "source": "https://gtarookie.com/gta-6/vehicles/suvs/karin-allander/",
+    "label": "GTA VI in-game vehicle-list screenshot · Rockstar Games via GTA Rookie",
+    "kind": "community"
+  },
+  "vi_gresley_xt": {
+    "url": "https://gtarookie.com/images/gta-6/vehicles/suvs/bravado-gresley-xt.jpg",
+    "source": "https://gtarookie.com/gta-6/vehicles/suvs/bravado-gresley-xt/",
+    "label": "GTA VI in-game vehicle-list screenshot · Rockstar Games via GTA Rookie",
+    "kind": "community"
+  },
+  "vi_bogan": {
+    "url": "https://gtarookie.com/images/gta-6/vehicles/sedans/bravado-bogan.jpg",
+    "source": "https://gtarookie.com/gta-6/vehicles/sedans/bravado-bogan/",
+    "label": "GTA VI in-game vehicle-list screenshot · Rockstar Games via GTA Rookie",
+    "kind": "community"
   }
 });
 window.JuraViVehicleVisuals=Object.freeze({get(id){return Object.hasOwn(records,id)?Object.freeze({...records[id]}):null},entries(){return Object.entries(records).map(([id,v])=>[id,{...v}])}});

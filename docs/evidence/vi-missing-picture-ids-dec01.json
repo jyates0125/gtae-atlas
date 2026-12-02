@@ -1,7 +1,7 @@
 {
   "catalog": 278,
   "existingReferenceCount": 178,
-  "newAlternateSourceCount": 6,
+  "newAlternateSourceCount": 12,
   "missing": [
     {
       "id": "vi_alpha",
@@ -209,11 +209,6 @@
       "brand": "Bravado"
     },
     {
-      "id": "vi_allander",
-      "name": "Karin Allander",
-      "brand": "Karin"
-    },
-    {
       "id": "vi_transgressor_67",
       "name": "'67 Sirius Transgressor",
       "brand": "Sirius"
@@ -232,31 +227,6 @@
       "id": "vi_greta",
       "name": "BF Greta",
       "brand": "BF"
-    },
-    {
-      "id": "vi_bogan",
-      "name": "Bravado Bogan",
-      "brand": "Bravado"
-    },
-    {
-      "id": "vi_gresley_xt",
-      "name": "Bravado Gresley XT",
-      "brand": "Bravado"
-    },
-    {
-      "id": "vi_akane",
-      "name": "Declasse Akane",
-      "brand": "Declasse"
-    },
-    {
-      "id": "vi_apoc",
-      "name": "Übermacht Apoc",
-      "brand": "Übermacht"
-    },
-    {
-      "id": "vi_arcturus_93",
-      "name": "Dundreary Arcturus '93",
-      "brand": "Dundreary"
     },
     {
       "id": "vi_lasso_90",
