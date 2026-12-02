@@ -1,7 +1,7 @@
 {
   "catalog": 278,
   "existingReferenceCount": 178,
-  "newAlternateSourceCount": 89,
+  "newAlternateSourceCount": 90,
   "missing": [
     {
       "id": "vi_alpha",
@@ -52,11 +52,13 @@
       "id": "vi_oceanic",
       "name": "Oceanic",
       "brand": null
-    },
+    }
+  ],
+  "crossGameReferences": [
     {
       "id": "vi_sovereign_107_police",
-      "name": "Western Sovereign 107 Police",
-      "brand": "Western"
+      "originGame": "V",
+      "reason": "Owner-approved labeled interim reference for shared vehicle."
     }
   ]
 }

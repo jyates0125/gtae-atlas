@@ -53,3 +53,7 @@ Added two actual source images opened visually: GTABase Buffalo Police Cruiser (
 
 ## Consolidated release candidate — Dec 1
 Two direct image URLs opened and inspected: Allander Taxi (clear yellow Good Time Taxi screenshot, GTA6WIKI source credits GTA Wiki/Rockstar) and Sheriff SUV (dark partial rear view from official trailer, reported name). 267 distinct references, 11 uncovered. Sovereign 107 Police source https://www.wikigtavi.com/vehicles/police-motorcycle explicitly labels image a placeholder concept and is excluded. Dinghy (2-seater) exact identity remains unresolved according to https://gtadb.net/gta-6/vehicles/dinghy-2-seater/; no silent aliases. Remaining legacy names should be checked against post-launch gameplay, not filled with GTA V artwork. Owner instruction: consolidate changes, validate once for release, do not manually rerun successful unrelated tests. Preserve required CI gates; no workflow changes or manual reruns in this batch. Production, FORGE and rotations unchanged.
+
+
+## Standing owner instruction: cross-game reference pictures
+When a vehicle appears in both games, use the best available matching picture from either game if the VI picture is missing; explicitly label the original game, preserve Atlas names/IDs, and replace with a VI picture when available. Do not reopen this decision or use unrelated vehicles. Sovereign 107 Police: GTA V Police Bike reference via GTABase. 268 image references, 10 uncovered. No manual unrelated test reruns. Production, rotations and FORGE unchanged.

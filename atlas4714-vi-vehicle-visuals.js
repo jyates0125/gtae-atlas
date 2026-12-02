@@ -1602,6 +1602,12 @@ const records=Object.freeze({
     "source": "https://gtavicecityhub.com/vehicles/sheriff-suv",
     "label": "Rockstar launch trailer screenshot · partial rear view, reported identity via GTA VI Vice City Hub",
     "kind": "community"
+  },
+  "vi_sovereign_107_police": {
+    "url": "https://www.gtabase.com/images/jch-optimize/ng/images_gta-5_vehicles_emergency_main_police-bike.webp",
+    "source": "https://www.gtabase.com/vehicles/gta-6/sovereign-107",
+    "label": "GTA V Police Bike reference · cross-game model; GTA VI appearance not yet pictured · Rockstar Games via GTABase",
+    "kind": "community"
   }
 });
 window.JuraViVehicleVisuals=Object.freeze({get(id){return Object.hasOwn(records,id)?Object.freeze({...records[id]}):null},entries(){return Object.entries(records).map(([id,v])=>[id,{...v}])}});
