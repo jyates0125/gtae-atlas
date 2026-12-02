@@ -14,14 +14,14 @@
     },
     "shipwreck": {
       "activeIds": [
-        "shipwreck-paleto-cove-sonar-dock"
+        "shipwreck-north-chumash-cassidy-creek"
       ],
-      "checkedAtUtc": "2026-12-01T06:00:00.000Z",
-      "validUntilUtc": "2026-12-02T06:00:00.000Z",
-      "source": "https://www.gtaboss.gg/gta-5-online/shipwreck",
-      "comparisonSource": "https://gtamap.io/gta-online/daily/shipwreck/",
+      "checkedAtUtc": "2026-12-02T06:00:00.000Z",
+      "validUntilUtc": "2026-12-03T06:00:00.000Z",
+      "source": "https://gtamap.io/gta-online/daily/shipwreck/",
+      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/shipwreck",
       "confidence": "calculated_unconfirmed_in_game",
-      "sourceObservation": "Dec 1 GTA Boss #13 Paleto Forest, Nov 30 GTAMap.io next-day #13 Paleto Cove and Hold to Reset current landmark agree on Sonar Collections Dock isthmus. Coordinate reference approximate, not gameplay verified."
+      "sourceObservation": "Dec 2 dated sources agree on North Chumash coast at the Cassidy Creek mouth; geographic crosscheck, not independently gameplay verified."
     },
     "street-dealers": {
       "activeIds": [
@@ -135,7 +135,7 @@
   },
   "checkedAtUtc": "2026-12-02T07:00:00.000Z",
   "status": "partial-current-calculated-not-gameplay-verified",
-  "notes": "Dec 2 partial refresh: Gun Van, Street Dealers, LS Tags. Six prior expired groups retained for historical reference only; awaiting current evidence or stable ID reconciliation. No gameplay verification.",
+  "notes": "Dec 2 partial refresh: Gun Van, Street Dealers, LS Tags and Shipwreck. Five prior expired groups retained for historical reference only; awaiting current evidence or stable ID reconciliation. No gameplay verification.",
   "supportedGroups": [
     "cayo-chests",
     "gun-van",
@@ -1497,6 +1497,16 @@
       "y": 3736.6,
       "sourceUrl": "https://gtamap.io/gta-online/daily/ls-tags/",
       "confidence": "approximate"
+    },
+    {
+      "id": "shipwreck-north-chumash-cassidy-creek",
+      "activityId": "shipwreck",
+      "name": "Shipwreck · Cassidy Creek mouth, North Chumash",
+      "x": -2198,
+      "y": 4606.6,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/shipwreck/",
+      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/shipwreck",
+      "confidence": "source-crosschecked"
     }
   ],
   "islandCatalog": [
