@@ -3,14 +3,14 @@
   "rotations": {
     "gun-van": {
       "activeIds": [
-        "gun-van-murrieta-heights-1137-1359"
+        "gun-van-palmer-taylor-2667-1469"
       ],
-      "checkedAtUtc": "2026-12-01T06:00:00.000Z",
-      "validUntilUtc": "2026-12-02T06:00:00.000Z",
-      "source": "https://gtamap.io/pt/gta-online/daily/",
+      "checkedAtUtc": "2026-12-02T06:00:00.000Z",
+      "validUntilUtc": "2026-12-03T06:00:00.000Z",
+      "source": "https://gtamap.io/gta-online/daily/",
       "comparisonSource": "https://www.gtaboss.gg/gta-5-online/gun-van",
       "confidence": "calculated_unconfirmed_in_game",
-      "sourceObservation": "Dec 1 dated GTAMap.io Portuguese page #14 coordinates and GTA Boss #13 Murrieta Heights agree geographically."
+      "sourceObservation": "Dec 2 GTAMap.io #1 and GTA Boss #9 agree on Palmer-Taylor Power Station; geographic match, not ordinal equivalence."
     },
     "shipwreck": {
       "activeIds": [
@@ -25,29 +25,31 @@
     },
     "street-dealers": {
       "activeIds": [
-        "street-dealers-gtamap-48",
         "street-dealers-gtamap-31",
-        "street-dealers-gtamap-6"
+        "street-dealers-cape-catfish-3729-4525",
+        "street-dealers-gtamap-27"
       ],
-      "checkedAtUtc": "2026-12-01T07:00:00.000Z",
-      "validUntilUtc": "2026-12-02T07:00:00.000Z",
-      "source": "https://gtamap.io/gta-online/daily/street-dealers/",
+      "checkedAtUtc": "2026-12-02T07:00:00.000Z",
+      "validUntilUtc": "2026-12-03T07:00:00.000Z",
+      "source": "https://gtamap.io/gta-online/daily/",
+      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/dailies",
       "confidence": "calculated_unconfirmed_in_game",
-      "sourceObservation": "Dec 1 dated GTAMap.io calculated selection; individual factual coordinate references; new positions approximate pending independent exact-location confirmation."
+      "sourceObservation": "Dec 2 dated GTAMap.io #31/#29/#27; GTA Boss reports the same broad districts. Existing stable coordinate references retained."
     },
     "ls-tags": {
       "activeIds": [
-        "ls-tags-gtamap-1",
+        "ls-tags-gtamap-5",
+        "ls-tags-gtamap-7",
+        "ls-tags-gtamap-11",
         "ls-tags-gtamap-14",
-        "ls-tags-gtamap-16",
-        "ls-tags-rockford-hills-eugenics",
-        "ls-tags-gtamap-23"
+        "ls-tags-gtamap-26"
       ],
-      "checkedAtUtc": "2026-12-01T06:00:00.000Z",
-      "validUntilUtc": "2026-12-02T06:00:00.000Z",
+      "checkedAtUtc": "2026-12-02T06:00:00.000Z",
+      "validUntilUtc": "2026-12-03T06:00:00.000Z",
       "source": "https://gtamap.io/gta-online/daily/ls-tags/",
+      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/dailies",
       "confidence": "calculated_unconfirmed_in_game",
-      "sourceObservation": "Dec 1 dated GTAMap.io calculated selection; individual factual coordinate references; new positions approximate pending independent exact-location confirmation."
+      "sourceObservation": "Dec 2 dated five positions; GTA Boss district list corroborates. New single-source coordinate references remain approximate."
     },
     "cayo-chests": {
       "activeIds": [
@@ -131,9 +133,9 @@
       "sourceObservation": "Dec 1 GTA Boss #4/10/13/15/16/19/20/23/24/25 geographic names mapped to permanent GTAMap.io activation coordinates; GTALens #23 Land Act Dam and #15 Paleto Bay identity confirmed; source-reported approximate crosswalk, not gameplay verified."
     }
   },
-  "checkedAtUtc": "2026-12-01T07:00:00.000Z",
-  "status": "all-nine-groups-calculated-not-gameplay-verified",
-  "notes": "Dec 1 all nine groups refreshed; 44 selections. New mainland coordinate references approximate unless already independently crossmatched; source-reported selections not gameplay verified. Existing catalog, island records, stable IDs and UTC reset rules preserved.",
+  "checkedAtUtc": "2026-12-02T07:00:00.000Z",
+  "status": "partial-current-calculated-not-gameplay-verified",
+  "notes": "Dec 2 partial refresh: Gun Van, Street Dealers, LS Tags. Six prior expired groups retained for historical reference only; awaiting current evidence or stable ID reconciliation. No gameplay verification.",
   "supportedGroups": [
     "cayo-chests",
     "gun-van",
@@ -1457,6 +1459,43 @@
       "x": -917.6,
       "y": -1155.1,
       "sourceUrl": "https://gtamap.io/gta-online/daily/junk-energy-skydives/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "gun-van-palmer-taylor-2667-1469",
+      "activityId": "gun-van",
+      "name": "Gun Van · Palmer-Taylor Power Station",
+      "x": 2666.8,
+      "y": 1469.3,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/",
+      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/gun-van",
+      "confidence": "source-crosschecked"
+    },
+    {
+      "id": "ls-tags-gtamap-5",
+      "activityId": "ls-tags",
+      "name": "Del Perro Pier",
+      "x": -1636.3,
+      "y": -1063.9,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/ls-tags/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "ls-tags-gtamap-7",
+      "activityId": "ls-tags",
+      "name": "Grapeseed motorcycle clubhouse",
+      "x": 2469.8,
+      "y": 4082.9,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/ls-tags/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "ls-tags-gtamap-26",
+      "activityId": "ls-tags",
+      "name": "Sandy Shores barber shop",
+      "x": 1929,
+      "y": 3736.6,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/ls-tags/",
       "confidence": "approximate"
     }
   ],
