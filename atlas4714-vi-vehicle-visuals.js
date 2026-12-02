@@ -1548,6 +1548,36 @@ const records=Object.freeze({
     "source": "https://gta6-emergency.com/police-cars/",
     "label": "Rockstar gameplay screenshot via GTA6 Emergency · likely model identification",
     "kind": "community"
+  },
+  "vi_300_h": {
+    "url": "https://gta6motors.com/img/vehicles/lapwing-300-h-gta6.webp",
+    "source": "https://gta6motors.com/vehicles/lapwing-300-h/",
+    "label": "GTA VI In-game hangar screenshot · Rockstar Games via GTA6 Motors",
+    "kind": "community"
+  },
+  "vi_sabre_turbo": {
+    "url": "https://gta6motors.com/img/official/declasse-sabre-turbo.webp",
+    "source": "https://gta6motors.com/vehicles/declasse-sabre-turbo/",
+    "label": "GTA VI Official trailer crop; community identification · Rockstar Games via GTA6 Motors",
+    "kind": "community"
+  },
+  "vi_tow_truck_small_": {
+    "url": "https://gta6motors.com/img/official/vapid-tow-truck.webp",
+    "source": "https://gta6motors.com/vehicles/vapid-tow-truck/",
+    "label": "GTA VI Official footage; small wrecker identification · Rockstar Games via GTA6 Motors",
+    "kind": "community"
+  },
+  "vi_police_cruiser_interceptor_": {
+    "url": "https://gta6motors.com/img/official/vapid-police-cruiser.webp",
+    "source": "https://gta6motors.com/vehicles/vapid-police-cruiser/",
+    "label": "GTA VI Official trailer crop; Crown Victoria-style Interceptor · Rockstar Games via GTA6 Motors",
+    "kind": "community"
+  },
+  "vi_lure_predator": {
+    "url": "https://gta6motors.com/img/vehicles/lure-predator-l20s-gta6.webp",
+    "source": "https://gta6motors.com/vehicles/lure-predator-l20s/",
+    "label": "GTA VI In-game screenshot of L20S variant · Rockstar Games via GTA6 Motors",
+    "kind": "community"
   }
 });
 window.JuraViVehicleVisuals=Object.freeze({get(id){return Object.hasOwn(records,id)?Object.freeze({...records[id]}):null},entries(){return Object.entries(records).map(([id,v])=>[id,{...v}])}});

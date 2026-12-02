@@ -1,7 +1,7 @@
 {
   "catalog": 278,
   "existingReferenceCount": 178,
-  "newAlternateSourceCount": 80,
+  "newAlternateSourceCount": 85,
   "missing": [
     {
       "id": "vi_alpha",
@@ -54,11 +54,6 @@
       "brand": "Nagasaki"
     },
     {
-      "id": "vi_lure_predator",
-      "name": "Lure Predator",
-      "brand": null
-    },
-    {
       "id": "vi_oceanic",
       "name": "Oceanic",
       "brand": null
@@ -69,24 +64,9 @@
       "brand": "Bravado"
     },
     {
-      "id": "vi_police_cruiser_interceptor_",
-      "name": "Vapid Police Cruiser (Interceptor)",
-      "brand": "Vapid"
-    },
-    {
-      "id": "vi_sabre_turbo",
-      "name": "Declasse Sabre Turbo",
-      "brand": "Declasse"
-    },
-    {
       "id": "vi_sheriff_suv",
       "name": "Declasse Sheriff SUV",
       "brand": "Declasse"
-    },
-    {
-      "id": "vi_tow_truck_small_",
-      "name": "Vapid Tow Truck (Small)",
-      "brand": "Vapid"
     },
     {
       "id": "vi_sovereign_107_police",
@@ -97,11 +77,6 @@
       "id": "vi_allander_taxi",
       "name": "Karin Allander Taxi",
       "brand": "Karin"
-    },
-    {
-      "id": "vi_300_h",
-      "name": "Lapwing 300-H",
-      "brand": "Lapwing"
     }
   ]
 }

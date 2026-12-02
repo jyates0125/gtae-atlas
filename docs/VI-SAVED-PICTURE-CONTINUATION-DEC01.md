@@ -41,3 +41,7 @@ Added Como, Lifta, Golfer, Bison Monster, Airboat, Elegy, Impaler and Buffalo ST
 
 ## Dated source return index
 See [vehicle source index — December 1, 2026](evidence/vi-vehicle-source-index-2026-12-01.json) for the database links and future FORGE research leads. Preserve the shared image references; do not treat images as editable mesh assets. No FORGE implementation changes.
+
+
+## Final gap search — Dec 1
+Five images opened directly and visually inspected: Lapwing 300-H, Sabre Turbo, small Tow Truck, Police Cruiser Interceptor, Lure Predator L20S. Source page labels distinguish trailer crops from in-game screenshots. L20S is a specific variant of the existing generic Lure Predator record. No AI-enhanced or GTA V substitutes used. 263 image references, 15 remaining. GTA6 Motors terms forbid bulk copying of database/text; five individual image URL references are not a database import. Creado/Ganado identity overlap needs reconciliation before adding another image, Allander Taxi and Sovereign Police image placeholders rejected, legacy Alpha evidence may be rumor only. Source index extended. No production changes; CI pending.

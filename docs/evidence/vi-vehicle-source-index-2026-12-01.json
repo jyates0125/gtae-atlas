@@ -55,6 +55,22 @@
       "name": "GTADB.ORG",
       "url": "https://github.com/rolux/gtadb.org",
       "use": "Licensed map and landmark material per repository license; not a verified vehicle mesh source"
+    },
+    {
+      "name": "GTA6 Motors",
+      "url": "https://gta6motors.com/vehicles/",
+      "use": "Individual screenshots and launch vehicle facts; distinguishes AI-enhanced images from game screenshots",
+      "terms": "https://gta6motors.com/terms/"
+    },
+    {
+      "name": "GTA 6 Map Wiki",
+      "url": "https://gta6mapwiki.com/vehicles",
+      "use": "Vehicle variant and gameplay leads; some images unavailable"
+    },
+    {
+      "name": "Leonida Toolkit",
+      "url": "https://leonidatoolkit.com/catalog/vehicles/",
+      "use": "Variant names and roster leads"
     }
   ],
   "rules": [
