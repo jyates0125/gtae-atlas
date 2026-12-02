@@ -33,4 +33,13 @@ let events=0;const elements=Object.fromEntries(api.fields.map(id=>[id,{type:id.s
 const document={getElementById:id=>elements[id],defaultView:{Event:class{}}};
 a.deepEqual(api.restore(document,state),state);a.equal(events,1);a.deepEqual(api.capture(document),state);
 const intact=store.getItem(api.KEY);data.set(api.KEY,'broken');a.throws(()=>api.saveNew(store,base,'build008',now));a.equal(data.get(api.KEY),'broken');data.set(api.KEY,intact);
+const garage=require('../atlas263-forge-collections.js');
+const rows=garage.collect({detailed:api.read(store)});
+a.equal(rows.length,4);
+a.equal(rows.find(x=>x.detailedId==='build001').detail,'Saved detailed build · Office Garage');
+a.equal(rows.find(x=>x.detailedId==='build004').world,'vi');
+a.equal(rows.find(x=>x.detailedId==='build002').subtitle,'Bravado Banshee · HSW');
+a.equal(rows.find(x=>x.detailedId==='build003').subtitle,'Bravado Banshee 900R');
+a.ok(rows.every(x=>!x.preview&&!x.owned));
+a.deepEqual(garage.collect({detailed:{schema:1,builds:[{}]}}),[]);
 console.log('PASS exact 21-control round trip, separate game and variant identities, independent named builds, garage assignment, backup, invalid and stale writes');
