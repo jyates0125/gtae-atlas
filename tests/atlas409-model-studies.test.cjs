@@ -53,7 +53,13 @@ for(const [type,v,vi] of [['Sports concept','banshee','vi_banshee'],['Touring co
  assert.equal(f.visualPlatform(vi),v);
  assert.equal(f.modelProfile(type,vi),f.modelProfile(type,v));
  assert.equal(hash(f.build(type,vi,'#30323a',{stripe:'dual',rim:'gold'})),hash(f.build(type,v,'#30323a',{stripe:'dual',rim:'gold'})));
- assert.deepEqual(f.workshopCatalog(vi),[]);
+ if(vi==='vi_banshee'){
+  const groups=f.workshopCatalog(vi);
+  assert.deepEqual(groups.map(g=>g.key),['decals','front-bumper','rear-bumper','hood','spoiler','skirts','diffuser','exhaust']);
+  assert.equal(groups.reduce((n,g)=>n+g.options.length,0),16);
+  assert.equal(f.normalize({workshopOptions:{'front-bumper':'front-bumper-1'}},vi).workshopOptions['front-bumper'],'front-bumper-1');
+  assert.deepEqual(f.normalize({workshopOptions:{'hsw-conversion':'hsw-conversion','bennys-conversion':'bennys-banshee2','armor':'armor-5'}},vi).workshopOptions,{});
+ }else assert.deepEqual(f.workshopCatalog(vi),[]);
  assert.deepEqual(f.workshopLiveries(vi),[]);
  assert.deepEqual(f.normalize({workshopLivery:'banshee-white-double',workshopOptions:{engine:'engine-1'}},vi).workshopOptions,{});
  assert.equal(f.normalize({workshopLivery:'banshee-white-double'},vi).workshopLivery,'none');
@@ -61,3 +67,22 @@ for(const [type,v,vi] of [['Sports concept','banshee','vi_banshee'],['Touring co
 assert.equal(f.visualPlatform('vi_dominator67_buggy'),'vi_dominator67_buggy');
 assert.equal(f.visualPlatform('vi_ganado70'),'vi_ganado70');
 console.log('PASS Atlas 41.5 shared visual platform, independent game workshop data');
+
+// Recorded VI performance choices and saved paint remain isolated from Online.
+assert.deepEqual(f.detailedWorkshopModels('vi').slice().sort(),['vi_banshee','vi_burrito','vi_dominator67_buggy','vi_ganado70','vi_stanier55','vi_sultan']);
+const burrito=f.workshopCatalog('vi_burrito');
+assert.equal(burrito.find(g=>g.key==='boost').options[0].name,'Turbo Upgrade');
+assert.equal(f.workshopEffect('vi_burrito','boost','boost-0'),'performance');
+const selected=f.applyWorkshopSelection('vi_burrito',{},'boost','boost-0');
+const design=f.normalize({accent:'#123456',workshopOptions:selected},'vi_burrito');
+assert.equal(design.accent,'#123456');assert.equal(design.workshopOptions.boost,'boost-0');
+assert.deepEqual(f.normalize({workshopOptions:selected},'vi_banshee').workshopOptions,{});
+assert.ok(f.workshopCatalog('vi_ganado70').find(g=>g.key==='engine').options.some(o=>o.name==='Engine Upgrade Stage 2'));
+assert.ok(f.workshopCatalog('vi_stanier55').every(g=>g.options.every(o=>o.price===null)));
+console.log('PASS VI workshop expansion, saved paint, model-specific performance and no cross-game conversions');
+
+// Separate finish plans, including legacy records with no secondary override.
+for(const primary of ['solid','metallic','satin','stealth','pearlescent'])for(const secondary of ['solid','metallic','satin','stealth','pearlescent']){
+ const d=f.normalize({finish:primary,secondaryFinish:secondary,accent:'#cc7733'},'vi_banshee');assert.equal(d.finish,primary);assert.equal(d.secondaryFinish,secondary);assert.equal(d.accent,'#cc7733');
+}
+assert.ok(!Object.hasOwn(f.normalize({finish:'satin'}),'secondaryFinish'));assert.ok(!Object.hasOwn(f.normalize({secondaryFinish:'invalid'}),'secondaryFinish'));
