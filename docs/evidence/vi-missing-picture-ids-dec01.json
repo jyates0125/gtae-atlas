@@ -1,7 +1,7 @@
 {
   "catalog": 278,
   "existingReferenceCount": 178,
-  "newAlternateSourceCount": 12,
+  "newAlternateSourceCount": 21,
   "missing": [
     {
       "id": "vi_alpha",
@@ -57,11 +57,6 @@
       "id": "vi_washington",
       "name": "Washington",
       "brand": "Albany"
-    },
-    {
-      "id": "vi_vamos",
-      "name": "Declasse Vamos",
-      "brand": "Declasse"
     },
     {
       "id": "vi_aerobike",
@@ -214,48 +209,13 @@
       "brand": "Sirius"
     },
     {
-      "id": "vi_sungrazer_61",
-      "name": "'61 Sirius Sungrazer",
-      "brand": "Sirius"
-    },
-    {
       "id": "vi_spritz",
       "name": "Benefactor Spritz",
       "brand": "Benefactor"
     },
     {
-      "id": "vi_greta",
-      "name": "BF Greta",
-      "brand": "BF"
-    },
-    {
       "id": "vi_lasso_90",
       "name": "Willard Lasso '90",
-      "brand": "Willard"
-    },
-    {
-      "id": "vi_chavos_xs",
-      "name": "Dinka Chavos XS",
-      "brand": "Dinka"
-    },
-    {
-      "id": "vi_feroci_98",
-      "name": "Karin Feroci '98",
-      "brand": "Karin"
-    },
-    {
-      "id": "vi_grouse_92",
-      "name": "Willard Grouse '92",
-      "brand": "Willard"
-    },
-    {
-      "id": "vi_schafter_s",
-      "name": "Benefactor Schafter S",
-      "brand": "Benefactor"
-    },
-    {
-      "id": "vi_transient",
-      "name": "Willard Transient",
       "brand": "Willard"
     },
     {
@@ -407,11 +367,6 @@
       "id": "vi_dominator_65",
       "name": "'65 Vapid Dominator",
       "brand": "Vapid"
-    },
-    {
-      "id": "vi_stallion_68",
-      "name": "'68 Classique Stallion",
-      "brand": "Classique"
     },
     {
       "id": "vi_reclaimer_70",

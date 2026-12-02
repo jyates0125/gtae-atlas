@@ -1140,6 +1140,60 @@ const records=Object.freeze({
     "source": "https://gtarookie.com/gta-6/vehicles/sedans/bravado-bogan/",
     "label": "GTA VI in-game vehicle-list screenshot · Rockstar Games via GTA Rookie",
     "kind": "community"
+  },
+  "vi_chavos_xs": {
+    "url": "https://gtarookie.com/images/gta-6/vehicles/sedans/dinka-chavos-xs.jpg",
+    "source": "https://gtarookie.com/gta-6/vehicles/sedans/dinka-chavos-xs/",
+    "label": "GTA VI in-game vehicle-list screenshot · Rockstar Games via GTA Rookie",
+    "kind": "community"
+  },
+  "vi_feroci_98": {
+    "url": "https://gtarookie.com/images/gta-6/vehicles/sedans/98-karin-feroci.jpg",
+    "source": "https://gtarookie.com/gta-6/vehicles/sedans/98-karin-feroci/",
+    "label": "GTA VI in-game vehicle-list screenshot · Rockstar Games via GTA Rookie",
+    "kind": "community"
+  },
+  "vi_greta": {
+    "url": "https://gtarookie.com/images/gta-6/vehicles/sedans/bf-greta.jpg",
+    "source": "https://gtarookie.com/gta-6/vehicles/sedans/bf-greta/",
+    "label": "GTA VI in-game vehicle-list screenshot · Rockstar Games via GTA Rookie",
+    "kind": "community"
+  },
+  "vi_grouse_92": {
+    "url": "https://gtarookie.com/images/gta-6/vehicles/sedans/92-willard-grouse.jpg",
+    "source": "https://gtarookie.com/gta-6/vehicles/sedans/92-willard-grouse/",
+    "label": "GTA VI in-game vehicle-list screenshot · Rockstar Games via GTA Rookie",
+    "kind": "community"
+  },
+  "vi_schafter_s": {
+    "url": "https://gtarookie.com/images/gta-6/vehicles/sedans/benefactor-schafter-s.jpg",
+    "source": "https://gtarookie.com/gta-6/vehicles/sedans/benefactor-schafter-s/",
+    "label": "GTA VI in-game vehicle-list screenshot · Rockstar Games via GTA Rookie",
+    "kind": "community"
+  },
+  "vi_sungrazer_61": {
+    "url": "https://gtarookie.com/images/gta-6/vehicles/sedans/61-sirius-sungrazer.jpg",
+    "source": "https://gtarookie.com/gta-6/vehicles/sedans/61-sirius-sungrazer/",
+    "label": "GTA VI in-game vehicle-list screenshot · Rockstar Games via GTA Rookie",
+    "kind": "community"
+  },
+  "vi_transient": {
+    "url": "https://gtarookie.com/images/gta-6/vehicles/sedans/willard-transient.jpg",
+    "source": "https://gtarookie.com/gta-6/vehicles/sedans/willard-transient/",
+    "label": "GTA VI in-game vehicle-list screenshot · Rockstar Games via GTA Rookie",
+    "kind": "community"
+  },
+  "vi_stallion_68": {
+    "url": "https://gtarookie.com/images/gta-6/vehicles/muscle/68-classique-stallion.jpg",
+    "source": "https://gtarookie.com/gta-6/vehicles/muscle/68-classique-stallion/",
+    "label": "GTA VI in-game vehicle-list screenshot · Rockstar Games via GTA Rookie",
+    "kind": "community"
+  },
+  "vi_vamos": {
+    "url": "https://gtarookie.com/images/gta-6/vehicles/muscle/74-declasse-vamos.jpg",
+    "source": "https://gtarookie.com/gta-6/vehicles/muscle/74-declasse-vamos/",
+    "label": "GTA VI in-game vehicle-list screenshot · Rockstar Games via GTA Rookie",
+    "kind": "community"
   }
 });
 window.JuraViVehicleVisuals=Object.freeze({get(id){return Object.hasOwn(records,id)?Object.freeze({...records[id]}):null},entries(){return Object.entries(records).map(([id,v])=>[id,{...v}])}});
