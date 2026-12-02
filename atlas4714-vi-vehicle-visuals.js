@@ -1194,6 +1194,84 @@ const records=Object.freeze({
     "source": "https://gtarookie.com/gta-6/vehicles/muscle/74-declasse-vamos/",
     "label": "GTA VI in-game vehicle-list screenshot · Rockstar Games via GTA Rookie",
     "kind": "community"
+  },
+  "vi_reclaimer_70": {
+    "url": "https://gtarookie.com/images/gta-6/vehicles/pickups/70-vapid-reclaimer.jpg",
+    "source": "https://gtarookie.com/gta-6/vehicles/pickups/70-vapid-reclaimer/",
+    "label": "GTA VI in-game vehicle-list screenshot · Rockstar Games via GTA Rookie",
+    "kind": "community"
+  },
+  "vi_montagne_pickup": {
+    "url": "https://gtarookie.com/images/gta-6/vehicles/pickups/vapid-montagne-pickup.jpg",
+    "source": "https://gtarookie.com/gta-6/vehicles/pickups/vapid-montagne-pickup/",
+    "label": "GTA VI in-game vehicle-list screenshot · Rockstar Games via GTA Rookie",
+    "kind": "community"
+  },
+  "vi_blast": {
+    "url": "https://gtarookie.com/images/gta-6/vehicles/offroad/mer-can-blast.jpg",
+    "source": "https://gtarookie.com/gta-6/vehicles/offroad/mer-can-blast/",
+    "label": "GTA VI in-game vehicle-list screenshot · Rockstar Games via GTA Rookie",
+    "kind": "community"
+  },
+  "vi_injection_73": {
+    "url": "https://gtarookie.com/images/gta-6/vehicles/offroad/73-bf-injection.jpg",
+    "source": "https://gtarookie.com/gta-6/vehicles/offroad/73-bf-injection/",
+    "label": "GTA VI in-game vehicle-list screenshot · Rockstar Games via GTA Rookie",
+    "kind": "community"
+  },
+  "vi_bulldozer": {
+    "url": "https://gtarookie.com/images/gta-6/vehicles/industrial/hvy-bulldozer.jpg",
+    "source": "https://gtarookie.com/gta-6/vehicles/industrial/hvy-bulldozer/",
+    "label": "GTA VI in-game vehicle-list screenshot · Rockstar Games via GTA Rookie",
+    "kind": "community"
+  },
+  "vi_hustler_32": {
+    "url": "https://gtarookie.com/images/gta-6/vehicles/coupes/32-vapid-hustler.jpg",
+    "source": "https://gtarookie.com/gta-6/vehicles/coupes/32-vapid-hustler/",
+    "label": "GTA VI in-game vehicle-list screenshot · Rockstar Games via GTA Rookie",
+    "kind": "community"
+  },
+  "vi_lasso_90": {
+    "url": "https://gtarookie.com/images/gta-6/vehicles/coupes/90-willard-lasso.jpg",
+    "source": "https://gtarookie.com/gta-6/vehicles/coupes/90-willard-lasso/",
+    "label": "GTA VI in-game vehicle-list screenshot · Rockstar Games via GTA Rookie",
+    "kind": "community"
+  },
+  "vi_zombie_bobber": {
+    "url": "https://gtarookie.com/images/gta-6/vehicles/bikes/western-zombie-bobber.jpg",
+    "source": "https://gtarookie.com/gta-6/vehicles/bikes/western-zombie-bobber/",
+    "label": "GTA VI in-game vehicle-list screenshot · Rockstar Games via GTA Rookie",
+    "kind": "community"
+  },
+  "vi_penumbra_ff_97": {
+    "url": "https://gtarookie.com/images/gta-6/vehicles/coupes/97-maibatsu-penumbra-ff.jpg",
+    "source": "https://gtarookie.com/gta-6/vehicles/coupes/97-maibatsu-penumbra-ff/",
+    "label": "GTA VI in-game vehicle-list screenshot · Rockstar Games via GTA Rookie",
+    "kind": "community"
+  },
+  "vi_sovereign_107": {
+    "url": "https://gtarookie.com/images/gta-6/vehicles/bikes/western-sovereign-107.jpg",
+    "source": "https://gtarookie.com/gta-6/vehicles/bikes/western-sovereign-107/",
+    "label": "GTA VI in-game vehicle-list screenshot · Rockstar Games via GTA Rookie",
+    "kind": "community"
+  },
+  "vi_cliffhanger_72": {
+    "url": "https://gtarookie.com/images/gta-6/vehicles/bikes/72-western-cliffhanger.jpg",
+    "source": "https://gtarookie.com/gta-6/vehicles/bikes/72-western-cliffhanger/",
+    "label": "GTA VI in-game vehicle-list screenshot · Rockstar Games via GTA Rookie",
+    "kind": "community"
+  },
+  "vi_mamba_gt_64": {
+    "url": "https://gtawiki.app/media/vehicles/declasse-mamba-gt.webp?w=3840",
+    "source": "https://gtawiki.app/vehicles/declasse-mamba-gt",
+    "label": "GTA VI screenshot · Rockstar Games via GTA Wiki · reported model identity",
+    "kind": "community"
+  },
+  "vi_nimbe": {
+    "url": "https://gtawiki.app/media/vehicles/nagasaki-nimbe.webp?w=3840",
+    "source": "https://gtawiki.app/vehicles/nagasaki-nimbe",
+    "label": "GTA VI screenshot · Rockstar Games via GTA Wiki · reported model identity",
+    "kind": "community"
   }
 });
 window.JuraViVehicleVisuals=Object.freeze({get(id){return Object.hasOwn(records,id)?Object.freeze({...records[id]}):null},entries(){return Object.entries(records).map(([id,v])=>[id,{...v}])}});

@@ -1,7 +1,7 @@
 {
   "catalog": 278,
   "existingReferenceCount": 178,
-  "newAlternateSourceCount": 21,
+  "newAlternateSourceCount": 34,
   "missing": [
     {
       "id": "vi_alpha",
@@ -84,11 +84,6 @@
       "brand": "Tuff"
     },
     {
-      "id": "vi_nimbe",
-      "name": "Nagasaki Nimbe",
-      "brand": "Nagasaki"
-    },
-    {
       "id": "vi_ragno",
       "name": "Taci Ragno",
       "brand": "Taci"
@@ -102,16 +97,6 @@
       "id": "vi_zoot_electric_scooter",
       "name": "ZOOT electric scooter",
       "brand": null
-    },
-    {
-      "id": "vi_sovereign_107",
-      "name": "Western Sovereign 107",
-      "brand": "Western"
-    },
-    {
-      "id": "vi_zombie_bobber",
-      "name": "Western Zombie Bobber",
-      "brand": "Western"
     },
     {
       "id": "vi_sfb_1000",
@@ -214,19 +199,9 @@
       "brand": "Benefactor"
     },
     {
-      "id": "vi_lasso_90",
-      "name": "Willard Lasso '90",
-      "brand": "Willard"
-    },
-    {
       "id": "vi_devanity_59",
       "name": "Albany DeVanity '59",
       "brand": "Albany"
-    },
-    {
-      "id": "vi_hustler_32",
-      "name": "Vapid Hustler '32",
-      "brand": "Vapid"
     },
     {
       "id": "vi_comet_88",
@@ -234,19 +209,9 @@
       "brand": "Pfister"
     },
     {
-      "id": "vi_mamba_gt_64",
-      "name": "Declasse Mamba GT '64",
-      "brand": "Declasse"
-    },
-    {
       "id": "vi_riata_70",
       "name": "Vapid Riata '70",
       "brand": "Vapid"
-    },
-    {
-      "id": "vi_blast",
-      "name": "Mer-Can Blast",
-      "brand": "Mer-Can"
     },
     {
       "id": "vi_bison_900_95_monster",
@@ -257,11 +222,6 @@
       "id": "vi_swamp_blaster",
       "name": "Swamp Blaster",
       "brand": null
-    },
-    {
-      "id": "vi_montagne_pickup",
-      "name": "Vapid Montagne Pickup",
-      "brand": "Vapid"
     },
     {
       "id": "vi_sandking_xt",
@@ -287,11 +247,6 @@
       "id": "vi_trotter_95",
       "name": "Willard Trotter '95",
       "brand": "Willard"
-    },
-    {
-      "id": "vi_cliffhanger_72",
-      "name": "Western Cliffhanger '72",
-      "brand": "Western"
     },
     {
       "id": "vi_fcr_1000",
@@ -344,11 +299,6 @@
       "brand": "HVY"
     },
     {
-      "id": "vi_bulldozer",
-      "name": "HVY Bulldozer",
-      "brand": "HVY"
-    },
-    {
       "id": "vi_como",
       "name": "Dingus Como",
       "brand": "Dingus"
@@ -369,24 +319,9 @@
       "brand": "Vapid"
     },
     {
-      "id": "vi_reclaimer_70",
-      "name": "'70 Vapid Reclaimer",
-      "brand": "Vapid"
-    },
-    {
       "id": "vi_riata",
       "name": "Vapid Riata",
       "brand": "Vapid"
-    },
-    {
-      "id": "vi_penumbra_ff_97",
-      "name": "'97 Maibatsu Penumbra FF",
-      "brand": "Maibatsu"
-    },
-    {
-      "id": "vi_injection_73",
-      "name": "'73 BF Injection",
-      "brand": "BF"
     },
     {
       "id": "vi_wastelander",

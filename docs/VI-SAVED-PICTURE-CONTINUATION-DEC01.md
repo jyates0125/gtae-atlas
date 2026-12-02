@@ -13,3 +13,7 @@ Six individually inspected screenshots: Akane, Apoc, Arcturus '93, Allander, Gre
 
 ## Next batch and regression repair
 Nine individual source-page image links opened and inspected: Chavos XS, Feroci '98, Greta, Grouse '92, Schafter S, Sungrazer '61, Transient, Stallion '68, Vamos '74. 199 total picture references, 79 unmatched. Previous CI vehicle-worlds job 143196332607 failed because the gallery removed the gameplay Research source link. Restored the original gameplay evidence link (not a picture-only substitute); image attribution stays centralized. Updated the controlled gallery browser regression to assert both failed-image unavailable and successful-image display, preserving GTA V concept fallback. Registered the image inventory contract in existing focused CI. No unrelated 3D or rotation changes.
+
+
+## Consolidated batch
+13 individually opened image URLs: 11 game-list screenshots plus two reported screenshot identities (Mamba GT and Nimbe). 212 references; 66 remaining. No asset binary copying or new data extraction scripts. Previous vehicle-worlds run failed from a truncated Python assertion; restored the complete exact source assertion and reset fixture state. CI must rerun before integration.

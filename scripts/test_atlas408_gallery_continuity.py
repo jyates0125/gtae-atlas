@@ -97,7 +97,8 @@ with ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=str(PUBLIC))) a
             expect(cards).to_have_count(1,timeout=15000)
             cards.locator('img').evaluate("(img)=>img.loading='eager'")
             expect(cards).to_have_attribute('data-image-state','vi-reference',timeout=15000)
-            expect(cards.locator('img')).to_have_attribute('src',__import__('re').compile('003430200d87b219.webp
+            expect(cards.locator('img')).to_have_attribute('src','https://vi.gtax.dev/images/vehicles/large/003430200d87b219.webp')
+            allow_vi_picture=False
             expect(cards.locator('.j90-acquisition')).to_contain_text('Registration candidate')
             page.goto(origin+'atlas90-vehicles6.html?acquisition=water-temporary')
             expect(cards).to_have_count(12,timeout=15000)
