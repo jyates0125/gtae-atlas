@@ -84,9 +84,9 @@ function restore(document,input){
  const state=settings(input);
  const elements=fields.map(id=>{const el=document.getElementById(id);if(!el)throw Error('Missing customization control '+id);return [id,el]});
  for(const [id,el] of elements){if(el.type==='checkbox')el.checked=state[id]==='true';else el.value=state[id]}
- // Existing viewer listeners apply every setting; use the last field event
- // after all values have been assigned so no partial configuration is rendered.
- const final=elements[elements.length-1][1];
+ // The smoke input synchronizes both tire presets and shared color controls,
+ // then applies the complete state in a single render.
+ const final=elements.find(([id])=>id==='smokeColor')[1];
  final.dispatchEvent(new document.defaultView.Event('input',{bubbles:true}));
  return capture(document);
 }
