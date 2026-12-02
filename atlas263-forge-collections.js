@@ -45,7 +45,7 @@ function collect(stores,weaponNames={}){
  if(stores.detailed&&detailed){
   try{for(const item of detailed.decode(stores.detailed).builds){
    const world=item.world==='v-online'?'v':item.world==='v-story'?'story':'vi';
-   rows.push({world,kind:'vehicle',model:item.model,title:item.name,subtitle:detailed.labelFor(item.world,item.model,item.variant),detail:'Saved detailed build · '+(item.property?.name||'Unassigned'),paint:item.settings.primary,detailedId:item.id,detailedIdentity:{world:item.world,model:item.model,variant:item.variant},href:'./atlas-vehicle-configurator.html?'+(world==='vi'?'world=vi&':world==='story'?'world=story&':'')+'model='+encodeURIComponent(item.model)+'&source=collection#vehicle-showroom'});
+   rows.push({world,kind:'vehicle',model:item.model,title:item.name,subtitle:detailed.labelFor(item.world,item.model,item.variant),detail:'Saved detailed build · '+(item.property?.name||'Unassigned'),paint:item.settings.primary,detailedId:item.id,detailedIdentity:{world:item.world,model:item.model,variant:item.variant},href:'./atlas-vehicle-configurator.html?'+(world==='vi'?'world=vi&':world==='story'?'world=story&':'')+'model='+encodeURIComponent(item.model)+'&variant='+encodeURIComponent(item.variant)+'&source=collection#vehicle-showroom'});
   }}catch{/* Preserve unreadable source; browser reports a separate recovery message. */}
  }
  for(const world of ['v','vi']){
