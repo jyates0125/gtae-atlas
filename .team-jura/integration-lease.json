@@ -1,14 +1,14 @@
 {
   "schema": 1,
   "resource": "public GTAE shared integration",
-  "state": "held",
-  "owner": "Team Jura manual PR 464",
-  "token": "manual-464-e41336b",
-  "acquiredAtUtc": "2026-12-02T14:37:31.748Z",
-  "reviewAfterUtc": "2026-12-02T14:52:31.748Z",
+  "state": "free",
+  "owner": null,
+  "token": null,
+  "acquiredAtUtc": null,
+  "reviewAfterUtc": null,
   "notes": "Coordination ref only. Never merge into product branches. Acquire with a non-forced expected-head update to a direct child; reread token. Release only own token. Review-after is a stale-warning, not permission to steal.",
-  "previousToken": "manual-builder-inline-463-bc2d4ce",
-  "lastReleaseUtc": "2026-12-02T04:48:00Z",
+  "previousToken": "manual-464-e41336b",
+  "lastReleaseUtc": "2026-12-02T14:37:56.484Z",
   "lastProbe": "competing update rejected",
-  "lastReleaseReceipt": "PR #463 merged 9d02c88e474802c55607e829a2ff2fd30ad361c1; candidate tree match true"
+  "lastReleaseReceipt": "PR #464 merged 8db2b7d99d5767eae2c2b81ac6bb6f227bf5f2a8; candidate comparison changed files 0"
 }
