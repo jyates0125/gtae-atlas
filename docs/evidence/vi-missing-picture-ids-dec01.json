@@ -1,0 +1,72 @@
+{
+  "catalog": 278,
+  "existingReferenceCount": 178,
+  "newAlternateSourceCount": 100,
+  "missing": [],
+  "crossGameReferences": [
+    {
+      "id": "vi_sovereign_107_police",
+      "originGame": "V",
+      "reason": "Owner-approved labeled interim reference for shared vehicle."
+    },
+    {
+      "id": "vi_alpha",
+      "originGame": "V",
+      "archiveKey": "alpha",
+      "reason": "Interim reference; VI appearance or exact identity is not established by this picture."
+    },
+    {
+      "id": "vi_cheetah_classic",
+      "originGame": "V",
+      "archiveKey": "cheetah2",
+      "reason": "Interim reference; VI appearance or exact identity is not established by this picture."
+    },
+    {
+      "id": "vi_blaze",
+      "originGame": "V",
+      "archiveKey": "blazer",
+      "reason": "Interim reference; VI appearance or exact identity is not established by this picture."
+    },
+    {
+      "id": "vi_feltzer",
+      "originGame": "V",
+      "archiveKey": "feltzer2",
+      "reason": "Interim reference; VI appearance or exact identity is not established by this picture."
+    },
+    {
+      "id": "vi_gauntlet",
+      "originGame": "V",
+      "archiveKey": "gauntlet",
+      "reason": "Interim reference; VI appearance or exact identity is not established by this picture."
+    },
+    {
+      "id": "vi_kuruma",
+      "originGame": "V",
+      "archiveKey": "kuruma",
+      "reason": "Interim reference; VI appearance or exact identity is not established by this picture."
+    },
+    {
+      "id": "vi_tampa",
+      "originGame": "V",
+      "archiveKey": "tampa",
+      "reason": "Interim reference; VI appearance or exact identity is not established by this picture."
+    },
+    {
+      "id": "vi_washington",
+      "originGame": "V",
+      "archiveKey": "washington",
+      "reason": "Interim reference; VI appearance or exact identity is not established by this picture."
+    },
+    {
+      "id": "vi_dinghy_2_seater_",
+      "originGame": "V",
+      "archiveKey": "dinghy2",
+      "reason": "Interim reference; VI appearance or exact identity is not established by this picture."
+    },
+    {
+      "id": "vi_oceanic",
+      "originGame": "Vice City",
+      "reason": "Historical Oceanic reference; GTABase and GTADB identify related Stanier '55 in VI; existing IDs retained."
+    }
+  ]
+}
