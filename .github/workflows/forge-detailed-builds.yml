@@ -4,6 +4,8 @@ on:
     branches: [development]
     paths:
       - 'atlas-forge-detailed-builds.js'
+      - 'atlas263-forge-collections.js'
+      - 'atlas-forge-collections.html'
       - 'scripts/test_forge_detailed_builds.cjs'
       - '.github/workflows/forge-detailed-builds.yml'
 permissions:
@@ -16,4 +18,4 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --check atlas-forge-detailed-builds.js && node scripts/test_forge_detailed_builds.cjs
+      - run: node --check atlas-forge-detailed-builds.js && node --check atlas263-forge-collections.js && node scripts/test_forge_detailed_builds.cjs
