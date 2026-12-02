@@ -132,6 +132,8 @@ with ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=str(P))) as ser
             expect(stage.locator('[data-workshop-category="front-bumper"] option')).to_have_count(3)
             expect(stage.locator('[data-workshop-category="armor"]')).to_have_count(0)
             expect(stage.locator('[data-workshop-category="hsw-conversion"]')).to_have_count(0)
+            p.locator('#primaryPalette').select_option('#d9e4f0')
+            expect(p.locator('#paintColor')).to_have_value('#d9e4f0')
             p.locator('#paintColor').fill('#336699')
             p.locator('#secondaryPalette').select_option('#d84443')
             expect(p.locator('#designAccent')).to_have_value('#d84443')
