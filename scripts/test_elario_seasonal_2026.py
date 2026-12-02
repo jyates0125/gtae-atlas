@@ -70,8 +70,9 @@ try:
                     img.scroll_into_view_if_needed()
                     assert img.evaluate("""img=>{const r=img.getBoundingClientRect();const x=r.left+r.width/2,y=r.top+r.height/2;return document.elementFromPoint(x,y)===img}"""), "Seasonal artwork covered by another layer"
                     assert card.evaluate("(e)=>getComputedStyle(e).position==='relative' && Number(getComputedStyle(e).zIndex)>=1"), "Artwork must paint above hero background"
-                    expect(card).to_contain_text("Elario Studios™")
-                    expect(card).to_contain_text("© 2026")
+                    expect(card).to_contain_text("Elario Builds")
+                    expect(card.locator("figcaption")).not_to_contain_text("AI-assisted")
+                    expect(card.get_by_role("link",name="Artwork credits")).to_have_attribute("href","./atlas-credits.html#elario-builds-artwork")
                 else:
                     expect(cards.filter(visible=True)).to_have_count(0)
                     assert "atlas97-proposed-loki-scaly-hero.webp" in hero.evaluate("(e)=>getComputedStyle(e,'::before').backgroundImage")
