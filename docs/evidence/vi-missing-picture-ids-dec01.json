@@ -1,7 +1,7 @@
 {
   "catalog": 278,
   "existingReferenceCount": 178,
-  "newAlternateSourceCount": 2,
+  "newAlternateSourceCount": 6,
   "missing": [
     {
       "id": "vi_alpha",
@@ -214,11 +214,6 @@
       "brand": "Karin"
     },
     {
-      "id": "vi_bison_3800",
-      "name": "Bravado Bison 3800",
-      "brand": "Bravado"
-    },
-    {
       "id": "vi_transgressor_67",
       "name": "'67 Sirius Transgressor",
       "brand": "Sirius"
@@ -267,11 +262,6 @@
       "id": "vi_lasso_90",
       "name": "Willard Lasso '90",
       "brand": "Willard"
-    },
-    {
-      "id": "vi_animus",
-      "name": "Obey Animus",
-      "brand": "Obey"
     },
     {
       "id": "vi_chavos_xs",
@@ -347,11 +337,6 @@
       "id": "vi_sandking_xt",
       "name": "Vapid Sandking XT",
       "brand": "Vapid"
-    },
-    {
-      "id": "vi_crawler_82",
-      "name": "Canis Crawler '82",
-      "brand": "Canis"
     },
     {
       "id": "vi_moocher_83",
@@ -482,11 +467,6 @@
       "id": "vi_wastelander",
       "name": "HVY Wastelander",
       "brand": "HVY"
-    },
-    {
-      "id": "vi_shifter",
-      "name": "Vapid Shifter",
-      "brand": "Vapid"
     },
     {
       "id": "vi_aphid",

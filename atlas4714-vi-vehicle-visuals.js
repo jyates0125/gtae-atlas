@@ -1080,6 +1080,30 @@ const records=Object.freeze({
     "source": "https://gtawiki.app/vehicles/truffade-thrax",
     "label": "GTA VI screenshot · Rockstar Games via GTA Wiki · reported identity",
     "kind": "community"
+  },
+  "vi_animus": {
+    "url": "https://gtarookie.com/images/gta-6/vehicles/sedans/obey-animus.jpg",
+    "source": "https://gtarookie.com/gta-6/vehicles/sedans/obey-animus/",
+    "label": "GTA VI in-game vehicle-list screenshot · Rockstar Games via GTA Rookie",
+    "kind": "community"
+  },
+  "vi_bison_3800": {
+    "url": "https://gtarookie.com/images/gta-6/vehicles/pickups/bravado-bison-3800.jpg",
+    "source": "https://gtarookie.com/gta-6/vehicles/pickups/bravado-bison-3800/",
+    "label": "GTA VI in-game vehicle-list screenshot · Rockstar Games via GTA Rookie",
+    "kind": "community"
+  },
+  "vi_shifter": {
+    "url": "https://gtarookie.com/images/gta-6/vehicles/vans/vapid-shifter.jpg",
+    "source": "https://gtarookie.com/gta-6/vehicles/vans/vapid-shifter/",
+    "label": "GTA VI in-game vehicle-list screenshot · Rockstar Games via GTA Rookie",
+    "kind": "community"
+  },
+  "vi_crawler_82": {
+    "url": "https://gtarookie.com/images/gta-6/vehicles/suvs/82-canis-crawler.jpg",
+    "source": "https://gtarookie.com/gta-6/vehicles/suvs/82-canis-crawler/",
+    "label": "GTA VI in-game vehicle-list screenshot · Rockstar Games via GTA Rookie",
+    "kind": "community"
   }
 });
 window.JuraViVehicleVisuals=Object.freeze({get(id){return Object.hasOwn(records,id)?Object.freeze({...records[id]}):null},entries(){return Object.entries(records).map(([id,v])=>[id,{...v}])}});
