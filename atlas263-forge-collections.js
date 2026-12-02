@@ -189,10 +189,19 @@ function start(w){const d=w.document;async function init(){
     });
    }
    if(row.detailedId){
+    // Do not route a detailed save to a non-interactive legacy fallback.
+    const route=w.ElarioDetailedViewerRoutes?.routeFor?.(row.detailedIdentity);
+    if(!route){
+     a.removeAttribute('href');a.setAttribute('aria-disabled','true');
+     a.textContent='Detailed viewer pending';
+     card.append(make('p','Full build retained · matching interactive viewer pending.'));
+    }else{
+    a.href=route;
     a.addEventListener('click',event=>{
      try{w.sessionStorage.setItem('elario-detailed-build-handoff-v1',JSON.stringify({id:row.detailedId,...row.detailedIdentity}))}
      catch{event.preventDefault();count.textContent='Saved build handoff blocked; original device save unchanged.'}
     });
+    }
    }
    card.append(a);
    // Only exact mapped model identities may open a workshop. Story ownership
