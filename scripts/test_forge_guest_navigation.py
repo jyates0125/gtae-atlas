@@ -52,3 +52,18 @@ for name in ['atlas-forge-collections.html','atlas-vehicle-configurator.html']:
     assert 'https://leonidex.com/guides/gta-6-mod-shops-guide' not in raw
     assert 'https://github.com/DurtyFree/gta-v-data-dumps/tree/b65684e00f689fdec405c5f1055322c802d3c895' not in raw
 print('PASS Banshee attribution centralized on Credits; workshop status retained')
+
+# Catalog attribution is centralized; do not remove compact on-map license notices.
+for name in ['atlas90-vehicles5.html','atlas90-vehicles6.html','atlas90-weapons.html','atlas93-garage.html','atlas-database.html','atlas-collectibles.html','atlas-vehicle-configurator.html']:
+    page=Page(name)
+    assert './atlas-credits.html#catalog-image-sources' in page.links,name
+    assert not any(link in page.links for link in ['https://github.com/Stuyk/gtav-image-archive','https://gtadb.net/vehicles/','https://gtadb.net/weapons/','https://gtadb.net/gta-6/vehicles/','https://www.gtabase.com/gta-6/vehicles/']),name
+assert 'catalog-image-sources' in credits.ids
+for link in ['https://github.com/Stuyk/gtav-image-archive','https://gtadb.net/weapons/','https://gtadb.net/vehicles/','https://gtadb.net/gta-6/vehicles/','https://www.gtabase.com/gta-6/vehicles/','https://www.rockstargames.com/VI/media/screenshots']:
+    assert link in credits.links,link
+stats=Page('atlas-stats.html')
+for anchor in ['sales-2026-11-09','sales-2025-08-07']:
+    assert './atlas-credits.html#'+anchor in stats.links and anchor in credits.ids
+for name in ['atlas.html','atlas-online.html','atlas-vi.html']:
+    assert 'aria-label="Map source attribution"' in (ROOT/name).read_text(),name
+print('PASS central catalog and sales attribution; compact map attribution retained')
