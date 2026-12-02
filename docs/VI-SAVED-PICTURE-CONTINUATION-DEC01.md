@@ -1,0 +1,3 @@
+# Dec 1 — picture-first catalog continuation
+
+Owner requested retaining already located pictures, switching sources for subsequent research, no repeat scraping or downloads, and pausing FORGE expansion. Previous candidate #460 at 756bfeb12b10577c12703f3206ff13df0a5038b2 preserves the original image mappings. This candidate carries 163 external individual picture-page links and the existing 15 inline records; additional inline display awaits asset-specific reuse basis. No additional acquisition or network indexing workflow. 99 unmatched catalog records remain for independent research; weapon image work is separate. Existing FORGE, rotations and production remain untouched.

@@ -103,6 +103,11 @@ function formatState(id){return STATE.owned[id]?'Collected':STATE.wishlist[id]?'
 function setFlag(id,field,value){updateFlag(id,field,value)}
 function el(t,c,v){const n=document.createElement(t);if(c)n.className=c;if(v!==undefined)n.textContent=v;return n}
 const interactiveConceptFor=r=>r.kind==='vehicles6'&&window.JuraForge?.viModelFromOwnership?.(r.id)==='vi_cheetah95'?'wedge':null;
+function picturePageLink(r){
+ if(r.kind!=='vehicles6')return null;
+ const url=r.viPicturePage||r.viVisual?.source;if(!url)return null;
+ const a=el('a','','View vehicle picture ↗');a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.setAttribute('aria-label','View picture source for '+r.name+' (opens new tab)');return a;
+}
 function card(r){const root=el('article','j90-card'),photo=el('div','j90-photo');const img=document.createElement('img');const flags=el('div','j90-flags');let caption,photoStatus='Checking archive image…';
  root.dataset.recordId=r.id;
  if(r.kind==='vehicles6'){root.dataset.evidence=r.evidence;if(r.acquisition)root.dataset.acquisition=r.acquisition.kind;}
@@ -145,7 +150,7 @@ function card(r){const root=el('article','j90-card'),photo=el('div','j90-photo')
   if(model){const forge=el('a','j96-park-link','◈ Open Leonida Forge');forge.href='./atlas-vehicle-configurator.html?world=vi&model='+encodeURIComponent(model);actions.append(forge)}
   const concept=interactiveConceptFor(r);if(concept){root.dataset.forgeInteractive='true';flags.append(el('span','','3D CONCEPT AVAILABLE'));const preview=el('a','j96-park-link','◈ Explore Cheetah ’95 3D concept');preview.href='./forge-concepts.html?concept='+encodeURIComponent(concept)+'&reference='+encodeURIComponent(model);actions.append(preview);body.append(el('p','j90-caption','Approximate Loki Wedge visual study · not a verified game mesh.'));}
  }
- body.append(actions);const links=el('div','j90-card-links');const source=el('a','','Research source ↗');source.href=r.source;source.target='_blank';source.rel='noopener noreferrer';links.append(source);if(r.image&&r.kind!=='vehicles6'){const archive=el('a','','Artwork source ↗');archive.href='https://github.com/Stuyk/gtav-image-archive';archive.target='_blank';archive.rel='noopener noreferrer';links.append(archive)}body.append(links);root.append(body);return root}
+ body.append(actions);const links=el('div','j90-card-links');const source=el('a','','Research source ↗');source.href=r.source;source.target='_blank';source.rel='noopener noreferrer';links.append(source);const pictureLink=picturePageLink(r);if(pictureLink&&pictureLink.href!==source.href)links.append(pictureLink);else if(pictureLink)source.textContent='Research & picture source ↗';if(r.image&&r.kind!=='vehicles6'){const archive=el('a','','Artwork source ↗');archive.href='https://github.com/Stuyk/gtav-image-archive';archive.target='_blank';archive.rel='noopener noreferrer';links.append(archive)}body.append(links);root.append(body);return root}
 function renderComparison(){
  const panel=$('j90Compare');panel.replaceChildren();panel.hidden=!compare.length;
  for(const id of compare){
@@ -167,7 +172,7 @@ function renderComparison(){
   }else if(game==='vehicles5'){if(vehicleWorld==='story')field('Story availability','Individual gameplay verification needed');else field('GTA Online specs','No reviewed profile')}
   else if(game==='vehicles6'){field('Evidence',r.confidence);if(r.brand)field('Brand',r.brand);if(r.benefit)field('Edition / membership',r.benefit.label);if(r.acquisition)field('Registration',r.acquisition.label)}
   else{field('World',weaponWorld==='story'?'GTA V Story references':'GTA Online references');field('Model ID',r.archive)}
-  card.append(details);
+  card.append(details);const pictureLink=picturePageLink(r);if(pictureLink)card.append(pictureLink);
   if(facts?.sourceUrl?.startsWith('https://gtadb.net/')){
    const source=el('a','','GTA Online profile · '+facts.checkedAt);
    source.href=facts.sourceUrl;source.target='_blank';source.rel='noopener noreferrer';card.append(source);
@@ -194,6 +199,7 @@ function initialize(seed){if(game==='weapons')data=seed.weapons.map(k=>make(k,'w
   const vehicle=make(id,'vehicles6',x.displayName||x.name,x.type,x.archive,x.confidence,x.brand);
   if(typeof x.sourceUrl==='string'&&(x.sourceUrl==='https://fullsweepmap.com/wiki/gta6-vehicle-list/'||x.sourceUrl==='https://gtascoop.com/wiki/vehicles/'||(/^(https:\/\/www\.rockstargames\.com\/VI\/|https:\/\/gtadb\.net\/gta-6\/vehicles\/|https:\/\/gta6motors\.com\/(?:guides\/car-customization\/|vehicles\/)|https:\/\/www\.gtabase\.com\/gta-6\/vehicles\/|https:\/\/gta6wiki\.eu\/vehicles\/|https:\/\/www\.gta6map\.net\/wiki\/gta-6\/vehicles\/)/).test(x.sourceUrl)))vehicle.source=x.sourceUrl;
   vehicle.viVisual=window.JuraViVehicleVisuals?.get(x.forgeId)||null;
+  vehicle.viPicturePage=window.JuraViVehicleVisuals?.picturePage(x.forgeId)||null;
   vehicle.benefit=window.JuraForge?.viBenefit?.('vi',x.forgeId)||null;
   vehicle.acquisition=window.JuraForge?.viAcquisition?.('vi',x.forgeId)||null;
   vehicle.evidence=window.JuraForge?.viEvidence?.('vi',x.forgeId)||'community';
