@@ -76,6 +76,17 @@ function saveGarageName(name,remove=false){
   return false;
  }
 }
+function renameGarageLocation(oldName,newName){
+ try{
+  const raw=localStorage.getItem(META);
+  const latest=readLiveMeta();
+  const next=window.JuraGarageMerge.renameLocation(latest,oldName,newName);
+  if(localStorage.getItem(META)!==raw)throw Error('Garage changed in another tab; refresh and retry');
+  const saved={...next,schema:1,updated:new Date().toISOString()};
+  localStorage.setItem(META,JSON.stringify(saved));meta=saved;
+  notice('Garage renamed; all assigned vehicles and saved builds retained.');return true;
+ }catch(e){notice('Garage not renamed: '+String(e.message||e));return false;}
+}
 function notice(msg){const e=$('garageNotice');if(e)e.textContent=msg;else console.info('[Team Jura Garage]',msg)}
 function nice(s){return String(s).replace(/([a-z])([0-9])/g,'$1 $2').replace(/_/g,' ').replace(/\b[a-z]/g,x=>x.toUpperCase())}
 function kind(id){
@@ -112,7 +123,7 @@ function modelInfo(id){const stat=intel[id];return {id,name:stat?.displayName||w
 function getPhoto(r){const img=document.createElement('img');img.loading='lazy';img.decoding='async';img.alt='GTA V archive reference render: '+r.name;img.src=r.image;img.onerror=()=>{img.onerror=null;img.src=r.type==='Boats & Watercraft'?'./art/elario-watercraft-showroom.webp':'./art/jura161-vehicles.webp';img.alt='Original Elario vehicle-showroom concept; a verified model-specific reference render is not available for '+r.name};return img}
 function paintColor(name){return typeof name==='string'&&/^#[0-9a-f]{6}$/i.test(name)?name:PAINTS.find(([n])=>n===name)?.[1]||'#5b6270'}
 function garages(){const select=$('garageLocation');const prior=select.value;select.replaceChildren(new Option('All locations',''));for(const g of meta.garages)select.add(new Option(g,g));select.value=meta.garages.includes(prior)?prior:'';
- const root=$('garageList');root.replaceChildren();for(const g of meta.garages){const row=document.createElement('div');row.className='location-row';const label=document.createElement('span');const count=Object.values(meta.vehicles).filter(x=>x.garage===g).length;label.textContent=g+' · '+count;row.append(label);if(g!=='Main Garage'){const del=document.createElement('button');del.textContent='×';del.title='Remove empty garage';del.setAttribute('aria-label','Remove empty garage '+g);del.type='button';del.onclick=()=>{if(saveGarageName(g,true)){garages();paint()}};row.append(del)}root.append(row)} }
+ const root=$('garageList');root.replaceChildren();for(const g of meta.garages){const row=document.createElement('div');row.className='location-row';const label=document.createElement('span');const count=Object.values(meta.vehicles).filter(x=>x.garage===g).length;label.textContent=g+' · '+count;row.append(label);if(g!=='Main Garage'){const rename=document.createElement('button');rename.textContent='Rename';rename.type='button';rename.setAttribute('aria-label','Rename garage '+g);rename.onclick=()=>{const name=window.prompt('Rename this garage',g);if(name!==null&&name.trim()!==g&&renameGarageLocation(g,name)){garages();paint()}};row.append(rename);const del=document.createElement('button');del.textContent='×';del.title='Remove empty garage';del.setAttribute('aria-label','Remove empty garage '+g);del.type='button';del.onclick=()=>{if(saveGarageName(g,true)){garages();paint()}};row.append(del)}root.append(row)} }
 function card(r){const saved=vehicle(r.id),owned=!!gallery.owned['vehicles5:'+r.id];const c=document.createElement('article');c.className='card'+(owned?' owned':'');const photo=document.createElement('div');photo.className='photo';photo.style.setProperty('--paint',paintColor(saved.paint));photo.append(getPhoto(r));const flag=document.createElement('small');flag.textContent=owned?'✓ OWNED':'MODEL REFERENCE';photo.append(flag);c.append(photo);const body=document.createElement('div');body.className='body';const k=document.createElement('span');k.className='kind';k.textContent=r.type+' · '+(saved.garage||'Not assigned');const h=document.createElement('h3');h.textContent=r.name;let quick=null;if(r.spec){quick=document.createElement('p');quick.className='j104-quick';quick.textContent=[r.spec.manufacturer,r.spec.seats!==null?r.spec.seats+' seats':null,r.spec.topSpeedMph!==null?r.spec.topSpeedMph+' mph tested':null].filter(Boolean).join(' · ')}const acts=document.createElement('div');acts.className='actions';const details=document.createElement('button');details.className='primary';details.type='button';details.textContent='View vehicle';details.onclick=()=>choose(r.id);const own=document.createElement('button');own.type='button';own.textContent=owned?'✓ Owned':'+ Own';own.setAttribute('aria-pressed',String(owned));own.onclick=()=>{if(saveOwners(r.id,!owned))paint()};acts.append(details,own);body.append(k,h);if(quick)body.append(quick);body.append(acts);c.append(body);return c}
 function hasSavedBuild(v){return !!(v.note||v.plate||v.studioName||v.studioBody||v.garage||v.favorite||v.paint&&v.paint!=='Graphite'||v.secondary&&v.secondary!=='Midnight'||v.studioDesign&&Object.keys(v.studioDesign).length)}
 function paint(){const query=$('garageSearch').value.toLowerCase().trim(),type=$('garageFilter').value,where=$('garageLocation').value;

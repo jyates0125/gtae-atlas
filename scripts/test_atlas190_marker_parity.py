@@ -45,8 +45,14 @@ for token in ('hitTargets.push','const clustered=size>1','getComputedStyle' if F
               "sourceFile", "birdFound", "j190-iv-hide-found", "j190-iv-found"):
     assert token in iv,token
 for token in ('j190-iv-scope','GTA IV · 200 Flying Rats','50 Seagulls','j190-iv-found',
-              'j190-marker-status','pigeon-locator','MIT'):
+              'j190-marker-status'):
     assert token in ivhtml,token
+# Detailed attribution is centralized; retain the native map's direct credits route.
+assert './atlas-credits.html#iv-map-sources' in ivhtml
+assert 'pigeon-locator' not in ivhtml
+ivcredits=read('atlas-credits.html').split('id="iv-map-sources"',1)[1].split('</section>',1)[0]
+assert 'https://github.com/whampson/pigeon-locator' in ivcredits
+assert 'de21b7df7ec8b10dfe5abe7290d894efbfc1bd11/LICENSE' in ivcredits and 'MIT' in ivcredits
 # Preserve versioned, local, singular dependencies without locking future releases to v334.
 for asset,minimum in (('atlas-iv.js',334),('atlas-iv.css',200)):
     versions=re.findall(r'(?:src|href)="\./'+re.escape(asset)+r'\?v=(\d+)"',ivhtml)

@@ -100,21 +100,24 @@ with Server(('127.0.0.1',0),partial(Quiet,directory=str(ROOT/'public'))) as serv
                     local.click()
                     expect(p.locator('#vi-mission-'+slug+' ol li')).to_have_count(3)
                 directory=p.locator('#vi-guide-garage-directory')
-                expect(directory.locator('[data-guide-garage]')).to_have_count(13)
+                expect(directory.locator('[data-guide-garage]')).to_have_count(18)
                 expect(directory.locator('[data-guide-garage=mitchell]')).to_contain_text('$4,000')
                 expect(directory.locator('[data-guide-garage=thompson]')).to_contain_text('Company Cars')
                 expect(directory.locator('[data-guide-garage=southside]')).to_contain_text('1010 Murals')
+                expect(directory.locator('[data-guide-garage=shore-court] .j451-edition-tag')).to_have_text('Vintage Vice City Pack')
+                expect(directory.locator('[data-guide-garage=paradise] .j451-edition-tag')).to_have_text('Ultimate Edition')
+                expect(directory.locator('[data-guide-garage=crosstown] .j451-edition-tag')).to_have_text('GTA+')
                 expect(directory.locator('input,button')).to_have_count(0)
                 assert p.evaluate("localStorage.getItem('team-jura-vi-garage-properties-v1')") is None
-                assert directory.locator('section').count()==3
-                assert [group.locator('[data-guide-garage]').count() for group in directory.locator('section').all()]==[8,4,1]
-                assert len(set(directory.locator('[data-guide-garage]').evaluate_all('(cards)=>cards.map(c=>c.dataset.guideGarage)')))==13
+                assert directory.locator('section').count()==6
+                assert [group.locator('[data-guide-garage]').count() for group in directory.locator('section').all()]==[8,4,3,1,1,1]
+                assert len(set(directory.locator('[data-guide-garage]').evaluate_all('(cards)=>cards.map(c=>c.dataset.guideGarage)')))==18
                 # Opening the read-only guide must preserve a real existing ownership record byte-for-byte.
                 property_key='team-jura-vi-garage-properties-v1'
                 property_save=json.dumps({"schema":1,"owned":{"mitchell":True,"southside":True}})
                 p.evaluate("([key,value])=>localStorage.setItem(key,value)",[property_key,property_save])
                 p.reload()
-                expect(directory.locator('[data-guide-garage]')).to_have_count(13)
+                expect(directory.locator('[data-guide-garage]')).to_have_count(18)
                 assert p.evaluate("key=>localStorage.getItem(key)",property_key)==property_save
                 p.evaluate("key=>localStorage.removeItem(key)",property_key)
                 for query,prop in [('Mitchell Auto Center','mitchell'),('Store n Bolt','store-bolt'),('Southside Storage','southside')]:
@@ -151,7 +154,17 @@ with Server(('127.0.0.1',0),partial(Quiet,directory=str(ROOT/'public'))) as serv
                 expect(p.locator('#vi-guide-search-status')).to_be_empty()
                 p.goto(base+'atlas-vi.html')
                 expect(p.locator('#j451-vi-garages a[href="./guides.html#vi-property-mitchell"]')).to_have_count(1)
-                expect(p.locator('#j451-vi-garages a[href^="./guides.html#vi-property-"]')).to_have_count(13)
+                expect(p.locator('#j451-vi-garages a[href^="./guides.html#vi-property-"]')).to_have_count(18)
+                panel=p.locator('#j451-vi-garages')
+                panel.locator('details').first.locator('summary').first.click() if not panel.locator('details').first.evaluate('(el)=>el.open') else None
+                availability=panel.get_by_label('Filter Leonida garage availability')
+                availability.select_option('ultimate')
+                expect(panel.locator('[data-garage-property=paradise]')).to_be_visible()
+                expect(panel.locator('[data-garage-property=mitchell]')).to_be_hidden()
+                availability.select_option('base')
+                expect(panel.locator('[data-garage-property=mitchell]')).to_be_visible()
+                expect(panel.locator('[data-garage-property=paradise]')).to_be_hidden()
+                availability.select_option('all')
                 p.locator('#j132-nav-toggle').click()
                 expect(p.locator('#j132-nav-drawer a[href="./guides.html#vi-story-guides"]')).to_be_visible()
                 p.locator('#j132-search').fill('GTA 6 Chapter 2')
