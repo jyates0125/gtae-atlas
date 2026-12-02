@@ -53,14 +53,15 @@
     },
     "cayo-chests": {
       "activeIds": [
-        "cayo-chest-8",
-        "cayo-chest-11"
+        "cayo-chest-9",
+        "cayo-chest-12"
       ],
-      "checkedAtUtc": "2026-12-01T06:00:00.000Z",
-      "validUntilUtc": "2026-12-02T06:00:00.000Z",
+      "checkedAtUtc": "2026-12-02T06:00:00.000Z",
+      "validUntilUtc": "2026-12-03T06:00:00.000Z",
       "source": "https://gtamap.io/gta-online/daily/treasure-chests/",
+      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/collectibles",
       "confidence": "calculated_unconfirmed_in_game",
-      "sourceObservation": "Dec 1 dated source reports land #8 and underwater #11; existing canonical chest identifiers."
+      "sourceObservation": "Dec 2 dated sources agree on compound north fence and water south of airstrip; canonical GTAMap numbering, not GTA Boss ordinals; not gameplay verified."
     },
     "hidden-caches": {
       "activeIds": [
@@ -83,59 +84,60 @@
     },
     "smoke-products": {
       "activeIds": [
-        "smoke-products-gtamap-1",
+        "smoke-products-gtamap-2",
+        "smoke-products-kortz-center",
         "smoke-products-gtamap-9",
         "smoke-products-gtamap-12",
-        "smoke-products-gtamap-15",
-        "smoke-products-gtamap-22",
+        "smoke-products-vinewood-bowl",
+        "smoke-products-gtamap-16",
+        "smoke-products-west-mirror-drive",
+        "smoke-products-gtamap-21",
         "smoke-products-rockford-tennis",
-        "smoke-products-gtamap-24",
-        "smoke-products-cockingend-drive",
-        "smoke-products-fudge-lane",
-        "smoke-products-gtamap-29"
+        "smoke-products-gtamap-25"
       ],
-      "checkedAtUtc": "2026-12-01T06:00:00.000Z",
-      "validUntilUtc": "2026-12-02T06:00:00.000Z",
+      "checkedAtUtc": "2026-12-02T06:00:00.000Z",
+      "validUntilUtc": "2026-12-03T06:00:00.000Z",
       "source": "https://www.gtaboss.gg/gta-5-online/collectibles",
       "comparisonSource": "https://gtamap.io/gta-online/daily/smoke-on-the-water/",
       "confidence": "calculated_unconfirmed_in_game",
-      "sourceObservation": "Dec 1 GTA Boss ten numbered district selections matched to GTAMap.io permanent coordinate references; no independent current-day selection confirmation."
+      "sourceObservation": "Dec 2 GTA Boss daily list matched to existing geographic references and reviewed aliases; GTAMap.io permanent positions, not independent daily selection confirmation."
     },
     "cayo-stashes": {
       "activeIds": [
-        "cayo-stash-3",
-        "cayo-stash-7"
+        "cayo-stash-6",
+        "cayo-stash-8"
       ],
-      "checkedAtUtc": "2026-12-01T06:00:00.000Z",
-      "validUntilUtc": "2026-12-02T06:00:00.000Z",
+      "checkedAtUtc": "2026-12-02T06:00:00.000Z",
+      "validUntilUtc": "2026-12-03T06:00:00.000Z",
       "source": "https://gtamap.io/gta-online/daily/buried-stashes/",
+      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/collectibles",
       "confidence": "calculated_unconfirmed_in_game",
-      "sourceObservation": "Dec 1 dated GTAMap.io pair; prior reviewed permanent landmark crosswalk in #399; not gameplay verified."
+      "sourceObservation": "Dec 2 dated sources agree on northwest compound fence and northern Main Dock buildings."
     },
     "junk-skydives": {
       "activeIds": [
-        "junk-skydives-mount-josiah",
+        "junk-skydives-mount-chiliad",
+        "junk-skydives-alamo-sea",
+        "junk-skydives-procopio-beach",
         "junk-skydives-mckenzie-field",
-        "junk-skydives-la-puerta",
-        "junk-skydives-paleto-bay",
+        "junk-skydives-palmer-taylor",
         "junk-skydives-grand-senora-desert",
+        "junk-skydives-banham-canyon",
         "junk-skydives-alta",
-        "junk-skydives-la-mesa",
-        "junk-skydives-land-act-dam",
         "junk-skydives-zancudo-river",
         "junk-skydives-vespucci-canals"
       ],
-      "checkedAtUtc": "2026-12-01T06:00:00.000Z",
-      "validUntilUtc": "2026-12-02T06:00:00.000Z",
+      "checkedAtUtc": "2026-12-02T06:00:00.000Z",
+      "validUntilUtc": "2026-12-03T06:00:00.000Z",
       "source": "https://www.gtaboss.gg/gta-5-online/collectibles",
       "comparisonSource": "https://gtamap.io/gta-online/daily/junk-energy-skydives/",
       "confidence": "calculated_unconfirmed_in_game",
-      "sourceObservation": "Dec 1 GTA Boss #4/10/13/15/16/19/20/23/24/25 geographic names mapped to permanent GTAMap.io activation coordinates; GTALens #23 Land Act Dam and #15 Paleto Bay identity confirmed; source-reported approximate crosswalk, not gameplay verified."
+      "sourceObservation": "Dec 2 GTA Boss selects all three Mount Chiliad sites, Grapeseed, Palmer-Taylor, Grand Senora, Banham Canyon, Alta, Zancudo River and Vespucci Canals; existing geographic references retained, Banham single-source XY approximate. Not independently gameplay verified."
     }
   },
   "checkedAtUtc": "2026-12-02T07:00:00.000Z",
-  "status": "partial-current-calculated-not-gameplay-verified",
-  "notes": "Dec 2 partial refresh: Gun Van, Street Dealers, LS Tags, Shipwreck and Hidden Caches. Four expired groups retained for historical reference only. No gameplay verification.",
+  "status": "current-calculated-not-gameplay-verified",
+  "notes": "Dec 2 nine groups current; calculated source-reported selections, not gameplay verified. Current-day independent corroboration varies; approximate coordinate references remain labeled.",
   "supportedGroups": [
     "cayo-chests",
     "gun-van",
@@ -1597,6 +1599,16 @@
       "y": -2413.4,
       "sourceUrl": "https://gtamap.io/gta-online/daily/hidden-caches/",
       "confidence": "approximate"
+    },
+    {
+      "id": "junk-skydives-banham-canyon",
+      "activityId": "junk-skydives",
+      "name": "Junk Energy Skydive · Banham Canyon",
+      "x": -2952.8,
+      "y": 441.4,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/junk-energy-skydives/",
+      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/collectibles",
+      "confidence": "approximate"
     }
   ],
   "islandCatalog": [
@@ -1685,6 +1697,28 @@
       "comparisonSource": "https://www.gtaboss.gg/gta-5-online/collectibles/buried-stashes",
       "confidence": "source-crosschecked",
       "sourceObservation": "Reported XY from GTAMap.io; GTA Boss permanent landmark independently matches the west side of the water tower. Not gameplay-verified; approximate search area only."
+    },
+    {
+      "id": "cayo-stash-6",
+      "activityId": "cayo-stashes",
+      "name": "Northwest compound fence",
+      "x": 4794.9,
+      "y": -5546.5,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/buried-stashes/",
+      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/collectibles/buried-stashes",
+      "confidence": "source-crosschecked",
+      "sourceObservation": "Independent permanent landmark description matches individual XY reference; not gameplay verified."
+    },
+    {
+      "id": "cayo-stash-8",
+      "activityId": "cayo-stashes",
+      "name": "Main Dock north buildings",
+      "x": 4995,
+      "y": -5136.4,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/buried-stashes/",
+      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/collectibles/buried-stashes",
+      "confidence": "source-crosschecked",
+      "sourceObservation": "Independent permanent landmark description matches individual XY reference; not gameplay verified."
     }
   ]
 }
