@@ -1500,6 +1500,54 @@ const records=Object.freeze({
     "source": "https://wiki.eso-ui.com/index.php/GTA_6:Bus",
     "label": "GTA VI vehicle reference · Rockstar Games via ESO Wiki",
     "kind": "community"
+  },
+  "vi_como": {
+    "url": "https://www.gtabase.com/images/gta-6/vehicles/boats/como.jpg",
+    "source": "https://www.gtabase.com/vehicles/gta-6/dinghy",
+    "label": "GTA VI Como reference · Rockstar Games via GTABase",
+    "kind": "community"
+  },
+  "vi_lifta": {
+    "url": "https://www.gtabase.com/images/gta-6/vehicles/utility/hvy-forklift.jpg",
+    "source": "https://www.gtabase.com/vehicles/gta-6/forklift",
+    "label": "GTA VI Lifta reference · Rockstar Games via GTABase",
+    "kind": "community"
+  },
+  "vi_golfer_32": {
+    "url": "https://www.gtabase.com/images/gta-6/vehicles/utility/golfer-32.jpg",
+    "source": "https://www.gtabase.com/gta-6/vehicles/golfer",
+    "label": "GTA VI Golfer '32 reference · Rockstar Games via GTABase",
+    "kind": "community"
+  },
+  "vi_bison_900_95_monster": {
+    "url": "https://www.gtabase.com/images/gta-6/vehicles/temp/bison-900-monster-truck.jpg",
+    "source": "https://www.gtabase.com/vehicles/gta-6/bison-900-monster-truck",
+    "label": "GTA VI Bison 900 Monster screenshot reference · Rockstar Games via GTABase",
+    "kind": "community"
+  },
+  "vi_airboat": {
+    "url": "https://www.gtabase.com/images/gta-6/vehicles/boats/airboat-09.jpg",
+    "source": "https://www.gtabase.com/vehicles/gta-6/airboat-09",
+    "label": "GTA VI Airboat 09 reference · Rockstar Games via GTABase",
+    "kind": "community"
+  },
+  "vi_elegy_retro_custom": {
+    "url": "https://www.gtabase.com/images/gta-6/vehicles/coupes/annis-elegy-retro-custom.jpg",
+    "source": "https://www.gtabase.com/gta-6/vehicles/elegy-retro-custom",
+    "label": "GTA VI Elegy '90; source model name differs reference · Rockstar Games via GTABase",
+    "kind": "community"
+  },
+  "vi_impaler_lx": {
+    "url": "https://www.gtabase.com/images/gta-6/vehicles/sedans/impaler-lx.jpg",
+    "source": "https://www.gtabase.com/vehicles/gta-6/impaler-lx",
+    "label": "GTA VI Impaler '80; source model name differs reference · Rockstar Games via GTABase",
+    "kind": "community"
+  },
+  "vi_buffalo_stx_pursuit": {
+    "url": "https://gta6-emergency.com/_astro/inc-el-0010.Bd43i5AV_1ljqEq.webp",
+    "source": "https://gta6-emergency.com/police-cars/",
+    "label": "Rockstar gameplay screenshot via GTA6 Emergency · likely model identification",
+    "kind": "community"
   }
 });
 window.JuraViVehicleVisuals=Object.freeze({get(id){return Object.hasOwn(records,id)?Object.freeze({...records[id]}):null},entries(){return Object.entries(records).map(([id,v])=>[id,{...v}])}});

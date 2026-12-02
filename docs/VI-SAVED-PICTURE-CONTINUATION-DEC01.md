@@ -33,3 +33,7 @@ Ten individual vehicle detail pages and their image files opened and visually in
 
 ## Site update checkpoint
 Added two individually opened and visually inspected ESO Wiki image references (D7700 and Bus). 250 unique image URLs, 28 unresolved. Removed stray duplicated Python test suffix after browser.close() that caused CI syntax failures. Keep the Atlas names, IDs and saved collection state. Later improve weaker images and collect source-backed registration costs, sell values, spawn locations, chapter unlocks and customization eligibility. Do not infer absent fields or mix V/VI. No FORGE expansion or rotation changes. Public deployment unchanged; exact-head CI pending.
+
+
+## Eight individually inspected image files from wider source search
+Added Como, Lifta, Golfer, Bison Monster, Airboat, Elegy, Impaler and Buffalo STX Pursuit. Each image opened directly on Dec 1 and visually inspected. GTABase uses Elegy '90 and Impaler '80 labels for corresponding source pages; preserve Atlas IDs and names and disclose source name differences. Police screenshot is a likely identification, not confirmed. Allander Taxi source image is a placeholder and was rejected. 258 unique image references, 20 unresolved. Research leads for next pass: GTA6Toolkit, GTA6 Emergency, SixTrack and CutsceneWire (source-specific image credits and permissions). No production changes.

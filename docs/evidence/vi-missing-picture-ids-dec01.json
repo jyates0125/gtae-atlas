@@ -1,7 +1,7 @@
 {
   "catalog": 278,
   "existingReferenceCount": 178,
-  "newAlternateSourceCount": 72,
+  "newAlternateSourceCount": 80,
   "missing": [
     {
       "id": "vi_alpha",
@@ -44,16 +44,6 @@
       "brand": "Albany"
     },
     {
-      "id": "vi_airboat",
-      "name": "Airboat",
-      "brand": null
-    },
-    {
-      "id": "vi_buffalo_stx_pursuit",
-      "name": "Bravado Buffalo STX Pursuit",
-      "brand": "Bravado"
-    },
-    {
       "id": "vi_creado",
       "name": "Vapid Creado",
       "brand": "Vapid"
@@ -62,16 +52,6 @@
       "id": "vi_dinghy_2_seater_",
       "name": "Nagasaki Dinghy (2-seater)",
       "brand": "Nagasaki"
-    },
-    {
-      "id": "vi_elegy_retro_custom",
-      "name": "Annis Elegy Retro Custom",
-      "brand": "Annis"
-    },
-    {
-      "id": "vi_impaler_lx",
-      "name": "Declasse Impaler LX",
-      "brand": "Declasse"
     },
     {
       "id": "vi_lure_predator",
@@ -109,11 +89,6 @@
       "brand": "Vapid"
     },
     {
-      "id": "vi_bison_900_95_monster",
-      "name": "Bravado Bison 900 '95 Monster",
-      "brand": "Bravado"
-    },
-    {
       "id": "vi_sovereign_107_police",
       "name": "Western Sovereign 107 Police",
       "brand": "Western"
@@ -122,21 +97,6 @@
       "id": "vi_allander_taxi",
       "name": "Karin Allander Taxi",
       "brand": "Karin"
-    },
-    {
-      "id": "vi_golfer_32",
-      "name": "Vapid Golfer '32",
-      "brand": "Vapid"
-    },
-    {
-      "id": "vi_lifta",
-      "name": "HVY Lifta",
-      "brand": "HVY"
-    },
-    {
-      "id": "vi_como",
-      "name": "Dingus Como",
-      "brand": "Dingus"
     },
     {
       "id": "vi_300_h",
