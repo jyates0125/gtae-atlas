@@ -1,0 +1,79 @@
+/* Elario detailed-model build storage. Independent of renderer and game ownership.
+ * Exact settings are retained, not translated into legacy concept geometry.
+ * One authoritative store for detailed builds; no writes to existing guest keys. */
+(function(root,factory){const api=factory();if(typeof module==='object'&&module.exports)module.exports=api;else if(root)root.ElarioDetailedBuilds=api})(typeof window==='undefined'?null:window,function(){'use strict';
+const KEY='elario-forge-detailed-builds-v1',SCHEMA=1,LIMIT=500;
+const plain=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
+const text=(x,n)=>typeof x==='string'&&x.trim()&&x.trim().length<=n?x.trim():null;
+const color=x=>typeof x==='string'&&/^#[0-9a-f]{6}$/i.test(x);
+const identity=Object.freeze({'v-online':Object.freeze(['banshee','banshee2','banshee3']),'vi':Object.freeze(['vi_banshee'])});
+const modelOK=(world,model)=>Object.hasOwn(identity,world)&&identity[world].includes(model);
+const fields=Object.freeze(['primary','secondary','rim','primaryFinish','secondaryFinish','rimFinish','pattern','rimStyle','tireLettering','smokeColor','headlampColor','headlampMode','headlampIntensity','underglowColor','underglowMode','underglowIntensity','smokeDensity','neonFront','neonRear','neonLeft','neonRight']);
+const colors=['primary','secondary','rim','smokeColor','headlampColor','underglowColor'];
+const finishes=['primaryFinish','secondaryFinish','rimFinish'];
+const levels=['headlampIntensity','underglowIntensity','smokeDensity'];
+const zones=['neonFront','neonRear','neonLeft','neonRight'];
+const validId=x=>typeof x==='string'&&/^[a-z0-9][a-z0-9_-]{7,79}$/.test(x)&&!['constructor','prototype','__proto__'].includes(x);
+const timestamp=x=>typeof x==='string'&&/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d{3}Z$/.test(x)&&!Number.isNaN(Date.parse(x));
+function settings(s){
+ if(!plain(s)||fields.some(k=>!Object.hasOwn(s,k))||!colors.every(k=>color(s[k]))||
+    !finishes.every(k=>['solid','metallic','satin','matte'].includes(s[k]))||
+    !['none','twin'].includes(s.pattern)||!['original','alternate'].includes(s.rimStyle)||
+    typeof s.tireLettering!=='string'||!/^[A-Za-z0-9 .-]{0,16}$/.test(s.tireLettering)||
+    !['headlampMode','underglowMode'].every(k=>['on','off'].includes(s[k]))||
+    !levels.every(k=>typeof s[k]==='string'&&/^\d{1,3}$/.test(s[k])&&Number(s[k])<=100)||
+    !zones.every(k=>['true','false'].includes(s[k])))throw Error('Invalid detailed customization');
+ return Object.fromEntries(fields.map(k=>[k,colors.includes(k)?s[k].toLowerCase():s[k]]));
+}
+function property(p,world){
+ if(p===null||p===undefined)return null;
+ if(!plain(p)||p.world!==world||!text(p.id,100)||!text(p.name,72))throw Error('Invalid or cross-world garage assignment');
+ return {world,id:p.id.trim(),name:p.name.trim()};
+}
+function record(x){
+ if(!plain(x)||!validId(x.id)||!modelOK(x.world,x.model)||!text(x.name,72)||x.renderer!=='banshee-detailed-v1'||!timestamp(x.createdAt)||!timestamp(x.updatedAt))throw Error('Invalid detailed build record');
+ return {id:x.id,world:x.world,model:x.model,name:x.name.trim(),renderer:x.renderer,settings:settings(x.settings),property:property(x.property,x.world),createdAt:x.createdAt,updatedAt:x.updatedAt};
+}
+function decode(raw){
+ if(raw===null)return {schema:SCHEMA,builds:[]};
+ const obj=typeof raw==='string'?JSON.parse(raw):raw;
+ if(!plain(obj)||obj.schema!==SCHEMA||!Array.isArray(obj.builds)||obj.builds.length>LIMIT)throw Error('Invalid detailed build store; export existing bytes before recovery');
+ const builds=obj.builds.map(record);
+ if(new Set(builds.map(x=>x.id)).size!==builds.length||new Set(builds.map(x=>JSON.stringify([x.world,x.model,x.name.toLowerCase()]))).size!==builds.length)throw Error('Duplicate detailed builds');
+ return {schema:SCHEMA,builds};
+}
+function read(store){return decode(store.getItem(KEY))}
+function commit(store,mutate){
+ const raw=store.getItem(KEY),current=decode(raw),next=decode(mutate(current));
+ if(store.getItem(KEY)!==raw)throw Error('A newer save arrived; retry');
+ store.setItem(KEY,JSON.stringify(next));return next;
+}
+function saveNew(store,input,id,now=new Date().toISOString()){
+ const entry=record({...input,id,renderer:'banshee-detailed-v1',createdAt:now,updatedAt:now});
+ return commit(store,s=>({schema:SCHEMA,builds:[...s.builds,entry]}));
+}
+function edit(store,id,expectedUpdatedAt,patch,now=new Date().toISOString()){
+ if(!plain(patch)||Object.keys(patch).some(k=>!['name','settings','property'].includes(k)))throw Error('Build identity cannot be changed');
+ return commit(store,s=>{
+  const existing=s.builds.find(x=>x.id===id);
+  if(!existing||existing.updatedAt!==expectedUpdatedAt)throw Error('Build changed or missing; reopen before saving');
+  return {schema:SCHEMA,builds:s.builds.map(x=>x.id===id?record({...x,...patch,updatedAt:now}):x)};
+ });
+}
+function remove(store,id,expectedUpdatedAt){
+ return commit(store,s=>{
+  if(!s.builds.some(x=>x.id===id&&x.updatedAt===expectedUpdatedAt))throw Error('Build changed or missing');
+  return {schema:SCHEMA,builds:s.builds.filter(x=>x.id!==id)};
+ });
+}
+function importBackup(store,payload){
+ const incoming=decode(payload);
+ return commit(store,s=>{
+  const ids=new Set(s.builds.map(x=>x.id)),names=new Set(s.builds.map(x=>JSON.stringify([x.world,x.model,x.name.toLowerCase()])));
+  const additions=incoming.builds.filter(x=>!ids.has(x.id)&&!names.has(JSON.stringify([x.world,x.model,x.name.toLowerCase()])));
+  return {schema:SCHEMA,builds:[...s.builds,...additions]};
+ });
+}
+function list(store,world,model){return read(store).builds.filter(x=>(!world||x.world===world)&&(!model||x.model===model))}
+return Object.freeze({KEY,fields,modelOK,settings,decode,read,list,saveNew,edit,remove,importBackup});
+});
