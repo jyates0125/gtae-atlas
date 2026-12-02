@@ -1,0 +1,31 @@
+name: VI existing source bulk picture index
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'scripts/index_vi_pictures.py'
+      - '.github/workflows/vi-bulk-picture-index.yml'
+permissions:
+  contents: read
+concurrency:
+  group: vi-bulk-picture-index
+  cancel-in-progress: true
+jobs:
+  index:
+    if: github.event.pull_request.number == 460 && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install beautifulsoup4==4.13.4
+          python scripts/index_vi_pictures.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: vi-bulk-picture-index-results
+          path: vi-picture-batch/
+          retention-days: 30
