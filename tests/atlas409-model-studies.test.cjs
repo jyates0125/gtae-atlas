@@ -80,3 +80,9 @@ assert.deepEqual(f.normalize({workshopOptions:selected},'vi_banshee').workshopOp
 assert.ok(f.workshopCatalog('vi_ganado70').find(g=>g.key==='engine').options.some(o=>o.name==='Engine Upgrade Stage 2'));
 assert.ok(f.workshopCatalog('vi_stanier55').every(g=>g.options.every(o=>o.price===null)));
 console.log('PASS VI workshop expansion, saved paint, model-specific performance and no cross-game conversions');
+
+// Separate finish plans, including legacy records with no secondary override.
+for(const primary of ['solid','metallic','satin','stealth','pearlescent'])for(const secondary of ['solid','metallic','satin','stealth','pearlescent']){
+ const d=f.normalize({finish:primary,secondaryFinish:secondary,accent:'#cc7733'},'vi_banshee');assert.equal(d.finish,primary);assert.equal(d.secondaryFinish,secondary);assert.equal(d.accent,'#cc7733');
+}
+assert.ok(!Object.hasOwn(f.normalize({finish:'satin'}),'secondaryFinish'));assert.ok(!Object.hasOwn(f.normalize({secondaryFinish:'invalid'}),'secondaryFinish'));
