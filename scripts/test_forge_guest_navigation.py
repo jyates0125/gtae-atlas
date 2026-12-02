@@ -1,0 +1,45 @@
+"""Check explicit guest entry/return and workshop progression without private asset routes."""
+from html.parser import HTMLParser
+from pathlib import Path
+from urllib.parse import urlsplit, parse_qs
+ROOT=Path(__file__).resolve().parents[1]
+class Page(HTMLParser):
+    def __init__(self,name):
+        super().__init__();self.ids=set();self.links=[];self.navs={};self.nav=None
+        self.feed((ROOT/name).read_text())
+    def handle_starttag(self,tag,attrs):
+        a=dict(attrs)
+        if 'id' in a:self.ids.add(a['id'])
+        if tag=='nav':
+            self.nav=a.get('aria-label')
+            if self.nav:self.navs.setdefault(self.nav,[])
+        if tag=='a' and 'href' in a:
+            self.links.append(a['href'])
+            if self.nav:self.navs[self.nav].append(a['href'])
+    def handle_endtag(self,tag):
+        if tag=='nav':self.nav=None
+welcome=Page('index.html');garage=Page('atlas-forge-collections.html');workshop=Page('atlas-vehicle-configurator.html')
+assert './atlas-forge-collections.html' in welcome.links
+assert './atlas-dashboard.html' in welcome.links
+for page,labels in [(garage,['Continue or leave FORGE','Garage next and return']),(workshop,['Continue or leave workshop','Workshop next and return'])]:
+    for label in labels:
+        links=page.navs[label]
+        assert './atlas-dashboard.html' in links and './index.html' in links
+        for href in links:
+            u=urlsplit(href)
+            assert not u.scheme and not u.netloc
+            if u.path:assert (ROOT/u.path).is_file(),href
+            if u.fragment:
+                target=Page(u.path) if u.path else page
+                assert u.fragment in target.ids,href
+assert './atlas-forge-collections.html' in workshop.navs['Workshop next and return']
+assert '#vehicle-picker' in workshop.navs['Workshop next and return']
+assert '#build-controls' in workshop.navs['Workshop next and return']
+assert '#forge-featured-banshee' in garage.navs['Continue or leave FORGE']
+models=set()
+for href in garage.links:
+    u=urlsplit(href);q=parse_qs(u.query)
+    if u.path.endswith('atlas-vehicle-configurator.html') and 'model' in q:
+        models.add(q['model'][0]);assert u.fragment in workshop.ids
+assert {'vi_banshee','banshee','banshee2','banshee3'}<=models
+print('PASS guest entry, featured variants, world routes, workspace return and exit anchors')
