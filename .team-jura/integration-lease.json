@@ -1,14 +1,14 @@
 {
   "schema": 1,
   "resource": "public GTAE shared integration",
-  "state": "held",
-  "owner": "manual Aura showroom repair",
-  "token": "manual-forge459-showroom-light-41e03d5",
-  "acquiredAtUtc": "2026-12-02T02:33:58.729Z",
-  "reviewAfterUtc": "2026-12-02T02:43:58.729Z",
+  "state": "free",
+  "owner": null,
+  "token": null,
+  "acquiredAtUtc": null,
+  "reviewAfterUtc": null,
   "notes": "Coordination ref only. Never merge into product branches. Acquire with a non-forced expected-head update to a direct child; reread token. Release only own token. Review-after is a stale-warning, not permission to steal.",
-  "previousToken": "manual-forge459-meta-8505033",
-  "lastReleaseUtc": "2026-12-02T02:07:35.799Z",
+  "previousToken": "manual-forge459-showroom-light-41e03d5",
+  "lastReleaseUtc": "2026-12-02T02:34:11.434Z",
   "lastProbe": "competing update rejected",
-  "lastReleaseReceipt": "Release #459 metadata repair 41e03d5fa0f150f8bd1720f646ae2ccd828dac65; full production rerun required"
+  "lastReleaseReceipt": "Release #459 lighting repair d13a14107b73d2b94637b8ec7c3caff7b0bf3d82; full validation and fresh native review required"
 }
