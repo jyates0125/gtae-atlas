@@ -75,5 +75,24 @@ function importBackup(store,payload){
  });
 }
 function list(store,world,model,variant){return read(store).builds.filter(x=>(!world||x.world===world)&&(!model||x.model===model)&&(!variant||x.variant===variant))}
-return Object.freeze({KEY,fields,identity,modelOK,settings,decode,read,list,saveNew,edit,remove,importBackup});
+// Public renderer adapter: reads the actual accepted viewer controls, not legacy concept fields.
+function capture(document){
+ const entries=fields.map(id=>{const el=document.getElementById(id);if(!el)throw Error('Missing customization control '+id);return [id,el.type==='checkbox'?String(el.checked):el.value]});
+ return settings(Object.fromEntries(entries));
+}
+function restore(document,input){
+ const state=settings(input);
+ const elements=fields.map(id=>{const el=document.getElementById(id);if(!el)throw Error('Missing customization control '+id);return [id,el]});
+ for(const [id,el] of elements){if(el.type==='checkbox')el.checked=state[id]==='true';else el.value=state[id]}
+ // Existing viewer listeners apply every setting; use the last field event
+ // after all values have been assigned so no partial configuration is rendered.
+ const final=elements[elements.length-1][1];
+ final.dispatchEvent(new document.defaultView.Event('input',{bubbles:true}));
+ return capture(document);
+}
+function labelFor(world,model,variant){
+ if(!modelOK(world,model,variant))throw Error('Unknown vehicle variant');
+ return model==='banshee2'?'Bravado Banshee 900R':model==='banshee3'?'Bravado Banshee GTS'+(variant==='hsw'?' · HSW':''):'Bravado Banshee'+(variant==='hsw'?' · HSW':'');
+}
+return Object.freeze({KEY,fields,identity,modelOK,settings,decode,read,list,saveNew,edit,remove,importBackup,capture,restore,labelFor});
 });
