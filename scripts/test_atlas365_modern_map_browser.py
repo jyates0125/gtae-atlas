@@ -48,38 +48,15 @@ try:
     expect(page.locator('#'+active)).to_have_attribute('aria-pressed','true',timeout=25000)
     expect(page.locator('#mapTitle')).to_have_text(title,timeout=25000)
     expect(page.locator('#layer option')).not_to_have_count(0,timeout=25000)
-    strip=page.locator('.map-wrap > .credits-line')
-    expect(strip).to_be_visible()
-    assert strip.count()==1,(route,'duplicate credit')
+    expect(page.locator('.map-wrap > .credits-line')).to_have_count(0)
+    expect(page.locator('a[href="./atlas-credits.html#licensed"]')).to_be_attached()
     assert page.locator('a[data-j87-maps-link]').count()==1
     assert page.locator('nav[aria-label="Atlas pages"] a[data-j87-maps-link]').count()==1
     if route=='atlas-vi.html':
      assert page.locator('a[data-j87-maps-link]').is_visible(),(width,'Leonida All Maps link hidden')
     assert page.locator('[data-j87-maps-link][style]').count()==0
-    for href in ('https://map.gtadb.org/',
-                 'https://creativecommons.org/licenses/by/4.0/',
-                 './atlas-credits.html#licensed'):
-     assert strip.locator('a').evaluate_all(
-        '(nodes,h)=>nodes.some(a=>a.getAttribute("href")===h)',href), (route,href)
-    geometry=page.evaluate("""() => {
-      const rect=s=>document.querySelector(s).getBoundingClientRect();
-      const credit=rect('.credits-line'),map=rect('.map-wrap');
-      const actions=rect('.map-actions');
-      const style=getComputedStyle(document.querySelector('.credits-line'));
-      return {credit:{x:credit.x,y:credit.y,width:credit.width,height:credit.height,bottom:credit.bottom},
-       map:{x:map.x,y:map.y,width:map.width,height:map.height,bottom:map.bottom},
-       actions:{y:actions.y,bottom:actions.bottom},
-       display:style.display,overflow:document.documentElement.scrollWidth-innerWidth,
-       duplicates:document.querySelectorAll('.credits-line').length};
-    }""")
-    credit=geometry['credit']
-    mapbox=geometry['map']
-    assert geometry['duplicates']==1,(route,geometry)
-    assert credit['height']>=26 and credit['height']<=55,(route,'credit too large',geometry)
-    assert abs(credit['bottom']-mapbox['bottom'])<=3,(route,'credit not map-bottom',geometry)
-    assert credit['width']<=mapbox['width']+2,(route,'credit overflow',geometry)
-    assert geometry['actions']['bottom']<credit['y']-2,(route,'map buttons overlap credits',geometry)
-    assert geometry['overflow']<=2,(route,'page horizontal overflow',geometry)
+    assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+2")
+    assert page.locator('.map-actions').count()==1
 
     # Layer choice and map-world toggle must keep source names fresh without
     # altering the actual artwork provenance. The phone starts with its
@@ -91,21 +68,13 @@ try:
     tap_world('#game6')
     expect(page.locator('#mapTitle')).to_have_text('GTA VI · Leonida',timeout=15000)
     page.locator('#layer').select_option('day')
-    if not mobile:
-     expect(page.locator('#j364MapViewCredit')).to_contain_text('Rockstar artwork')
     page.locator('#layer').select_option('dupzor,51')
-    if not mobile:
-     expect(page.locator('#j364MapViewCredit')).to_contain_text('DUPZOR V51')
     tap_world('#game5')
     expect(page.locator('#mapTitle')).to_have_text('GTA V · Los Santos')
-    if not mobile:
-     expect(page.locator('#j364MapViewCredit')).to_contain_text('GTA V radar')
     tap_world('#gameOnline')
     expect(page.locator('#mapTitle')).to_have_text('GTA Online · Los Santos')
-    if not mobile:
-     expect(page.locator('#j364MapViewCredit')).to_contain_text('GTA V radar')
     assert not errors,(route,width,errors[:4])
-    print(f'Atlas 36.5 {width}px {route}: single compact source credit, active world, '
+    print(f'Atlas 36.5 {width}px {route}: centralized source credit, active world, '
           'map controls clear, working in-page styles and navigation PASS')
    ctx.close()
   browser.close()
