@@ -11,7 +11,7 @@
  function editionCard(figure,edition){
    figure.dataset.elarioEdition=edition.id;
    for(const [key,field] of [['greeting','greeting'],['sub','sub'],['message','message'],['date','date']])figure.querySelector('.elario-winter-'+key).textContent=edition[field];
-   figure.querySelector('figcaption strong').textContent='Elario Builds · Seasonal Original 0002 · '+edition.greeting;
+   const caption=figure.querySelector('figcaption strong');if(caption)caption.textContent='Elario Builds · Seasonal Original 0002 · '+edition.greeting;
  }
  // Archive each edition after its first day; the guest welcome uses one current edition only.
  const archive=document.querySelector('[data-elario-seasonal-card="archive"][data-elario-season="december"]');
@@ -44,7 +44,6 @@
      poster.addEventListener('load',()=>{
        if(poster.naturalWidth!==1672||poster.naturalHeight!==941){loadOrdinary();return;}
        figure.querySelector('.elario-winter-scene').replaceWith(poster);
-       figure.querySelector('figcaption').innerHTML='<strong>Elario Builds · Seasonal Original 0002 · Illustrated Christmas</strong> · <a href="./atlas-credits.html#elario-builds-artwork">Artwork credits</a>';
        reveal(poster);
      },{once:true});
      poster.addEventListener('error',loadOrdinary,{once:true});
