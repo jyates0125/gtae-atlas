@@ -26,5 +26,13 @@
   }
   return{meta:{...meta,schema:1,garages,vehicles},gallery:nextGallery,added,kept,skipped,addedGarages,marks};
  }
- return Object.freeze({merge});
+ // A rename is a single metadata transformation; all matching assignments follow.
+ function renameLocation(meta,oldName,newName){
+  if(!plain(meta)||!Array.isArray(meta.garages)||!plain(meta.vehicles)||!meta.garages.every(x=>typeof x==='string')||!Object.values(meta.vehicles).every(plain))throw Error('Invalid Garage metadata');
+  const name=str(newName,56);
+  if(oldName==='Main Garage'||!meta.garages.includes(oldName))throw Error('This garage cannot be renamed');
+  if(!name||meta.garages.some(x=>x!==oldName&&x.toLowerCase()===name.toLowerCase()))throw Error('Choose a unique garage name');
+  return {...meta,garages:meta.garages.map(x=>x===oldName?name:x),vehicles:Object.fromEntries(Object.entries(meta.vehicles).map(([id,v])=>[id,v.garage===oldName?{...v,garage:name}:v]))};
+ }
+ return Object.freeze({merge,renameLocation});
 });

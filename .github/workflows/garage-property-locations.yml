@@ -1,0 +1,22 @@
+name: Garage property locations
+on:
+  pull_request:
+    branches: [development]
+    paths:
+      - 'atlas93-garage.html'
+      - 'atlas93-garage.js'
+      - 'atlas254-garage-merge.js'
+      - 'atlas-credits.html'
+      - 'scripts/test_garage_property_locations.cjs'
+      - '.github/workflows/garage-property-locations.yml'
+permissions:
+  contents: read
+jobs:
+  locations:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --check atlas93-garage.js && node scripts/test_garage_property_locations.cjs
