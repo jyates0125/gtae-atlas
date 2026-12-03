@@ -59,7 +59,7 @@
    (recoveryHash.includes('error=')?'expired_or_invalid':'');
  const registrationEnabled=config.registrationEnabled===true&&typeof config.turnstileSiteKey==='string'&&/^0x4[A-Za-z0-9_-]{15,60}$/.test(config.turnstileSiteKey);
  const registerToggle=$('j355RegisterToggle'),registerForm=$('j355RegisterForm');
- let registering=false;
+ let registering=false,registrationSubmitting=false;
  function setRegistering(value){
    registering=registrationEnabled&&value;
    registerForm.hidden=!registering;
@@ -147,7 +147,7 @@
    finally{s.busy=false;s.review.disabled=false;}
  }
  async function renderAuth(){
-   if(!client)return;
+   if(!client||registrationSubmitting)return;
    let user=null;
    try{
      const response=await client.auth.getUser();
@@ -282,7 +282,7 @@
    event.preventDefault();if(!registrationEnabled||!registering||!client||loading||memberId)return;
    const email=$('j355RegisterEmail').value.trim(),password=$('j355RegisterPassword').value;
    if(!email||password.length<8||password!==$('j355RegisterConfirm').value){status('Enter your email and matching passwords of at least eight characters.');return;}
-   loading=true;const submit=registerForm.querySelector('button[type=submit]');submit.disabled=true;
+   loading=true;registrationSubmitting=true;const submit=registerForm.querySelector('button[type=submit]');submit.disabled=true;
    status('Creating your Atlas account...');
    try{
      const destination=new URL('atlas-account.html?entry=welcome',window.location.href);
@@ -292,7 +292,7 @@
      $('j355Email').value=email;setRegistering(false);
      status('If registration is available for this email, check your inbox for the confirmation link. Already registered? Sign in or recover your password.');
    }catch{status('Registration or security verification could not complete.');}
-   finally{loading=false;submit.disabled=false;$('j355RegisterPassword').value='';$('j355RegisterConfirm').value='';}
+   finally{registrationSubmitting=false;loading=false;submit.disabled=false;$('j355RegisterPassword').value='';$('j355RegisterConfirm').value='';}
  });
  recoveryToggle.addEventListener('click',()=>{
    registerToggle.hidden=true;
