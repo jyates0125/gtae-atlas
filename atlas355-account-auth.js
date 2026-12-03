@@ -241,7 +241,7 @@
    submit.disabled=true;status('Signing in...');
    try{
      const {error}=await withCaptcha($('j355LoginForm'),captchaToken=>client.auth.signInWithPassword({email,password,options:{captchaToken}}));
-     if(error){status('Sign-in failed. Check your email and password, then try again.');return;}
+     if(error){status(error.code==='captcha_failed'?'Security verification was rejected. Try again later or continue as guest.':'Sign-in failed. Check your email and password, then try again.');return;}
      $('j355Password').value='';
      await renderAuth();
    }catch{status('Sign-in or the security check could not complete. Please try again.');}
