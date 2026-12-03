@@ -1,0 +1,80 @@
+"""Actual filtered Atlas website + Banshee WebGL and guest Garage handoff."""
+from pathlib import Path
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from threading import Thread
+from playwright.sync_api import sync_playwright
+ROOT=Path(__file__).resolve().parents[1]
+class Handler(SimpleHTTPRequestHandler):
+    def end_headers(self):
+        # Mirror the production same-origin exception, including its deny-by-default policy.
+        self.send_header("X-Frame-Options","SAMEORIGIN" if self.path.split("?")[0].startswith("/assets/forge/banshee-dec02/") else "DENY")
+        super().end_headers()
+server=ThreadingHTTPServer(("127.0.0.1",0),partial(Handler,directory=ROOT/"public"))
+Thread(target=server.serve_forever,daemon=True).start()
+base=f"http://127.0.0.1:{server.server_port}"
+def open_workshop(page,query):
+    page.goto(base+"/atlas-vehicle-configurator.html?"+query,wait_until="domcontentloaded")
+    f=page.frame_locator("#bansheeDetailedViewer")
+    f.locator("#stage[data-ready=true]").wait_for(timeout=120000)
+    f.get_by_role("button",name="Save new build",exact=True).wait_for(timeout=15000)
+    return f
+def pixels(f):
+    return f.locator("#stage canvas").evaluate("(el)=>el.toDataURL()")
+def change(f,id,value):
+    f.locator("#"+id).evaluate("(el,v)=>{el.value=v;el.dispatchEvent(new Event('input',{bubbles:true}))}",value)
+def save(f,name):
+    f.locator("#namedBuildHost input").fill(name)
+    f.get_by_role("button",name="Save new build",exact=True).click()
+    assert "Saved to My Garage" in f.locator("#namedBuildHost [role=status]").inner_text()
+try:
+    with sync_playwright() as p:
+        browser=p.chromium.launch(headless=True,args=["--enable-webgl","--use-angle=swiftshader","--enable-unsafe-swiftshader"])
+        for width,height in [(390,844),(1440,900)]:
+            ctx=browser.new_context(viewport={"width":width,"height":height})
+            ctx.route("**/*",lambda route:route.continue_() if route.request.url.startswith(base+"/") else route.abort())
+            page=ctx.new_page()
+            f=open_workshop(page,"model=banshee&detailVariant=hsw")
+            old=pixels(f)
+            change(f,"primary","#d02040")
+            assert pixels(f)!=old,"primary paint did not change actual WebGL frame"
+            change(f,"pattern","twin")
+            change(f,"secondary","#24c985")
+            second=pixels(f)
+            assert second!=old
+            change(f,"rimStyle","alternate")
+            assert pixels(f)!=second
+            f.get_by_role("button",name="Side",exact=True).click()
+            side=pixels(f)
+            assert side!=second
+            garage=f.locator("#namedBuildHost select").first
+            garage.select_option("Main Garage")
+            save(f,"Jura HSW")
+            state=page.evaluate("JSON.parse(localStorage.getItem('elario-forge-detailed-builds-v1'))")
+            assert len(state["builds"])==1 and state["builds"][0]["variant"]=="hsw"
+            assert state["builds"][0]["property"]["name"]=="Main Garage"
+            page.goto(base+"/atlas-forge-collections.html",wait_until="domcontentloaded")
+            link=page.locator('a[href*="detailVariant=hsw"]').first
+            link.wait_for(timeout=30000)
+            link.click()
+            f=page.frame_locator("#bansheeDetailedViewer")
+            f.locator("#stage[data-ready=true]").wait_for(timeout=120000)
+            f.get_by_role("button",name="Save new build",exact=True).wait_for()
+            assert f.locator("#primary").input_value()=="#d02040"
+            assert f.locator("#secondary").input_value()=="#24c985"
+            assert f.locator("#rimStyle").input_value()=="alternate"
+            f=open_workshop(page,"world=vi&model=vi_banshee")
+            change(f,"primary","#3366cc")
+            save(f,"Jura VI")
+            f=open_workshop(page,"world=story&model=banshee")
+            save(f,"Jura Story")
+            state=page.evaluate("JSON.parse(localStorage.getItem('elario-forge-detailed-builds-v1'))")
+            assert {b["world"] for b in state["builds"]}=={"v-online","vi","v-story"}
+            assert len(state["builds"])==3
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+2"),"outer horizontal overflow"
+            assert f.locator("html").evaluate("(el)=>el.scrollWidth<=el.clientWidth+2"),"viewer horizontal overflow"
+            print(f"PASS {width}px: real model, WebGL changes, named save, Garage handoff, three isolated worlds")
+            ctx.close()
+        browser.close()
+finally:
+    server.shutdown()
