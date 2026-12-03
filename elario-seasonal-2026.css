@@ -24,15 +24,23 @@ body[data-j4728-welcome="true"] .j130-public-hero[data-elario-seasonal="active"]
 .elario-winter-card[data-elario-edition=newyear] .elario-winter-stars{background-image:radial-gradient(circle at 12% 18%,#ffe9ad 0 2px,transparent 3px),radial-gradient(circle at 76% 36%,#fff4d9 0 1px,transparent 2px),radial-gradient(circle at 43% 68%,#dfbaff 0 1px,transparent 2px);background-size:79px 97px,101px 123px,173px 151px;opacity:1}
 .elario-winter-card[data-elario-edition=newyear] .elario-winter-horizon{opacity:.12}
 
-/* Desktop cinematic poster: use the existing image as the full hero, not a side card.
-   Keep the original mobile layout and all non-poster seasonal fallbacks. */
+/* Christmas poster remains the hero. A short entrance strip sits below its greeting.
+   Mobile, other seasons and the creative archive keep their established layouts. */
 @media(min-width:761px){
  body[data-j4728-welcome="true"]:has(.j130-public-hero[data-elario-poster="true"]) .site-shell{max-width:none;width:100%;padding-inline:clamp(8px,1.1vw,20px)}
- body[data-j4728-welcome="true"] .j130-public-hero[data-elario-poster="true"]{min-height:max(520px,calc(100svh - 96px));grid-template-columns:minmax(0,1fr);align-items:center}
+ body[data-j4728-welcome="true"] .j130-public-hero[data-elario-poster="true"]{min-height:max(540px,calc(100svh - 96px));grid-template-columns:minmax(0,1fr);align-items:end}
  body[data-j4728-welcome="true"] .j130-public-hero[data-elario-poster="true"] .elario-winter-card{position:absolute;inset:0;margin:0;padding:0;z-index:1;overflow:hidden}
- body[data-j4728-welcome="true"] .j130-public-hero[data-elario-poster="true"] .elario-winter-card>img{width:100%;height:100%;max-width:none;object-fit:cover;object-position:center;border:0;border-radius:0;margin:0}
- body[data-j4728-welcome="true"] .j130-public-hero[data-elario-poster="true"] .j130-public-copy{z-index:2;justify-self:end;margin:clamp(12px,2vw,30px);width:min(42%,540px);padding:clamp(14px,2vw,28px);border:1px solid #f7c77a88;border-radius:18px;background:linear-gradient(145deg,#170d27f2,#261837e8);box-shadow:0 18px 50px #08031399;backdrop-filter:blur(8px)}
- body[data-j4728-welcome="true"] .j130-public-hero[data-elario-poster="true"] .j130-public-copy h1{font-size:clamp(38px,4.4vw,68px)}
- body[data-j4728-welcome="true"] .j130-public-hero[data-elario-poster="true"] .j130-hero-actions{margin:16px auto 9px;gap:8px}
- body[data-j4728-welcome="true"] .j130-public-hero[data-elario-poster="true"] .j130-hero-actions .action{min-height:44px}
+ body[data-j4728-welcome="true"] .j130-public-hero[data-elario-poster="true"] .elario-winter-card>img{width:100%;height:100%;max-width:none;object-fit:cover;object-position:center top;border:0;border-radius:0;margin:0}
+ body[data-j4728-welcome="true"] .j130-public-hero[data-elario-poster="true"] .j130-public-copy{z-index:2;justify-self:center;align-self:end;margin:0 12px 12px;width:min(calc(100% - 24px),850px);max-width:none;padding:12px 18px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:5px 12px;align-items:center;border:1px solid #f7c77a99;border-radius:14px;background:linear-gradient(145deg,#170d27eb,#261837e8);box-shadow:0 8px 28px #08031388;backdrop-filter:blur(8px)}
+ body[data-j4728-welcome="true"] .j130-public-hero[data-elario-poster="true"] .j130-brand-signal,body[data-j4728-welcome="true"] .j130-public-hero[data-elario-poster="true"] .j130-vision{display:none}
+ body[data-j4728-welcome="true"] .j130-public-hero[data-elario-poster="true"] .j130-public-copy h1{font-size:clamp(21px,2.4vw,32px);line-height:1.1;margin:0;white-space:nowrap}
+ body[data-j4728-welcome="true"] .j130-public-hero[data-elario-poster="true"] .j130-public-copy h1 br{display:none}
+ body[data-j4728-welcome="true"] .j130-public-hero[data-elario-poster="true"] .j130-public-copy h1 span{margin-inline-start:.22em}
+ body[data-j4728-welcome="true"] .j130-public-hero[data-elario-poster="true"] .j130-public-lead{font-size:12px;line-height:1.35;margin:0}
+ body[data-j4728-welcome="true"] .j130-public-hero[data-elario-poster="true"] .j130-hero-actions{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;max-width:none;margin:3px 0;gap:8px}
+ body[data-j4728-welcome="true"] .j130-public-hero[data-elario-poster="true"] .j130-hero-actions .action{min-height:44px;font-size:12px;padding:7px 9px}
+ body[data-j4728-welcome="true"] .j130-public-hero[data-elario-poster="true"] .j132-login-note,body[data-j4728-welcome="true"] .j130-public-hero[data-elario-poster="true"] .j130-public-disclaimer{grid-column:1/-1;font-size:10px;line-height:1.35;margin:0 auto}
+}
+@media(min-width:761px) and (min-aspect-ratio:2/1){
+ body[data-j4728-welcome="true"] .j130-public-hero[data-elario-poster="true"] .elario-winter-card>img{object-fit:contain;object-position:center top}
 }
