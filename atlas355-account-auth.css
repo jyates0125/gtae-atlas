@@ -25,3 +25,15 @@
 .j355-auth #j355RecoveryCancel{background:transparent;border:1px solid #b796c7;color:#fbe9ff}
 
 .j355-auth #j355CodeCancel{background:transparent;border:1px solid #b796c7;color:#fbe9ff}
+
+/* Premium account entry: artwork remains first; compact responsive cards. */
+.j355-auth.j131-account-panel{padding:clamp(16px,2.4vw,28px);border:1px solid #a76eaa;scroll-margin-top:90px}
+.j355-entry-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;align-items:start;margin-top:16px}
+.j355-entry-card{min-width:0;padding:clamp(14px,2vw,22px);border:1px solid #8d659e;border-radius:14px;background:linear-gradient(145deg,#2c1741,#160c26)}
+.j355-member-card form{max-width:none;margin:0 0 8px}
+.j355-member-card:has(#j355SignedIn:not([hidden])){grid-column:1/-1}
+.j355-entry-grid:has(#j355SignedIn:not([hidden])) .j355-visitor-card{display:none}
+.j355-visitor-card .j355-guest-link,.j355-visitor-card #j355RegisterToggle:not([hidden]){display:flex;align-items:center;justify-content:center;text-align:center;max-width:100%;width:100%;box-sizing:border-box;margin:8px 0;padding:10px 14px}
+.j355-visitor-card #j355RegisterToggle:not([hidden]){color:#2b1231;background:linear-gradient(125deg,#ffe29c,#ffb75f);border:1px solid #ffe3ae;border-radius:9px;text-decoration:none;font-weight:850}
+.j355-visitor-card #j355RegisterToggle[hidden]{display:none!important}
+@media(max-width:730px){.j355-entry-grid{grid-template-columns:minmax(0,1fr);gap:12px}}
