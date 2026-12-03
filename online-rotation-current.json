@@ -14,130 +14,131 @@
     },
     "shipwreck": {
       "activeIds": [
-        "shipwreck-north-chumash-cassidy-creek"
+        "shipwreck-paleto-forest-845-6046"
       ],
-      "checkedAtUtc": "2026-12-02T06:00:00.000Z",
-      "validUntilUtc": "2026-12-03T06:00:00.000Z",
+      "checkedAtUtc": "2026-12-03T06:00:00.000Z",
+      "validUntilUtc": "2026-12-04T06:00:00.000Z",
       "source": "https://gtamap.io/gta-online/daily/shipwreck/",
-      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/shipwreck",
+      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/collectibles",
       "confidence": "calculated_unconfirmed_in_game",
-      "sourceObservation": "Dec 2 dated sources agree on North Chumash coast at the Cassidy Creek mouth; geographic crosscheck, not independently gameplay verified."
+      "sourceObservation": "Dec 3 dated GTAMap #14 and GTA Boss #14 geographically agree; not gameplay verified."
     },
     "street-dealers": {
       "activeIds": [
-        "street-dealers-gtamap-31",
-        "street-dealers-cape-catfish-3729-4525",
-        "street-dealers-gtamap-27"
+        "street-dealers-gtamap-12",
+        "street-dealers-gtamap-33",
+        "street-dealers-gtamap-34"
       ],
-      "checkedAtUtc": "2026-12-02T07:00:00.000Z",
-      "validUntilUtc": "2026-12-03T07:00:00.000Z",
-      "source": "https://gtamap.io/gta-online/daily/",
-      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/dailies",
+      "checkedAtUtc": "2026-12-03T07:00:00.000Z",
+      "validUntilUtc": "2026-12-04T07:00:00.000Z",
+      "source": "https://www.gtaboss.gg/gta-5-online/collectibles",
+      "comparisonSource": "https://gtamap.io/gta-online/daily/",
       "confidence": "calculated_unconfirmed_in_game",
-      "sourceObservation": "Dec 2 dated GTAMap.io #31/#29/#27; GTA Boss reports the same broad districts. Existing stable coordinate references retained."
+      "sourceObservation": "Dec 3 GTA Boss districts match Dec 2 GTAMap forecast #12/#33/#34 and permanent XY references. Distinct numbering; approximate."
     },
     "ls-tags": {
       "activeIds": [
-        "ls-tags-gtamap-5",
-        "ls-tags-gtamap-7",
-        "ls-tags-gtamap-11",
-        "ls-tags-gtamap-14",
-        "ls-tags-gtamap-26"
+        "ls-tags-gtamap-4",
+        "ls-tags-rockford-hills-eugenics",
+        "ls-tags-sandy-shores-ace-liquor",
+        "ls-tags-gtamap-26",
+        "ls-tags-gtamap-28"
       ],
-      "checkedAtUtc": "2026-12-02T06:00:00.000Z",
-      "validUntilUtc": "2026-12-03T06:00:00.000Z",
+      "checkedAtUtc": "2026-12-03T06:00:00.000Z",
+      "validUntilUtc": "2026-12-04T06:00:00.000Z",
       "source": "https://gtamap.io/gta-online/daily/ls-tags/",
-      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/dailies",
+      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/collectibles",
       "confidence": "calculated_unconfirmed_in_game",
-      "sourceObservation": "Dec 2 dated five positions; GTA Boss district list corroborates. New single-source coordinate references remain approximate."
+      "sourceObservation": "Dec 3 dated GTAMap #4/22/24/26/28 and GTA Boss districts agree; retained existing coordinate identities."
     },
     "cayo-chests": {
       "activeIds": [
-        "cayo-chest-9",
-        "cayo-chest-12"
+        "cayo-chest-10",
+        "cayo-chest-13"
       ],
-      "checkedAtUtc": "2026-12-02T06:00:00.000Z",
-      "validUntilUtc": "2026-12-03T06:00:00.000Z",
-      "source": "https://gtamap.io/gta-online/daily/treasure-chests/",
-      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/collectibles",
+      "checkedAtUtc": "2026-12-03T06:00:00.000Z",
+      "validUntilUtc": "2026-12-04T06:00:00.000Z",
+      "source": "https://www.gtaboss.gg/gta-5-online/collectibles",
+      "comparisonSource": "https://gtamap.io/gta-online/daily/treasure-chests/",
       "confidence": "calculated_unconfirmed_in_game",
-      "sourceObservation": "Dec 2 dated sources agree on compound north fence and water south of airstrip; canonical GTAMap numbering, not GTA Boss ordinals; not gameplay verified."
+      "sourceObservation": "Dec 3 GTA Boss Main Dock land and West Islet water agree with Dec 2 next-day GTAMap #10/#13 forecast; canonical GTAMap IDs."
     },
     "hidden-caches": {
       "activeIds": [
-        "hidden-caches-gtamap-5",
-        "hidden-caches-gtamap-7",
-        "hidden-caches-gtamap-10",
-        "hidden-caches-gtamap-41",
-        "hidden-caches-gtamap-44",
-        "hidden-caches-gtamap-55",
-        "hidden-caches-gtamap-56",
-        "hidden-caches-gtamap-81",
-        "hidden-caches-gtamap-84",
-        "hidden-caches-gtamap-93"
+        "hidden-caches-gtamap-19",
+        "hidden-caches-gtamap-35",
+        "hidden-caches-gtamap-47",
+        "hidden-caches-gtamap-50",
+        "hidden-caches-gtamap-69",
+        "hidden-caches-gtamap-78",
+        "hidden-caches-gtamap-85",
+        "hidden-caches-gtamap-96",
+        "hidden-caches-gtamap-97",
+        "hidden-caches-gtamap-100"
       ],
-      "checkedAtUtc": "2026-12-02T06:00:00.000Z",
-      "validUntilUtc": "2026-12-03T06:00:00.000Z",
+      "checkedAtUtc": "2026-12-03T06:00:00.000Z",
+      "validUntilUtc": "2026-12-04T06:00:00.000Z",
       "source": "https://gtamap.io/gta-online/daily/hidden-caches/",
+      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/collectibles",
       "confidence": "calculated_unconfirmed_in_game",
-      "sourceObservation": "Dec 2 dated source reports ten current selections; stable IDs matched by coordinate where present. Single-source references approximate, not independently gameplay verified."
+      "sourceObservation": "Dec 2 GTAMap forecast explicitly for Dec 3; GTA Boss Dec 3 list confirms ten and broad regions (different numbering); single-source XY approximate."
     },
     "smoke-products": {
       "activeIds": [
-        "smoke-products-gtamap-2",
-        "smoke-products-kortz-center",
+        "smoke-products-gtamap-1",
+        "smoke-products-gtamap-4",
+        "smoke-products-gtamap-8",
         "smoke-products-gtamap-9",
-        "smoke-products-gtamap-12",
         "smoke-products-vinewood-bowl",
-        "smoke-products-gtamap-16",
+        "smoke-products-gtamap-17",
         "smoke-products-west-mirror-drive",
-        "smoke-products-gtamap-21",
         "smoke-products-rockford-tennis",
-        "smoke-products-gtamap-25"
+        "smoke-products-gtamap-25",
+        "smoke-products-sandy-shores-senora"
       ],
-      "checkedAtUtc": "2026-12-02T06:00:00.000Z",
-      "validUntilUtc": "2026-12-03T06:00:00.000Z",
+      "checkedAtUtc": "2026-12-03T06:00:00.000Z",
+      "validUntilUtc": "2026-12-04T06:00:00.000Z",
       "source": "https://www.gtaboss.gg/gta-5-online/collectibles",
       "comparisonSource": "https://gtamap.io/gta-online/daily/smoke-on-the-water/",
       "confidence": "calculated_unconfirmed_in_game",
-      "sourceObservation": "Dec 2 GTA Boss daily list matched to existing geographic references and reviewed aliases; GTAMap.io permanent positions, not independent daily selection confirmation."
+      "sourceObservation": "GTA Boss Dec 3 numbers and districts mapped against GTAMap permanent order and existing geographic catalog; no independent daily confirmation."
     },
     "cayo-stashes": {
       "activeIds": [
-        "cayo-stash-6",
-        "cayo-stash-8"
+        "cayo-stash-13",
+        "cayo-stash-17"
       ],
-      "checkedAtUtc": "2026-12-02T06:00:00.000Z",
-      "validUntilUtc": "2026-12-03T06:00:00.000Z",
-      "source": "https://gtamap.io/gta-online/daily/buried-stashes/",
-      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/collectibles",
+      "checkedAtUtc": "2026-12-03T06:00:00.000Z",
+      "validUntilUtc": "2026-12-04T06:00:00.000Z",
+      "source": "https://www.gtaboss.gg/gta-5-online/collectibles",
+      "comparisonSource": "https://gtamap.io/gta-online/daily/buried-stashes/",
       "confidence": "calculated_unconfirmed_in_game",
-      "sourceObservation": "Dec 2 dated sources agree on northwest compound fence and northern Main Dock buildings."
+      "sourceObservation": "Dec 3 GTA Boss #13/#17 matches GTAMap dated next-day forecast and geographic descriptions."
     },
     "junk-skydives": {
       "activeIds": [
+        "junk-skydives-pillbox-hill",
+        "junk-skydives-fib-headquarters",
+        "junk-skydives-mount-josiah",
         "junk-skydives-mount-chiliad",
-        "junk-skydives-alamo-sea",
-        "junk-skydives-procopio-beach",
+        "junk-skydives-cassidy-creek",
         "junk-skydives-mckenzie-field",
         "junk-skydives-palmer-taylor",
-        "junk-skydives-grand-senora-desert",
+        "junk-skydives-little-seoul",
         "junk-skydives-banham-canyon",
-        "junk-skydives-alta",
-        "junk-skydives-zancudo-river",
-        "junk-skydives-vespucci-canals"
+        "junk-skydives-del-perro-pier"
       ],
-      "checkedAtUtc": "2026-12-02T06:00:00.000Z",
-      "validUntilUtc": "2026-12-03T06:00:00.000Z",
+      "checkedAtUtc": "2026-12-03T06:00:00.000Z",
+      "validUntilUtc": "2026-12-04T06:00:00.000Z",
       "source": "https://www.gtaboss.gg/gta-5-online/collectibles",
       "comparisonSource": "https://gtamap.io/gta-online/daily/junk-energy-skydives/",
       "confidence": "calculated_unconfirmed_in_game",
-      "sourceObservation": "Dec 2 GTA Boss selects all three Mount Chiliad sites, Grapeseed, Palmer-Taylor, Grand Senora, Banham Canyon, Alta, Zancudo River and Vespucci Canals; existing geographic references retained, Banham single-source XY approximate. Not independently gameplay verified."
+      "sourceObservation": "Dec 3 GTA Boss reports ten challenge areas; crosswalk to GTAMap permanent start positions and existing IDs. Approximate coordinates, not gameplay confirmed."
     }
   },
-  "checkedAtUtc": "2026-12-02T07:00:00.000Z",
-  "status": "current-calculated-not-gameplay-verified",
-  "notes": "Dec 2 nine groups current; calculated source-reported selections, not gameplay verified. Current-day independent corroboration varies; approximate coordinate references remain labeled.",
+  "checkedAtUtc": "2026-12-03T07:00:00.000Z",
+  "status": "all-nine-groups-calculated-not-gameplay-verified",
+  "notes": "9/9 current groups, 44 selected locations; calculated, not gameplay verified. Some coordinate references approximate; independent daily corroboration varies.",
   "supportedGroups": [
     "cayo-chests",
     "gun-van",
@@ -1619,6 +1620,196 @@
       "sourceUrl": "https://gtamap.io/gta-online/daily/gun-van/",
       "comparisonSource": "https://www.gtaboss.gg/gta-5-online/gun-van",
       "confidence": "source-crosschecked"
+    },
+    {
+      "id": "shipwreck-paleto-forest-845-6046",
+      "activityId": "shipwreck",
+      "name": "Shipwreck · Paleto Bay south headland",
+      "x": -844.7,
+      "y": 6045.5,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/shipwreck/",
+      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/collectibles",
+      "confidence": "source-crosschecked"
+    },
+    {
+      "id": "street-dealers-gtamap-12",
+      "activityId": "street-dealers",
+      "name": "North Alamo Pier",
+      "x": 726.8,
+      "y": 4169.1,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/street-dealers/",
+      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/collectibles",
+      "confidence": "approximate"
+    },
+    {
+      "id": "street-dealers-gtamap-33",
+      "activityId": "street-dealers",
+      "name": "Del Perro · Prosperity Street",
+      "x": -1560.6,
+      "y": -413.3,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/street-dealers/",
+      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/collectibles",
+      "confidence": "approximate"
+    },
+    {
+      "id": "street-dealers-gtamap-34",
+      "activityId": "street-dealers",
+      "name": "Pillbox Hill · Caesars Auto Parking",
+      "x": 124,
+      "y": -1039.9,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/street-dealers/",
+      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/collectibles",
+      "confidence": "approximate"
+    },
+    {
+      "id": "ls-tags-gtamap-4",
+      "activityId": "ls-tags",
+      "name": "Davis · Nails salon",
+      "x": 188.3,
+      "y": -1843.4,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/ls-tags/",
+      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/collectibles",
+      "confidence": "approximate"
+    },
+    {
+      "id": "hidden-caches-gtamap-19",
+      "activityId": "hidden-caches",
+      "name": "Hidden Cache · Puerto Del Sol marina",
+      "x": -838.1,
+      "y": -1436.6,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/hidden-caches/",
+      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/collectibles",
+      "confidence": "approximate"
+    },
+    {
+      "id": "hidden-caches-gtamap-35",
+      "activityId": "hidden-caches",
+      "name": "Hidden Cache · West of Fort Zancudo",
+      "x": -3334.4,
+      "y": 3276,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/hidden-caches/",
+      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/collectibles",
+      "confidence": "approximate"
+    },
+    {
+      "id": "hidden-caches-gtamap-47",
+      "activityId": "hidden-caches",
+      "name": "Hidden Cache · Paleto Forest peninsula",
+      "x": -808.5,
+      "y": 6165.3,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/hidden-caches/",
+      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/collectibles",
+      "confidence": "approximate"
+    },
+    {
+      "id": "hidden-caches-gtamap-50",
+      "activityId": "hidden-caches",
+      "name": "Hidden Cache · Paleto Bay offshore",
+      "x": -397.9,
+      "y": 6784,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/hidden-caches/",
+      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/collectibles",
+      "confidence": "approximate"
+    },
+    {
+      "id": "hidden-caches-gtamap-69",
+      "activityId": "hidden-caches",
+      "name": "Hidden Cache · Cape Catfish offshore",
+      "x": 4404.9,
+      "y": 4617.1,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/hidden-caches/",
+      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/collectibles",
+      "confidence": "approximate"
+    },
+    {
+      "id": "hidden-caches-gtamap-78",
+      "activityId": "hidden-caches",
+      "name": "Hidden Cache · Palmer-Taylor offshore",
+      "x": 3276.7,
+      "y": 1648.1,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/hidden-caches/",
+      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/collectibles",
+      "confidence": "approximate"
+    },
+    {
+      "id": "hidden-caches-gtamap-85",
+      "activityId": "hidden-caches",
+      "name": "Hidden Cache · NOOSE offshore",
+      "x": 2979.3,
+      "y": 1,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/hidden-caches/",
+      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/collectibles",
+      "confidence": "approximate"
+    },
+    {
+      "id": "hidden-caches-gtamap-96",
+      "activityId": "hidden-caches",
+      "name": "Hidden Cache · Stab City",
+      "x": 95.1,
+      "y": 3898.8,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/hidden-caches/",
+      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/collectibles",
+      "confidence": "approximate"
+    },
+    {
+      "id": "hidden-caches-gtamap-97",
+      "activityId": "hidden-caches",
+      "name": "Hidden Cache · Alamo Sea south shore",
+      "x": 660.1,
+      "y": 3760.5,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/hidden-caches/",
+      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/collectibles",
+      "confidence": "approximate"
+    },
+    {
+      "id": "hidden-caches-gtamap-100",
+      "activityId": "hidden-caches",
+      "name": "Hidden Cache · Sandy Shores northeast",
+      "x": 2241.5,
+      "y": 4022.9,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/hidden-caches/",
+      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/collectibles",
+      "confidence": "approximate"
+    },
+    {
+      "id": "junk-skydives-pillbox-hill",
+      "activityId": "junk-skydives",
+      "name": "Pillbox Hill",
+      "x": -121.2,
+      "y": -962.6,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/junk-energy-skydives/",
+      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/collectibles",
+      "confidence": "approximate"
+    },
+    {
+      "id": "junk-skydives-cassidy-creek",
+      "activityId": "junk-skydives",
+      "name": "Cassidy Creek",
+      "x": -860.4,
+      "y": 4729.5,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/junk-energy-skydives/",
+      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/collectibles",
+      "confidence": "approximate"
+    },
+    {
+      "id": "junk-skydives-little-seoul",
+      "activityId": "junk-skydives",
+      "name": "Little Seoul",
+      "x": -559.4,
+      "y": -909,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/junk-energy-skydives/",
+      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/collectibles",
+      "confidence": "approximate"
+    },
+    {
+      "id": "junk-skydives-del-perro-pier",
+      "activityId": "junk-skydives",
+      "name": "Del Perro Pier",
+      "x": -1724.4,
+      "y": -1129.8,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/junk-energy-skydives/",
+      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/collectibles",
+      "confidence": "approximate"
     }
   ],
   "islandCatalog": [
@@ -1729,6 +1920,26 @@
       "comparisonSource": "https://www.gtaboss.gg/gta-5-online/collectibles/buried-stashes",
       "confidence": "source-crosschecked",
       "sourceObservation": "Independent permanent landmark description matches individual XY reference; not gameplay verified."
+    },
+    {
+      "id": "cayo-stash-13",
+      "activityId": "cayo-stashes",
+      "name": "West coast beach north of fishing jetty",
+      "x": 4735.3,
+      "y": -4687.2,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/buried-stashes/",
+      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/collectibles",
+      "confidence": "source-crosschecked"
+    },
+    {
+      "id": "cayo-stash-17",
+      "activityId": "cayo-stashes",
+      "name": "West of northern airstrip hangars",
+      "x": 4408.2,
+      "y": -4470.9,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/buried-stashes/",
+      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/collectibles",
+      "confidence": "source-crosschecked"
     }
   ]
 }
