@@ -30,14 +30,14 @@
  const legacy=$('cloudTitle')?.closest('.j131-account-panel');
  if(legacy){
    const eyebrow=legacy.querySelector('.eyebrow');
-   if(eyebrow)eyebrow.textContent='VERIFIED MEMBERS · CONTROLLED EARLY ACCESS';
+   if(eyebrow)eyebrow.textContent=config.registrationEnabled===true?'OPTIONAL ATLAS ACCOUNTS':'VERIFIED MEMBERS · CONTROLLED EARLY ACCESS';
    const oldButton=legacy.querySelector('button[disabled]');
    if(oldButton)oldButton.hidden=true;
  }
  if($('cloudTitle'))$('cloudTitle').textContent='Sign in and manage cloud saves';
- if($('accountNotice'))$('accountNotice').textContent='Sign-in is optional. We support existing confirmed email accounts during testing; new public registrations are not available yet.';
+ if($('accountNotice'))$('accountNotice').textContent=config.registrationEnabled===true?'Sign-in is optional. Create an account and confirm your email, or sign in.':'Sign-in is optional. We support existing confirmed email accounts during testing; new public registrations are not available yet.';
  const footer=document.querySelector('.footer>small');
- if(footer)footer.textContent='Optional member accounts are in controlled testing. Guest play and device backups remain available.';
+ if(footer)footer.textContent='Optional member accounts. Guest play and device backups remain available.';
  if(!window.TeamJuraAuthTransport?.isSecure?.()){
    $('j355LoginForm').hidden=true;
    status('Account sign-in requires a top-level HTTPS page. Continue as guest on this device.');
@@ -57,6 +57,17 @@
  let recoveryVerified=false;
  let recoveryRedirectError=params.get('error_code')||params.get('error')||
    (recoveryHash.includes('error=')?'expired_or_invalid':'');
+ const registrationEnabled=config.registrationEnabled===true&&typeof config.turnstileSiteKey==='string'&&/^0x4[A-Za-z0-9_-]{15,60}$/.test(config.turnstileSiteKey);
+ const registerToggle=$('j355RegisterToggle'),registerForm=$('j355RegisterForm');
+ let registering=false,registrationSubmitting=false;
+ function setRegistering(value){
+   registering=registrationEnabled&&value;
+   registerForm.hidden=!registering;
+   registerToggle.hidden=!registrationEnabled||registering;
+   $('j355LoginForm').hidden=registering;
+   $('j355ForgotToggle').hidden=registering;
+   if(!registering){$('j355RegisterPassword').value='';$('j355RegisterConfirm').value='';}
+ }
  const recoveryToggle=$('j355ForgotToggle');
  const recoveryRequest=$('j355RecoveryRequestForm');
  const recoveryCodeForm=$('j355RecoveryCodeForm');
@@ -136,13 +147,15 @@
    finally{s.busy=false;s.review.disabled=false;}
  }
  async function renderAuth(){
-   if(!client)return;
+   if(!client||registrationSubmitting)return;
    let user=null;
    try{
      const response=await client.auth.getUser();
      user=response?.error?null:response?.data?.user||null;
    }catch{user=null}
    const id=user?.id||null;
+   if(user||recoveryVerified||recoveryPending||recoveryRedirectError){registering=false;registerForm.hidden=true;registerToggle.hidden=true;}
+   else registerToggle.hidden=!registrationEnabled||registering||!recoveryRequest.hidden||!recoveryCodeForm.hidden;
    if(id!==memberId){memberId=id;slots.clear();if($('j355CloudSlots'))$('j355CloudSlots').replaceChildren();}
    if(recoveryVerified){
      $('j355LoginForm').hidden=true;
@@ -166,10 +179,11 @@
    }
    if(user){recoveryToggle.hidden=true;recoveryRequest.hidden=true;recoveryCodeForm.hidden=true;}
    else if(recoveryRequest.hidden&&recoveryCodeForm.hidden)recoveryToggle.hidden=false;
-   $('j355LoginForm').hidden=!!user||!recoveryRequest.hidden||!recoveryCodeForm.hidden;
+   $('j355LoginForm').hidden=!!user||registering||!recoveryRequest.hidden||!recoveryCodeForm.hidden;
+   if(registering)recoveryToggle.hidden=true;
    $('j355SignedIn').hidden=!user;
    $('j355CloudPanel').hidden=!user;
-   if(!user){status('Sign in using one of the two existing confirmed Atlas email accounts.');return;}
+   if(!user){if(!registering)status(registrationEnabled?'Sign in or create a free Atlas account.':'Sign in using an existing confirmed Atlas email account.');return;}
    // Only welcome-entry sessions go to the dashboard. Direct account visits
    // and password recovery remain on the account page; never use a URL supplied redirect.
    if(welcomeEntry){
@@ -258,7 +272,30 @@
    }catch{status('Sign-out did not complete; try again.');}
    finally{loading=false;$('j355SignOut').disabled=false;}
  });
+ registerToggle.addEventListener('click',()=>{
+   if(!registrationEnabled||!client||loading||memberId)return;
+   $('j355RegisterEmail').value=$('j355Email').value.trim();
+   setRegistering(true);status('Use an email address you can access.');$('j355RegisterEmail').focus();
+ });
+ $('j355RegisterCancel').addEventListener('click',()=>{if(loading)return;setRegistering(false);status('Sign in with your Atlas account.');});
+ registerForm.addEventListener('submit',async event=>{
+   event.preventDefault();if(!registrationEnabled||!registering||!client||loading||memberId)return;
+   const email=$('j355RegisterEmail').value.trim(),password=$('j355RegisterPassword').value;
+   if(!email||password.length<8||password!==$('j355RegisterConfirm').value){status('Enter your email and matching passwords of at least eight characters.');return;}
+   loading=true;registrationSubmitting=true;const submit=registerForm.querySelector('button[type=submit]');submit.disabled=true;
+   status('Creating your Atlas account...');
+   try{
+     const destination=new URL('atlas-account.html?entry=welcome',window.location.href);
+     const {data,error}=await withCaptcha(registerForm,captchaToken=>client.auth.signUp({email,password,options:{emailRedirectTo:destination.href,captchaToken}}));
+     if(error){status(error.status===429?'Too many requests. Try again later.':'Account registration could not complete. Check your details or try signing in.');return;}
+     if(data?.session){await client.auth.signOut({scope:'local'});setRegistering(false);status('Email confirmation is not configured correctly. Registration is unavailable.');return;}
+     $('j355Email').value=email;setRegistering(false);
+     status('If registration is available for this email, check your inbox for the confirmation link. Already registered? Sign in or recover your password.');
+   }catch{status('Registration or security verification could not complete.');}
+   finally{registrationSubmitting=false;loading=false;submit.disabled=false;$('j355RegisterPassword').value='';$('j355RegisterConfirm').value='';}
+ });
  recoveryToggle.addEventListener('click',()=>{
+   registerToggle.hidden=true;
    $('j355RecoveryEmail').value=$('j355Email').value.trim();
    recoveryRequest.hidden=false;recoveryCodeForm.hidden=true;recoveryToggle.hidden=true;
    $('j355LoginForm').hidden=true;
@@ -269,6 +306,7 @@
    recoveryPending=false;recoveryRedirectError='';
    recoveryRequest.hidden=true;recoveryCodeForm.hidden=true;recoveryToggle.hidden=false;
    $('j355LoginForm').hidden=false;
+   registerToggle.hidden=!registrationEnabled;
    status('Sign in to an existing Atlas account, or use recovery if needed.');
  });
  $('j355CodeCancel').addEventListener('click',()=>{

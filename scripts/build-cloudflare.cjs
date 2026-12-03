@@ -123,7 +123,8 @@ const authConfig=Object.freeze({
   enabled:authEnabled,
   url:authEnabled?'https://dwqrmgeldssozgdtidla.supabase.co':null,
   publishableKey:authEnabled?authKey:null,
-  turnstileSiteKey:turnstileKey||null
+  turnstileSiteKey:turnstileKey||null,
+  registrationEnabled:Boolean(authEnabled&&turnstileKey&&process.env.GTAE_ATLAS_REGISTRATION_ENABLED==='true')
 });
 const authBytes=Buffer.from('window.TeamJuraAuthConfig = Object.freeze('+JSON.stringify(authConfig)+');'+String.fromCharCode(10));
 const authIndex=manifest.findIndex(entry=>entry.path===authConfigName);
@@ -140,7 +141,7 @@ if(authEnabled) {
   const disabled='<button type="button" class="action outline j4728-signin" disabled aria-describedby="publicEntryNote">Sign in · Coming soon</button>';
   const enabled='<a class="action outline j4728-signin" href="./atlas-account.html?entry=welcome" aria-describedby="publicEntryNote">Sign in <span aria-hidden="true">›</span></a>';
   const oldNote='No download or account is required. Sign-in is not available yet. Your guest progress stays on this device.';
-  const newNote='No download or account is required. Existing verified members can sign in. Guest progress stays on this device unless you choose to transfer it.';
+  const newNote=authConfig.registrationEnabled?'No download or account is required. Create a free account or sign in after confirming your email. Guest progress stays on this device unless you choose to transfer it.':'No download or account is required. Existing verified members can sign in. Guest progress stays on this device unless you choose to transfer it.';
   if(original.split(disabled).length!==2 || original.split(oldNote).length!==2)throw Error('Welcome sign-in wiring changed; review before activating accounts.');
   const welcome=Buffer.from(original.replace(disabled,enabled).replace(oldNote,newNote));
   const entry=manifest.find(item=>item.path===rel);
@@ -224,6 +225,15 @@ if(authEnabled) {
     for(const [before,after] of replacements){
       if(notice.split(before).length!==2)throw Error('Account notice changed: '+noticePath+' '+before.slice(0,60));
       notice=notice.replace(before,after);
+    }
+    if(authConfig.registrationEnabled){
+      notice=notice.replace('VERIFIED MEMBERS · CONTROLLED EARLY ACCESS','OPTIONAL ATLAS ACCOUNTS')
+        .replace('Existing members can sign in below','Create an account or sign in above')
+        .replace('Existing confirmed email accounts are supported; public registration is not open yet.','Create a free account and confirm your email, or sign in.')
+        .replace('Public registration is not open yet.','New members must confirm their email before signing in.')
+        .replace('optional existing-member accounts','optional email-confirmed accounts')
+        .replace('Resend delivers account recovery email','Resend delivers account confirmation and recovery email')
+        .replace('Automatic cloud syncing and public account registration are not available.','Automatic cloud syncing is not available.');
     }
     const updated=Buffer.from(notice);
     const noticeEntry=manifest.find(item=>item.path===noticePath);
