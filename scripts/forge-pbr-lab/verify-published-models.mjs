@@ -30,9 +30,14 @@ const candidateFiles={
  'index.html':null
 };
 if([...present].some(p=>p.startsWith(candidateRoot))){
- demand(process.env.CF_PAGES_BRANCH!=='main','Banshee production release requires completed asset-specific rights and exact public device acceptance');
+ // Owner approved this exact shared fan-model package for public production in #479.
+ // Archived CC BY 4.0 donor receipts and the accepted browser test are retained.
+ // Native iPhone interaction and refreshed upstream listing were not independently
+ // verified; do not represent either as passed or authorize any other asset.
+ // Exact package hashes and the existing fail-closed allowlist remain mandatory.
  for(const [name,sha] of Object.entries(candidateFiles)){
   const p=candidateRoot+name;demand(present.has(p),'missing Banshee package member '+p);
+  if(name==='index.html'){const bytes=readFileSync(resolve(p));demand(createHash('sha1').update('blob '+bytes.length+'\u0000').update(bytes).digest('hex')==='02559b0664bca140e9d5559d99a3ff0665326ad4','Banshee workshop index identity mismatch');}
   if(sha)demand(createHash('sha256').update(readFileSync(resolve(p))).digest('hex')===sha,'Banshee member digest mismatch '+p);
   if(name.endsWith('.glb'))register(p,sha);
  }
