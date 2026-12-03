@@ -1,14 +1,14 @@
 {
   "schema": 1,
   "resource": "public GTAE shared integration",
-  "state": "held",
-  "owner": "manual Aura",
-  "token": "manual-jura-dec02-promote-479",
-  "acquiredAtUtc": "2026-12-03T02:17:27.128Z",
-  "reviewAfterUtc": "2026-12-03T02:27:27.130Z",
+  "state": "free",
+  "owner": null,
+  "token": null,
+  "acquiredAtUtc": null,
+  "reviewAfterUtc": null,
   "notes": "Coordination ref only. Never merge into product branches. Acquire with a non-forced expected-head update to a direct child; reread token. Release only own token. Review-after is a stale-warning, not permission to steal.",
-  "previousToken": "manual-jura-dec02-header-regression-479",
-  "lastReleaseUtc": "2026-12-03T01:59:19.860Z",
+  "previousToken": "manual-jura-dec02-promote-479",
+  "lastReleaseUtc": "2026-12-03T02:18:10.874Z",
   "lastProbe": "competing update rejected",
-  "lastReleaseReceipt": "#479 test-only exact frame route regression correction at 5c50c52; production unchanged"
+  "lastReleaseReceipt": "#479 merged production 2a5610dac4ed10bc650625ea23190da3057a56b8; deployed verification pending"
 }
