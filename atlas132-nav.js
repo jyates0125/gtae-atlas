@@ -11,9 +11,9 @@ const CATEGORIES=[
 ];
 // One small task-oriented menu. The full directory remains searchable.
 const CORE=[
- {title:'ACCOUNT',prefix:'account',items:[['My Account · Sign in / Sign out','atlas-account.html#cloudTitle','account login logout log in log out sign-in sign-out password member profile']]},
+ {title:'ACCOUNT',prefix:'account',items:[['My Account · Sign in / Sign out','atlas-account.html#main','account login logout log in log out sign-in sign-out password member profile']]},
  {title:'CHOOSE YOUR GAME',prefix:'choose',items:[['GTA Online','atlas-online.html'],['GTA V Story','atlas.html'],['GTA VI Story','atlas-vi.html'],['Classic GTA & all 13 maps','maps.html']]},
- {title:'MY STUFF',prefix:'personal',items:[['My Garage','atlas-forge-collections.html','forge my forge elario forge forge garage forge showroom personal saved vehicles'],['My Crew','my-crew.html'],['My Progress & backup','atlas-account.html']]},
+ {title:'MY STUFF',prefix:'personal',items:[['My Garage','atlas-forge-collections.html','forge my forge elario forge forge garage forge showroom personal saved vehicles'],['My Crew','my-crew.html'],['My Progress & Backup','atlas-account.html#backTitle']]},
  {title:'EXPLORE',prefix:'explore',items:[['Home','atlas-dashboard.html'],['Universe database','atlas-database.html'],['Heists & missions','heists.html'],['Guides','guides.html'],['Research Library','atlas98-landmarks.html','GTA VI research GTA knowledge real-world inspirations landmarks Ask GTAE']]}
 ];
 function currentWorld(){
