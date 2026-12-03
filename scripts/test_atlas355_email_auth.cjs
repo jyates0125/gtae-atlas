@@ -85,6 +85,15 @@ assert.match(read('public/index.html'),/class="action outline j4728-signin" href
 assert.match(read('public/index.html'),/Continue as Guest/);
 const manifest=JSON.parse(read('public/release-manifest.json'));
 assert.equal(manifest.files.find(x=>x.path==='index.html').sha256,require('node:crypto').createHash('sha256').update(read('public/index.html')).digest('hex'));
+r=build({...prodEnv,GTAE_ATLAS_AUTH_ENABLED:'',GTAE_SUPABASE_PUBLISHABLE_KEY:''});
+assert.equal(r.status,0,'production defaults to existing-member access without dashboard configuration: '+r.stderr);
+assert.equal(config().enabled,true);
+assert.equal(config().publishableKey,require('./atlas355-public-project.cjs').publishableKey);
+assert.equal(config().turnstileSiteKey,null);
+r=build({...prodEnv,GTAE_ATLAS_AUTH_ENABLED:'false'});
+assert.equal(r.status,0,'production disable switch must remain effective: '+r.stderr);
+assert.equal(config().enabled,false);
+assert.match(read('public/index.html'),/class="action outline j4728-signin" disabled/);
 r=build({...prodEnv,CF_PAGES_URL:'https://test-deploy.team-jura-atlas-preview.pages.dev'});
 assert.equal(r.status,0,'legacy backup deployment must remain available: '+r.stderr);
 assert.equal(config().enabled,false);

@@ -101,18 +101,21 @@ for (const rel of files) {
   manifest.push({path:rel.replaceAll('\\','/'),bytes:buf.length,sha256:crypto.createHash('sha256').update(buf).digest('hex')});
 }
 const authConfigName='atlas355-auth-config.js';
-const authRequested=process.env.GTAE_ATLAS_AUTH_ENABLED==='true';
-// Owner-approved existing-member release. Opt-in only, and main is eligible
-// only on the canonical Pages project. The legacy site keeps guest backups.
+// The owner approved existing-member sign-in on canonical production.
+// An explicit false remains an emergency disable switch; other builds opt in.
 const primaryAuthProduction=primaryGuards.isPrimaryProduction(process.env);
+const authSetting=(process.env.GTAE_ATLAS_AUTH_ENABLED||'').trim();
+const authRequested=authSetting==='true'||(primaryAuthProduction&&authSetting==='');
 const authEnabled=Boolean(authRequested && (primaryAuthProduction || process.env.CF_PAGES_BRANCH && process.env.CF_PAGES_BRANCH!=='main' && !legacy.isOldRelease(process.env) || process.env.GTAE_AUTH_OFFLINE_QA==='true' && !process.env.CF_PAGES_BRANCH));
 if(authRequested&&!authEnabled&&!legacy.isOldRelease(process.env))throw new Error('Account activation requires an eligible GTAE deployment.');
-const authKey=(process.env.GTAE_SUPABASE_PUBLISHABLE_KEY||'').trim();
+const publicProject=require('./atlas355-public-project.cjs');
+const authKey=(process.env.GTAE_SUPABASE_PUBLISHABLE_KEY||(primaryAuthProduction?publicProject.publishableKey:'')).trim();
 if(authEnabled&&!/^sb_publishable_[A-Za-z0-9_-]{12,}$/.test(authKey)){
   throw new Error('GTAE Auth was enabled without a valid Supabase PUBLISHABLE key.');
 }
 // Only public site keys; never inject the Turnstile secret.
-const turnstileKey=authEnabled?(process.env.GTAE_TURNSTILE_SITE_KEY||'').trim():'';
+// CAPTCHA is deferred at owner direction; retain the optional preview path.
+const turnstileKey=authEnabled&&!primaryAuthProduction?(process.env.GTAE_TURNSTILE_SITE_KEY||'').trim():'';
 if(turnstileKey&&!/^0x4[A-Za-z0-9_-]{15,60}$/.test(turnstileKey))throw new Error('Invalid public Turnstile site key.');
 const authConfig=Object.freeze({
   enabled:authEnabled,
