@@ -46,7 +46,7 @@ assert(buildSource.includes("GTAE_SUPABASE_PUBLISHABLE_KEY"));
 assert(!/sb_publishable_[A-Za-z0-9_-]{24,}/.test(source));
 assert(!/sb_publishable_[A-Za-z0-9_-]{24,}/.test(buildSource));
 function build(extra){
-  const env={...process.env,GTAE_ATLAS_AUTH_ENABLED:'false',GTAE_SUPABASE_PUBLISHABLE_KEY:'',CF_PAGES_BRANCH:'',CF_PAGES:'',CF_PAGES_URL:'',GTAE_AUTH_OFFLINE_QA:'true',GTAE_TURNSTILE_SITE_KEY:'',GTAE_TURNSTILE_ENABLED:'false',...extra};
+  const env={...process.env,GTAE_ATLAS_AUTH_ENABLED:'false',GTAE_SUPABASE_PUBLISHABLE_KEY:'',CF_PAGES_BRANCH:'',CF_PAGES:'',CF_PAGES_URL:'',GTAE_AUTH_OFFLINE_QA:'true',GTAE_TURNSTILE_SITE_KEY:'',GTAE_TURNSTILE_ENABLED:'false',GTAE_ATLAS_REGISTRATION_ENABLED:'false',...extra};
   return cp.spawnSync(process.execPath,['scripts/build-cloudflare.cjs'],{cwd:root,env,encoding:'utf8',timeout:60000});
 }
 function config(){
@@ -58,6 +58,7 @@ let r=build({});
 assert.equal(r.status,0,'default build: '+r.stderr);
 assert.equal(config().enabled,false,'no sign-in without explicit opt-in');
 assert.equal(config().publishableKey,null);
+assert.equal(config().registrationEnabled,false);
 assert.equal(config().turnstileSiteKey,null);
 assert(source.includes('withCaptcha(recoveryRequest'));
 assert(source.includes('withCaptcha(recoveryCodeForm'));
@@ -75,6 +76,7 @@ assert.equal(config().enabled,true);
 assert.equal(config().url,'https://dwqrmgeldssozgdtidla.supabase.co');
 assert.equal(config().publishableKey,fakeKey);
 assert.equal(config().turnstileSiteKey,fakeSiteKey);
+assert.equal(config().registrationEnabled,false);
 assert(!read('public/atlas-account.html').includes('Sign in · Deferred'),'no disabled CTA on enabled member page');
 assert(!read('public/atlas-account.html').includes('Cloud synchronization is a future optional feature'));
 assert(read('public/atlas-account.html').includes('id="j355LoginForm"'));
@@ -100,9 +102,14 @@ assert.notEqual(r.status,0,'explicit CAPTCHA activation without a public key mus
 r=build({...prodEnv,GTAE_TURNSTILE_ENABLED:'true',GTAE_TURNSTILE_SITE_KEY:fakeSiteKey});
 assert.equal(r.status,0,'opt-in production CAPTCHA config: '+r.stderr);
 assert.equal(config().turnstileSiteKey,fakeSiteKey);
-r=build({...prodEnv,GTAE_TURNSTILE_ENABLED:'false',GTAE_TURNSTILE_SITE_KEY:fakeSiteKey});
+r=build({...prodEnv,GTAE_TURNSTILE_ENABLED:'true',GTAE_TURNSTILE_SITE_KEY:fakeSiteKey,GTAE_ATLAS_REGISTRATION_ENABLED:'true'});
+assert.equal(r.status,0,'registration opt-in build: '+r.stderr);
+assert.equal(config().registrationEnabled,true);
+assert(read('public/atlas-policies.html').includes('account confirmation and recovery email'));
+r=build({...prodEnv,GTAE_TURNSTILE_ENABLED:'false',GTAE_TURNSTILE_SITE_KEY:fakeSiteKey,GTAE_ATLAS_REGISTRATION_ENABLED:'true'});
 assert.equal(r.status,0);
 assert.equal(config().turnstileSiteKey,null,'production switch off ignores stale widget key');
+assert.equal(config().registrationEnabled,false,'registration requires CAPTCHA');
 r=build({...prodEnv,GTAE_ATLAS_AUTH_ENABLED:'false'});
 assert.equal(r.status,0,'production disable switch must remain effective: '+r.stderr);
 assert.equal(config().enabled,false);
