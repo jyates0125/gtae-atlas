@@ -124,7 +124,7 @@ const authConfig=Object.freeze({
   url:authEnabled?'https://dwqrmgeldssozgdtidla.supabase.co':null,
   publishableKey:authEnabled?authKey:null,
   turnstileSiteKey:turnstileKey||null,
-  registrationEnabled:Boolean(authEnabled&&turnstileKey&&process.env.GTAE_ATLAS_REGISTRATION_ENABLED==='true')
+  registrationEnabled:Boolean(authEnabled&&turnstileKey&&(process.env.GTAE_ATLAS_REGISTRATION_ENABLED==='true'||(primaryAuthProduction&&!process.env.GTAE_ATLAS_REGISTRATION_ENABLED)))
 });
 const authBytes=Buffer.from('window.TeamJuraAuthConfig = Object.freeze('+JSON.stringify(authConfig)+');'+String.fromCharCode(10));
 const authIndex=manifest.findIndex(entry=>entry.path===authConfigName);
