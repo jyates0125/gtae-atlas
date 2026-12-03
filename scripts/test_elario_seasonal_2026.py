@@ -72,10 +72,11 @@ try:
                     cinematic=active=="december" and expected[0]!="newyear" and missing!="poster"
                     if cinematic and width>760:
                         expect(hero).to_have_attribute("data-elario-poster","true")
-                        assert card.evaluate("(e)=>getComputedStyle(e).position==='relative'"),"Artwork must be in normal document flow"
-                        assert img.evaluate("""e=>{const r=e.getBoundingClientRect(),h=e.closest('.j130-public-hero').getBoundingClientRect(),s=getComputedStyle(e);return r.width>=h.width-5&&s.objectFit==='cover'&&s.objectPosition==='50% 0%'&&r.height/(r.width*e.naturalHeight/e.naturalWidth)>=.62}"""),"Full-width scene must preserve at least the upper 62 percent including the complete greeting"
-                        assert page.locator(".j130-public-copy").evaluate("""e=>{const r=e.getBoundingClientRect(),i=e.previousElementSibling.querySelector('img').getBoundingClientRect();return r.top>=i.bottom-.5&&r.height<=150}"""),"Entrance must be entirely below artwork and compact"
-                        assert img.evaluate("""e=>{const r=e.getBoundingClientRect();return [.15,.5,.85].every(x=>[.15,.5,.85].every(y=>document.elementFromPoint(r.left+r.width*x,r.top+r.height*y)===e))}"""),"Artwork is obscured"
+                        assert card.evaluate("(e)=>getComputedStyle(e).position==='relative'"),"Artwork remains in grid"
+                        assert img.evaluate("""e=>{const r=e.getBoundingClientRect(),h=e.closest('.j130-public-hero').getBoundingClientRect();return r.width>=h.width-5&&Math.abs(r.width/r.height-e.naturalWidth/e.naturalHeight)<.01}"""),"Full width native-scale artwork"
+                        assert page.locator(".j130-public-copy").evaluate("""e=>{const r=e.getBoundingClientRect(),i=e.previousElementSibling.querySelector('img').getBoundingClientRect(),s=getComputedStyle(e);return r.top>=i.top+i.height*.62&&r.top<i.bottom&&r.height<=180&&s.backgroundImage.includes('linear-gradient')}"""),"Controls overlap lower scenery only"
+                        assert img.evaluate("""e=>{const r=e.getBoundingClientRect();return [.15,.5,.85].every(x=>[.12,.35,.57].every(y=>document.elementFromPoint(r.left+r.width*x,r.top+r.height*y)===e))}"""),"Greeting and slogan unobscured"
+                        assert page.locator(".j130-hero-actions .action").evaluate_all("""els=>els.every(e=>{e.scrollIntoView({block:'nearest'});const r=e.getBoundingClientRect(),at=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);return r.height>=44&&!!at&&(at===e||e.contains(at))})"""),"Real controls usable"
                         assert page.locator(".j130-hero-actions").evaluate("(e)=>getComputedStyle(e).gridTemplateColumns.split(' ').length===3"),"Desktop entry actions must share one compact row"
                         if stamp=="2026-12-01T00:00:00-06:00":
                             page.evaluate("window.scrollTo(0,0)")
