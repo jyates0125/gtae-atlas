@@ -52,7 +52,7 @@ jobs:
           ref: '89e8f74d5e5e87815d100b02ce576bc2b0a61907'
           path: candidate
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v6
         with:
           node-version: '22'
       - uses: actions/setup-python@v5

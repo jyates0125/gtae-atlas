@@ -27,7 +27,7 @@ jobs:
         with:
           ref: ${{ github.event.pull_request.head.sha }}
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v6
         with:
           node-version: '22'
       - run: node --check atlas131-account.js && node --test tests/atlas-vi-backup-plan.test.cjs tests/atlas450-vi-progress.test.cjs
