@@ -44,6 +44,7 @@
      poster.addEventListener('load',()=>{
        if(poster.naturalWidth!==1672||poster.naturalHeight!==941){loadOrdinary();return;}
        figure.querySelector('.elario-winter-scene').replaceWith(poster);
+       const hero=figure.closest('.j130-public-hero');if(hero)hero.dataset.elarioPoster='true';
        reveal(poster);
      },{once:true});
      poster.addEventListener('error',loadOrdinary,{once:true});

@@ -22,7 +22,7 @@ base=f"http://127.0.0.1:{server.server_port}/"
 try:
     with sync_playwright() as p:
         browser=p.chromium.launch(channel="msedge" if os.getenv("ATLAS_BROWSER")=="msedge" else None)
-        for width,height in [(390,844),(1440,900)]:
+        for width,height in [(390,844),(1366,768),(1440,900)]:
             for stamp,active,missing in [
                 ("2026-11-30T23:59:59-06:00","thanksgiving",False),
                 ("2026-12-01T00:00:00-06:00","december",False),
@@ -67,8 +67,17 @@ try:
                     # Visibility alone does not detect an opaque positioned hero pseudo-element.
                     img=card.locator("img")
                     img.scroll_into_view_if_needed()
-                    assert img.evaluate("""img=>{const r=img.getBoundingClientRect();const x=r.left+r.width/2,y=r.top+r.height/2;return document.elementFromPoint(x,y)===img}"""), "Seasonal artwork covered by another layer"
-                    assert card.evaluate("(e)=>getComputedStyle(e).position==='relative' && Number(getComputedStyle(e).zIndex)>=1"), "Artwork must paint above hero background"
+                    assert img.evaluate("""img=>{const r=img.getBoundingClientRect();const x=r.left+r.width*.23,y=r.top+r.height/2;return document.elementFromPoint(x,y)===img}"""), "Seasonal artwork covered by another layer"
+                    assert card.evaluate("(e)=>Number(getComputedStyle(e).zIndex)>=1"), "Artwork must paint above hero background"
+                    cinematic=active=="december" and expected[0]!="newyear" and missing!="poster"
+                    if cinematic and width>760:
+                        expect(hero).to_have_attribute("data-elario-poster","true")
+                        assert img.evaluate("(e)=>{const r=e.getBoundingClientRect(),h=e.closest('.j130-public-hero').getBoundingClientRect();return r.width>=h.width-5&&r.height>=h.height-5}"),"Poster must fill the desktop hero"
+                        assert card.evaluate("(e)=>getComputedStyle(e).position==='absolute'")
+                        assert hero.evaluate("(e)=>e.getBoundingClientRect().width>=innerWidth*.94")
+                        assert page.locator(".j130-public-copy").evaluate("(e)=>Number(getComputedStyle(e).zIndex)>1")
+                    else:
+                        assert card.evaluate("(e)=>getComputedStyle(e).position==='relative'")
                     expect(card.locator("figcaption")).to_have_count(0)
                     expect(card.get_by_role("link",name="Artwork credits")).to_have_count(0)
                 else:
