@@ -5,6 +5,26 @@ const world=query.get('world')==='vi'?'vi':query.get('world')==='story'?'v-story
 const requested=query.get('detailVariant')||query.get('variant'), initialModel=query.get('model');
 const variants={'v-story':{banshee:['standard']},'v-online':{banshee:['standard','hsw'],banshee2:['900r'],banshee3:['standard','hsw']},vi:{vi_banshee:['standard']}};
 let active=null, layout=null;
+// Use the existing recorded catalog controls as authoritative working-plan state.
+// Mirror their choices into the active showroom; do not pretend a plan is fitted geometry.
+function mountParts(doc,model){
+ const host=doc.getElementById('partsHost'),source=d.getElementById('concept3d');if(!host||!source)return;
+ const refresh=()=>{
+  const controls=[...source.querySelectorAll('select[data-workshop-category],select[data-forge-control="workshopLivery"]')];
+  host.replaceChildren();
+  if(!controls.length){host.textContent='No model-specific parts recorded for this selection.';return}
+  const category=doc.createElement('select'),label=doc.createElement('label'),choice=doc.createElement('select'),choiceLabel=doc.createElement('label'),hint=doc.createElement('p');
+  category.id='partCategory';choice.id='partChoice';label.textContent='Part category';choiceLabel.textContent='Recorded option';label.append(category);choiceLabel.append(choice);hint.className='partNotice';hint.setAttribute('role','status');
+  const title=x=>x.parentElement.firstChild?.textContent?.trim()||x.dataset.workshopCategory||'Livery';
+  for(const [i,x] of controls.entries())category.add(new doc.defaultView.Option(title(x),String(i)));
+  function pick(){const x=controls[Number(category.value)];choice.replaceChildren(...[...x.options].map(o=>new doc.defaultView.Option(o.text,o.value)));choice.value=x.value;hint.textContent='Planning only · no fitted visual part for this recorded selection.'}
+  category.onchange=pick;choice.onchange=()=>{const x=controls[Number(category.value)];x.value=choice.value;x.dispatchEvent(new w.Event('change',{bubbles:true}));hint.textContent='Recorded working-plan choice · no fitted visual change. Save older plans through Previous planning builds & backups.'};
+  host.append(label,choiceLabel,hint);pick();
+ };
+ refresh();
+ const observer=new w.MutationObserver(refresh);observer.observe(source,{childList:true});
+ doc.defaultView.addEventListener('pagehide',()=>observer.disconnect(),{once:true});
+}
 function restoreLayout(){
  if(!layout)return;
  for(const item of layout.moved){item.marker.replaceWith(item.el);}
@@ -37,7 +57,7 @@ function status(message,ready){const b=d.getElementById('forgeAssetStatus'),n=d.
 function mount(model){
  const host=d.getElementById('bansheeInteractive');if(!host)return;
  const allowed=variants[world]?.[model];if(!allowed){active=null;restoreLayout();host.hidden=true;host.replaceChildren();return}
- if(active?.model===model){status(active.ready?'Interactive shared Banshee foundation ready. Documented upgrades are in the reference dropdown.':active.error||'Loading the accepted model…',active.ready);return}
+ if(active?.model===model){status(active.ready?'Interactive shared Banshee foundation ready. Documented parts are in the workshop dropdown.':active.error||'Loading the accepted model…',active.ready);return}
  let variant=model===initialModel&&allowed.includes(requested)?requested:allowed[0];
  const state={model,ready:false};active=state;host.hidden=false;host.replaceChildren();
  const label=d.createElement('label');label.textContent='Game-specific build variant';const select=d.createElement('select');select.id='bansheeDetailedVariant';
@@ -58,8 +78,9 @@ function mount(model){
    if(stage.dataset.ready!=='true')return;observer.disconnect();
    try{const store=w.localStorage, properties=api.availableProperties(store,world,w.ElarioViGarageProperties?.rows||[]);
     const initialId=api.consumeHandoff(w.sessionStorage,world,model,variant);
-    api.mountWorkshop({document:doc,host:doc.getElementById('namedBuildHost'),store,world,model,variant,properties,initialId});
-    state.ready=true;status('Interactive shared Banshee foundation ready. Game-specific recorded upgrades below remain planning references.',true);resize();
+    const planningProperties=world==='vi'?(w.ElarioViGarageProperties?.rows||[]).map(row=>({world,id:row[0],name:row[1]})):[];
+    api.mountWorkshop({document:doc,host:doc.getElementById('namedBuildHost'),store,world,model,variant,properties,planningProperties,initialId});mountParts(doc,model);
+    state.ready=true;status('Interactive shared Banshee foundation ready. Documented parts are available in the workshop dropdown as plans.',true);resize();
    }catch(err){state.error='Model loaded; named-build storage unavailable: '+err.message;status(state.error,false)}
   }check();
  });

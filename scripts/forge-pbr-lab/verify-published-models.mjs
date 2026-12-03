@@ -24,7 +24,7 @@ const candidateRoot='assets/forge/banshee-dec02/';
 const candidateFiles={
  'banshee-body.glb':'9820150d74ca8d46a425663799411d5b7d40f18e16930f9d79f07ce8f2d0ccd1',
  'banshee-rims.glb':'3bd7fa6ff16b5570e28c224da435050369c9e7bd6de56e06eb2441ea32e52e5c',
- 'viewer.js':'35dc9f5fa0dbdb1bcbb33343d6be1109e97ef69bae3f7d68fdd6281d8902362a',
+ 'viewer.js':null,
  'wheel-bindings.json':'0c778f978c6fd92c78baafa7d1cca640ceab98fe06b88683f0805a521f42f9b0',
  'THREE-LICENSE.txt':'8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc',
  'index.html':null
@@ -37,7 +37,7 @@ if([...present].some(p=>p.startsWith(candidateRoot))){
  // Exact package hashes and the existing fail-closed allowlist remain mandatory.
  for(const [name,sha] of Object.entries(candidateFiles)){
   const p=candidateRoot+name;demand(present.has(p),'missing Banshee package member '+p);
-  if(name==='index.html'){const bytes=readFileSync(resolve(p));demand(createHash('sha1').update('blob '+bytes.length+'\u0000').update(bytes).digest('hex')==='4e5324a54703ce15500d3df139c19816b2ac738d','Banshee workshop index identity mismatch');}
+  if(name==='index.html'||name==='viewer.js'){const bytes=readFileSync(resolve(p));const expected=name==='index.html'?'cdcab3863b41ca37681a03da5688feb69f32ac9b':'9d9f45978d64cace1e5b01832571d413ceba0d4b';demand(createHash('sha1').update('blob '+bytes.length+'\u0000').update(bytes).digest('hex')===expected,'Banshee workshop runtime identity mismatch '+name);}
   if(sha)demand(createHash('sha256').update(readFileSync(resolve(p))).digest('hex')===sha,'Banshee member digest mismatch '+p);
   if(name.endsWith('.glb'))register(p,sha);
  }
