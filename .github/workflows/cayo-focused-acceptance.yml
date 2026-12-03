@@ -50,7 +50,7 @@ jobs:
         if: steps.scope.outputs.run == 'true'
         with:
           node-version: '22'
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         if: steps.scope.outputs.run == 'true'
         with:
           python-version: '3.12'
@@ -118,7 +118,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
       - name: Build and audit actual Pages payload
