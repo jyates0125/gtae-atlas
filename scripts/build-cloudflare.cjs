@@ -114,8 +114,10 @@ if(authEnabled&&!/^sb_publishable_[A-Za-z0-9_-]{12,}$/.test(authKey)){
   throw new Error('GTAE Auth was enabled without a valid Supabase PUBLISHABLE key.');
 }
 // Only public site keys; never inject the Turnstile secret.
-// CAPTCHA is deferred at owner direction; retain the optional preview path.
-const turnstileKey=authEnabled&&!primaryAuthProduction?(process.env.GTAE_TURNSTILE_SITE_KEY||'').trim():'';
+// Production CAPTCHA is opt-in only; never activate Supabase server protection from a build.
+const productionCaptcha=authEnabled&&primaryAuthProduction&&process.env.GTAE_TURNSTILE_ENABLED==='true';
+const turnstileKey=authEnabled&&(!primaryAuthProduction||productionCaptcha)?(process.env.GTAE_TURNSTILE_SITE_KEY||'').trim():'';
+if(productionCaptcha&&!turnstileKey)throw Error('Production CAPTCHA requires the existing public Turnstile site key.');
 if(turnstileKey&&!/^0x4[A-Za-z0-9_-]{15,60}$/.test(turnstileKey))throw new Error('Invalid public Turnstile site key.');
 const authConfig=Object.freeze({
   enabled:authEnabled,

@@ -21,21 +21,21 @@ for(const challenge of [false,true])for(const welcomeEntry of [false,true])test(
   }
   for(const id of ['j355AuthPanel','j355RecoveryRequestForm','j355RecoveryCodeForm','j355NewPasswordForm','j355SignedIn','j355CloudPanel'])element(id).hidden=true;
   const recorded={reset:0,verify:0,update:0,signout:0,login:0,redirects:[]};
-  let member=null;
+  let member=null,challengeFails=false,serverRejectsCaptcha=false;
   const auth={
     getUser:async()=>({data:{user:member},error:null}),
     resetPasswordForEmail:async(email,options)=>{assert.equal(options.captchaToken,challenge?'mock-turnstile-token':undefined);recorded.reset++;return {error:null};},
     verifyOtp:async(info)=>{assert.equal(info.type,'recovery');assert.equal(info.options.captchaToken,challenge?'mock-turnstile-token':undefined);recorded.verify++;member={id:'test',email:'test@example.invalid'};return {error:null};},
     updateUser:async()=>{recorded.update++;return {error:null};},
     signOut:async()=>{recorded.signout++;member=null;return {error:null};},
-    signInWithPassword:async(info)=>{assert.equal(info.options.captchaToken,challenge?'mock-turnstile-token':undefined);recorded.login++;member={id:'test',email:'test@example.invalid'};return {error:null};},
+    signInWithPassword:async(info)=>{assert.equal(info.options.captchaToken,challenge?'mock-turnstile-token':undefined);recorded.login++;if(serverRejectsCaptcha)return {error:{code:'captcha_failed'}};member={id:'test',email:'test@example.invalid'};return {error:null};},
     onAuthStateChange:()=>({data:{subscription:{unsubscribe(){}}}})
   };
   const win={
     location:{protocol:'https:',search:welcomeEntry?'?entry=welcome':'',hash:'',pathname:'/atlas-account.html',href:'https://example.invalid/atlas-account.html',assign(value){recorded.redirects.push(value);}},
     history:{replaceState(){}},
     TeamJuraAuthConfig:{enabled:true,url:'https://dwqrmgeldssozgdtidla.supabase.co',publishableKey:'sb_publishable_'+'x'.repeat(32),turnstileSiteKey:challenge?'0x4'+'t'.repeat(22):null},
-    turnstile:challenge?{render(mount,opts){queueMicrotask(()=>opts.callback('mock-turnstile-token'));return 'mock-widget';},remove(){}}:undefined,
+    turnstile:challenge?{render(mount,opts){queueMicrotask(()=>challengeFails?opts['error-callback']():opts.callback('mock-turnstile-token'));return 'mock-widget';},remove(){}}:undefined,
     TeamJuraAuthTransport:{isSecure:()=>true},
     AtlasCloudSaves:{createRepository:()=>({})},
     AtlasCloudTransfer:{createTransfer:()=>({namespaces:()=>[]})},
@@ -66,8 +66,23 @@ for(const challenge of [false,true])for(const welcomeEntry of [false,true])test(
   assert.deepEqual(recorded.redirects,[],'recovery must stay on account page');
   element('j355Email').value='test@example.invalid';
   element('j355Password').value='TestPassword123!';
+  if(challenge){
+    challengeFails=true;
+    await element('j355LoginForm').submit();
+    assert.equal(recorded.login,0,'failed challenge must not reach Supabase');
+    assert.deepEqual(recorded.redirects,[]);
+    challengeFails=false;
+    serverRejectsCaptcha=true;
+    element('j355Password').value='TestPassword123!';
+    await element('j355LoginForm').submit();
+    assert.equal(recorded.login,1);
+    assert.match(element('j355AuthStatus').textContent,/Security verification was rejected/);
+    assert.deepEqual(recorded.redirects,[]);
+    serverRejectsCaptcha=false;
+    element('j355Password').value='TestPassword123!';
+  }
   await element('j355LoginForm').submit();
-  assert.equal(recorded.login,1);
+  assert.equal(recorded.login,challenge?2:1);
   assert.deepEqual(recorded.redirects,welcomeEntry?['./atlas-dashboard.html']:[]);
   if(!welcomeEntry)assert.equal(element('j355CloudPanel').hidden,false);
 });
