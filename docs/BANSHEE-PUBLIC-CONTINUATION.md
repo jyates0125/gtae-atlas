@@ -1,0 +1,2 @@
+# Banshee Elario Edition — public workshop candidate
+Exact source aeea40ef77d0f585f8489a4b20fc36f87f8249d0. Body and rims unchanged; runtime changed only for public asset paths. Existing workshop embed, 21-setting named builds, game-specific identity isolation and central credits. Single scoped same-origin frame exception. No private engineering source, art, auth or rotations changed. Browser and production acceptance pending. Rollback via revert, preserving device saves.

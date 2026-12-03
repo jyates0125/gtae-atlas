@@ -40,3 +40,9 @@
 
 /atlas132-page-directory.json
   Cache-Control: no-cache
+
+# Same-origin FORGE editor only; all other frame rules unchanged.
+/forge-banshee/index.html
+  ! X-Frame-Options
+  X-Frame-Options: SAMEORIGIN
+  Content-Security-Policy: frame-ancestors 'self'

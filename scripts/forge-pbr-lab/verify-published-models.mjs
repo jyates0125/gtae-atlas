@@ -19,6 +19,12 @@ for(const r of approvedReleaseRecords){
  register(r.assetPath,r.sha256);
  for(const m of r.optionMappings)if(m.method==='whole-model')register(m.variantPath,m.variantSha256);
 }
+// Exact studio concept files; never enter the verified GTA model registry.
+const studioBanshee=Object.freeze({
+ 'assets/forge/banshee/banshee-body.glb':'9820150d74ca8d46a425663799411d5b7d40f18e16930f9d79f07ce8f2d0ccd1',
+ 'assets/forge/banshee/banshee-rims.glb':'3bd7fa6ff16b5570e28c224da435050369c9e7bd6de56e06eb2441ea32e52e5c'
+});
+for(const [p,sha] of Object.entries(studioBanshee))register(p,sha);
 for(const p of present)demand(approved.has(p),'unapproved asset '+p);
 for(const [p,sha] of approved){
  demand(present.has(p),'missing approved asset '+p);
