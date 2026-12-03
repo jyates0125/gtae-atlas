@@ -76,6 +76,9 @@ try:
                         assert card.evaluate("(e)=>getComputedStyle(e).position==='absolute'")
                         assert hero.evaluate("(e)=>e.getBoundingClientRect().width>=innerWidth*.94")
                         assert page.locator(".j130-public-copy").evaluate("(e)=>Number(getComputedStyle(e).zIndex)>1")
+                        assert page.locator(".j130-public-copy").evaluate("""e=>{const r=e.getBoundingClientRect(),h=e.closest('.j130-public-hero').getBoundingClientRect();return r.top>=h.top+h.height*.64&&r.bottom<=h.bottom&&r.height<=h.height*.34}"""),"Entrance strip must stay below the Christmas greeting"
+                        assert img.evaluate("""e=>{const r=e.getBoundingClientRect();return document.elementFromPoint(r.left+r.width*.5,r.top+r.height*.45)===e}"""),"Christmas greeting obscured"
+                        assert page.locator(".j130-hero-actions").evaluate("(e)=>getComputedStyle(e).gridTemplateColumns.split(' ').length===3"),"Desktop entry actions must share one compact row"
                     else:
                         assert card.evaluate("(e)=>getComputedStyle(e).position==='relative'")
                     expect(card.locator("figcaption")).to_have_count(0)
