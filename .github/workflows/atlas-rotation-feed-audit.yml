@@ -58,7 +58,7 @@ jobs:
           node scripts/audit_rotation_feed.cjs rotation-input/online-rotation-current.json "${args[@]}" | tee rotation-audit.json
           node scripts/audit_rotation_feed.cjs rotation-input/online-rotation-current.json "${args[@]}" --consumer production-consumer/atlas-conditions.js | tee rotation-production-audit.json
       - if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: rotation-preflight-receipt
           path: |
