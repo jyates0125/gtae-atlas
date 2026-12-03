@@ -123,7 +123,8 @@ const authConfig=Object.freeze({
   enabled:authEnabled,
   url:authEnabled?'https://dwqrmgeldssozgdtidla.supabase.co':null,
   publishableKey:authEnabled?authKey:null,
-  turnstileSiteKey:turnstileKey||null
+  turnstileSiteKey:turnstileKey||null,
+  registrationEnabled:Boolean(authEnabled&&turnstileKey&&process.env.GTAE_ATLAS_REGISTRATION_ENABLED==='true')
 });
 const authBytes=Buffer.from('window.TeamJuraAuthConfig = Object.freeze('+JSON.stringify(authConfig)+');'+String.fromCharCode(10));
 const authIndex=manifest.findIndex(entry=>entry.path===authConfigName);
