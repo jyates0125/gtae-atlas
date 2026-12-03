@@ -1,14 +1,14 @@
 {
   "schema": 1,
   "resource": "public GTAE shared integration",
-  "state": "held",
-  "owner": "manual Aura",
-  "token": "manual-dec03-welcome-487",
-  "acquiredAtUtc": "2026-12-03T04:48:35.507Z",
-  "reviewAfterUtc": "2026-12-03T04:58:35.511Z",
+  "state": "free",
+  "owner": null,
+  "token": null,
+  "acquiredAtUtc": null,
+  "reviewAfterUtc": null,
   "notes": "Coordination ref only. Never merge into product branches. Acquire with a non-forced expected-head update to a direct child; reread token. Release only own token. Review-after is a stale-warning, not permission to steal.",
-  "previousToken": "manual-dec03-welcome-486",
-  "lastReleaseUtc": "2026-12-03T04:38:44.379Z",
+  "previousToken": "manual-dec03-welcome-487",
+  "lastReleaseUtc": "2026-12-03T04:49:01.139Z",
   "lastProbe": "competing update rejected",
-  "lastReleaseReceipt": "#486 merged 06c73330922a3c17db4bc4ceafecc0fdd52df8d5; exact Chromium and Edge checks passed; actual screenshot reviewed; live verification pending"
+  "lastReleaseReceipt": "#487 merged cf681c460c4555f87e4174198575e790f214f09c; exact Chromium and Edge checks passed; owner screenshot approved; live verification pending"
 }
