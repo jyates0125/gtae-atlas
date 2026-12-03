@@ -3,14 +3,14 @@
   "rotations": {
     "gun-van": {
       "activeIds": [
-        "gun-van-palmer-taylor-2667-1469"
+        "gun-van-north-chumash-2167-4290"
       ],
-      "checkedAtUtc": "2026-12-02T06:00:00.000Z",
-      "validUntilUtc": "2026-12-03T06:00:00.000Z",
-      "source": "https://gtamap.io/gta-online/daily/",
-      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/gun-van",
+      "checkedAtUtc": "2026-12-03T06:00:00.000Z",
+      "validUntilUtc": "2026-12-04T06:00:00.000Z",
+      "source": "https://www.gtaboss.gg/gta-5-online/gun-van",
+      "comparisonSource": "https://gtamap.io/gta-online/daily/gun-van/",
       "confidence": "calculated_unconfirmed_in_game",
-      "sourceObservation": "Dec 2 GTAMap.io #1 and GTA Boss #9 agree on Palmer-Taylor Power Station; geographic match, not ordinal equivalence."
+      "sourceObservation": "GTA Boss explicitly dated Dec 3 selects North Chumash #27; GTAMap.io permanent Hookies coordinate #2 and Dec 2 next-day forecast agree geographically. Not gameplay verified."
     },
     "shipwreck": {
       "activeIds": [
@@ -1609,6 +1609,16 @@
       "sourceUrl": "https://gtamap.io/gta-online/daily/junk-energy-skydives/",
       "comparisonSource": "https://www.gtaboss.gg/gta-5-online/collectibles",
       "confidence": "approximate"
+    },
+    {
+      "id": "gun-van-north-chumash-2167-4290",
+      "activityId": "gun-van",
+      "name": "Gun Van · North Chumash · Hookies",
+      "x": -2166.5,
+      "y": 4289.5,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/gun-van/",
+      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/gun-van",
+      "confidence": "source-crosschecked"
     }
   ],
   "islandCatalog": [
