@@ -1,0 +1,34 @@
+name: Banshee public workshop browser acceptance
+on:
+  pull_request:
+    branches: [development, main]
+    paths:
+      - 'assets/forge/banshee-dec02/**'
+      - 'atlas-banshee-workshop.js'
+      - 'atlas101-configurator.js'
+      - 'atlas-vehicle-configurator.html'
+      - 'atlas-forge-detailed-builds.js'
+      - 'atlas-forge-collections.html'
+      - 'atlas263-forge-collections.js'
+      - 'scripts/test_banshee_public_workshop.py'
+      - 'scripts/forge-pbr-lab/verify-published-models.mjs'
+      - '_headers'
+      - '.github/workflows/banshee-public-workshop.yml'
+permissions:
+  contents: read
+jobs:
+  actual-browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: node --check atlas-banshee-workshop.js && node --check atlas101-configurator.js && node scripts/test_forge_detailed_builds.cjs && python scripts/test_forge_guest_navigation.py
+      - run: node scripts/build-cloudflare.cjs
+      - run: pip install playwright==1.58.0 && python -m playwright install --with-deps chromium
+      - run: python scripts/test_banshee_public_workshop.py

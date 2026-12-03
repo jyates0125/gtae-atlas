@@ -40,3 +40,15 @@
 
 /atlas132-page-directory.json
   Cache-Control: no-cache
+
+# Narrow same-origin exception for the Banshee workshop only.
+/assets/forge/banshee-dec02/index.html
+  ! X-Frame-Options
+  X-Frame-Options: SAMEORIGIN
+  Content-Security-Policy: frame-ancestors 'self'
+  Cache-Control: no-cache
+/assets/forge/banshee-dec02/
+  ! X-Frame-Options
+  X-Frame-Options: SAMEORIGIN
+  Content-Security-Policy: frame-ancestors 'self'
+  Cache-Control: no-cache
