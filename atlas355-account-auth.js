@@ -187,9 +187,10 @@
    if(!turnstileLoader){
      turnstileLoader=new Promise((resolve,reject)=>{
        const script=document.createElement('script');
+       script.async=false;
        script.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
        const timer=setTimeout(()=>{script.remove();reject(Error('Challenge unavailable'));},15000);
-       script.onload=()=>{if(window.turnstile?.ready)window.turnstile.ready(()=>{clearTimeout(timer);resolve(window.turnstile);});else{clearTimeout(timer);reject(Error('Challenge unavailable'));}};
+       script.onload=()=>{clearTimeout(timer);if(window.turnstile?.render)resolve(window.turnstile);else{script.remove();reject(Error('Challenge unavailable'));}};
        script.onerror=()=>{clearTimeout(timer);script.remove();reject(Error('Challenge unavailable'));};
        document.head.append(script);
      }).catch(error=>{turnstileLoader=null;throw error;});
