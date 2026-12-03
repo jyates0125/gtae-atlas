@@ -75,6 +75,11 @@ assert.equal(config().enabled,true);
 assert.equal(config().url,'https://dwqrmgeldssozgdtidla.supabase.co');
 assert.equal(config().publishableKey,fakeKey);
 assert.equal(config().turnstileSiteKey,fakeSiteKey);
+assert(!read('public/atlas-account.html').includes('Sign in · Deferred'),'no disabled CTA on enabled member page');
+assert(!read('public/atlas-account.html').includes('Cloud synchronization is a future optional feature'));
+assert(read('public/atlas-account.html').includes('id="j355LoginForm"'));
+assert(read('public/atlas-account.html').includes('id="j131Export"'));
+assert(read('public/atlas-policies.html').includes('Automatic cloud syncing and public account registration are not available.'));
 assert.match(read('public/index.html'),/class="action outline j4728-signin" href="\.\/atlas-account\.html\?entry=welcome"/);
 const prodEnv={CF_PAGES:'1',CF_PAGES_BRANCH:'main',CF_PAGES_URL:'https://test-deploy.gtae-online.pages.dev',GTAE_ATLAS_AUTH_ENABLED:'true',GTAE_SUPABASE_PUBLISHABLE_KEY:fakeKey};
 r=build(prodEnv);
@@ -102,5 +107,6 @@ cp.execFileSync(process.execPath,['--check',join(root,'public/atlas355-auth-conf
 r=build({});
 assert.equal(r.status,0,'cleanup build: '+r.stderr);
 assert.equal(config().enabled,false,'test key should not remain in the build');
+assert(read('public/atlas-account.html').includes('Sign in · Deferred'),'disabled guest-only build retains honest fallback');
 assert(!read('public/atlas355-auth-config.js').includes(fakeKey));
 console.log('PASS Atlas 35.5: existing verified-account UI, guest backup preservation, pinned SDK, HTTPS/CSP, disabled/default and enabled/test builds, no secret keys.');

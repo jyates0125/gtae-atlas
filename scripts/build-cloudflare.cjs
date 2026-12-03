@@ -147,6 +147,90 @@ if(authEnabled) {
   bytes+=welcome.length-entry.bytes;
   entry.bytes=welcome.length;
   entry.sha256=crypto.createHash('sha256').update(welcome).digest('hex');
+  // Update enabled-only notices without touching login, recovery or storage logic.
+  const memberNotices=[
+  [
+    "atlas-account.html",
+    [
+      [
+        "Explore as a guest. Save progress on this device and export a backup whenever you wish. Account sign-ins and cloud synchronization are deferred.",
+        "Explore as a guest or sign in with an existing Atlas account. Save progress on this device, export a backup, or choose which supported saves to copy to the cloud."
+      ],
+      [
+        "SECURE CLOUD ACCOUNT · NOT ENABLED YET",
+        "VERIFIED MEMBERS · CONTROLLED EARLY ACCESS"
+      ],
+      [
+        "Save across your devices</h2><p>Cloud synchronization is a future optional feature. For now, use the guest backup tools on this page.</p><button type=\"button\" disabled aria-describedby=\"accountNotice\">Sign in · Deferred</button>",
+        "Sign in and manage cloud saves</h2><p>Existing members can sign in below and choose which supported saves to transfer between devices. Guest backups remain available.</p>"
+      ],
+      [
+        "No account provider or cloud save service is connected. This page does not collect a password or email. Logging in elsewhere will <strong>not</strong> preserve your Atlas data yet.",
+        "Sign-in is optional. Existing confirmed email accounts are supported; public registration is not open yet."
+      ],
+      [
+        "Guest saves, future sign-in and deletion",
+        "Guest saves, account privacy and deletion"
+      ],
+      [
+        "Cloud sign-in and automatic syncing are not active yet.",
+        "Existing members can manually transfer supported cloud saves. Automatic syncing is not active."
+      ],
+      [
+        "These nine categories are the first planned optional cloud-transfer groups, not every Atlas save. Guest exploration and backups remain available while cloud sign-in is being tested.",
+        "These nine categories support optional cloud transfers, not every Atlas save. Guest exploration and backups remain available."
+      ],
+      [
+        "FUTURE OPTIONAL ACCOUNT DESIGN",
+        "OPTIONAL ATLAS ACCOUNTS"
+      ],
+      [
+        "Once configured and independently tested, secure account sign-in will be allowed only on HTTPS.",
+        "Member sign-in is available only on HTTPS."
+      ],
+      [
+        "We will build owner-scoped remote save records, conflict review and recovery. Existing guest progress must migrate only with consent.",
+        "Owner-scoped cloud records support manual transfers and conflict review. Existing guest progress transfers only with consent."
+      ],
+      [
+        "Independent fan project. Cloud account sign-in and synchronization are not yet active.",
+        "Independent fan project. Optional member accounts and manual cloud transfers; guest access stays free."
+      ]
+    ]
+  ],
+  [
+    "atlas-policies.html",
+    [
+      [
+        "This is a public development preview; secure account sign-in and cloud synchronization have not been activated.",
+        "Existing verified members can sign in and manually transfer supported cloud saves. Public registration is not open yet."
+      ],
+      [
+        "Atlas currently offers guest play and manual local backups; this account page does not ask for an email address or password. If optional accounts launch, we plan to use only information necessary to authenticate a user, protect the service, and synchronize the saves they choose.",
+        "Atlas offers guest play, manual local backups and optional existing-member accounts. Supabase processes account email, authentication and chosen cloud saves; Resend delivers account recovery email. We use account information to authenticate users, protect the service and store the saves they choose."
+      ],
+      [
+        "When secure sign-in is independently tested and enabled, optional account-based syncing can make progress available on other devices. Guest saves will not be automatically uploaded or silently merged; transfer will require an informed choice. <strong>At present, sign-in and automatic cloud syncing are not available.</strong>",
+        "Existing members can manually copy supported progress between their device and their private cloud records. Guest saves are not automatically uploaded or silently merged; each transfer requires an informed choice. <strong>Automatic cloud syncing and public account registration are not available.</strong>"
+      ]
+    ]
+  ]
+];
+  for(const [noticePath, replacements] of memberNotices){
+    const noticeTarget=path.join(out,noticePath);
+    let notice=fs.readFileSync(noticeTarget,'utf8');
+    for(const [before,after] of replacements){
+      if(notice.split(before).length!==2)throw Error('Account notice changed: '+noticePath+' '+before.slice(0,60));
+      notice=notice.replace(before,after);
+    }
+    const updated=Buffer.from(notice);
+    const noticeEntry=manifest.find(item=>item.path===noticePath);
+    if(!noticeEntry)throw Error('Missing member notice manifest entry');
+    fs.writeFileSync(noticeTarget,updated);
+    bytes+=updated.length-noticeEntry.bytes;
+    noticeEntry.bytes=updated.length;
+    noticeEntry.sha256=crypto.createHash('sha256').update(updated).digest('hex');
+  }
   console.log('Atlas email Auth browser config generated with the public, RLS-scoped publishable key.');
 }
 // Redirect the OLD project's advertised root only. Keep its HTML/CSS/JS and
