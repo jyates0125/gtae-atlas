@@ -1,14 +1,14 @@
 {
   "schema": 1,
   "resource": "public GTAE shared integration",
-  "state": "held",
-  "owner": "manual Aura",
-  "token": "manual-dec02-merge-480",
-  "acquiredAtUtc": "2026-12-03T02:46:55.977Z",
-  "reviewAfterUtc": "2026-12-03T02:56:55.981Z",
+  "state": "free",
+  "owner": null,
+  "token": null,
+  "acquiredAtUtc": null,
+  "reviewAfterUtc": null,
   "notes": "Coordination ref only. Never merge into product branches. Acquire with a non-forced expected-head update to a direct child; reread token. Release only own token. Review-after is a stale-warning, not permission to steal.",
-  "previousToken": "manual-dec02-cloudflare-main-build-fix",
-  "lastReleaseUtc": "2026-12-03T02:42:42.520Z",
+  "previousToken": "manual-dec02-merge-480",
+  "lastReleaseUtc": "2026-12-03T02:47:25.881Z",
   "lastProbe": "competing update rejected",
-  "lastReleaseReceipt": "#480 focused production environment correction 1c4a58f; CI pending; no product assets changed"
+  "lastReleaseReceipt": "#480 merged production 4e45c84d769205f3815c07c03a3a9aef42d7c2d2; focused production-mode and Banshee browser tests passed, deployed verification pending"
 }
