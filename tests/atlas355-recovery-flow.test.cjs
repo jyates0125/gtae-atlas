@@ -7,7 +7,7 @@ const vm=require('node:vm');
 const fs=require('node:fs');
 const path=require('node:path');
 const code=fs.readFileSync(path.join(__dirname,'..','atlas355-account-auth.js'),'utf8');
-for(const challenge of [false,true])for(const welcomeEntry of [false,true])test('password recovery and sign-in navigation; challenge='+challenge+' welcome='+welcomeEntry,async()=>{
+for(const registration of [false,true])for(const challenge of [false,true])for(const welcomeEntry of [false,true])test('password recovery and sign-in navigation; challenge='+challenge+' welcome='+welcomeEntry+' registration='+registration,async()=>{
   const elements=new Map();
   function element(id){
     if(elements.has(id))return elements.get(id);
@@ -19,10 +19,11 @@ for(const challenge of [false,true])for(const welcomeEntry of [false,true])test(
       async submit(){return this.handlers.submit?.({preventDefault(){}});}};
     elements.set(id,e);return e;
   }
-  for(const id of ['j355AuthPanel','j355RecoveryRequestForm','j355RecoveryCodeForm','j355NewPasswordForm','j355SignedIn','j355CloudPanel'])element(id).hidden=true;
-  const recorded={reset:0,verify:0,update:0,signout:0,login:0,redirects:[]};
+  for(const id of ['j355AuthPanel','j355RecoveryRequestForm','j355RecoveryCodeForm','j355NewPasswordForm','j355SignedIn','j355CloudPanel','j355RegisterForm','j355RegisterToggle'])element(id).hidden=true;
+  const recorded={signup:0,reset:0,verify:0,update:0,signout:0,login:0,redirects:[]};
   let member=null,challengeFails=false,serverRejectsCaptcha=false;
   const auth={
+    signUp:async(info)=>{assert.equal(info.options.captchaToken,'mock-turnstile-token');assert.match(info.options.emailRedirectTo,/entry=welcome$/);recorded.signup++;return {data:{session:null},error:null};},
     getUser:async()=>({data:{user:member},error:null}),
     resetPasswordForEmail:async(email,options)=>{assert.equal(options.captchaToken,challenge?'mock-turnstile-token':undefined);recorded.reset++;return {error:null};},
     verifyOtp:async(info)=>{assert.equal(info.type,'recovery');assert.equal(info.options.captchaToken,challenge?'mock-turnstile-token':undefined);recorded.verify++;member={id:'test',email:'test@example.invalid'};return {error:null};},
@@ -34,7 +35,7 @@ for(const challenge of [false,true])for(const welcomeEntry of [false,true])test(
   const win={
     location:{protocol:'https:',search:welcomeEntry?'?entry=welcome':'',hash:'',pathname:'/atlas-account.html',href:'https://example.invalid/atlas-account.html',assign(value){recorded.redirects.push(value);}},
     history:{replaceState(){}},
-    TeamJuraAuthConfig:{enabled:true,url:'https://dwqrmgeldssozgdtidla.supabase.co',publishableKey:'sb_publishable_'+'x'.repeat(32),turnstileSiteKey:challenge?'0x4'+'t'.repeat(22):null},
+    TeamJuraAuthConfig:{enabled:true,url:'https://dwqrmgeldssozgdtidla.supabase.co',publishableKey:'sb_publishable_'+'x'.repeat(32),registrationEnabled:registration,turnstileSiteKey:challenge?'0x4'+'t'.repeat(22):null},
     turnstile:challenge?{render(mount,opts){queueMicrotask(()=>challengeFails?opts['error-callback']():opts.callback('mock-turnstile-token'));return 'mock-widget';},remove(){}}:undefined,
     TeamJuraAuthTransport:{isSecure:()=>true},
     AtlasCloudSaves:{createRepository:()=>({})},
@@ -47,6 +48,18 @@ for(const challenge of [false,true])for(const welcomeEntry of [false,true])test(
   await new Promise(r=>setImmediate(r));
   assert.equal(element('j355AuthPanel').hidden,false);
   assert.equal(element('j355NewPasswordForm').hidden,true);
+  assert.equal(element('j355RegisterToggle').hidden,!(registration&&challenge));
+  await element('j355RegisterToggle').click();
+  element('j355RegisterEmail').value='new@example.invalid';
+  element('j355RegisterPassword').value='TestPassword123!';
+  element('j355RegisterConfirm').value='TestPassword123!';
+  if(registration&&challenge){
+    challengeFails=true;await element('j355RegisterForm').submit();assert.equal(recorded.signup,0);
+    challengeFails=false;element('j355RegisterPassword').value='TestPassword123!';element('j355RegisterConfirm').value='TestPassword123!';
+  }
+  await element('j355RegisterForm').submit();
+  assert.equal(recorded.signup,registration&&challenge?1:0);
+  assert.deepEqual(recorded.redirects,[]);
   await element('j355ForgotToggle').click();
   element('j355RecoveryEmail').value='test@example.invalid';
   await element('j355RecoveryRequestForm').submit();
