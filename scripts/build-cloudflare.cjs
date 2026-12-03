@@ -100,6 +100,27 @@ for (const rel of files) {
   bytes+=buf.length;
   manifest.push({path:rel.replaceAll('\\','/'),bytes:buf.length,sha256:crypto.createHash('sha256').update(buf).digest('hex')});
 }
+const authConfigName='atlas355-auth-config.js';
+const authRequested=process.env.GTAE_ATLAS_AUTH_ENABLED==='true';
+// Preview-only until real account and recovery verification.
+const authEnabled=Boolean(authRequested && (process.env.CF_PAGES_BRANCH && process.env.CF_PAGES_BRANCH!=='main' || process.env.GTAE_AUTH_OFFLINE_QA==='true' && !process.env.CF_PAGES_BRANCH));
+if(authRequested&&!authEnabled)throw new Error('Account activation is preview-only until a separate production release is approved.');
+const authKey=(process.env.GTAE_SUPABASE_PUBLISHABLE_KEY||'').trim();
+if(authEnabled&&!/^sb_publishable_[A-Za-z0-9_-]{12,}$/.test(authKey)){
+  throw new Error('GTAE Auth was enabled without a valid Supabase PUBLISHABLE key.');
+}
+const authConfig=Object.freeze({
+  enabled:authEnabled,
+  url:authEnabled?'https://dwqrmgeldssozgdtidla.supabase.co':null,
+  publishableKey:authEnabled?authKey:null
+});
+const authBytes=Buffer.from('window.TeamJuraAuthConfig = Object.freeze('+JSON.stringify(authConfig)+');'+String.fromCharCode(10));
+const authIndex=manifest.findIndex(entry=>entry.path===authConfigName);
+if(authIndex>=0){bytes-=manifest[authIndex].bytes;manifest.splice(authIndex,1);}
+fs.writeFileSync(path.join(out,authConfigName),authBytes);
+bytes+=authBytes.length;
+manifest.push({path:authConfigName,bytes:authBytes.length,sha256:crypto.createHash('sha256').update(authBytes).digest('hex')});
+if(authEnabled) console.log('Atlas email Auth browser config generated with the public, RLS-scoped publishable key.');
 // Redirect the OLD project's advertised root only. Keep its HTML/CSS/JS and
 // /atlas-account.html available so existing guest saves remain exportable.
 // LocalStorage cannot be read across the two independent *.pages.dev origins.
