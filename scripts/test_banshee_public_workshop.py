@@ -113,12 +113,25 @@ try:
             assert f.locator("#rimStyle").input_value()=="alternate"
             f=open_workshop(page,"world=vi&model=vi_banshee")
             change(f,"primary","#3366cc")
+            f.locator("#workshopCategory").select_option("saved")
+            f.locator("#namedBuildHost select").first.select_option("mitchell")
             save(f,"Jura VI")
+            assert page.evaluate("localStorage.getItem('team-jura-vi-garage-properties-v1')") is None
+            page.reload(wait_until="domcontentloaded")
+            f=page.frame_locator("#bansheeDetailedViewer")
+            f.locator("#stage[data-ready=true]").wait_for(timeout=120000)
+            f.locator("#workshopCategory").select_option("saved")
+            f.get_by_role("button",name="Save new build",exact=True).wait_for()
+            assert f.locator("#primary").input_value()=="#3366cc","latest named VI build did not reopen"
+            assert f.locator("#namedBuildHost input").input_value()=="Jura VI"
+            assert f.locator("#namedBuildHost select").first.input_value()=="mitchell"
+            assert "Loaded Jura VI" in f.locator("#namedBuildHost [role=status]").inner_text()
             f=open_workshop(page,"world=story&model=banshee")
             save(f,"Jura Story")
             state=page.evaluate("JSON.parse(localStorage.getItem('elario-forge-detailed-builds-v1'))")
             assert {b["world"] for b in state["builds"]}=={"v-online","vi","v-story"}
             assert len(state["builds"])==3
+            assert next(b for b in state["builds"] if b["world"]=="vi")["property"]["id"]=="mitchell"
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+2"),"outer horizontal overflow"
             assert f.locator("html").evaluate("(el)=>el.scrollWidth<=el.clientWidth+2"),"viewer horizontal overflow"
             # Switching to another car restores its untouched reference-first controls.

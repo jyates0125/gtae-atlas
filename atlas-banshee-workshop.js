@@ -78,7 +78,8 @@ function mount(model){
    if(stage.dataset.ready!=='true')return;observer.disconnect();
    try{const store=w.localStorage, properties=api.availableProperties(store,world,w.ElarioViGarageProperties?.rows||[]);
     const initialId=api.consumeHandoff(w.sessionStorage,world,model,variant);
-    api.mountWorkshop({document:doc,host:doc.getElementById('namedBuildHost'),store,world,model,variant,properties,initialId});mountParts(doc,model);
+    const planningProperties=world==='vi'?(w.ElarioViGarageProperties?.rows||[]).map(row=>({world,id:row[0],name:row[1]})):[];
+    api.mountWorkshop({document:doc,host:doc.getElementById('namedBuildHost'),store,world,model,variant,properties,planningProperties,initialId});mountParts(doc,model);
     state.ready=true;status('Interactive shared Banshee foundation ready. Documented parts are available in the workshop dropdown as plans.',true);resize();
    }catch(err){state.error='Model loaded; named-build storage unavailable: '+err.message;status(state.error,false)}
   }check();
