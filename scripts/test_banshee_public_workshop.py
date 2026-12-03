@@ -17,7 +17,9 @@ def open_workshop(page,query):
     page.goto(base+"/atlas-vehicle-configurator.html?"+query,wait_until="domcontentloaded")
     f=page.frame_locator("#bansheeDetailedViewer")
     f.locator("#stage[data-ready=true]").wait_for(timeout=120000)
-    f.get_by_role("button",name="Save new build",exact=True).wait_for(state="attached",timeout=15000)
+    f.locator("#workshopCategory").select_option("saved")
+    f.get_by_role("button",name="Save new build",exact=True).wait_for(timeout=15000)
+    f.locator("#workshopCategory").select_option("primary")
     return f
 def pixels(f):
     return f.locator("#stage canvas").evaluate("(el)=>el.toDataURL()")
@@ -87,7 +89,9 @@ try:
             link.click()
             f=page.frame_locator("#bansheeDetailedViewer")
             f.locator("#stage[data-ready=true]").wait_for(timeout=120000)
-            f.get_by_role("button",name="Save new build",exact=True).wait_for(state="attached")
+            f.locator("#workshopCategory").select_option("saved")
+            f.get_by_role("button",name="Save new build",exact=True).wait_for()
+            f.locator("#workshopCategory").select_option("primary")
             assert f.locator("#primary").input_value()=="#d02040"
             assert f.locator("#secondary").input_value()=="#24c985"
             assert f.locator("#rimStyle").input_value()=="alternate"
