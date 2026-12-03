@@ -250,7 +250,7 @@ function toggleOwnership(){const api=window.JuraForge;try{const world=VI?'vi':'v
 function status(message){$('builderStatus').textContent=message}
 function chooseColor(c){if(!/^#[0-9a-f]{6}$/i.test(c))return;paint=c.toLowerCase();$('paintColor').value=paint;for(const button of $('paintSwatches').querySelectorAll('button'))button.setAttribute('aria-pressed',String(button.dataset.paint===paint));window.TeamJuraGarage3D?.paint(paint);syncPalette()}
 function repaint(){
- refreshOwnership();showAssetAvailability();syncPalette();refreshBrowse();
+ refreshOwnership();showAssetAvailability();syncPalette();refreshBrowse();window.ElarioDetailedViewerRoutes?.sync(current,VI);
  const stage=$('concept3d'),style=$('bodyStyle'),hint=$('bodyStyleHint');
  if(!current){window.TeamJuraGarage3D?.dispose();style.disabled=true;hint.textContent='Choose a model to see its available original concept.';stage.textContent='Choose a model to begin.';return}
  const type=sceneType(current,'auto');
