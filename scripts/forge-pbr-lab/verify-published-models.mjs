@@ -37,7 +37,7 @@ if([...present].some(p=>p.startsWith(candidateRoot))){
  // Exact package hashes and the existing fail-closed allowlist remain mandatory.
  for(const [name,sha] of Object.entries(candidateFiles)){
   const p=candidateRoot+name;demand(present.has(p),'missing Banshee package member '+p);
-  if(name==='index.html'){const bytes=readFileSync(resolve(p));demand(createHash('sha1').update('blob '+bytes.length+'\u0000').update(bytes).digest('hex')==='02559b0664bca140e9d5559d99a3ff0665326ad4','Banshee workshop index identity mismatch');}
+  if(name==='index.html'){const bytes=readFileSync(resolve(p));demand(createHash('sha1').update('blob '+bytes.length+'\u0000').update(bytes).digest('hex')==='4e5324a54703ce15500d3df139c19816b2ac738d','Banshee workshop index identity mismatch');}
   if(sha)demand(createHash('sha256').update(readFileSync(resolve(p))).digest('hex')===sha,'Banshee member digest mismatch '+p);
   if(name.endsWith('.glb'))register(p,sha);
  }
