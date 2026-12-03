@@ -55,7 +55,7 @@ jobs:
           fi
           python scripts/verify_live_rotations.py | tee live-rotation-receipt.jsonl
       - if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: production-rotation-receipt-${{ matrix.path }}-${{ matrix.width }}
           path: |
