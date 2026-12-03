@@ -7,7 +7,7 @@ const vm=require('node:vm');
 const fs=require('node:fs');
 const path=require('node:path');
 const code=fs.readFileSync(path.join(__dirname,'..','atlas355-account-auth.js'),'utf8');
-test('password recovery UI verifies a code before offering password update',async()=>{
+for(const challenge of [false,true])test('password recovery UI verifies a code before offering password update; challenge='+challenge,async()=>{
   const elements=new Map();
   function element(id){
     if(elements.has(id))return elements.get(id);
@@ -24,8 +24,8 @@ test('password recovery UI verifies a code before offering password update',asyn
   let member=null;
   const auth={
     getUser:async()=>({data:{user:member},error:null}),
-    resetPasswordForEmail:async()=>{recorded.reset++;return {error:null};},
-    verifyOtp:async(info)=>{assert.equal(info.type,'recovery');recorded.verify++;member={id:'test',email:'test@example.invalid'};return {error:null};},
+    resetPasswordForEmail:async(email,options)=>{assert.equal(options.captchaToken,challenge?'mock-turnstile-token':undefined);recorded.reset++;return {error:null};},
+    verifyOtp:async(info)=>{assert.equal(info.type,'recovery');assert.equal(info.options.captchaToken,challenge?'mock-turnstile-token':undefined);recorded.verify++;member={id:'test',email:'test@example.invalid'};return {error:null};},
     updateUser:async()=>{recorded.update++;return {error:null};},
     signOut:async()=>{recorded.signout++;member=null;return {error:null};},
     signInWithPassword:async()=>({error:null}),
@@ -34,14 +34,15 @@ test('password recovery UI verifies a code before offering password update',asyn
   const win={
     location:{protocol:'https:',search:'',hash:'',pathname:'/atlas-account.html',href:'https://example.invalid/atlas-account.html'},
     history:{replaceState(){}},
-    TeamJuraAuthConfig:{enabled:true,url:'https://dwqrmgeldssozgdtidla.supabase.co',publishableKey:'sb_publishable_'+'x'.repeat(32)},
+    TeamJuraAuthConfig:{enabled:true,url:'https://dwqrmgeldssozgdtidla.supabase.co',publishableKey:'sb_publishable_'+'x'.repeat(32),turnstileSiteKey:challenge?'0x4'+'t'.repeat(22):null},
+    turnstile:challenge?{render(mount,opts){queueMicrotask(()=>opts.callback('mock-turnstile-token'));return 'mock-widget';},remove(){}}:undefined,
     TeamJuraAuthTransport:{isSecure:()=>true},
     AtlasCloudSaves:{createRepository:()=>({})},
     AtlasCloudTransfer:{createTransfer:()=>({namespaces:()=>[]})},
     localStorage:{},
     supabase:{createClient:()=>({auth})}
   };
-  const context={window:win,document:{getElementById:element,querySelector:()=>null},URL,URLSearchParams,queueMicrotask,setTimeout};
+  const context={window:win,document:{getElementById:element,querySelector:()=>null,createElement:()=>({setAttribute(){},remove(){}})},URL,URLSearchParams,queueMicrotask,setTimeout,clearTimeout};
   vm.runInNewContext(code,context,{timeout:2000});
   await new Promise(r=>setImmediate(r));
   assert.equal(element('j355AuthPanel').hidden,false);

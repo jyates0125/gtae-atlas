@@ -109,10 +109,14 @@ const authKey=(process.env.GTAE_SUPABASE_PUBLISHABLE_KEY||'').trim();
 if(authEnabled&&!/^sb_publishable_[A-Za-z0-9_-]{12,}$/.test(authKey)){
   throw new Error('GTAE Auth was enabled without a valid Supabase PUBLISHABLE key.');
 }
+// Only public site keys; never inject the Turnstile secret.
+const turnstileKey=authEnabled?(process.env.GTAE_TURNSTILE_SITE_KEY||'').trim():'';
+if(turnstileKey&&!/^0x4[A-Za-z0-9_-]{15,60}$/.test(turnstileKey))throw new Error('Invalid public Turnstile site key.');
 const authConfig=Object.freeze({
   enabled:authEnabled,
   url:authEnabled?'https://dwqrmgeldssozgdtidla.supabase.co':null,
-  publishableKey:authEnabled?authKey:null
+  publishableKey:authEnabled?authKey:null,
+  turnstileSiteKey:turnstileKey||null
 });
 const authBytes=Buffer.from('window.TeamJuraAuthConfig = Object.freeze('+JSON.stringify(authConfig)+');'+String.fromCharCode(10));
 const authIndex=manifest.findIndex(entry=>entry.path===authConfigName);

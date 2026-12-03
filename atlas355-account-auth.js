@@ -172,6 +172,47 @@
    if(slots.size===0)renderSlots();
    status('Signed in. All progress transfers require your separate approval; nothing was automatically uploaded.');
  }
+ // Optional preview widget, only during an explicit authentication action.
+ let turnstileLoader=null;
+ function loadTurnstile(){
+   if(window.turnstile?.render)return Promise.resolve(window.turnstile);
+   if(!turnstileLoader){
+     turnstileLoader=new Promise((resolve,reject)=>{
+       const script=document.createElement('script');
+       script.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+       const timer=setTimeout(()=>{script.remove();reject(Error('Challenge unavailable'));},15000);
+       script.onload=()=>{if(window.turnstile?.ready)window.turnstile.ready(()=>{clearTimeout(timer);resolve(window.turnstile);});else{clearTimeout(timer);reject(Error('Challenge unavailable'));}};
+       script.onerror=()=>{clearTimeout(timer);script.remove();reject(Error('Challenge unavailable'));};
+       document.head.append(script);
+     }).catch(error=>{turnstileLoader=null;throw error;});
+   }
+   return turnstileLoader;
+ }
+ async function withCaptcha(form,action){
+   if(!config.turnstileSiteKey)return action(undefined);
+   if(!/^0x4[A-Za-z0-9_-]{15,60}$/.test(config.turnstileSiteKey))throw Error('Challenge configuration invalid');
+   status('Complete the security check to continue.');
+   const api=await loadTurnstile();
+   const mount=document.createElement('div');
+   mount.setAttribute('aria-label','Security verification');
+   form.append(mount);
+   let id,timer;
+   try{
+     const token=await new Promise((resolve,reject)=>{
+       const fail=()=>reject(Error('Security check did not complete'));
+       timer=setTimeout(fail,120000);
+       id=api.render(mount,{sitekey:config.turnstileSiteKey,theme:'auto',size:'flexible',appearance:'interaction-only',
+         callback:value=>typeof value==='string'&&value.length?resolve(value):fail(),
+         'error-callback':fail,'expired-callback':fail,'timeout-callback':fail});
+     });
+     clearTimeout(timer);
+     return await action(token);
+   }finally{
+     clearTimeout(timer);
+     if(id!==undefined)try{api.remove(id);}catch(_){}
+     mount.remove();
+   }
+ }
  function loadSdk(){
    return new Promise((resolve,reject)=>{
      if(window.supabase?.createClient){resolve(window.supabase);return;}
@@ -191,11 +232,11 @@
    const submit=$('j355LoginForm').querySelector('button[type=submit]');
    submit.disabled=true;status('Signing in...');
    try{
-     const {error}=await client.auth.signInWithPassword({email,password});
+     const {error}=await withCaptcha($('j355LoginForm'),captchaToken=>client.auth.signInWithPassword({email,password,options:{captchaToken}}));
      if(error){status('Sign-in failed. Check your email and password, then try again.');return;}
      $('j355Password').value='';
      await renderAuth();
-   }catch{status('Sign-in could not connect. Please try again.');}
+   }catch{status('Sign-in or the security check could not complete. Please try again.');}
    finally{loading=false;submit.disabled=false;$('j355Password').value='';}
  });
  $('j355SignOut').addEventListener('click',async()=>{
@@ -236,7 +277,7 @@
    try{
      const destination=new URL('atlas-account.html',window.location.href);
      destination.search='';destination.hash='';
-     const {error}=await client.auth.resetPasswordForEmail(email,{redirectTo:destination.href});
+     const {error}=await withCaptcha(recoveryRequest,captchaToken=>client.auth.resetPasswordForEmail(email,{redirectTo:destination.href,captchaToken}));
      if(error){
        status(error.status===429||error.code==='over_email_send_rate_limit'?
          'Supabase is temporarily rate-limiting recovery emails. Do not request another one right now.':
@@ -248,7 +289,7 @@
      recoveryCodeForm.hidden=false;
      recoveryPending=true;
      status('Recovery email requested. If it includes a six-digit Supabase code, enter it below. Otherwise open the email link once. Do not use the Cloudflare Access PIN here.');
-   }catch{status('The recovery request could not connect. Nothing was changed.');}
+   }catch{status('The recovery request or security check could not complete. Nothing was changed.');}
    finally{loading=false;submit.disabled=false;}
  });
  recoveryCodeForm.addEventListener('submit',async event=>{
@@ -263,7 +304,7 @@
    const submit=recoveryCodeForm.querySelector('button[type=submit]');
    submit.disabled=true;status('Verifying the Supabase recovery code...');
    try{
-     const {error}=await client.auth.verifyOtp({email,token,type:'recovery'});
+     const {error}=await withCaptcha(recoveryCodeForm,captchaToken=>client.auth.verifyOtp({email,token,type:'recovery',options:{captchaToken}}));
      if(error){
        status('That recovery code was not accepted or is no longer valid. Do not reuse an email link that has already been opened.');
        return;
@@ -271,7 +312,7 @@
      recoveryVerified=true;recoveryPending=false;
      $('j355RecoveryCode').value='';
      await renderAuth();
-   }catch{status('The recovery verification could not connect. Nothing was changed.');}
+   }catch{status('The recovery verification or security check could not complete. Nothing was changed.');}
    finally{loading=false;submit.disabled=false;$('j355RecoveryCode').value='';}
  });
  recoveryPassword.addEventListener('submit',async event=>{
