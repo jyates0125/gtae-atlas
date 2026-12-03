@@ -22,7 +22,7 @@ base=f"http://127.0.0.1:{server.server_port}/"
 try:
     with sync_playwright() as p:
         browser=p.chromium.launch(channel="msedge" if os.getenv("ATLAS_BROWSER")=="msedge" else None)
-        for width,height in [(390,844),(1366,768),(1440,900)]:
+        for width,height in [(390,844),(1280,640),(1366,768),(1440,900)]:
             for stamp,active,missing in [
                 ("2026-11-30T23:59:59-06:00","thanksgiving",False),
                 ("2026-12-01T00:00:00-06:00","december",False),
@@ -72,13 +72,17 @@ try:
                     cinematic=active=="december" and expected[0]!="newyear" and missing!="poster"
                     if cinematic and width>760:
                         expect(hero).to_have_attribute("data-elario-poster","true")
-                        assert img.evaluate("(e)=>{const r=e.getBoundingClientRect(),h=e.closest('.j130-public-hero').getBoundingClientRect();return r.width>=h.width-5&&r.height>=h.height-5}"),"Poster must fill the desktop hero"
-                        assert card.evaluate("(e)=>getComputedStyle(e).position==='absolute'")
-                        assert hero.evaluate("(e)=>e.getBoundingClientRect().width>=innerWidth*.94")
-                        assert page.locator(".j130-public-copy").evaluate("(e)=>Number(getComputedStyle(e).zIndex)>1")
-                        assert page.locator(".j130-public-copy").evaluate("""e=>{const r=e.getBoundingClientRect(),h=e.closest('.j130-public-hero').getBoundingClientRect();return r.top>=h.top+h.height*.64&&r.bottom<=h.bottom&&r.height<=h.height*.34}"""),"Entrance strip must stay below the Christmas greeting"
-                        assert img.evaluate("""e=>{const r=e.getBoundingClientRect();return document.elementFromPoint(r.left+r.width*.5,r.top+r.height*.45)===e}"""),"Christmas greeting obscured"
+                        assert card.evaluate("(e)=>getComputedStyle(e).position==='relative'"),"Artwork must be in normal document flow"
+                        assert img.evaluate("""e=>{const r=e.getBoundingClientRect();return Math.abs(r.width/r.height-e.naturalWidth/e.naturalHeight)<.01}"""),"Artwork must not be cropped or stretched"
+                        assert page.locator(".j130-public-copy").evaluate("""e=>{const r=e.getBoundingClientRect(),i=e.previousElementSibling.querySelector('img').getBoundingClientRect();return r.top>=i.bottom-.5&&r.height<=150}"""),"Entrance must be entirely below artwork and compact"
+                        assert img.evaluate("""e=>{const r=e.getBoundingClientRect();return [.15,.5,.85].every(x=>[.15,.5,.85].every(y=>document.elementFromPoint(r.left+r.width*x,r.top+r.height*y)===e))}"""),"Artwork is obscured"
                         assert page.locator(".j130-hero-actions").evaluate("(e)=>getComputedStyle(e).gridTemplateColumns.split(' ').length===3"),"Desktop entry actions must share one compact row"
+                        if stamp=="2026-12-01T00:00:00-06:00":
+                            page.evaluate("window.scrollTo(0,0)")
+                            out=root/"qa-evidence"/"welcome-no-overlap"/os.getenv("ATLAS_BROWSER","chromium")
+                            out.mkdir(parents=True,exist_ok=True)
+                            page.screenshot(path=str(out/f"welcome-{width}x{height}.png"),animations="disabled")
+                            hero.screenshot(path=str(out/f"hero-{width}x{height}.png"),animations="disabled")
                     else:
                         assert card.evaluate("(e)=>getComputedStyle(e).position==='relative'")
                     expect(card.locator("figcaption")).to_have_count(0)
