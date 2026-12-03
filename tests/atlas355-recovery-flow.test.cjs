@@ -7,7 +7,7 @@ const vm=require('node:vm');
 const fs=require('node:fs');
 const path=require('node:path');
 const code=fs.readFileSync(path.join(__dirname,'..','atlas355-account-auth.js'),'utf8');
-for(const challenge of [false,true])test('password recovery UI verifies a code before offering password update; challenge='+challenge,async()=>{
+for(const challenge of [false,true])for(const welcomeEntry of [false,true])test('password recovery and sign-in navigation; challenge='+challenge+' welcome='+welcomeEntry,async()=>{
   const elements=new Map();
   function element(id){
     if(elements.has(id))return elements.get(id);
@@ -20,7 +20,7 @@ for(const challenge of [false,true])test('password recovery UI verifies a code b
     elements.set(id,e);return e;
   }
   for(const id of ['j355AuthPanel','j355RecoveryRequestForm','j355RecoveryCodeForm','j355NewPasswordForm','j355SignedIn','j355CloudPanel'])element(id).hidden=true;
-  const recorded={reset:0,verify:0,update:0,signout:0};
+  const recorded={reset:0,verify:0,update:0,signout:0,login:0,redirects:[]};
   let member=null;
   const auth={
     getUser:async()=>({data:{user:member},error:null}),
@@ -28,11 +28,11 @@ for(const challenge of [false,true])test('password recovery UI verifies a code b
     verifyOtp:async(info)=>{assert.equal(info.type,'recovery');assert.equal(info.options.captchaToken,challenge?'mock-turnstile-token':undefined);recorded.verify++;member={id:'test',email:'test@example.invalid'};return {error:null};},
     updateUser:async()=>{recorded.update++;return {error:null};},
     signOut:async()=>{recorded.signout++;member=null;return {error:null};},
-    signInWithPassword:async()=>({error:null}),
+    signInWithPassword:async(info)=>{assert.equal(info.options.captchaToken,challenge?'mock-turnstile-token':undefined);recorded.login++;member={id:'test',email:'test@example.invalid'};return {error:null};},
     onAuthStateChange:()=>({data:{subscription:{unsubscribe(){}}}})
   };
   const win={
-    location:{protocol:'https:',search:'',hash:'',pathname:'/atlas-account.html',href:'https://example.invalid/atlas-account.html'},
+    location:{protocol:'https:',search:welcomeEntry?'?entry=welcome':'',hash:'',pathname:'/atlas-account.html',href:'https://example.invalid/atlas-account.html',assign(value){recorded.redirects.push(value);}},
     history:{replaceState(){}},
     TeamJuraAuthConfig:{enabled:true,url:'https://dwqrmgeldssozgdtidla.supabase.co',publishableKey:'sb_publishable_'+'x'.repeat(32),turnstileSiteKey:challenge?'0x4'+'t'.repeat(22):null},
     turnstile:challenge?{render(mount,opts){queueMicrotask(()=>opts.callback('mock-turnstile-token'));return 'mock-widget';},remove(){}}:undefined,
@@ -63,4 +63,11 @@ for(const challenge of [false,true])test('password recovery UI verifies a code b
   assert.equal(recorded.update,1);
   assert.equal(recorded.signout,1);
   assert.equal(element('j355LoginForm').hidden,false);
+  assert.deepEqual(recorded.redirects,[],'recovery must stay on account page');
+  element('j355Email').value='test@example.invalid';
+  element('j355Password').value='TestPassword123!';
+  await element('j355LoginForm').submit();
+  assert.equal(recorded.login,1);
+  assert.deepEqual(recorded.redirects,welcomeEntry?['./atlas-dashboard.html']:[]);
+  if(!welcomeEntry)assert.equal(element('j355CloudPanel').hidden,false);
 });

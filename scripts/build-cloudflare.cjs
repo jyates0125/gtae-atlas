@@ -136,7 +136,7 @@ if(authEnabled) {
   const target=path.join(out,rel);
   const original=fs.readFileSync(target,'utf8');
   const disabled='<button type="button" class="action outline j4728-signin" disabled aria-describedby="publicEntryNote">Sign in · Coming soon</button>';
-  const enabled='<a class="action outline j4728-signin" href="./atlas-account.html" aria-describedby="publicEntryNote">Sign in <span aria-hidden="true">›</span></a>';
+  const enabled='<a class="action outline j4728-signin" href="./atlas-account.html?entry=welcome" aria-describedby="publicEntryNote">Sign in <span aria-hidden="true">›</span></a>';
   const oldNote='No download or account is required. Sign-in is not available yet. Your guest progress stays on this device.';
   const newNote='No download or account is required. Existing verified members can sign in. Guest progress stays on this device unless you choose to transfer it.';
   if(original.split(disabled).length!==2 || original.split(oldNote).length!==2)throw Error('Welcome sign-in wiring changed; review before activating accounts.');

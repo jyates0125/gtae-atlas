@@ -48,6 +48,8 @@
  // A URL flag alone is NOT proof of recovery. A real verified recovery session
  // or a verified one-time code is required before permitting a password update.
  const params=new URLSearchParams(window.location.search);
+ const welcomeEntry=params.get('entry')==='welcome';
+ let returningHome=false;
  const recoveryHash=window.location.hash||'';
  const recoveryTokenHash=params.get('token_hash');
  let recoveryPending=/(?:^|[&#])type=recovery(?:[&#]|$)/.test(recoveryHash)
@@ -168,6 +170,12 @@
    $('j355SignedIn').hidden=!user;
    $('j355CloudPanel').hidden=!user;
    if(!user){status('Sign in using one of the two existing confirmed Atlas email accounts.');return;}
+   // Only welcome-entry sessions go to the dashboard. Direct account visits
+   // and password recovery remain on the account page; never use a URL supplied redirect.
+   if(welcomeEntry){
+     if(!returningHome){returningHome=true;window.location.assign('./atlas-dashboard.html');}
+     return;
+   }
    $('j355MemberEmail').textContent=user.email||'Verified member';
    if(slots.size===0)renderSlots();
    status('Signed in. All progress transfers require your separate approval; nothing was automatically uploaded.');
