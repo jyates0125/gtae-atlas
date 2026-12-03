@@ -26,8 +26,8 @@ function mount(model){
  frame.addEventListener('load',()=>{if(active!==state||!frame.contentDocument)return;
   const doc=frame.contentDocument, stage=doc.getElementById('stage');if(!stage)return;
   const title=doc.getElementById('vehicleTitle');if(title)title.textContent=api.labelFor(world,model,variant);
-  const resize=()=>{if(active===state&&frame.isConnected){const height=doc.querySelector('main')?.getBoundingClientRect().height||1100;frame.style.height=Math.ceil(height+20)+'px'}};
-  const sizes=new w.ResizeObserver(resize);sizes.observe(doc.querySelector('main'));resize();
+  const resize=()=>{if(active===state&&frame.isConnected){frame.style.height=Math.max(480,Math.min(780,w.innerHeight-72))+'px'}};
+  const sizes=new w.ResizeObserver(resize);sizes.observe(d.documentElement);resize();
   const observer=new w.MutationObserver(check);observer.observe(stage,{attributes:true,attributeFilter:['data-ready']});
   function check(){if(active!==state){observer.disconnect();sizes.disconnect();return}
    if(stage.dataset.ready==='error'){observer.disconnect();state.error=doc.getElementById('status')?.textContent||'Model unavailable';status(state.error,false);return}

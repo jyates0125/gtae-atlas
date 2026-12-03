@@ -17,13 +17,14 @@ def open_workshop(page,query):
     page.goto(base+"/atlas-vehicle-configurator.html?"+query,wait_until="domcontentloaded")
     f=page.frame_locator("#bansheeDetailedViewer")
     f.locator("#stage[data-ready=true]").wait_for(timeout=120000)
-    f.get_by_role("button",name="Save new build",exact=True).wait_for(timeout=15000)
+    f.get_by_role("button",name="Save new build",exact=True).wait_for(state="attached",timeout=15000)
     return f
 def pixels(f):
     return f.locator("#stage canvas").evaluate("(el)=>el.toDataURL()")
 def change(f,id,value):
     f.locator("#"+id).evaluate("(el,v)=>{el.value=v;el.dispatchEvent(new Event('input',{bubbles:true}))}",value)
 def save(f,name):
+    f.locator("#workshopCategory").select_option("saved")
     f.locator("#namedBuildHost input").fill(name)
     f.get_by_role("button",name="Save new build",exact=True).click()
     assert "Saved to My Garage" in f.locator("#namedBuildHost [role=status]").inner_text()
@@ -35,6 +36,32 @@ try:
             ctx.route("**/*",lambda route:route.continue_() if route.request.url.startswith(base+"/") else route.abort())
             page=ctx.new_page()
             f=open_workshop(page,"model=banshee&detailVariant=hsw")
+            assert f.locator("#studioWheelLabel").is_hidden()
+            assert f.locator("#wheelOptions").is_hidden()
+            f.locator("#workshopCategory").select_option("rim")
+            assert f.locator("#wheelOptions").is_visible()
+            f.locator("#colorCollection").select_option("custom")
+            assert f.locator("#studioWheel").is_visible()
+            f.locator("#workshopCategory").select_option("headlampColor")
+            assert f.locator("#studioWheelLabel").is_hidden()
+            before=pixels(f)
+            f.locator("#studioPreset").select_option("#ff354d")
+            assert f.locator("#headlampMode").input_value()=="on"
+            assert pixels(f)!=before,"headlamp color did not change actual frame"
+            f.locator("#workshopCategory").select_option("underglowColor")
+            before=pixels(f)
+            f.locator("#studioPreset").select_option("#37d6ff")
+            assert f.locator("#underglowMode").input_value()=="on"
+            assert pixels(f)!=before,"underglow did not change actual frame"
+            f.locator("#workshopCategory").select_option("smokeColor")
+            f.locator("#studioPreset").select_option("#e53939")
+            before=pixels(f)
+            f.locator("#studioSmoke").click()
+            assert pixels(f)!=before,"smoke preview did not change actual frame"
+            pos=f.locator("#stage").evaluate("(el)=>el.getBoundingClientRect().top")
+            f.locator("#panelScroll").evaluate("(el)=>el.scrollTop=el.scrollHeight")
+            assert f.locator("#stage").evaluate("(el)=>el.getBoundingClientRect().top")==pos
+            f.locator("#workshopCategory").select_option("primary")
             old=pixels(f)
             change(f,"primary","#d02040")
             assert pixels(f)!=old,"primary paint did not change actual WebGL frame"
@@ -47,6 +74,7 @@ try:
             f.get_by_role("button",name="Side",exact=True).click()
             side=pixels(f)
             assert side!=second
+            f.locator("#workshopCategory").select_option("saved")
             garage=f.locator("#namedBuildHost select").first
             garage.select_option("Main Garage")
             save(f,"Jura HSW")
@@ -59,7 +87,7 @@ try:
             link.click()
             f=page.frame_locator("#bansheeDetailedViewer")
             f.locator("#stage[data-ready=true]").wait_for(timeout=120000)
-            f.get_by_role("button",name="Save new build",exact=True).wait_for()
+            f.get_by_role("button",name="Save new build",exact=True).wait_for(state="attached")
             assert f.locator("#primary").input_value()=="#d02040"
             assert f.locator("#secondary").input_value()=="#24c985"
             assert f.locator("#rimStyle").input_value()=="alternate"
