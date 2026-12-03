@@ -30,14 +30,14 @@
  const legacy=$('cloudTitle')?.closest('.j131-account-panel');
  if(legacy){
    const eyebrow=legacy.querySelector('.eyebrow');
-   if(eyebrow)eyebrow.textContent='VERIFIED MEMBERS · CONTROLLED EARLY ACCESS';
+   if(eyebrow)eyebrow.textContent=config.registrationEnabled===true?'OPTIONAL ATLAS ACCOUNTS':'VERIFIED MEMBERS · CONTROLLED EARLY ACCESS';
    const oldButton=legacy.querySelector('button[disabled]');
    if(oldButton)oldButton.hidden=true;
  }
  if($('cloudTitle'))$('cloudTitle').textContent='Sign in and manage cloud saves';
- if($('accountNotice'))$('accountNotice').textContent='Sign-in is optional. We support existing confirmed email accounts during testing; new public registrations are not available yet.';
+ if($('accountNotice'))$('accountNotice').textContent=config.registrationEnabled===true?'Sign-in is optional. Create an account and confirm your email, or sign in.':'Sign-in is optional. We support existing confirmed email accounts during testing; new public registrations are not available yet.';
  const footer=document.querySelector('.footer>small');
- if(footer)footer.textContent='Optional member accounts are in controlled testing. Guest play and device backups remain available.';
+ if(footer)footer.textContent='Optional member accounts. Guest play and device backups remain available.';
  if(!window.TeamJuraAuthTransport?.isSecure?.()){
    $('j355LoginForm').hidden=true;
    status('Account sign-in requires a top-level HTTPS page. Continue as guest on this device.');
