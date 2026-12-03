@@ -102,9 +102,11 @@ for (const rel of files) {
 }
 const authConfigName='atlas355-auth-config.js';
 const authRequested=process.env.GTAE_ATLAS_AUTH_ENABLED==='true';
-// Preview-only until real account and recovery verification.
-const authEnabled=Boolean(authRequested && (process.env.CF_PAGES_BRANCH && process.env.CF_PAGES_BRANCH!=='main' || process.env.GTAE_AUTH_OFFLINE_QA==='true' && !process.env.CF_PAGES_BRANCH));
-if(authRequested&&!authEnabled)throw new Error('Account activation is preview-only until a separate production release is approved.');
+// Owner-approved existing-member release. Opt-in only, and main is eligible
+// only on the canonical Pages project. The legacy site keeps guest backups.
+const primaryAuthProduction=primaryGuards.isPrimaryProduction(process.env);
+const authEnabled=Boolean(authRequested && (primaryAuthProduction || process.env.CF_PAGES_BRANCH && process.env.CF_PAGES_BRANCH!=='main' && !legacy.isOldRelease(process.env) || process.env.GTAE_AUTH_OFFLINE_QA==='true' && !process.env.CF_PAGES_BRANCH));
+if(authRequested&&!authEnabled&&!legacy.isOldRelease(process.env))throw new Error('Account activation requires an eligible GTAE deployment.');
 const authKey=(process.env.GTAE_SUPABASE_PUBLISHABLE_KEY||'').trim();
 if(authEnabled&&!/^sb_publishable_[A-Za-z0-9_-]{12,}$/.test(authKey)){
   throw new Error('GTAE Auth was enabled without a valid Supabase PUBLISHABLE key.');
@@ -124,7 +126,26 @@ if(authIndex>=0){bytes-=manifest[authIndex].bytes;manifest.splice(authIndex,1);}
 fs.writeFileSync(path.join(out,authConfigName),authBytes);
 bytes+=authBytes.length;
 manifest.push({path:authConfigName,bytes:authBytes.length,sha256:crypto.createHash('sha256').update(authBytes).digest('hex')});
-if(authEnabled) console.log('Atlas email Auth browser config generated with the public, RLS-scoped publishable key.');
+if(authEnabled) {
+  // Keep the unconfigured source and offline welcome disabled. Only an enabled
+  // deployment gets a real account link; no changes to guest or FORGE routes.
+  const rel='index.html';
+  const target=path.join(out,rel);
+  const original=fs.readFileSync(target,'utf8');
+  const disabled='<button type="button" class="action outline j4728-signin" disabled aria-describedby="publicEntryNote">Sign in · Coming soon</button>';
+  const enabled='<a class="action outline j4728-signin" href="./atlas-account.html" aria-describedby="publicEntryNote">Sign in <span aria-hidden="true">›</span></a>';
+  const oldNote='No download or account is required. Sign-in is not available yet. Your guest progress stays on this device.';
+  const newNote='No download or account is required. Existing verified members can sign in. Guest progress stays on this device unless you choose to transfer it.';
+  if(original.split(disabled).length!==2 || original.split(oldNote).length!==2)throw Error('Welcome sign-in wiring changed; review before activating accounts.');
+  const welcome=Buffer.from(original.replace(disabled,enabled).replace(oldNote,newNote));
+  const entry=manifest.find(item=>item.path===rel);
+  if(!entry)throw Error('Missing welcome manifest entry');
+  fs.writeFileSync(target,welcome);
+  bytes+=welcome.length-entry.bytes;
+  entry.bytes=welcome.length;
+  entry.sha256=crypto.createHash('sha256').update(welcome).digest('hex');
+  console.log('Atlas email Auth browser config generated with the public, RLS-scoped publishable key.');
+}
 // Redirect the OLD project's advertised root only. Keep its HTML/CSS/JS and
 // /atlas-account.html available so existing guest saves remain exportable.
 // LocalStorage cannot be read across the two independent *.pages.dev origins.

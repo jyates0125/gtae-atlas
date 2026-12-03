@@ -46,7 +46,7 @@ assert(buildSource.includes("GTAE_SUPABASE_PUBLISHABLE_KEY"));
 assert(!/sb_publishable_[A-Za-z0-9_-]{24,}/.test(source));
 assert(!/sb_publishable_[A-Za-z0-9_-]{24,}/.test(buildSource));
 function build(extra){
-  const env={...process.env,GTAE_ATLAS_AUTH_ENABLED:'false',GTAE_SUPABASE_PUBLISHABLE_KEY:'',CF_PAGES_BRANCH:'',GTAE_AUTH_OFFLINE_QA:'true',GTAE_TURNSTILE_SITE_KEY:'',...extra};
+  const env={...process.env,GTAE_ATLAS_AUTH_ENABLED:'false',GTAE_SUPABASE_PUBLISHABLE_KEY:'',CF_PAGES_BRANCH:'',CF_PAGES:'',CF_PAGES_URL:'',GTAE_AUTH_OFFLINE_QA:'true',GTAE_TURNSTILE_SITE_KEY:'',...extra};
   return cp.spawnSync(process.execPath,['scripts/build-cloudflare.cjs'],{cwd:root,env,encoding:'utf8',timeout:60000});
 }
 function config(){
@@ -67,7 +67,7 @@ const invalid=build({GTAE_ATLAS_AUTH_ENABLED:'true',GTAE_SUPABASE_PUBLISHABLE_KE
 assert.notEqual(invalid.status,0,'must reject secret key at build time');
 const fakeKey='sb_publishable_'+'t'.repeat(30);
 const prod=build({CF_PAGES_BRANCH:'main',GTAE_ATLAS_AUTH_ENABLED:'true',GTAE_SUPABASE_PUBLISHABLE_KEY:fakeKey});
-assert.notEqual(prod.status,0,'production activation must be blocked during staging');
+assert.notEqual(prod.status,0,'unidentified main deployment must reject account activation');
 const fakeSiteKey='0x4'+'t'.repeat(22);
 r=build({GTAE_ATLAS_AUTH_ENABLED:'true',GTAE_SUPABASE_PUBLISHABLE_KEY:fakeKey,GTAE_TURNSTILE_SITE_KEY:fakeSiteKey});
 assert.equal(r.status,0,'enabled test build: '+r.stderr);
@@ -75,6 +75,20 @@ assert.equal(config().enabled,true);
 assert.equal(config().url,'https://dwqrmgeldssozgdtidla.supabase.co');
 assert.equal(config().publishableKey,fakeKey);
 assert.equal(config().turnstileSiteKey,fakeSiteKey);
+assert.match(read('public/index.html'),/class="action outline j4728-signin" href="\.\/atlas-account\.html"/);
+const prodEnv={CF_PAGES:'1',CF_PAGES_BRANCH:'main',CF_PAGES_URL:'https://test-deploy.gtae-online.pages.dev',GTAE_ATLAS_AUTH_ENABLED:'true',GTAE_SUPABASE_PUBLISHABLE_KEY:fakeKey};
+r=build(prodEnv);
+assert.equal(r.status,0,'canonical production member release: '+r.stderr);
+assert.equal(config().enabled,true);
+assert.equal(config().turnstileSiteKey,null,'CAPTCHA deferred, no new site key required');
+assert.match(read('public/index.html'),/class="action outline j4728-signin" href="\.\/atlas-account\.html"/);
+assert.match(read('public/index.html'),/Continue as Guest/);
+const manifest=JSON.parse(read('public/release-manifest.json'));
+assert.equal(manifest.files.find(x=>x.path==='index.html').sha256,require('node:crypto').createHash('sha256').update(read('public/index.html')).digest('hex'));
+r=build({...prodEnv,CF_PAGES_URL:'https://test-deploy.team-jura-atlas-preview.pages.dev'});
+assert.equal(r.status,0,'legacy backup deployment must remain available: '+r.stderr);
+assert.equal(config().enabled,false);
+assert.match(read('public/index.html'),/class="action outline j4728-signin" disabled/);
 cp.execFileSync(process.execPath,['--check',join(root,'public/atlas355-auth-config.js')],{timeout:15000});
 r=build({});
 assert.equal(r.status,0,'cleanup build: '+r.stderr);
