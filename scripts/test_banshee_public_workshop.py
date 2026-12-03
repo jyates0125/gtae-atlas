@@ -38,6 +38,10 @@ try:
             ctx.route("**/*",lambda route:route.continue_() if route.request.url.startswith(base+"/") else route.abort())
             page=ctx.new_page()
             f=open_workshop(page,"model=banshee&detailVariant=hsw")
+            assert page.locator(".banshee-reference").count()==1
+            assert page.locator(".banshee-legacy").count()==1
+            assert page.locator("#concept3d").is_hidden()
+            assert page.locator("#build-controls").is_hidden()
             assert f.locator("#studioWheelLabel").is_hidden()
             assert f.locator("#wheelOptions").is_hidden()
             f.locator("#workshopCategory").select_option("rim")
@@ -105,6 +109,12 @@ try:
             assert len(state["builds"])==3
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+2"),"outer horizontal overflow"
             assert f.locator("html").evaluate("(el)=>el.scrollWidth<=el.clientWidth+2"),"viewer horizontal overflow"
+            # Switching to another car restores its untouched reference-first controls.
+            page.goto(base+"/atlas-vehicle-configurator.html?model=adder",wait_until="domcontentloaded")
+            page.locator("#modelSelect").wait_for()
+            page.wait_for_function("document.getElementById('modelSelect').value==='adder'")
+            assert page.locator(".banshee-reference").count()==0
+            assert page.locator("#build-controls").is_visible()
             print(f"PASS {width}px: real model, WebGL changes, named save, Garage handoff, three isolated worlds")
             ctx.close()
         browser.close()
