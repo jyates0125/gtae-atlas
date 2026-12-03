@@ -50,6 +50,12 @@ for(const challenge of [false,true])test('password recovery UI verifies a code b
   await element('j355ForgotToggle').click();
   element('j355RecoveryEmail').value='test@example.invalid';
   await element('j355RecoveryRequestForm').submit();
+  if(!challenge){
+    assert.equal(recorded.reset,0,'missing CAPTCHA key must not submit recovery');
+    assert.equal(recorded.verify,0);
+    assert.equal(recorded.update,0);
+    return;
+  }
   assert.equal(recorded.reset,1);
   assert.equal(element('j355RecoveryCodeForm').hidden,false);
   element('j355RecoveryCodeEmail').value='test@example.invalid';

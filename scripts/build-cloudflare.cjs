@@ -111,7 +111,7 @@ if(authEnabled&&!/^sb_publishable_[A-Za-z0-9_-]{12,}$/.test(authKey)){
 }
 // Only public site keys; never inject the Turnstile secret.
 const turnstileKey=authEnabled?(process.env.GTAE_TURNSTILE_SITE_KEY||'').trim():'';
-if(turnstileKey&&!/^0x4[A-Za-z0-9_-]{15,60}$/.test(turnstileKey))throw new Error('Invalid public Turnstile site key.');
+if(authEnabled&&!/^0x4[A-Za-z0-9_-]{15,60}$/.test(turnstileKey))throw new Error('Authentication requires a valid GTAE_TURNSTILE_SITE_KEY in this environment.');
 const authConfig=Object.freeze({
   enabled:authEnabled,
   url:authEnabled?'https://dwqrmgeldssozgdtidla.supabase.co':null,

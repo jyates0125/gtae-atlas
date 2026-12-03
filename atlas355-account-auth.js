@@ -189,7 +189,7 @@
    return turnstileLoader;
  }
  async function withCaptcha(form,action){
-   if(!config.turnstileSiteKey)return action(undefined);
+   if(!config.turnstileSiteKey)throw Object.assign(Error('Security verification is not configured'),{code:'CAPTCHA_CONFIG_MISSING'});
    if(!/^0x4[A-Za-z0-9_-]{15,60}$/.test(config.turnstileSiteKey))throw Error('Challenge configuration invalid');
    status('Complete the security check to continue.');
    const api=await loadTurnstile();
@@ -233,10 +233,10 @@
    submit.disabled=true;status('Signing in...');
    try{
      const {error}=await withCaptcha($('j355LoginForm'),captchaToken=>client.auth.signInWithPassword({email,password,options:{captchaToken}}));
-     if(error){status('Sign-in failed. Check your email and password, then try again.');return;}
+     if(error){status(error.code==='captcha_failed'?'Security verification was rejected by the server. Your password was not verified.':'Sign-in failed. Check your email and password, then try again.');return;}
      $('j355Password').value='';
      await renderAuth();
-   }catch{status('Sign-in or the security check could not complete. Please try again.');}
+   }catch(error){status(error.code==='CAPTCHA_CONFIG_MISSING'?'Security verification is not configured on this deployment. Guest access remains available.':'Sign-in or the security check could not complete. Please try again.');}
    finally{loading=false;submit.disabled=false;$('j355Password').value='';}
  });
  $('j355SignOut').addEventListener('click',async()=>{
