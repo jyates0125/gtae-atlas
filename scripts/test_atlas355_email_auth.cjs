@@ -23,6 +23,8 @@ for(const needle of ['id="j355LoginForm"','data-atlas-auth-form','id="j355CloudS
     'id="j355RecoveryCode"','id="j355NewPasswordForm"']){
   assert(html.includes(needle),'missing account/guest guard '+needle);
 }
+assert(html.indexOf('class="j131-account-hero"')<html.indexOf('id="j355AuthPanel"'),'approved artwork precedes account controls');
+assert(html.includes('class="j355-entry-grid"')&&html.includes('j355-visitor-card'),'responsive two-card entry');
 assert(source.includes('auth.signInWithPassword'));
 assert(source.includes('auth.signOut'));
 assert(source.includes('auth.resetPasswordForEmail'));
@@ -46,7 +48,7 @@ assert(buildSource.includes("GTAE_SUPABASE_PUBLISHABLE_KEY"));
 assert(!/sb_publishable_[A-Za-z0-9_-]{24,}/.test(source));
 assert(!/sb_publishable_[A-Za-z0-9_-]{24,}/.test(buildSource));
 function build(extra){
-  const env={...process.env,GTAE_ATLAS_AUTH_ENABLED:'false',GTAE_SUPABASE_PUBLISHABLE_KEY:'',CF_PAGES_BRANCH:'',CF_PAGES:'',CF_PAGES_URL:'',GTAE_AUTH_OFFLINE_QA:'true',GTAE_TURNSTILE_SITE_KEY:'',GTAE_TURNSTILE_ENABLED:'false',GTAE_ATLAS_REGISTRATION_ENABLED:'false',...extra};
+  const env={...process.env,GTAE_ATLAS_AUTH_ENABLED:'false',GTAE_SUPABASE_PUBLISHABLE_KEY:'',CF_PAGES_BRANCH:'',CF_PAGES:'',CF_PAGES_URL:'',GTAE_AUTH_OFFLINE_QA:'true',GTAE_TURNSTILE_SITE_KEY:'',GTAE_TURNSTILE_ENABLED:'false',GTAE_ATLAS_REGISTRATION_ENABLED:'',...extra};
   return cp.spawnSync(process.execPath,['scripts/build-cloudflare.cjs'],{cwd:root,env,encoding:'utf8',timeout:60000});
 }
 function config(){
@@ -102,6 +104,9 @@ assert.notEqual(r.status,0,'explicit CAPTCHA activation without a public key mus
 r=build({...prodEnv,GTAE_TURNSTILE_ENABLED:'true',GTAE_TURNSTILE_SITE_KEY:fakeSiteKey});
 assert.equal(r.status,0,'opt-in production CAPTCHA config: '+r.stderr);
 assert.equal(config().turnstileSiteKey,fakeSiteKey);
+assert.equal(config().registrationEnabled,true,'canonical production with CAPTCHA defaults to open registration');
+r=build({...prodEnv,GTAE_TURNSTILE_ENABLED:'true',GTAE_TURNSTILE_SITE_KEY:fakeSiteKey,GTAE_ATLAS_REGISTRATION_ENABLED:'false'});
+assert.equal(r.status,0);assert.equal(config().registrationEnabled,false,'explicit emergency registration disable remains available');
 r=build({...prodEnv,GTAE_TURNSTILE_ENABLED:'true',GTAE_TURNSTILE_SITE_KEY:fakeSiteKey,GTAE_ATLAS_REGISTRATION_ENABLED:'true'});
 assert.equal(r.status,0,'registration opt-in build: '+r.stderr);
 assert.equal(config().registrationEnabled,true);

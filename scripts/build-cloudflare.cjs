@@ -124,7 +124,7 @@ const authConfig=Object.freeze({
   url:authEnabled?'https://dwqrmgeldssozgdtidla.supabase.co':null,
   publishableKey:authEnabled?authKey:null,
   turnstileSiteKey:turnstileKey||null,
-  registrationEnabled:Boolean(authEnabled&&turnstileKey&&process.env.GTAE_ATLAS_REGISTRATION_ENABLED==='true')
+  registrationEnabled:Boolean(authEnabled&&turnstileKey&&(process.env.GTAE_ATLAS_REGISTRATION_ENABLED==='true'||(primaryAuthProduction&&!process.env.GTAE_ATLAS_REGISTRATION_ENABLED)))
 });
 const authBytes=Buffer.from('window.TeamJuraAuthConfig = Object.freeze('+JSON.stringify(authConfig)+');'+String.fromCharCode(10));
 const authIndex=manifest.findIndex(entry=>entry.path===authConfigName);
@@ -165,7 +165,7 @@ if(authEnabled) {
       ],
       [
         "Save across your devices</h2><p>Cloud synchronization is a future optional feature. For now, use the guest backup tools on this page.</p><button type=\"button\" disabled aria-describedby=\"accountNotice\">Sign in · Deferred</button>",
-        "Sign in and manage cloud saves</h2><p>Existing members can sign in below and choose which supported saves to transfer between devices. Guest backups remain available.</p>"
+        "Sign in and manage cloud saves</h2><p>Existing members can sign in above and choose which supported saves to transfer between devices. Guest backups remain available.</p>"
       ],
       [
         "No account provider or cloud save service is connected. This page does not collect a password or email. Logging in elsewhere will <strong>not</strong> preserve your Atlas data yet.",
@@ -227,8 +227,9 @@ if(authEnabled) {
       notice=notice.replace(before,after);
     }
     if(authConfig.registrationEnabled){
-      notice=notice.replace('VERIFIED MEMBERS · CONTROLLED EARLY ACCESS','OPTIONAL ATLAS ACCOUNTS')
-        .replace('Existing members can sign in below','Create an account or sign in above')
+      notice=notice.replace('Existing, confirmed email accounts only during our controlled launch. You may always continue as a guest.','Create a free account and confirm your email, or sign in. You may always continue as a guest.')
+        .replace('VERIFIED MEMBERS · CONTROLLED EARLY ACCESS','OPTIONAL ATLAS ACCOUNTS')
+        .replace('Existing members can sign in above','Create an account or sign in above')
         .replace('Existing confirmed email accounts are supported; public registration is not open yet.','Create a free account and confirm your email, or sign in.')
         .replace('Public registration is not open yet.','New members must confirm their email before signing in.')
         .replace('optional existing-member accounts','optional email-confirmed accounts')
