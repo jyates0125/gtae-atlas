@@ -46,6 +46,15 @@ try:
             assert f.locator("#wheelOptions").is_hidden()
             f.locator("#workshopCategory").select_option("rim")
             assert f.locator("#wheelOptions").is_visible()
+            before=pixels(f)
+            f.locator("#wheelGlow").select_option("on")
+            assert pixels(f)!=before,"rim lighting did not change actual frame"
+            f.locator("#wheelGlow").select_option("off")
+            f.locator("#workshopCategory").select_option("parts")
+            f.locator("#partCategory").wait_for()
+            assert f.locator("#partsOptions").is_visible()
+            assert f.locator("#partChoice option").count()>1
+            f.locator("#workshopCategory").select_option("rim")
             f.locator("#colorCollection").select_option("custom")
             assert f.locator("#studioWheel").is_visible()
             f.locator("#workshopCategory").select_option("headlampColor")
@@ -54,6 +63,9 @@ try:
             f.locator("#studioPreset").select_option("#ff354d")
             assert f.locator("#headlampMode").input_value()=="on"
             assert pixels(f)!=before,"headlamp color did not change actual frame"
+            red=pixels(f)
+            f.locator("#studioPreset").select_option("#426fff")
+            assert pixels(f)!=red,"headlamp color switch red to blue did not change actual frame"
             f.locator("#workshopCategory").select_option("underglowColor")
             before=pixels(f)
             f.locator("#studioPreset").select_option("#37d6ff")
