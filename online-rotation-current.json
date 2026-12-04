@@ -61,23 +61,22 @@
     },
     "hidden-caches": {
       "activeIds": [
-        "hidden-caches-gtamap-19",
-        "hidden-caches-gtamap-35",
-        "hidden-caches-gtamap-47",
-        "hidden-caches-gtamap-50",
-        "hidden-caches-gtamap-69",
-        "hidden-caches-gtamap-78",
-        "hidden-caches-gtamap-85",
-        "hidden-caches-gtamap-96",
-        "hidden-caches-gtamap-97",
-        "hidden-caches-gtamap-100"
+        "hidden-caches-gtamap-15",
+        "hidden-caches-gtamap-20",
+        "hidden-caches-gtamap-28",
+        "hidden-caches-gtamap-32",
+        "hidden-caches-gtamap-38",
+        "hidden-caches-gtamap-42",
+        "hidden-caches-gtamap-82",
+        "hidden-caches-gtamap-88",
+        "hidden-caches-gtamap-98",
+        "hidden-caches-gtamap-99"
       ],
-      "checkedAtUtc": "2026-12-03T06:00:00.000Z",
-      "validUntilUtc": "2026-12-04T06:00:00.000Z",
+      "checkedAtUtc": "2026-12-04T06:00:00.000Z",
+      "validUntilUtc": "2026-12-05T06:00:00.000Z",
       "source": "https://gtamap.io/gta-online/daily/hidden-caches/",
-      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/collectibles",
       "confidence": "calculated_unconfirmed_in_game",
-      "sourceObservation": "Dec 2 GTAMap forecast explicitly for Dec 3; GTA Boss Dec 3 list confirms ten and broad regions (different numbering); single-source XY approximate."
+      "sourceObservation": "GTAMap.io dated December 4 active locations; matched by XY or added individual approximate reference; not gameplay verified."
     },
     "smoke-products": {
       "activeIds": [
@@ -1832,6 +1831,96 @@
       "x": 1986.3,
       "y": 3786.8,
       "sourceUrl": "https://gtamap.io/gta-online/daily/street-dealers/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "hidden-caches-gtamap-15",
+      "activityId": "hidden-caches",
+      "name": "LSIA",
+      "x": -2173,
+      "y": -3199.2,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/hidden-caches/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "hidden-caches-gtamap-20",
+      "activityId": "hidden-caches",
+      "name": "Vespucci Beach",
+      "x": -1634.6,
+      "y": -1741.7,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/hidden-caches/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "hidden-caches-gtamap-28",
+      "activityId": "hidden-caches",
+      "name": "Banham Canyon",
+      "x": -3378.5,
+      "y": 503.9,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/hidden-caches/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "hidden-caches-gtamap-32",
+      "activityId": "hidden-caches",
+      "name": "Lago Zancudo",
+      "x": -3106.9,
+      "y": 2432.6,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/hidden-caches/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "hidden-caches-gtamap-38",
+      "activityId": "hidden-caches",
+      "name": "North Chumash",
+      "x": -2612.4,
+      "y": 4266.8,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/hidden-caches/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "hidden-caches-gtamap-42",
+      "activityId": "hidden-caches",
+      "name": "Paleto Cove",
+      "x": -1732.2,
+      "y": 5336.1,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/hidden-caches/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "hidden-caches-gtamap-82",
+      "activityId": "hidden-caches",
+      "name": "Tataviam Mountains",
+      "x": 3431.5,
+      "y": 717.2,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/hidden-caches/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "hidden-caches-gtamap-88",
+      "activityId": "hidden-caches",
+      "name": "NOOSE",
+      "x": 3406.3,
+      "y": -584.2,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/hidden-caches/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "hidden-caches-gtamap-98",
+      "activityId": "hidden-caches",
+      "name": "Alamo Sea",
+      "x": 857.9,
+      "y": 3959,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/hidden-caches/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "hidden-caches-gtamap-99",
+      "activityId": "hidden-caches",
+      "name": "Galilee",
+      "x": 1553.9,
+      "y": 4321.8,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/hidden-caches/",
       "confidence": "approximate"
     }
   ],
