@@ -100,15 +100,15 @@
     },
     "cayo-stashes": {
       "activeIds": [
-        "cayo-stash-13",
-        "cayo-stash-17"
+        "cayo-stash-1",
+        "cayo-stash-12"
       ],
-      "checkedAtUtc": "2026-12-03T06:00:00.000Z",
-      "validUntilUtc": "2026-12-04T06:00:00.000Z",
-      "source": "https://www.gtaboss.gg/gta-5-online/collectibles",
-      "comparisonSource": "https://gtamap.io/gta-online/daily/buried-stashes/",
+      "checkedAtUtc": "2026-12-04T06:00:00.000Z",
+      "validUntilUtc": "2026-12-05T06:00:00.000Z",
+      "source": "https://gtamap.io/gta-online/daily/buried-stashes/",
+      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/collectibles/buried-stashes",
       "confidence": "calculated_unconfirmed_in_game",
-      "sourceObservation": "Dec 3 GTA Boss #13/#17 matches GTAMap dated next-day forecast and geographic descriptions."
+      "sourceObservation": "Dec 4 both sources agree by anti-aircraft site east of crop fields and small beach between West Beach and fishing jetty."
     },
     "junk-skydives": {
       "activeIds": [
@@ -2052,6 +2052,17 @@
       "sourceUrl": "https://gtamap.io/gta-online/daily/buried-stashes/",
       "comparisonSource": "https://www.gtaboss.gg/gta-5-online/collectibles",
       "confidence": "source-crosschecked"
+    },
+    {
+      "id": "cayo-stash-12",
+      "activityId": "cayo-stashes",
+      "name": "Small beach between West Beach and fishing jetty",
+      "x": 4888.6,
+      "y": -4789.5,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/buried-stashes/",
+      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/collectibles/buried-stashes",
+      "confidence": "source-crosschecked",
+      "sourceObservation": "Individual reported XY and independently matched landmark; search area, not verified dig position."
     }
   ]
 }
