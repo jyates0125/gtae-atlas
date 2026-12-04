@@ -3,14 +3,13 @@
   "rotations": {
     "gun-van": {
       "activeIds": [
-        "gun-van-north-chumash-2167-4290"
+        "gun-van-tataviam-reservoir-1905-565"
       ],
-      "checkedAtUtc": "2026-12-03T06:00:00.000Z",
-      "validUntilUtc": "2026-12-04T06:00:00.000Z",
-      "source": "https://www.gtaboss.gg/gta-5-online/gun-van",
-      "comparisonSource": "https://gtamap.io/gta-online/daily/gun-van/",
+      "checkedAtUtc": "2026-12-04T06:00:00.000Z",
+      "validUntilUtc": "2026-12-05T06:00:00.000Z",
+      "source": "https://gtamap.io/gta-online/daily/gun-van/",
       "confidence": "calculated_unconfirmed_in_game",
-      "sourceObservation": "GTA Boss explicitly dated Dec 3 selects North Chumash #27; GTAMap.io permanent Hookies coordinate #2 and Dec 2 next-day forecast agree geographically. Not gameplay verified."
+      "sourceObservation": "GTAMap.io explicitly dated Dec 4 identifies north end of Land Act Reservoir; single-source coordinates approximate; not gameplay verified."
     },
     "shipwreck": {
       "activeIds": [
@@ -136,7 +135,7 @@
       "sourceObservation": "Dec 3 GTA Boss reports ten challenge areas; crosswalk to GTAMap permanent start positions and existing IDs. Approximate coordinates, not gameplay confirmed."
     }
   },
-  "checkedAtUtc": "2026-12-03T07:00:00.000Z",
+  "checkedAtUtc": "2026-12-04T13:15:58.000Z",
   "status": "all-nine-groups-calculated-not-gameplay-verified",
   "notes": "9/9 current groups, 44 selected locations; calculated, not gameplay verified. Some coordinate references approximate; independent daily corroboration varies.",
   "supportedGroups": [
@@ -1809,6 +1808,15 @@
       "y": -1129.8,
       "sourceUrl": "https://gtamap.io/gta-online/daily/junk-energy-skydives/",
       "comparisonSource": "https://www.gtaboss.gg/gta-5-online/collectibles",
+      "confidence": "approximate"
+    },
+    {
+      "id": "gun-van-tataviam-reservoir-1905-565",
+      "activityId": "gun-van",
+      "name": "Gun Van · Tataviam Mountains · Land Act Reservoir",
+      "x": 1905,
+      "y": 565.2,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/gun-van/",
       "confidence": "approximate"
     }
   ],
