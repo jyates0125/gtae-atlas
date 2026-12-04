@@ -112,23 +112,23 @@
     },
     "junk-skydives": {
       "activeIds": [
-        "junk-skydives-pillbox-hill",
-        "junk-skydives-fib-headquarters",
-        "junk-skydives-mount-josiah",
+        "junk-skydives-rockford-hills",
         "junk-skydives-mount-chiliad",
+        "junk-skydives-alamo-sea",
         "junk-skydives-cassidy-creek",
-        "junk-skydives-mckenzie-field",
-        "junk-skydives-palmer-taylor",
-        "junk-skydives-little-seoul",
+        "junk-skydives-la-puerta",
         "junk-skydives-banham-canyon",
-        "junk-skydives-del-perro-pier"
+        "junk-skydives-alta",
+        "junk-skydives-la-mesa",
+        "junk-skydives-del-perro-pier",
+        "junk-skydives-land-act-dam"
       ],
-      "checkedAtUtc": "2026-12-03T06:00:00.000Z",
-      "validUntilUtc": "2026-12-04T06:00:00.000Z",
+      "checkedAtUtc": "2026-12-04T06:00:00.000Z",
+      "validUntilUtc": "2026-12-05T06:00:00.000Z",
       "source": "https://www.gtaboss.gg/gta-5-online/collectibles",
       "comparisonSource": "https://gtamap.io/gta-online/daily/junk-energy-skydives/",
       "confidence": "calculated_unconfirmed_in_game",
-      "sourceObservation": "Dec 3 GTA Boss reports ten challenge areas; crosswalk to GTAMap permanent start positions and existing IDs. Approximate coordinates, not gameplay confirmed."
+      "sourceObservation": "GTA Boss Dec 4 ten challenge areas matched to GTAMap activation points; GTALens permanent #5 Mount Chiliad and #6 Alamo Sea distinguish two Mount Chiliad-area points. Cassidy Creek in Chiliad Mountain State Wilderness and Land Act Dam in Tataviam. Approximate, not independent dated confirmation."
     }
   },
   "checkedAtUtc": "2026-12-04T16:24:22.000Z",
