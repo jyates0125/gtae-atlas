@@ -23,16 +23,15 @@
     },
     "street-dealers": {
       "activeIds": [
-        "street-dealers-gtamap-12",
-        "street-dealers-gtamap-33",
-        "street-dealers-gtamap-34"
+        "street-dealers-gtamap-6",
+        "street-dealers-lago-zancudo-2521-2312",
+        "street-dealers-gtamap-7"
       ],
-      "checkedAtUtc": "2026-12-03T07:00:00.000Z",
-      "validUntilUtc": "2026-12-04T07:00:00.000Z",
-      "source": "https://www.gtaboss.gg/gta-5-online/collectibles",
-      "comparisonSource": "https://gtamap.io/gta-online/daily/",
+      "checkedAtUtc": "2026-12-04T07:00:00.000Z",
+      "validUntilUtc": "2026-12-05T07:00:00.000Z",
+      "source": "https://gtamap.io/gta-online/daily/street-dealers/",
       "confidence": "calculated_unconfirmed_in_game",
-      "sourceObservation": "Dec 3 GTA Boss districts match Dec 2 GTAMap forecast #12/#33/#34 and permanent XY references. Distinct numbering; approximate."
+      "sourceObservation": "GTAMap.io dated December 4 active locations; matched by XY or added individual approximate reference; not gameplay verified."
     },
     "ls-tags": {
       "activeIds": [
@@ -1825,6 +1824,15 @@
       "x": -1684.5,
       "y": -1077.5,
       "sourceUrl": "https://gtamap.io/gta-online/daily/shipwreck/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "street-dealers-gtamap-7",
+      "activityId": "street-dealers",
+      "name": "Sandy Shores gas station",
+      "x": 1986.3,
+      "y": 3786.8,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/street-dealers/",
       "confidence": "approximate"
     }
   ],
