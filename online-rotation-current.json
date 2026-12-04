@@ -35,18 +35,17 @@
     },
     "ls-tags": {
       "activeIds": [
-        "ls-tags-gtamap-4",
-        "ls-tags-rockford-hills-eugenics",
-        "ls-tags-sandy-shores-ace-liquor",
+        "ls-tags-gtamap-3",
+        "ls-tags-gtamap-14",
         "ls-tags-gtamap-26",
-        "ls-tags-gtamap-28"
+        "ls-tags-tataviam-bishops-chicken",
+        "ls-tags-gtamap-30"
       ],
-      "checkedAtUtc": "2026-12-03T06:00:00.000Z",
-      "validUntilUtc": "2026-12-04T06:00:00.000Z",
+      "checkedAtUtc": "2026-12-04T06:00:00.000Z",
+      "validUntilUtc": "2026-12-05T06:00:00.000Z",
       "source": "https://gtamap.io/gta-online/daily/ls-tags/",
-      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/collectibles",
       "confidence": "calculated_unconfirmed_in_game",
-      "sourceObservation": "Dec 3 dated GTAMap #4/22/24/26/28 and GTA Boss districts agree; retained existing coordinate identities."
+      "sourceObservation": "GTAMap.io dated December 4 active locations; matched by XY or added individual approximate reference; not gameplay verified."
     },
     "cayo-chests": {
       "activeIds": [
