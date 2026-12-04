@@ -13,14 +13,13 @@
     },
     "shipwreck": {
       "activeIds": [
-        "shipwreck-paleto-forest-845-6046"
+        "shipwreck-gtamap-5"
       ],
-      "checkedAtUtc": "2026-12-03T06:00:00.000Z",
-      "validUntilUtc": "2026-12-04T06:00:00.000Z",
+      "checkedAtUtc": "2026-12-04T06:00:00.000Z",
+      "validUntilUtc": "2026-12-05T06:00:00.000Z",
       "source": "https://gtamap.io/gta-online/daily/shipwreck/",
-      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/collectibles",
       "confidence": "calculated_unconfirmed_in_game",
-      "sourceObservation": "Dec 3 dated GTAMap #14 and GTA Boss #14 geographically agree; not gameplay verified."
+      "sourceObservation": "GTAMap.io dated December 4 active locations; matched by XY or added individual approximate reference; not gameplay verified."
     },
     "street-dealers": {
       "activeIds": [
@@ -135,7 +134,7 @@
       "sourceObservation": "Dec 3 GTA Boss reports ten challenge areas; crosswalk to GTAMap permanent start positions and existing IDs. Approximate coordinates, not gameplay confirmed."
     }
   },
-  "checkedAtUtc": "2026-12-04T13:15:58.000Z",
+  "checkedAtUtc": "2026-12-04T16:24:22.000Z",
   "status": "all-nine-groups-calculated-not-gameplay-verified",
   "notes": "9/9 current groups, 44 selected locations; calculated, not gameplay verified. Some coordinate references approximate; independent daily corroboration varies.",
   "supportedGroups": [
@@ -1817,6 +1816,15 @@
       "x": 1905,
       "y": 565.2,
       "sourceUrl": "https://gtamap.io/gta-online/daily/gun-van/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "shipwreck-gtamap-5",
+      "activityId": "shipwreck",
+      "name": "Del Perro Pier",
+      "x": -1684.5,
+      "y": -1077.5,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/shipwreck/",
       "confidence": "approximate"
     }
   ],
