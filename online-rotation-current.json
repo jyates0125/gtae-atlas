@@ -81,22 +81,22 @@
     "smoke-products": {
       "activeIds": [
         "smoke-products-gtamap-1",
+        "smoke-products-procopio-truck-stop",
         "smoke-products-gtamap-4",
+        "smoke-products-gtamap-5",
         "smoke-products-gtamap-8",
-        "smoke-products-gtamap-9",
-        "smoke-products-vinewood-bowl",
-        "smoke-products-gtamap-17",
-        "smoke-products-west-mirror-drive",
+        "smoke-products-gtamap-13",
+        "smoke-products-gtamap-19",
+        "smoke-products-gtamap-21",
         "smoke-products-rockford-tennis",
-        "smoke-products-gtamap-25",
-        "smoke-products-sandy-shores-senora"
+        "smoke-products-gtamap-29"
       ],
-      "checkedAtUtc": "2026-12-03T06:00:00.000Z",
-      "validUntilUtc": "2026-12-04T06:00:00.000Z",
+      "checkedAtUtc": "2026-12-04T06:00:00.000Z",
+      "validUntilUtc": "2026-12-05T06:00:00.000Z",
       "source": "https://www.gtaboss.gg/gta-5-online/collectibles",
       "comparisonSource": "https://gtamap.io/gta-online/daily/smoke-on-the-water/",
       "confidence": "calculated_unconfirmed_in_game",
-      "sourceObservation": "GTA Boss Dec 3 numbers and districts mapped against GTAMap permanent order and existing geographic catalog; no independent daily confirmation."
+      "sourceObservation": "GTA Boss Dec 4 ten selected locations matched geographically to GTAMap permanent references, including both distinct Grapeseed points, Procopio Truck Stop and Rockford tennis. No independently dated second active list; calculated."
     },
     "cayo-stashes": {
       "activeIds": [
@@ -1921,6 +1921,15 @@
       "x": 1553.9,
       "y": 4321.8,
       "sourceUrl": "https://gtamap.io/gta-online/daily/hidden-caches/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "smoke-products-gtamap-13",
+      "activityId": "smoke-products",
+      "name": "Grapeseed second product location",
+      "x": 1652.8,
+      "y": 4958.4,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/smoke-on-the-water/",
       "confidence": "approximate"
     }
   ],
