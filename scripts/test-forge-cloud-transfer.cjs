@@ -1,0 +1,27 @@
+const assert=require('node:assert/strict');
+const api=require('../atlas144-cloud-transfer.js');
+const builds=require('../atlas-forge-detailed-builds.js');
+(async()=>{
+const key=builds.KEY,name='forge_named_builds';
+const empty=JSON.stringify({schema:1,builds:[]});
+let raw=empty, writes=0, cloud=null;
+const storage={getItem:k=>k===key?raw:null,setItem:(k,v)=>{assert.equal(k,key);raw=v;writes++}};
+const repo={read:async()=>cloud,create:async(n,p)=>cloud={payload:p,revision:1},update:async(n,p,r)=>cloud={payload:p,revision:r+1}};
+const t=api.createTransfer({repository:repo,storage});
+assert(t.namespaces().includes(name));
+await assert.rejects(t.upload(name,{mode:'create'}),e=>e.code==='CONSENT_REQUIRED');
+raw='{"schema":99,"builds":[]}';
+await assert.rejects(t.upload(name,{mode:'create',consent:true}),e=>e.code==='INVALID_LOCAL_PROGRESS');
+assert.equal(cloud,null);
+raw=empty;
+await t.upload(name,{mode:'create',consent:true});
+assert.equal(cloud.payload.localKey,key);
+raw=null;
+await t.download(name,{consent:true});
+assert.equal(raw,empty);
+assert.equal(writes,1);
+cloud.payload.value='{"schema":99,"builds":[]}';
+await assert.rejects(t.download(name,{consent:true,overwriteLocal:true}));
+assert.equal(writes,1);
+console.log('Named-build transfer regression checks passed');
+})().catch(e=>{console.error(e);process.exitCode=1});
