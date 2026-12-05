@@ -484,23 +484,28 @@ function gameplayGlyphKey(r){
 const GAMEPLAY_TYPE_COLORS=Object.freeze({'ceo-offices':'#91b9ff','nightclubs-business':'#e49bff','bunkers-business':'#c4dc9b','clubhouses-business':'#f4b66a','mc-business':'#f4b66a','cargo-warehouses':'#ff8b77','vehicle-warehouses':'#85ccff','hangars-business':'#a9baff','facilities-business':'#a4d6b4','agencies-business':'#cbb4ff','auto-shops-business':'#8ed6ee','arcades-business':'#f4a7cf','salvage-yards':'#d4a18a','bail-offices':'#e7c58c','casino':'#f4cb83','spaceship-parts':'#b6e99b','letter-scraps':'#f5e0ad','nuclear-waste':'#b5ed76','submarine-pieces':'#70e4e5','stunt-jumps':'#ff9b83','under-bridge':'#8ec8ff','knife-flights':'#b8b1ff','epsilon-tracts':'#e7a9ff','playing-cards':'#f4a7cf','action-figures':'#ffbe7a','signal-jammers':'#83e5ac','media-sticks':'#b2b9ff','ld-organics':'#a5e68c'});
 function gameplayGlyphColor(key,r){return GAMEPLAY_EVENT_COLORS[key]||GAMEPLAY_TYPE_COLORS[key]||CATEGORIES[key]?.[1]||CATEGORIES[r?.category]?.[1]||'#e9c789'}
 function displayGlyphKey(r){return isViLandmark(r)?'landmark':gameplayGlyphKey(r)}
-function displayGlyphColor(r){return isApproximateRotationReference(r)?'#cbd5e1':isViLandmark(r)?'#fff1cf':gameplayGlyphColor(displayGlyphKey(r),r)}
+function displayGlyphColor(r){return isViLandmark(r)?'#fff1cf':gameplayGlyphColor(displayGlyphKey(r),r)}
 function paintGlyph(glyph,color){glyph.style.setProperty('color',color,'important');for(const path of glyph.querySelectorAll('path')){for(const property of ['fill','stroke'])if(path.getAttribute(property)==='currentColor'){path.setAttribute(property,color);path.style.setProperty(property,color,'important')}}return glyph}
-function displayGlyph(r){if(isApproximateRotationReference(r)){const span=document.createElement('span');span.setAttribute('aria-hidden','true');span.textContent='?';return span}if(!isViLandmark(r))return paintGlyph(elarioLegendGlyph(displayGlyphKey(r)),displayGlyphColor(r));const span=document.createElement('span');span.className='j4744-compact-landmark';span.setAttribute('aria-hidden','true');span.textContent='◆';return span}
+const ROTATION_REFERENCE_OUTLINE=Object.freeze({radius:14,color:'#cbd5e1',back:'#1b112b',dash:[3,2.5]});
+function addRotationReferenceOutline(svg){
+ const outline=ROTATION_REFERENCE_OUTLINE,ns='http://www.w3.org/2000/svg';svg.setAttribute('viewBox','-4 -4 32 32');
+ const circle=(color,width)=>{const node=document.createElementNS(ns,'circle');node.setAttribute('cx','12');node.setAttribute('cy','12');node.setAttribute('r',String(outline.radius));node.setAttribute('fill','none');node.setAttribute('stroke',color);node.setAttribute('stroke-width',String(width));return node};
+ const back=circle(outline.back,2.8),ring=circle(outline.color,1.2);ring.setAttribute('stroke-dasharray',outline.dash.join(' '));ring.setAttribute('class','jura-approximate-reference-outline');svg.prepend(back,ring);return svg;
+}
+function displayGlyph(r){if(!isViLandmark(r)){const glyph=paintGlyph(elarioLegendGlyph(displayGlyphKey(r)),displayGlyphColor(r));return isApproximateRotationReference(r)?addRotationReferenceOutline(glyph):glyph}const span=document.createElement('span');span.className='j4744-compact-landmark';span.setAttribute('aria-hidden','true');span.textContent='◆';return span}
 function drawGameplayGlyph(r,x,y,cache,selected=false){
- // An approximate reference is a screen-space symbol, not a measured search radius.
- if(isApproximateRotationReference(r)){
-  ctx.save();ctx.translate(x,y);ctx.beginPath();ctx.arc(0,0,selected?12:9,0,Math.PI*2);ctx.fillStyle='#1b2433';ctx.fill();ctx.strokeStyle='#cbd5e1';ctx.lineWidth=1.5;ctx.setLineDash([3,2]);ctx.stroke();ctx.setLineDash([]);ctx.fillStyle='#f1f5f9';ctx.font='bold 12px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('?',0,0);ctx.restore();return true;
- }
+ // Approximate references retain their activity glyph; the dashed screen-space outline is not a search radius.
+ const approximate=isApproximateRotationReference(r);
  if(typeof Path2D!=='function')return false;
  const key=gameplayGlyphKey(r),filled=GAMEPLAY_FILLED_ICONS[key],shape=filled?filled.join(' '):ELARIO_LEGEND_SHAPES[key];if(!shape)return false;
  let path=gameplayPathCache.get(key);if(!path){path=new Path2D(shape);gameplayPathCache.set(key,path)}
  const condition=conditionForRecord(r,cache),done=!!progress[doneKey(r)];
- ctx.save();ctx.translate(x,y);const size=selected?28:condition?.status==='active'?24:camera.z<2.5?13:17;ctx.scale(size/24,size/24);ctx.translate(-12,-12);
- if(selected){ctx.beginPath();ctx.arc(12,12,14,0,Math.PI*2);ctx.strokeStyle='#1b112b';ctx.lineWidth=4;ctx.stroke();ctx.strokeStyle='#ffe48b';ctx.lineWidth=1.7;ctx.stroke()}
+ ctx.save();ctx.translate(x,y);const size=selected?28:(approximate||condition?.status==='active')?24:camera.z<2.5?13:17;ctx.scale(size/24,size/24);ctx.translate(-12,-12);
+ if(selected){ctx.beginPath();ctx.arc(12,12,approximate?17:14,0,Math.PI*2);ctx.strokeStyle='#1b112b';ctx.lineWidth=4;ctx.stroke();ctx.strokeStyle='#ffe48b';ctx.lineWidth=1.7;ctx.stroke()}
+ if(approximate){const outline=ROTATION_REFERENCE_OUTLINE;ctx.beginPath();ctx.arc(12,12,outline.radius,0,Math.PI*2);ctx.strokeStyle=outline.back;ctx.lineWidth=2.8;ctx.stroke();ctx.setLineDash(outline.dash);ctx.strokeStyle=outline.color;ctx.lineWidth=1.2;ctx.stroke();ctx.setLineDash([])}
  ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle='#1b112b';ctx.lineWidth=4.8;ctx.stroke(path);
  ctx.strokeStyle=gameplayGlyphColor(key,r);ctx.lineWidth=2.15;ctx.globalAlpha=done?.65:1;if(filled){ctx.fillStyle=ctx.strokeStyle;ctx.fill(path)}else ctx.stroke(path);
- if(condition?.status==='active'&&!done){ctx.globalAlpha=1;ctx.beginPath();ctx.arc(23,1,2.7,0,Math.PI*2);ctx.fillStyle='#1b112b';ctx.fill();ctx.beginPath();ctx.arc(23,1,1.65,0,Math.PI*2);ctx.fillStyle='#ffe48b';ctx.fill()}
+ if(!approximate&&condition?.status==='active'&&!done){ctx.globalAlpha=1;ctx.beginPath();ctx.arc(23,1,2.7,0,Math.PI*2);ctx.fillStyle='#1b112b';ctx.fill();ctx.beginPath();ctx.arc(23,1,1.65,0,Math.PI*2);ctx.fillStyle='#ffe48b';ctx.fill()}
  if(done){ctx.globalAlpha=1;ctx.beginPath();ctx.moveTo(15,19);ctx.lineTo(18,22);ctx.lineTo(24,15);ctx.lineWidth=4;ctx.strokeStyle='#1b112b';ctx.stroke();ctx.lineWidth=2;ctx.strokeStyle='#91e3b0';ctx.stroke();}
  ctx.restore();return true;
 }
@@ -564,7 +569,7 @@ function renderTodayFocusControl(root,rows){
   render();
  },'j4730-today-focus');
  toggle.setAttribute('aria-pressed',String(on));root.append(toggle);const top=$('j4731-today-map');if(top){top.hidden=false;top.textContent='Today · '+available.length;top.setAttribute('aria-pressed',String(on));}
- const hint=document.createElement('small');hint.className='j4730-today-note';hint.textContent=(automaticDailyLayers&&onlineCleanView?'First visit: current dated mainland pins only. Your first layer edit saves your choices. ':'')+'Question-mark references are approximate, not gameplay verified, and excluded from automatic routes. Tap a category to show or hide markers. Today is temporary; Cayo has its own map.';root.append(hint);const saved=btn(onlineCleanView?'Use previous filters':'Use click-to-show layers',()=>{dropEventFocus();onlineCleanView=!onlineCleanView;selected=null;page=0;render()},'legend-only');root.append(saved);
+ const hint=document.createElement('small');hint.className='j4730-today-note';hint.textContent=(automaticDailyLayers&&onlineCleanView?'First visit: current dated mainland pins only. Your first layer edit saves your choices. ':'')+'Dashed-outlined activity icons are approximate references, not gameplay verified, and excluded from automatic routes. Tap a category to show or hide markers. Today is temporary; Cayo has its own map.';root.append(hint);const saved=btn(onlineCleanView?'Use previous filters':'Use click-to-show layers',()=>{dropEventFocus();onlineCleanView=!onlineCleanView;selected=null;page=0;render()},'legend-only');root.append(saved);
 }
 const legendOpenStates=new Map();
 function legendDisclosureKey(name){return filterScope()+':'+name}
@@ -954,7 +959,7 @@ function activityPinVisible(r,cache){
  }
  return !conditionForRecord(r,cache)?.hide;
 }
-function conditionPinColor(r,storeCache){if(isApproximateRotationReference(r))return '#cbd5e1';const c=conditionForRecord(r,storeCache);if(c&&/^ghost-/i.test(r.activityId||'')&&['closed','unknown','possible'].includes(c.status))return '#f8fafc';return c?window.JuraConditions.markerColor(c.status):r.markerColor||CATEGORIES[r.category]?.[1]||'#f7c97b';}
+function conditionPinColor(r,storeCache){if(isApproximateRotationReference(r))return displayGlyphColor(r);const c=conditionForRecord(r,storeCache);if(c&&/^ghost-/i.test(r.activityId||'')&&['closed','unknown','possible'].includes(c.status))return '#f8fafc';return c?window.JuraConditions.markerColor(c.status):r.markerColor||CATEGORIES[r.category]?.[1]||'#f7c97b';}
 function isViLandmark(r){return game==='6'&&r?.category==='landmark'&&!r.activityId}
 function drawViLandmark(x,y,selected=false){
  const r=selected?10:7.5;
@@ -975,7 +980,7 @@ function drawMarkers(){hitRegions=[];if(!pinsVisible()&&!selected)return;
   // Explicit source marker colors and event/collectible colors take precedence.
   if(isViLandmark(r))drawViLandmark(p.x,p.y);
   else if((game==='5'||game==='6')&&drawGameplayGlyph(r,p.x,p.y,conditionCache)){}else pin(p.x,p.y,conditionPinColor(r,conditionCache),false,null,r.category,!!r.markerColor&&!r.activityId,atlas85CollectibleIcon(r),!!progress[doneKey(r)],r.category==='collectible'&&!r.activityId);
-  hitRegions.push({x:p.x,y:p.y,r:12,record:r});
+  hitRegions.push({x:p.x,y:p.y,r:isApproximateRotationReference(r)?16:12,record:r});
  }
  if(selected?.game===game&&activityPinVisible(selected,conditionCache)&&(!onlyUnfound||!progress[doneKey(selected)])){const p=toScreen(selected.x,selected.y);if(p.x>-30&&p.x<width+30&&p.y>-30&&p.y<height+30){if(isViLandmark(selected))drawViLandmark(p.x,p.y,true);else if((game==='5'||game==='6')&&drawGameplayGlyph(selected,p.x,p.y,conditionCache,true)){}else pin(p.x,p.y,'#ffe7a8',true,null,selected.category,false,atlas85CollectibleIcon(selected),!!progress[doneKey(selected)],selected.category==='collectible'&&!selected.activityId);hitRegions.push({x:p.x,y:p.y,r:23,record:selected})}}
 }

@@ -108,6 +108,34 @@ try:
             expect(page.locator("#selectedName .j4730-selected-glyph")).to_be_visible()
             expect(page.locator("#selectedName .j4730-selected-glyph path")).to_have_css("fill",van_color)
             assert page.locator(".j4730-advanced-events").evaluate("(e)=>e.open")
+            # Independent approximate-reference fixture: actual rendered glyph, no question mark.
+            approx_fixture={"schema":1,"rotations":{"gun-van":dict(fixture["rotations"]["gun-van"],activeIds=["gun-van-qa-approximate"])},"catalog":[{"id":"gun-van-qa-approximate","activityId":"gun-van","name":"QA Approximate Gun Van","x":1500,"y":3500,"sourceUrl":"https://gtamap.io/","confidence":"approximate"}]}
+            approx_ctx=browser.new_context(viewport={"width":width,"height":height})
+            try:
+                approx_ctx.route("https://**/*",lambda r:r.abort())
+                approx_ctx.route("**/online-rotation-current.json*",lambda r:r.fulfill(status=200,content_type="application/json",body=json.dumps(approx_fixture)))
+                ap=approx_ctx.new_page()
+                ap.add_init_script("""(() => {
+                  window.__approxDashStrokes=0;
+                  const original=CanvasRenderingContext2D.prototype.stroke;
+                  CanvasRenderingContext2D.prototype.stroke=function(...args){
+                    if(this.strokeStyle==='#cbd5e1'&&this.getLineDash().join(',')==='3,2.5')window.__approxDashStrokes++;
+                    return original.apply(this,args);
+                  };
+                })()""")
+                ap.clock.set_fixed_time(datetime(2026,11,26,18,0,tzinfo=timezone.utc))
+                ap.goto(base+"atlas-online.html?event=gun-van#j393-online-activity-slot",wait_until="domcontentloaded")
+                expect(ap.locator("#selectedName")).to_contain_text("QA Approximate Gun Van",timeout=25000)
+                approximate_glyph=ap.locator("#selectedName .j4730-selected-glyph")
+                expect(approximate_glyph.locator("path")).to_have_attribute("d",van_glyph)
+                expect(approximate_glyph.locator("path")).to_have_css("fill",van_color)
+                expect(approximate_glyph.locator("circle.jura-approximate-reference-outline")).to_have_attribute("stroke-dasharray","3 2.5")
+                assert "?" not in (approximate_glyph.text_content() or "")
+                expect(ap.locator("#j395-selected-guide")).to_contain_text("Approximate reference")
+                ap.wait_for_function("window.__approxDashStrokes>0",timeout=15000)
+                print(f"PASS {engine} {width}px approximate activity glyph, category paint, native canvas outline and uncertainty detail",flush=True)
+            finally:
+                approx_ctx.close()
             # Fresh visitor with an expired feed: no stale or unrelated default pins.
             page.evaluate("localStorage.removeItem('jura4731-online-selected-layers')")
             page.clock.set_fixed_time(datetime(2026,11,27,8,0,tzinfo=timezone.utc))
