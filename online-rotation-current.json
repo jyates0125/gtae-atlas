@@ -99,15 +99,15 @@
     },
     "cayo-stashes": {
       "activeIds": [
-        "cayo-stash-1",
-        "cayo-stash-12"
+        "cayo-stash-4",
+        "cayo-stash-11"
       ],
-      "checkedAtUtc": "2026-12-04T06:00:00.000Z",
-      "validUntilUtc": "2026-12-05T06:00:00.000Z",
+      "checkedAtUtc": "2026-12-05T06:00:00.000Z",
+      "validUntilUtc": "2026-12-06T06:00:00.000Z",
       "source": "https://gtamap.io/gta-online/daily/buried-stashes/",
       "comparisonSource": "https://www.gtaboss.gg/gta-5-online/collectibles/buried-stashes",
       "confidence": "calculated_unconfirmed_in_game",
-      "sourceObservation": "Dec 4 both sources agree by anti-aircraft site east of crop fields and small beach between West Beach and fishing jetty."
+      "sourceObservation": "December 5 dated selection; campsite and North Dock channel road-end locations matched by physical landmark, comparison page used for landmark only (not current-date corroboration)."
     },
     "junk-skydives": {
       "activeIds": [
@@ -130,9 +130,9 @@
       "sourceObservation": "GTA Boss Dec 4 ten challenge areas matched to GTAMap activation points; GTALens permanent #5 Mount Chiliad and #6 Alamo Sea distinguish two Mount Chiliad-area points. Cassidy Creek in Chiliad Mountain State Wilderness and Land Act Dam in Tataviam. Approximate, not independent dated confirmation."
     }
   },
-  "checkedAtUtc": "2026-12-05T15:09:38.000Z",
+  "checkedAtUtc": "2026-12-05T15:10:16.000Z",
   "status": "partial-current-groups-calculated-not-gameplay-verified",
-  "notes": "6/9 current groups, 22/44 selected locations; calculated, not gameplay verified. Expired groups retained only as historical; some coordinate references approximate. Capture time records this publication check, not independent re-verification of carried groups.",
+  "notes": "7/9 current groups, 24/44 selected locations; calculated, not gameplay verified. Expired groups retained only as historical; some coordinate references approximate. Capture time records this publication check, not independent re-verification of carried groups.",
   "supportedGroups": [
     "cayo-chests",
     "gun-van",
@@ -2125,6 +2125,28 @@
       "comparisonSource": "https://www.gtaboss.gg/gta-5-online/collectibles/buried-stashes",
       "confidence": "source-crosschecked",
       "sourceObservation": "Individual reported XY and independently matched landmark; search area, not verified dig position."
+    },
+    {
+      "id": "cayo-stash-4",
+      "activityId": "cayo-stashes",
+      "name": "Campsite south of communications tower",
+      "x": 5295.5,
+      "y": -5587.4,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/buried-stashes/",
+      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/collectibles/buried-stashes",
+      "confidence": "source-crosschecked",
+      "sourceObservation": "Individual game-world XY reference; independently matching landmark description, not an independent coordinate survey."
+    },
+    {
+      "id": "cayo-stash-11",
+      "activityId": "cayo-stashes",
+      "name": "North Dock channel road end",
+      "x": 5164.6,
+      "y": -4706.8,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/buried-stashes/",
+      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/collectibles/buried-stashes",
+      "confidence": "source-crosschecked",
+      "sourceObservation": "Individual game-world XY reference; independently matching landmark description, not an independent coordinate survey."
     }
   ]
 }
