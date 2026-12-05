@@ -97,7 +97,9 @@
   }
   async function download(name,options={}){
    requireConsent(options);
+   const initial=local(name);
    const cloud=await remote(name);
+   if(local(name)!==initial)throw new TransferError('Local progress changed during retrieval. Review again before restoring.','LOCAL_CONFLICT');
    if(!cloud)throw new TransferError('No cloud progress exists for this category.','NO_CLOUD_PROGRESS');
    const old=local(name);
    if(old===cloud.payload.value)return Object.freeze({status:'unchanged',revision:cloud.revision});
