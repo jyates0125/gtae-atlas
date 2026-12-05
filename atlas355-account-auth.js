@@ -82,7 +82,7 @@
   story_progress:'GTA V story progress',passport:'Atlas Passport',
   collection_hq:'Collection headquarters',collectible_checklist:'Collectible checklist',
   owned_vehicles:'Owned vehicles',parking_ledger:'Parking ledger',
-  garage_details:'Garage details',map_routes:'Saved routes',map_favorites:'Map favorites'
+  garage_details:'Garage details',forge_named_builds:'FORGE named vehicle builds',map_routes:'Saved routes',map_favorites:'Map favorites'
  };
  const msg=(item,text)=>{item.querySelector('.j355-slot-status').textContent=text};
  const btn=(text)=>{const b=document.createElement('button');b.type='button';b.textContent=text;return b};
