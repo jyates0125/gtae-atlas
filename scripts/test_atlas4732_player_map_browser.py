@@ -130,7 +130,7 @@ try:
                 expect(approximate_glyph.locator("path")).to_have_attribute("d",van_glyph)
                 expect(approximate_glyph.locator("path")).to_have_css("fill",van_color)
                 expect(approximate_glyph.locator("circle.jura-approximate-reference-outline")).to_have_attribute("stroke-dasharray","3 2.5")
-                assert "?" not in approximate_glyph.inner_text()
+                assert "?" not in (approximate_glyph.text_content() or "")
                 expect(ap.locator("#j395-selected-guide")).to_contain_text("Approximate reference")
                 ap.wait_for_function("window.__approxDashStrokes>0",timeout=15000)
                 print(f"PASS {engine} {width}px approximate activity glyph, category paint, native canvas outline and uncertainty detail",flush=True)
