@@ -60,22 +60,22 @@
     },
     "hidden-caches": {
       "activeIds": [
-        "hidden-caches-gtamap-15",
-        "hidden-caches-gtamap-20",
-        "hidden-caches-gtamap-28",
-        "hidden-caches-gtamap-32",
-        "hidden-caches-gtamap-38",
-        "hidden-caches-gtamap-42",
-        "hidden-caches-gtamap-82",
-        "hidden-caches-gtamap-88",
-        "hidden-caches-gtamap-98",
-        "hidden-caches-gtamap-99"
+        "hidden-caches-gtamap-16",
+        "hidden-caches-gtamap-25",
+        "hidden-caches-gtamap-56",
+        "hidden-caches-gtamap-59",
+        "hidden-caches-gtamap-69",
+        "hidden-caches-gtamap-70",
+        "hidden-caches-gtamap-77",
+        "hidden-caches-gtamap-78",
+        "hidden-caches-gtamap-83",
+        "hidden-caches-gtamap-97"
       ],
-      "checkedAtUtc": "2026-12-04T06:00:00.000Z",
-      "validUntilUtc": "2026-12-05T06:00:00.000Z",
+      "checkedAtUtc": "2026-12-05T06:00:00.000Z",
+      "validUntilUtc": "2026-12-06T06:00:00.000Z",
       "source": "https://gtamap.io/gta-online/daily/hidden-caches/",
       "confidence": "calculated_unconfirmed_in_game",
-      "sourceObservation": "GTAMap.io dated December 4 active locations; matched by XY or added individual approximate reference; not gameplay verified."
+      "sourceObservation": "December 5 dated report; ten individual active positions matched by game-world coordinates; two added approximate single-source references."
     },
     "smoke-products": {
       "activeIds": [
@@ -130,9 +130,9 @@
       "sourceObservation": "GTA Boss Dec 4 ten challenge areas matched to GTAMap activation points; GTALens permanent #5 Mount Chiliad and #6 Alamo Sea distinguish two Mount Chiliad-area points. Cassidy Creek in Chiliad Mountain State Wilderness and Land Act Dam in Tataviam. Approximate, not independent dated confirmation."
     }
   },
-  "checkedAtUtc": "2026-12-05T15:08:44.000Z",
+  "checkedAtUtc": "2026-12-05T15:09:38.000Z",
   "status": "partial-current-groups-calculated-not-gameplay-verified",
-  "notes": "5/9 current groups, 12/44 selected locations; calculated, not gameplay verified. Expired groups retained only as historical; some coordinate references approximate. Capture time records this publication check, not independent re-verification of carried groups.",
+  "notes": "6/9 current groups, 22/44 selected locations; calculated, not gameplay verified. Expired groups retained only as historical; some coordinate references approximate. Capture time records this publication check, not independent re-verification of carried groups.",
   "supportedGroups": [
     "cayo-chests",
     "gun-van",
@@ -1965,6 +1965,24 @@
       "x": 182,
       "y": -941.3,
       "sourceUrl": "https://gtamap.io/gta-online/daily/ls-tags/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "hidden-caches-gtamap-16",
+      "activityId": "hidden-caches",
+      "name": "Hidden Cache · LSIA runway light",
+      "x": -1983.7,
+      "y": -2769.4,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/hidden-caches/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "hidden-caches-gtamap-25",
+      "activityId": "hidden-caches",
+      "name": "Hidden Cache · Pacific Bluffs submersible",
+      "x": -2815.2,
+      "y": -585.7,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/hidden-caches/",
       "confidence": "approximate"
     }
   ],
