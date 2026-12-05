@@ -22,7 +22,7 @@ base=f"http://127.0.0.1:{server.server_port}/"
 try:
     with sync_playwright() as p:
         browser=p.chromium.launch(channel="msedge" if os.getenv("ATLAS_BROWSER")=="msedge" else None)
-        for width,height in [(390,844),(1440,900)]:
+        for width,height in [(390,844),(1280,640),(1366,768),(1440,900)]:
             for stamp,active,missing in [
                 ("2026-11-30T23:59:59-06:00","thanksgiving",False),
                 ("2026-12-01T00:00:00-06:00","december",False),
@@ -67,8 +67,25 @@ try:
                     # Visibility alone does not detect an opaque positioned hero pseudo-element.
                     img=card.locator("img")
                     img.scroll_into_view_if_needed()
-                    assert img.evaluate("""img=>{const r=img.getBoundingClientRect();const x=r.left+r.width/2,y=r.top+r.height/2;return document.elementFromPoint(x,y)===img}"""), "Seasonal artwork covered by another layer"
-                    assert card.evaluate("(e)=>getComputedStyle(e).position==='relative' && Number(getComputedStyle(e).zIndex)>=1"), "Artwork must paint above hero background"
+                    assert img.evaluate("""img=>{const r=img.getBoundingClientRect();const x=r.left+r.width*.23,y=r.top+r.height/2;return document.elementFromPoint(x,y)===img}"""), "Seasonal artwork covered by another layer"
+                    assert card.evaluate("(e)=>Number(getComputedStyle(e).zIndex)>=1"), "Artwork must paint above hero background"
+                    cinematic=active=="december" and expected[0]!="newyear" and missing!="poster"
+                    if cinematic and width>760:
+                        expect(hero).to_have_attribute("data-elario-poster","true")
+                        assert card.evaluate("(e)=>getComputedStyle(e).position==='relative'"),"Artwork remains in grid"
+                        assert img.evaluate("""e=>{const r=e.getBoundingClientRect(),h=e.closest('.j130-public-hero').getBoundingClientRect();return r.width>=h.width-5&&Math.abs(r.width/r.height-e.naturalWidth/e.naturalHeight)<.01}"""),"Full width native-scale artwork"
+                        assert page.locator(".j130-public-copy").evaluate("""e=>{const r=e.getBoundingClientRect(),i=e.previousElementSibling.querySelector('img').getBoundingClientRect(),s=getComputedStyle(e);return r.top>=i.top+i.height*.62&&r.top<i.bottom&&r.height<=180&&s.backgroundImage.includes('linear-gradient')}"""),"Controls overlap lower scenery only"
+                        assert img.evaluate("""e=>{const r=e.getBoundingClientRect();return [.15,.5,.85].every(x=>[.12,.35,.57].every(y=>document.elementFromPoint(r.left+r.width*x,r.top+r.height*y)===e))}"""),"Greeting and slogan unobscured"
+                        assert page.locator(".j130-hero-actions .action").evaluate_all("""els=>els.every(e=>{e.scrollIntoView({block:'nearest'});const r=e.getBoundingClientRect(),at=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);return r.height>=44&&!!at&&(at===e||e.contains(at))})"""),"Real controls usable"
+                        assert page.locator(".j130-hero-actions").evaluate("(e)=>getComputedStyle(e).gridTemplateColumns.split(' ').length===3"),"Desktop entry actions must share one compact row"
+                        if stamp=="2026-12-01T00:00:00-06:00":
+                            page.evaluate("window.scrollTo(0,0)")
+                            out=root/"qa-evidence"/"welcome-no-overlap"/os.getenv("ATLAS_BROWSER","chromium")
+                            out.mkdir(parents=True,exist_ok=True)
+                            page.screenshot(path=str(out/f"welcome-{width}x{height}.png"),animations="disabled")
+                            hero.screenshot(path=str(out/f"hero-{width}x{height}.png"),animations="disabled")
+                    else:
+                        assert card.evaluate("(e)=>getComputedStyle(e).position==='relative'")
                     expect(card.locator("figcaption")).to_have_count(0)
                     expect(card.get_by_role("link",name="Artwork credits")).to_have_count(0)
                 else:

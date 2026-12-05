@@ -100,6 +100,152 @@ for (const rel of files) {
   bytes+=buf.length;
   manifest.push({path:rel.replaceAll('\\','/'),bytes:buf.length,sha256:crypto.createHash('sha256').update(buf).digest('hex')});
 }
+const authConfigName='atlas355-auth-config.js';
+// The owner approved existing-member sign-in on canonical production.
+// An explicit false remains an emergency disable switch; other builds opt in.
+const primaryAuthProduction=primaryGuards.isPrimaryProduction(process.env);
+const authSetting=(process.env.GTAE_ATLAS_AUTH_ENABLED||'').trim();
+const authRequested=authSetting==='true'||(primaryAuthProduction&&authSetting==='');
+const authEnabled=Boolean(authRequested && (primaryAuthProduction || process.env.CF_PAGES_BRANCH && process.env.CF_PAGES_BRANCH!=='main' && !legacy.isOldRelease(process.env) || process.env.GTAE_AUTH_OFFLINE_QA==='true' && !process.env.CF_PAGES_BRANCH));
+if(authRequested&&!authEnabled&&!legacy.isOldRelease(process.env))throw new Error('Account activation requires an eligible GTAE deployment.');
+const publicProject=require('./atlas355-public-project.cjs');
+const authKey=(process.env.GTAE_SUPABASE_PUBLISHABLE_KEY||(primaryAuthProduction?publicProject.publishableKey:'')).trim();
+if(authEnabled&&!/^sb_publishable_[A-Za-z0-9_-]{12,}$/.test(authKey)){
+  throw new Error('GTAE Auth was enabled without a valid Supabase PUBLISHABLE key.');
+}
+// Only public site keys; never inject the Turnstile secret.
+// Production CAPTCHA is opt-in only; never activate Supabase server protection from a build.
+const productionCaptcha=authEnabled&&primaryAuthProduction&&process.env.GTAE_TURNSTILE_ENABLED==='true';
+const turnstileKey=authEnabled&&(!primaryAuthProduction||productionCaptcha)?(process.env.GTAE_TURNSTILE_SITE_KEY||'').trim():'';
+if(productionCaptcha&&!turnstileKey)throw Error('Production CAPTCHA requires the existing public Turnstile site key.');
+if(turnstileKey&&!/^0x4[A-Za-z0-9_-]{15,60}$/.test(turnstileKey))throw new Error('Invalid public Turnstile site key.');
+const authConfig=Object.freeze({
+  enabled:authEnabled,
+  url:authEnabled?'https://dwqrmgeldssozgdtidla.supabase.co':null,
+  publishableKey:authEnabled?authKey:null,
+  turnstileSiteKey:turnstileKey||null,
+  registrationEnabled:Boolean(authEnabled&&turnstileKey&&(process.env.GTAE_ATLAS_REGISTRATION_ENABLED==='true'||(primaryAuthProduction&&!process.env.GTAE_ATLAS_REGISTRATION_ENABLED)))
+});
+const authBytes=Buffer.from('window.TeamJuraAuthConfig = Object.freeze('+JSON.stringify(authConfig)+');'+String.fromCharCode(10));
+const authIndex=manifest.findIndex(entry=>entry.path===authConfigName);
+if(authIndex>=0){bytes-=manifest[authIndex].bytes;manifest.splice(authIndex,1);}
+fs.writeFileSync(path.join(out,authConfigName),authBytes);
+bytes+=authBytes.length;
+manifest.push({path:authConfigName,bytes:authBytes.length,sha256:crypto.createHash('sha256').update(authBytes).digest('hex')});
+if(authEnabled) {
+  // Keep the unconfigured source and offline welcome disabled. Only an enabled
+  // deployment gets a real account link; no changes to guest or FORGE routes.
+  const rel='index.html';
+  const target=path.join(out,rel);
+  const original=fs.readFileSync(target,'utf8');
+  const disabled='<button type="button" class="action outline j4728-signin" disabled aria-describedby="publicEntryNote">Sign in · Coming soon</button>';
+  const enabled='<a class="action outline j4728-signin" href="./atlas-account.html?entry=welcome" aria-describedby="publicEntryNote">Sign in <span aria-hidden="true">›</span></a>';
+  const oldNote='No download or account is required. Sign-in is not available yet. Your guest progress stays on this device.';
+  const newNote=authConfig.registrationEnabled?'No download or account is required. Create a free account or sign in after confirming your email. Guest progress stays on this device unless you choose to transfer it.':'No download or account is required. Existing verified members can sign in. Guest progress stays on this device unless you choose to transfer it.';
+  if(original.split(disabled).length!==2 || original.split(oldNote).length!==2)throw Error('Welcome sign-in wiring changed; review before activating accounts.');
+  const welcome=Buffer.from(original.replace(disabled,enabled).replace(oldNote,newNote));
+  const entry=manifest.find(item=>item.path===rel);
+  if(!entry)throw Error('Missing welcome manifest entry');
+  fs.writeFileSync(target,welcome);
+  bytes+=welcome.length-entry.bytes;
+  entry.bytes=welcome.length;
+  entry.sha256=crypto.createHash('sha256').update(welcome).digest('hex');
+  // Update enabled-only notices without touching login, recovery or storage logic.
+  const memberNotices=[
+  [
+    "atlas-account.html",
+    [
+      [
+        "Explore as a guest. Save progress on this device and export a backup whenever you wish. Account sign-ins and cloud synchronization are deferred.",
+        "Explore as a guest or sign in with an existing Atlas account. Save progress on this device, export a backup, or choose which supported saves to copy to the cloud."
+      ],
+      [
+        "SECURE CLOUD ACCOUNT · NOT ENABLED YET",
+        "VERIFIED MEMBERS · CONTROLLED EARLY ACCESS"
+      ],
+      [
+        "Save across your devices</h2><p>Cloud synchronization is a future optional feature. For now, use the guest backup tools on this page.</p><button type=\"button\" disabled aria-describedby=\"accountNotice\">Sign in · Deferred</button>",
+        "Sign in and manage cloud saves</h2><p>Existing members can sign in above and choose which supported saves to transfer between devices. Guest backups remain available.</p>"
+      ],
+      [
+        "No account provider or cloud save service is connected. This page does not collect a password or email. Logging in elsewhere will <strong>not</strong> preserve your Atlas data yet.",
+        "Sign-in is optional. Existing confirmed email accounts are supported; public registration is not open yet."
+      ],
+      [
+        "Guest saves, future sign-in and deletion",
+        "Guest saves, account privacy and deletion"
+      ],
+      [
+        "Cloud sign-in and automatic syncing are not active yet.",
+        "Existing members can manually transfer supported cloud saves. Automatic syncing is not active."
+      ],
+      [
+        "These nine categories are the first planned optional cloud-transfer groups, not every Atlas save. Guest exploration and backups remain available while cloud sign-in is being tested.",
+        "These nine categories support optional cloud transfers, not every Atlas save. Guest exploration and backups remain available."
+      ],
+      [
+        "FUTURE OPTIONAL ACCOUNT DESIGN",
+        "OPTIONAL ATLAS ACCOUNTS"
+      ],
+      [
+        "Once configured and independently tested, secure account sign-in will be allowed only on HTTPS.",
+        "Member sign-in is available only on HTTPS."
+      ],
+      [
+        "We will build owner-scoped remote save records, conflict review and recovery. Existing guest progress must migrate only with consent.",
+        "Owner-scoped cloud records support manual transfers and conflict review. Existing guest progress transfers only with consent."
+      ],
+      [
+        "Independent fan project. Cloud account sign-in and synchronization are not yet active.",
+        "Independent fan project. Optional member accounts and manual cloud transfers; guest access stays free."
+      ]
+    ]
+  ],
+  [
+    "atlas-policies.html",
+    [
+      [
+        "This is a public development preview; secure account sign-in and cloud synchronization have not been activated.",
+        "Existing verified members can sign in and manually transfer supported cloud saves. Public registration is not open yet."
+      ],
+      [
+        "Atlas currently offers guest play and manual local backups; this account page does not ask for an email address or password. If optional accounts launch, we plan to use only information necessary to authenticate a user, protect the service, and synchronize the saves they choose.",
+        "Atlas offers guest play, manual local backups and optional existing-member accounts. Supabase processes account email, authentication and chosen cloud saves; Resend delivers account recovery email. We use account information to authenticate users, protect the service and store the saves they choose."
+      ],
+      [
+        "When secure sign-in is independently tested and enabled, optional account-based syncing can make progress available on other devices. Guest saves will not be automatically uploaded or silently merged; transfer will require an informed choice. <strong>At present, sign-in and automatic cloud syncing are not available.</strong>",
+        "Existing members can manually copy supported progress between their device and their private cloud records. Guest saves are not automatically uploaded or silently merged; each transfer requires an informed choice. <strong>Automatic cloud syncing and public account registration are not available.</strong>"
+      ]
+    ]
+  ]
+];
+  for(const [noticePath, replacements] of memberNotices){
+    const noticeTarget=path.join(out,noticePath);
+    let notice=fs.readFileSync(noticeTarget,'utf8');
+    for(const [before,after] of replacements){
+      if(notice.split(before).length!==2)throw Error('Account notice changed: '+noticePath+' '+before.slice(0,60));
+      notice=notice.replace(before,after);
+    }
+    if(authConfig.registrationEnabled){
+      notice=notice.replace('Existing, confirmed email accounts only during our controlled launch. You may always continue as a guest.','Create a free account and confirm your email, or sign in. You may always continue as a guest.')
+        .replace('VERIFIED MEMBERS · CONTROLLED EARLY ACCESS','OPTIONAL ATLAS ACCOUNTS')
+        .replace('Existing members can sign in above','Create an account or sign in above')
+        .replace('Existing confirmed email accounts are supported; public registration is not open yet.','Create a free account and confirm your email, or sign in.')
+        .replace('Public registration is not open yet.','New members must confirm their email before signing in.')
+        .replace('optional existing-member accounts','optional email-confirmed accounts')
+        .replace('Resend delivers account recovery email','Resend delivers account confirmation and recovery email')
+        .replace('Automatic cloud syncing and public account registration are not available.','Automatic cloud syncing is not available.');
+    }
+    const updated=Buffer.from(notice);
+    const noticeEntry=manifest.find(item=>item.path===noticePath);
+    if(!noticeEntry)throw Error('Missing member notice manifest entry');
+    fs.writeFileSync(noticeTarget,updated);
+    bytes+=updated.length-noticeEntry.bytes;
+    noticeEntry.bytes=updated.length;
+    noticeEntry.sha256=crypto.createHash('sha256').update(updated).digest('hex');
+  }
+  console.log('Atlas email Auth browser config generated with the public, RLS-scoped publishable key.');
+}
 // Redirect the OLD project's advertised root only. Keep its HTML/CSS/JS and
 // /atlas-account.html available so existing guest saves remain exportable.
 // LocalStorage cannot be read across the two independent *.pages.dev origins.

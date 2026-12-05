@@ -25,7 +25,32 @@ assert "pg_policies" in verify
 assert "does NOT test two-user isolation" in verify
 assert "Sign in · Deferred" in account
 assert re.search(r'<button\b[^>]*\bdisabled\b[^>]*>Sign in · Deferred</button>',account)
-assert not re.search(r'<input\b[^>]*type=["\x27](?:password|email)["\x27]',account,re.I)
+# Account fields are permitted only inside the opt-in hidden panel.
+from html.parser import HTMLParser
+class AuthGate(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.sections = []
+        self.inputs = 0
+    def handle_starttag(self, tag, attrs):
+        d = dict(attrs)
+        if tag == "section":
+            self.sections.append(d.get("id") == "j355AuthPanel" and "hidden" in d)
+        if tag == "input" and d.get("type", "").lower() in ("password", "email"):
+            assert any(self.sections), "credential input outside the hidden account panel"
+            self.inputs += 1
+    def handle_endtag(self, tag):
+        if tag == "section" and self.sections:
+            self.sections.pop()
+gate = AuthGate()
+gate.feed(account)
+assert gate.inputs >= 2
+config = (root / "atlas355-auth-config.js").read_text()
+assert "enabled:false" in config and "publishableKey:null" in config
+auth = (root / "atlas355-account-auth.js").read_text()
+assert "config.enabled!==true)return" in auth
+assert "TeamJuraAuthTransport" in auth
+assert "sb_secret_" not in auth
 assert "Account sign-ins and cloud synchronization are deferred." in account
 assert "https://dwqrmgeldssozgdtidla.supabase.co" in security
 # Do not accidentally embed supplied public key or service-role credentials in the new docs.

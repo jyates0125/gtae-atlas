@@ -28,6 +28,10 @@
 /atlas-account.html
   Cache-Control: no-store
   Referrer-Policy: no-referrer
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; connect-src 'self' https://dwqrmgeldssozgdtidla.supabase.co; img-src 'self' data:; style-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+
+/atlas355-auth-config.js
+  Cache-Control: no-store
 
 
 # Avoid stale legacy UI after a new Cloudflare deployment. Preserve browser
@@ -39,4 +43,16 @@
   Cache-Control: no-cache
 
 /atlas132-page-directory.json
+  Cache-Control: no-cache
+
+# Narrow same-origin exception for the Banshee workshop only.
+/assets/forge/banshee-dec02/index.html
+  ! X-Frame-Options
+  X-Frame-Options: SAMEORIGIN
+  Content-Security-Policy: frame-ancestors 'self'
+  Cache-Control: no-cache
+/assets/forge/banshee-dec02/
+  ! X-Frame-Options
+  X-Frame-Options: SAMEORIGIN
+  Content-Security-Policy: frame-ancestors 'self'
   Cache-Control: no-cache
