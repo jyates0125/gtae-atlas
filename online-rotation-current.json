@@ -23,15 +23,15 @@
     },
     "street-dealers": {
       "activeIds": [
-        "street-dealers-gtamap-6",
-        "street-dealers-lago-zancudo-2521-2312",
-        "street-dealers-gtamap-7"
+        "street-dealers-dec5-grapeseed-ltd",
+        "street-dealers-dec5-cypress-flats-slaughterhouse",
+        "street-dealers-cape-catfish-3729-4525"
       ],
-      "checkedAtUtc": "2026-12-04T07:00:00.000Z",
-      "validUntilUtc": "2026-12-05T07:00:00.000Z",
+      "checkedAtUtc": "2026-12-05T07:00:00.000Z",
+      "validUntilUtc": "2026-12-06T07:00:00.000Z",
       "source": "https://gtamap.io/gta-online/daily/street-dealers/",
       "confidence": "calculated_unconfirmed_in_game",
-      "sourceObservation": "GTAMap.io dated December 4 active locations; matched by XY or added individual approximate reference; not gameplay verified."
+      "sourceObservation": "GTAMap.io explicitly dated December 5; matched by XY, new coordinates approximate; source labels reset 06:00, feed uses deployed 07:00 contract."
     },
     "ls-tags": {
       "activeIds": [
@@ -1938,6 +1938,24 @@
       "x": 1795.5,
       "y": 3899.8,
       "sourceUrl": "https://gtamap.io/gta-online/daily/gun-van/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "street-dealers-dec5-grapeseed-ltd",
+      "activityId": "street-dealers",
+      "name": "Grapeseed LTD",
+      "x": 1707.7,
+      "y": 4924.3,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/street-dealers/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "street-dealers-dec5-cypress-flats-slaughterhouse",
+      "activityId": "street-dealers",
+      "name": "Cypress Flats slaughterhouse",
+      "x": 1001.7,
+      "y": -2162.4,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/street-dealers/",
       "confidence": "approximate"
     }
   ],
