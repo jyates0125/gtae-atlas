@@ -1,0 +1,18 @@
+name: Atlas discoverability regression
+on:
+  pull_request:
+    paths:
+      - 'scripts/audit-atlas-discoverability.cjs'
+      - 'scripts/test-atlas-discoverability.cjs'
+      - '.github/workflows/atlas-discoverability.yml'
+permissions:
+  contents: read
+jobs:
+  fixtures:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node --test scripts/test-atlas-discoverability.cjs
