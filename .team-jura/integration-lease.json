@@ -1,14 +1,14 @@
 {
   "schema": 1,
   "resource": "public GTAE shared integration",
-  "state": "held",
-  "owner": "Aura manual integration",
-  "token": "manual-dec05-icon-496-fqj6yks1",
-  "acquiredAtUtc": "2026-12-05T16:05:10.697Z",
-  "reviewAfterUtc": "2026-12-05T16:15:10.697Z",
+  "state": "free",
+  "owner": null,
+  "token": null,
+  "acquiredAtUtc": null,
+  "reviewAfterUtc": null,
   "notes": "Coordination ref only. Never merge into product branches. Acquire with a non-forced expected-head update to a direct child; reread token. Release only own token. Review-after is a stale-warning, not permission to steal.",
-  "previousToken": "manual-dec05-baseline-497-s3k18o62",
-  "lastReleaseUtc": "2026-12-05T15:55:15.524Z",
+  "previousToken": "manual-dec05-icon-496-fqj6yks1",
+  "lastReleaseUtc": "2026-12-05T16:05:20.386Z",
   "lastProbe": "competing update rejected",
-  "lastReleaseReceipt": "PR #497 merged c8a87620e4685d1a464228afdc6eb9cf58d1ebf5; exact candidate tree f4376ab0faf9dd56f54a9529fc82207f3f4d36ae; protected main unchanged; 44/44 workflow runs success"
+  "lastReleaseReceipt": "PR #496 merged 8c3776b38002a8724845228b3991e235ce712f9d; exact candidate tree 16b17fc2551bac02cd970433ea7b7ae0decfefcf; main unchanged; 8/8 scoped workflows success"
 }
