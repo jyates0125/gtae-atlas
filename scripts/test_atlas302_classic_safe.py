@@ -22,7 +22,8 @@ for part in (
 ): assert part in js,part
 assert re.search(r'src="\./atlas98-classic\.js\?v=(\d+)"',html)
 assert int(re.search(r'src="\./atlas98-classic\.js\?v=(\d+)"',html).group(1))>=334
-assert 'href="./atlas98-classic.css?v=302"' in html
+css_version=re.search(r'href="\./atlas98-classic\.css\?v=(\d+)"',html)
+assert css_version and int(css_version.group(1))>=302, 'Classic recovery stylesheet missing or outdated'
 assert '.j302-recovery[hidden]' in css
 assert '#j302-recovery-action' in js and '#j302-recovery-export' in js
 assert "localStorage.removeItem(key)" not in js
