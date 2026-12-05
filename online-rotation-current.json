@@ -3,13 +3,13 @@
   "rotations": {
     "gun-van": {
       "activeIds": [
-        "gun-van-tataviam-reservoir-1905-565"
+        "gun-van-sandy-shores-1796-3900"
       ],
-      "checkedAtUtc": "2026-12-04T06:00:00.000Z",
-      "validUntilUtc": "2026-12-05T06:00:00.000Z",
+      "checkedAtUtc": "2026-12-05T06:00:00.000Z",
+      "validUntilUtc": "2026-12-06T06:00:00.000Z",
       "source": "https://gtamap.io/gta-online/daily/gun-van/",
       "confidence": "calculated_unconfirmed_in_game",
-      "sourceObservation": "GTAMap.io explicitly dated Dec 4 identifies north end of Land Act Reservoir; single-source coordinates approximate; not gameplay verified."
+      "sourceObservation": "Dec 5 GTAMap dated Sandy Shores; GTA Boss Dec 4 forecast agrees geographically."
     },
     "shipwreck": {
       "activeIds": [
@@ -1930,6 +1930,15 @@
       "x": 1652.8,
       "y": 4958.4,
       "sourceUrl": "https://gtamap.io/gta-online/daily/smoke-on-the-water/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "gun-van-sandy-shores-1796-3900",
+      "activityId": "gun-van",
+      "name": "Gun Van · Sandy Shores",
+      "x": 1795.5,
+      "y": 3899.8,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/gun-van/",
       "confidence": "approximate"
     }
   ],
