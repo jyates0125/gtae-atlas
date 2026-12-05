@@ -97,12 +97,19 @@ const strokes=[],fills=[],recorder={};
 glyphContext.ctx=new Proxy(recorder,{get:(o,k)=>k==='stroke'?()=>strokes.push(o.strokeStyle):k==='fill'?()=>fills.push(o.fillStyle):o[k]||(()=>{})});
 glyphContext.conditionForRecord=()=>({status:'active'});
 for(const k of mainland){for(const selected of [false,true]){strokes.length=0;fills.length=0;assert(glyph.draw({id:k,category:k},20,20,null,selected));assert(strokes.includes(activityColors[k])||fills.includes(activityColors[k]),k+' category color must survive active/selected');assert(fills.includes('#ffe48b'),k+' active dot');if(selected)assert(strokes.includes('#ffe48b'),k+' selected ring')}}
-strokes.length=0;fills.length=0;const questionMarks=[];
-glyphContext.ctx=new Proxy(recorder,{get:(o,k)=>k==='fillText'?text=>questionMarks.push(text):k==='stroke'?()=>strokes.push(o.strokeStyle):k==='fill'?()=>fills.push(o.fillStyle):o[k]||(()=>{})});
-assert(glyph.draw(approximateVan,20,20,null,true));
-assert.deepEqual(questionMarks,['?']);
-assert(!fills.includes('#ffe48b'),'Approximate reference must not acquire active gold dot');
-assert(strokes.includes('#cbd5e1'),'Approximate reference must retain neutral outline');
+// The approximate reference retains the SAME activity geometry and color, with a dashed outline.
+glyphContext.mode='online';const textCalls=[],dashes=[];
+glyphContext.ctx=new Proxy(recorder,{get:(o,k)=>k==='fillText'?text=>textCalls.push(text):k==='setLineDash'?dash=>dashes.push(Array.from(dash)):k==='stroke'?()=>strokes.push(o.strokeStyle):k==='fill'?()=>fills.push(o.fillStyle):o[k]||(()=>{})});
+for(const selected of [false,true]){strokes.length=0;fills.length=0;textCalls.length=0;dashes.length=0;
+ assert(glyph.draw(approximateVan,20,20,null,selected));
+ assert.deepEqual(textCalls,[],'Approximate pins must not render question-mark text');
+ assert(strokes.includes(activityColors['gun-van'])||fills.includes(activityColors['gun-van']),'Approximate reference must retain Gun Van category paint');
+ assert(dashes.some(d=>d.join(',')==='3,2.5'),'Approximate reference must retain a dashed outline');
+ assert(!fills.includes('#ffe48b'),'Approximate reference must not acquire active gold dot');
+ assert(strokes.includes('#cbd5e1'),'Approximate reference must retain neutral outline');
+ if(selected)assert(strokes.includes('#ffe48b'),'Selected approximate reference must still have selection ring');
+}
+glyphContext.mode='story';
 assert(map.includes("r.rotationMarkerId===id&&!r.uncertain"),'Daily route must exclude approximate records');
 assert(map.includes("!isApproximateRotationReference(r)&&!progress[doneKey(r)]&&activityPinVisible(r,cache)"),'Automatic visible route must exclude approximate records');
 assert(map.includes('focus,gameplayGlyphColor(id)'));
@@ -135,3 +142,6 @@ const rc={canvas:fakeCanvas,width:400,height:600,dpr:1.5,window:{devicePixelRati
 const stable=vm.runInNewContext(resizeCode+';({resize,syncCanvasBacking,mapPixelRatio})',rc);stable.resize();stable.syncCanvasBacking();assert.equal(writes,0);assert.equal(paints,0);fakeCanvas.getBoundingClientRect=()=>({width:420,height:600});stable.resize();assert.equal(writes,0);assert.equal(paints,1);stable.syncCanvasBacking();assert.equal(writes,1);stable.syncCanvasBacking();assert.equal(writes,1);assert(stable.mapPixelRatio(1200,1200,3,true)<=Math.sqrt(2000000/1440000));
 assert(map.includes('tileRequests>=(compactMapDevice()?12:24)'));assert(map.includes('compactMapDevice()?144:420'));assert(map.includes('tileRequests--;t.img=null'));assert(map.includes("if(paintPending||document.hidden)return"));
 assert(map.includes("['Gameplay & collectibles',VI_GAMEPLAY_CATEGORIES]"));const vi=read('atlas-vi.html');assert(vi.indexOf('id="j449-vi-jobs"')<vi.indexOf('id="legend"'));assert(vi.indexOf('id="legend"')<vi.indexOf('id="j290-vi-ledger"'));console.log('Gameplay-first VI and bounded map painting / tile memory contracts passed');
+
+// Keep the broader nine-category renderer and route regression in the existing CI gate.
+require('./test_rotation_category_glyphs.cjs');
