@@ -1,0 +1,39 @@
+/* Atlas 35.5 · optional HTTPS email login and owner-scoped cloud save controls. */
+.j355-auth{margin-top:18px;padding:16px 0 0;border-top:1px solid #78538f}
+.j355-auth[hidden],.j355-auth [hidden]{display:none!important}
+.j355-auth h3{font-size:20px;color:#ffdeab;margin:4px 0 9px}
+.j355-auth .j355-note{color:#e8d4ef;line-height:1.5;font-size:13px}
+.j355-auth form{display:grid;gap:10px;max-width:450px;margin:14px 0}
+.j355-auth label{font-weight:750;font-size:13px;color:#ffeddf}
+.j355-auth input{width:100%;min-width:0;min-height:46px;padding:10px 12px;color:#fff9f2;background:#130c20;border:1px solid #ba91ca;border-radius:9px;font:inherit}
+.j355-auth input:focus-visible,.j355-auth button:focus-visible{outline:3px solid #ffe4a0;outline-offset:3px}
+.j355-auth button{min-height:44px;white-space:normal}
+.j355-auth #j355AuthStatus{min-height:24px;overflow-wrap:anywhere;color:#ffe3b3;font-size:13px}
+.j355-slots{display:grid;gap:10px;margin-top:14px}
+.j355-slot{padding:13px;border-radius:11px;border:1px solid #8967a0;background:#160e28}
+.j355-slot strong{display:block;color:#ffdda2;font-size:14px;margin-bottom:5px}
+.j355-slot p{font-size:12px;margin:6px 0;color:#e7d2e9}
+.j355-slot-actions{display:flex;flex-wrap:wrap;gap:6px}
+.j355-auth .j355-slot-actions button{margin:3px 0;padding:9px 12px;font-size:12px}
+.j355-slot-actions button:disabled{opacity:.5;cursor:not-allowed}
+.j355-slot-status{overflow-wrap:anywhere;min-height:18px}
+@media(max-width:480px){.j355-auth{padding-top:12px}.j355-slot-actions{display:grid;grid-template-columns:1fr 1fr}.j355-slot-actions button{width:100%}}
+
+/* Recovery uses the same HTTPS top-level account page. */
+.j355-auth .j355-text-link{background:transparent;border:0;color:#ffe2a0;cursor:pointer;text-decoration:underline;text-underline-offset:3px;padding:8px 2px;min-height:44px;text-align:left}
+.j355-auth .j355-text-link:hover{color:#fff4d7}
+.j355-auth #j355RecoveryCancel{background:transparent;border:1px solid #b796c7;color:#fbe9ff}
+
+.j355-auth #j355CodeCancel{background:transparent;border:1px solid #b796c7;color:#fbe9ff}
+
+/* Premium account entry: artwork remains first; compact responsive cards. */
+.j355-auth.j131-account-panel{padding:clamp(16px,2.4vw,28px);border:1px solid #a76eaa;scroll-margin-top:90px}
+.j355-entry-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;align-items:start;margin-top:16px}
+.j355-entry-card{min-width:0;padding:clamp(14px,2vw,22px);border:1px solid #8d659e;border-radius:14px;background:linear-gradient(145deg,#2c1741,#160c26)}
+.j355-member-card form{max-width:none;margin:0 0 8px}
+.j355-member-card:has(#j355SignedIn:not([hidden])){grid-column:1/-1}
+.j355-entry-grid:has(#j355SignedIn:not([hidden])) .j355-visitor-card{display:none}
+.j355-visitor-card .j355-guest-link,.j355-visitor-card #j355RegisterToggle:not([hidden]){display:flex;align-items:center;justify-content:center;text-align:center;max-width:100%;width:100%;box-sizing:border-box;margin:8px 0;padding:10px 14px}
+.j355-visitor-card #j355RegisterToggle:not([hidden]){color:#2b1231;background:linear-gradient(125deg,#ffe29c,#ffb75f);border:1px solid #ffe3ae;border-radius:9px;text-decoration:none;font-weight:850}
+.j355-visitor-card #j355RegisterToggle[hidden]{display:none!important}
+@media(max-width:730px){.j355-entry-grid{grid-template-columns:minmax(0,1fr);gap:12px}}

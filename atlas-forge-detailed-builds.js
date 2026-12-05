@@ -96,7 +96,7 @@ function labelFor(world,model,variant){
 }
 // Bind the named-build editor only to a ready, model-specific viewer.
 // The caller supplies the approved game identity and property choices.
-function mountWorkshop({document,host,store,world,model,variant,properties=[],initialId=null,newId=()=>document.defaultView.crypto.randomUUID()}){
+function mountWorkshop({document,host,store,world,model,variant,properties=[],planningProperties=[],initialId=null,newId=()=>document.defaultView.crypto.randomUUID()}){
  if(!host||!modelOK(world,model,variant)||typeof variant!=='string')throw Error('Unknown workshop identity');
  capture(document);
  const make=(tag,txt)=>{const e=document.createElement(tag);if(txt!==undefined)e.textContent=txt;return e};
@@ -104,10 +104,11 @@ function mountWorkshop({document,host,store,world,model,variant,properties=[],in
  const name=make('input');name.maxLength=72;name.placeholder='Name your build';
  const names=make('select'),garage=make('select');
  const option=(value,label)=>{const e=make('option',label);e.value=value;return e};
- const choices=new Map();
+ const choices=new Map(),planned=new Set();
  for(const raw of properties){const p=property(raw,world);if(p&&!choices.has(p.id))choices.set(p.id,p)}
+ for(const raw of planningProperties){const p=property(raw,world);if(p&&!choices.has(p.id)){choices.set(p.id,p);planned.add(p.id)}}
  let active=null;
- function refreshProperties(selected){garage.replaceChildren(option('','Unassigned'));for(const p of choices.values())garage.append(option(p.id,p.name));if(selected&&!choices.has(selected.id)){choices.set(selected.id,selected);garage.append(option(selected.id,selected.name))}garage.value=selected?.id||''}
+ function refreshProperties(selected){garage.replaceChildren(option('','Unassigned'));for(const p of choices.values())garage.append(option(p.id,p.name+(planned.has(p.id)?' · planned / not marked owned':'')));if(selected&&!choices.has(selected.id)){choices.set(selected.id,selected);garage.append(option(selected.id,selected.name))}garage.value=selected?.id||''}
  function refreshNames(id=''){names.replaceChildren(option('','Choose a saved build'));for(const item of list(store,world,model,variant))names.append(option(item.id,item.name));names.value=id}
  function load(id){const item=list(store,world,model,variant).find(x=>x.id===id);if(!item)throw Error('Saved build not found in this vehicle');restore(document,item.settings);active=item;name.value=item.name;refreshProperties(item.property);refreshNames(item.id);status.textContent='Loaded '+item.name+'; all customization restored.'}
  const button=(label,fn)=>{const e=make('button',label);e.type='button';e.onclick=()=>{try{fn()}catch(err){status.textContent=String(err.message||err)+'; existing saved builds were not intentionally changed.'}};return e};
@@ -116,9 +117,12 @@ function mountWorkshop({document,host,store,world,model,variant,properties=[],in
  const save=button('Save new build',()=>{const id=newId();saveNew(store,{world,model,variant,name:name.value,settings:capture(document),property:selectedProperty()},id);active=list(store,world,model,variant).find(x=>x.id===id);refreshNames(id);status.textContent='Saved to My Garage on this device.'});
  const update=button('Update selected build',()=>{if(!active||names.value!==active.id)throw Error('Load a saved build first');edit(store,active.id,active.updatedAt,{name:name.value,settings:capture(document),property:selectedProperty()});active=list(store,world,model,variant).find(x=>x.id===active.id);refreshNames(active.id);status.textContent='Updated this build in My Garage.'});
  const open=button('Load selected build',()=>load(names.value));
- host.replaceChildren(make('h3','My Garage · '+labelFor(world,model,variant)),labeled('Build name',name),labeled('Garage property',garage),labeled('Saved builds',names),save,open,update,status);
+ names.onchange=()=>{if(names.value)open.click()};
+ host.replaceChildren(make('h3','My Garage · '+labelFor(world,model,variant)),labeled('Build name',name),labeled('Garage property',garage),make('small',world==='vi'?'Choose an owned or planned garage. Assignment is local and does not mark a property owned.':'Choose a garage to park this local build.'),labeled('Saved builds',names),save,open,update,status);
  refreshProperties(null);refreshNames();
- if(initialId)try{load(initialId)}catch(err){status.textContent=String(err.message||err)}
+ const latest=list(store,world,model,variant).slice().sort((a,b)=>b.updatedAt.localeCompare(a.updatedAt))[0];
+ const reopen=initialId||latest?.id;
+ if(reopen)try{load(reopen)}catch(err){status.textContent=String(err.message||err)}
  return Object.freeze({load});
 }
 // Property names are resolved from existing guest property stores; no ownership is inferred.

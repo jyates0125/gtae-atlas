@@ -41,7 +41,7 @@ finally:
 baseline = None
 for entry in ("build-cloudflare.cjs", "build-cloudfare.cjs"):
     env = os.environ.copy()
-    env["CF_PAGES_COMMIT_SHA"] = REVISION
+    env.update(CF_PAGES="1", CF_PAGES_BRANCH="main", CF_PAGES_URL="https://gtae-online.pages.dev", CF_PAGES_COMMIT_SHA=REVISION)
     args = ["node", f"scripts/{entry}"]
     run = subprocess.run(args, cwd=ROOT, env=env, capture_output=True,
                          text=True, timeout=120, check=False)
@@ -57,6 +57,10 @@ for entry in ("build-cloudflare.cjs", "build-cloudfare.cjs"):
         assert (public / required).is_file(), f"{entry} lost required {required}"
     for excluded in EXCLUDED:
         assert not (public / excluded).exists(), f"{entry} leaked {excluded}"
+    assert (public / "_redirects").is_file(), "Production security redirects missing"
+    if (ROOT / "assets/forge/banshee-dec02/index.html").is_file():
+        for member in ("index.html", "banshee-body.glb", "banshee-rims.glb", "viewer.js", "wheel-bindings.json", "THREE-LICENSE.txt"):
+            assert (public / "assets/forge/banshee-dec02" / member).is_file(), member
     manifest = json.loads((public / "release-manifest.json").read_text(encoding="utf-8"))
     files = tuple(x["path"] for x in manifest["files"])
     assert not any(x.startswith(("scripts/", "docs/", ".github/")) for x in files), (

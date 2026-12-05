@@ -71,6 +71,10 @@ try:
         expect(page.locator('#forgeModelReferences')).to_have_text('GTA Online 3D model references')
         expect(page.locator('#modelSelect option')).to_have_count(31,timeout=30000)
         page.locator('#modelSelect').select_option('banshee')
+        # The approved interactive workshop keeps its documented planning choices in a collapsed reference panel.
+        expect(page.locator('#bansheeDetailedViewer')).to_be_visible(timeout=30000)
+        expect(page.locator('#concept3d')).to_be_hidden()
+        page.locator('.banshee-reference > summary').click()
         expect(page.locator('#concept3d [data-workshop-category="hsw-conversion"]')).to_be_visible()
         expect(page.locator('#concept3d [data-workshop-category="bennys-conversion"]')).to_be_visible()
         page.locator('#forgeDivision').select_option('bennys')

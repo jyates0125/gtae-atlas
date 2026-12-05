@@ -11,8 +11,9 @@ const CATEGORIES=[
 ];
 // One small task-oriented menu. The full directory remains searchable.
 const CORE=[
+ {title:'ACCOUNT',prefix:'account',items:[['My Account · Sign in / Sign out','atlas-account.html#main','account login logout log in log out sign-in sign-out password member profile']]},
  {title:'CHOOSE YOUR GAME',prefix:'choose',items:[['GTA Online','atlas-online.html'],['GTA V Story','atlas.html'],['GTA VI Story','atlas-vi.html'],['Classic GTA & all 13 maps','maps.html']]},
- {title:'MY STUFF',prefix:'personal',items:[['My Garage','atlas-forge-collections.html','forge my forge elario forge forge garage forge showroom personal saved vehicles'],['My Crew','my-crew.html'],['My Progress & backup','atlas-account.html']]},
+ {title:'MY STUFF',prefix:'personal',items:[['My Garage','atlas-forge-collections.html','forge my forge elario forge forge garage forge showroom personal saved vehicles'],['My Crew','my-crew.html'],['My Progress & Backup','atlas-account.html#backTitle']]},
  {title:'EXPLORE',prefix:'explore',items:[['Home','atlas-dashboard.html'],['Universe database','atlas-database.html'],['Heists & missions','heists.html'],['Guides','guides.html'],['Research Library','atlas98-landmarks.html','GTA VI research GTA knowledge real-world inspirations landmarks Ask GTAE']]}
 ];
 function currentWorld(){
@@ -82,7 +83,7 @@ function build(){
   const q=query.trim().toLocaleLowerCase();list.replaceChildren();
   let shown=0;
   const contextual=worldTasks();
-  if(!q){for(const group of [...(contextual?[contextual]:[]),...CORE]){const section=document.createElement('section');section.className='j132-group j4724-primary';const title=document.createElement('h3');title.textContent=group.title;section.append(title);for(const data of group.items){if(list.querySelectorAll('a').length&&[...list.querySelectorAll('a')].some(a=>a.getAttribute('href')==='./'+data[1]))continue;section.append(pageLink(data));}list.append(section);}const details=document.createElement('details');details.className='j4724-all-pages';details.open=directoryOpen;const summary=document.createElement('summary');summary.textContent='All pages & advanced tools';details.append(summary);details.addEventListener('toggle',()=>{directoryOpen=details.open});list.append(details);}
+  if(!q){for(const group of [CORE[0],...(contextual?[contextual]:[]),...CORE.slice(1)]){const section=document.createElement('section');section.className='j132-group j4724-primary';const title=document.createElement('h3');title.textContent=group.title;section.append(title);for(const data of group.items){if(list.querySelectorAll('a').length&&[...list.querySelectorAll('a')].some(a=>a.getAttribute('href')==='./'+data[1]))continue;section.append(pageLink(data));}list.append(section);}const details=document.createElement('details');details.className='j4724-all-pages';details.open=directoryOpen;const summary=document.createElement('summary');summary.textContent='All pages & advanced tools';details.append(summary);details.addEventListener('toggle',()=>{directoryOpen=details.open});list.append(details);}
   const destination=q?list:list.querySelector('.j4724-all-pages');
   const groups=q?[...(contextual?[contextual]:[]),...CORE,STORY_GUIDES,CURRENT_ALIASES,...allCategories]:allCategories;
   const seen=new Set(q?[]:[...list.querySelectorAll('.j4724-primary a')].map(a=>a.getAttribute('href').slice(2)));

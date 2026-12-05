@@ -86,17 +86,19 @@ def main():
    if value not in parsed.get(key,''):
     errors.append('Missing or weakened global Cloudflare security header: '+key)
   allowed_overrides={'/atlas-online.html','/atlas-cayo.html'}
+  if (ROOT/'assets/forge/banshee-dec02/index.html').is_file():
+   allowed_overrides.update({'/assets/forge/banshee-dec02/index.html','/assets/forge/banshee-dec02/'})
   for selector,block in blocks.items():
    if selector=='/*':
     continue
    frame=block['headers'].get('x-frame-options')
    if selector not in allowed_overrides and (frame or 'x-frame-options' in block['removed']):
-    errors.append('Unexpected frame override outside the approved map pages: '+selector)
+    errors.append('Unexpected frame override outside the approved same-origin pages: '+selector)
   for selector in allowed_overrides:
    block=blocks.get(selector,{})
    scoped=block.get('headers',{})
    if scoped.get('x-frame-options')!='sameorigin' or scoped.get('content-security-policy')!="frame-ancestors 'self'" or 'x-frame-options' not in block.get('removed',set()):
-    errors.append('Missing or unsafe exact map frame exception: '+selector)
+    errors.append('Missing or unsafe exact same-origin frame exception: '+selector)
  for name in ('index.html','maps.html','atlas.html','atlas-online.html','atlas-vi.html','atlas-cayo.html','one-last-ride.html','atlas98-data-lab.html','atlas-source-registry.html','_headers'):
   if not (ROOT/name).is_file():errors.append('Missing production-critical: '+name)
  status={'passed':not errors,'html_pages':len(list(ROOT.rglob('*.html'))),'files':len([x for x in ROOT.rglob('*') if x.is_file()]),'errors':errors}

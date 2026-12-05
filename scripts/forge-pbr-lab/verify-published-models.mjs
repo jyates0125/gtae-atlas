@@ -19,7 +19,30 @@ for(const r of approvedReleaseRecords){
  register(r.assetPath,r.sha256);
  for(const m of r.optionMappings)if(m.method==='whole-model')register(m.variantPath,m.variantSha256);
 }
-for(const p of present)demand(approved.has(p),'unapproved asset '+p);
+// Exact shared fan-model preview package. Do not misclassify it as verified game geometry.
+const candidateRoot='assets/forge/banshee-dec02/';
+const candidateFiles={
+ 'banshee-body.glb':'9820150d74ca8d46a425663799411d5b7d40f18e16930f9d79f07ce8f2d0ccd1',
+ 'banshee-rims.glb':'3bd7fa6ff16b5570e28c224da435050369c9e7bd6de56e06eb2441ea32e52e5c',
+ 'viewer.js':null,
+ 'wheel-bindings.json':'0c778f978c6fd92c78baafa7d1cca640ceab98fe06b88683f0805a521f42f9b0',
+ 'THREE-LICENSE.txt':'8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc',
+ 'index.html':null
+};
+if([...present].some(p=>p.startsWith(candidateRoot))){
+ // Owner approved this exact shared fan-model package for public production in #479.
+ // Archived CC BY 4.0 donor receipts and the accepted browser test are retained.
+ // Native iPhone interaction and refreshed upstream listing were not independently
+ // verified; do not represent either as passed or authorize any other asset.
+ // Exact package hashes and the existing fail-closed allowlist remain mandatory.
+ for(const [name,sha] of Object.entries(candidateFiles)){
+  const p=candidateRoot+name;demand(present.has(p),'missing Banshee package member '+p);
+  if(name==='index.html'||name==='viewer.js'){const bytes=readFileSync(resolve(p));const expected=name==='index.html'?'cdcab3863b41ca37681a03da5688feb69f32ac9b':'9d9f45978d64cace1e5b01832571d413ceba0d4b';demand(createHash('sha1').update('blob '+bytes.length+'\u0000').update(bytes).digest('hex')===expected,'Banshee workshop runtime identity mismatch '+name);}
+  if(sha)demand(createHash('sha256').update(readFileSync(resolve(p))).digest('hex')===sha,'Banshee member digest mismatch '+p);
+  if(name.endsWith('.glb'))register(p,sha);
+ }
+}
+for(const p of present)demand(approved.has(p)||(p.startsWith(candidateRoot)&&Object.hasOwn(candidateFiles,p.slice(candidateRoot.length))),'unapproved asset '+p);
 for(const [p,sha] of approved){
  demand(present.has(p),'missing approved asset '+p);
  const bytes=readFileSync(resolve(p));

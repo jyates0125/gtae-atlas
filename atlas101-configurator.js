@@ -252,6 +252,7 @@ function chooseColor(c){if(!/^#[0-9a-f]{6}$/i.test(c))return;paint=c.toLowerCase
 function repaint(){
  refreshOwnership();showAssetAvailability();syncPalette();refreshBrowse();
  const stage=$('concept3d'),style=$('bodyStyle'),hint=$('bodyStyleHint');
+ window.ElarioDetailedViewerRoutes?.mount(current);
  if(!current){window.TeamJuraGarage3D?.dispose();style.disabled=true;hint.textContent='Choose a model to see its available original concept.';stage.textContent='Choose a model to begin.';return}
  const type=sceneType(current,'auto');
  const craft=window.JuraForge?.craftCustomization?.(VI?'vi':'v-online',current);

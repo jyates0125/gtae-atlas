@@ -123,7 +123,8 @@ with ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=str(P))) as ser
             assert 'vi_ganado_retro' not in vi['builds']
             p.reload(wait_until='domcontentloaded')
             expect(stage.locator('[data-workshop-category="engine"]')).to_have_value('engine-1',timeout=15000)
-            # The approved public workshop remains reference-only; VI choices must save independently.
+            # The approved public interactive Banshee retains its older reference-only planner.
+            # Verify legacy planning controls still work independently of the detailed named-build system.
             online_before=p.evaluate('k=>localStorage.getItem(k)',V)
             p.goto(origin+'atlas-vehicle-configurator.html?world=vi&model=vi_banshee',wait_until='domcontentloaded')
             expect(p.locator('#modelSelect')).to_have_value('vi_banshee',timeout=15000)
@@ -132,6 +133,13 @@ with ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=str(P))) as ser
             expect(stage.locator('[data-workshop-category="front-bumper"] option')).to_have_count(3)
             expect(stage.locator('[data-workshop-category="armor"]')).to_have_count(0)
             expect(stage.locator('[data-workshop-category="hsw-conversion"]')).to_have_count(0)
+            expect(p.locator('#bansheeDetailedViewer')).to_be_visible(timeout=30000)
+            expect(stage).to_be_hidden()
+            expect(p.locator('#build-controls')).to_be_hidden()
+            p.locator('.banshee-reference > summary').click()
+            p.locator('.banshee-legacy > summary').click()
+            expect(stage).to_be_visible()
+            expect(p.locator('#build-controls')).to_be_visible()
             p.locator('#primaryPalette').select_option('#d9e4f0')
             expect(p.locator('#paintColor')).to_have_value('#d9e4f0')
             p.locator('#paintColor').fill('#336699')
@@ -148,6 +156,9 @@ with ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=str(P))) as ser
             p.locator('#buildName').fill('VI Banshee workshop')
             p.locator('#saveBuild').click()
             p.reload(wait_until='domcontentloaded')
+            expect(p.locator('#bansheeDetailedViewer')).to_be_visible(timeout=30000)
+            p.locator('.banshee-reference > summary').click()
+            p.locator('.banshee-legacy > summary').click()
             expect(stage.locator('[data-workshop-category="front-bumper"]')).to_have_value('front-bumper-1',timeout=15000)
             expect(p.locator('#paintColor')).to_have_value('#336699')
             expect(p.locator('#designAccent')).to_have_value('#cc7733')
