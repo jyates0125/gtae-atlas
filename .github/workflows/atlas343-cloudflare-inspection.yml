@@ -1,0 +1,90 @@
+name: Atlas exact candidate - authenticated Pages inspection
+on:
+  pull_request:
+    branches: [development]
+    paths: ['.github/workflows/atlas343-cloudflare-inspection.yml']
+permissions:
+  contents: read
+jobs:
+  read-pages:
+    if: github.repository == 'jyates0125/gtae-atlas' && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'ops/343-cloudflare-preview-inspection-20261129'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Inspect existing project and exact preview records (GET only)
+        env:
+          CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CF_ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          python - <<'PY'
+          import json, os, re, urllib.request, urllib.error
+          token=os.environ.get('CF_TOKEN','').strip()
+          account=os.environ.get('CF_ACCOUNT','').strip()
+          if not token or not re.fullmatch(r'[a-fA-F0-9]{32}', account):
+              raise SystemExit('Required existing Cloudflare secrets unavailable or account identifier invalid')
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,*args,**kwargs): return None
+          opener=urllib.request.build_opener(NoRedirect())
+          def get(path):
+              req=urllib.request.Request('https://api.cloudflare.com/client/v4/accounts/'+account+'/pages/projects/gtae-online'+path,headers={'Authorization':'Bearer '+token,'Accept':'application/json'},method='GET')
+              try:
+                  with opener.open(req,timeout=25) as response:
+                      data=json.loads(response.read(4000000))
+              except urllib.error.HTTPError as error:
+                  raise SystemExit('Cloudflare GET HTTP '+str(error.code)) from None
+              except (OSError, ValueError):
+                  raise SystemExit('Cloudflare GET unavailable or invalid response') from None
+              if not data.get('success'):
+                  raise SystemExit('Cloudflare GET unsuccessful')
+              return data['result']
+          p=get('')
+          if p.get('name')!='gtae-online' or p.get('subdomain')!='gtae-online.pages.dev' or p.get('production_branch')!='main':
+              raise SystemExit('Unexpected project or production topology; no changes')
+          config=(p.get('source') or {}).get('config') or {}
+          canonical=p.get('canonical_deployment') or {}
+          meta=(canonical.get('deployment_trigger') or {}).get('metadata') or {}
+          sha=meta.get('commit_hash')
+          print('PROJECT',json.dumps({'name':p['name'],'production_branch':p['production_branch'],'canonical_sha':sha if isinstance(sha,str) and re.fullmatch('[a-fA-F0-9]{40}',sha) else None,'canonical_status':(canonical.get('latest_stage') or {}).get('status'),'preview_policy':config.get('preview_deployment_setting'),'preview_includes_candidate': 'release/shared-workshop-20261129' in (config.get('preview_branch_includes') or []),'preview_excludes_candidate': 'release/shared-workshop-20261129' in (config.get('preview_branch_excludes') or [])}),flush=True)
+          candidate='02851bca03ea7eced6be230ae38759d073a91206'
+          records=get('/deployments?env=preview&per_page=25')
+          from urllib.parse import urlparse
+          def safe_url(value):
+              if not isinstance(value,str): return None
+              u=urlparse(value)
+              if u.scheme!='https' or not u.hostname or not u.hostname.endswith('.gtae-online.pages.dev') or u.username or u.password or u.port or u.query or u.fragment or u.path not in ('','/'): return None
+              return 'https://'+u.hostname
+          matches=[{'environment':r.get('environment'),'status':(r.get('latest_stage') or {}).get('status'),'exact_sha':candidate,'url':safe_url(r.get('url')),'aliases':[u for v in (r.get('aliases') or []) if (u:=safe_url(v))]} for r in records if ((r.get('deployment_trigger') or {}).get('metadata') or {}).get('commit_hash')==candidate]
+          # Verify the exact immutable preview URLs without credentials. Do not
+          # follow redirects, forward Cloudflare credentials, or bypass Access.
+          for m in matches:
+              if m['status']!='success' or not m['url']: continue
+              result={'url':m['url'],'verified':False}
+              try:
+                  req=urllib.request.Request(m['url']+'/atlas-build-identity.json?review='+candidate,headers={'Cache-Control':'no-cache'})
+                  with opener.open(req,timeout=15) as response:
+                      data=json.loads(response.read(8192))
+                      result.update(status=response.status,revision=data.get('revision'))
+                      result['verified']=response.status==200 and data.get('schema')==1 and data.get('revision')==candidate
+              except (OSError,ValueError,TypeError,AttributeError) as error:
+                  result.update(error=type(error).__name__,status=getattr(error,'code',None))
+              print('ANONYMOUS_PREVIEW',json.dumps(result),flush=True)
+          # Deployment URLs only; never log access tokens or signed URLs.
+          print('EXACT_PREVIEW_RECORDS',json.dumps(matches),flush=True)
+          # The correct alias came from the Pages API, not a guessed name.
+          # Classify denied responses without dumping headers, tokens or HTML.
+          origins=sorted({u for m in matches for u in ([m['url']] if m['url'] else [])+m['aliases']})
+          for origin in origins+['https://gtae-online.pages.dev']:
+              result={'origin':origin}
+              try:
+                  with opener.open(urllib.request.Request(origin+'/atlas-build-identity.json',headers={'User-Agent':'GTAE-release-verifier/1','Cache-Control':'no-cache'}),timeout=15) as response:
+                      payload=json.loads(response.read(8192))
+                      result.update(status=response.status,revision=payload.get('revision'))
+              except urllib.error.HTTPError as error:
+                  raw=error.read(16384).decode('utf-8','replace').lower()
+                  location=error.headers.get('Location','')
+                  result.update(status=error.code,access_login_hint='cloudflareaccess.com' in location.lower() or 'cloudflare access' in raw or '/cdn-cgi/access/' in raw,challenge_hint=error.headers.get('cf-mitigated','').lower()=='challenge',cloudflare_error_1020='error 1020' in raw)
+              except (OSError,ValueError,TypeError,AttributeError) as error:
+                  result.update(error=type(error).__name__)
+              print('DELIVERY_CLASSIFICATION',json.dumps(result),flush=True)
+          print('Read-only inspection complete. No deployment or policy mutation.',flush=True)
+          PY
