@@ -80,22 +80,22 @@
     "smoke-products": {
       "activeIds": [
         "smoke-products-gtamap-1",
-        "smoke-products-procopio-truck-stop",
-        "smoke-products-gtamap-4",
+        "smoke-products-gtamap-2",
         "smoke-products-gtamap-5",
-        "smoke-products-gtamap-8",
-        "smoke-products-gtamap-13",
-        "smoke-products-gtamap-19",
-        "smoke-products-gtamap-21",
-        "smoke-products-rockford-tennis",
-        "smoke-products-gtamap-29"
+        "smoke-products-kortz-center",
+        "smoke-products-gtamap-12",
+        "smoke-products-gentry-manor",
+        "smoke-products-gtamap-24",
+        "smoke-products-cockingend-drive",
+        "smoke-products-elysian-security-booth",
+        "smoke-products-sandy-shores-senora"
       ],
-      "checkedAtUtc": "2026-12-04T06:00:00.000Z",
-      "validUntilUtc": "2026-12-05T06:00:00.000Z",
-      "source": "https://www.gtaboss.gg/gta-5-online/collectibles",
+      "checkedAtUtc": "2026-12-05T06:00:00.000Z",
+      "validUntilUtc": "2026-12-06T06:00:00.000Z",
+      "source": "https://gtadb.net/gta-online-map/smoke-on-the-water-products/?mode=current",
       "comparisonSource": "https://gtamap.io/gta-online/daily/smoke-on-the-water/",
       "confidence": "calculated_unconfirmed_in_game",
-      "sourceObservation": "GTA Boss Dec 4 ten selected locations matched geographically to GTAMap permanent references, including both distinct Grapeseed points, Procopio Truck Stop and Rockford tennis. No independently dated second active list; calculated."
+      "sourceObservation": "GTADB Dec 5 current-only map, ten individual popups labeled today's location and active until Dec 6 06:00 UTC (#1,2,5,7,12,20,24,26,27,30). Each marker matched by cursor-read game-world position to nearest unique existing GTAMap reference within 26 game units (not source display number); some geographic labels differ. Static comparison is not another dated active list."
     },
     "cayo-stashes": {
       "activeIds": [
@@ -111,28 +111,28 @@
     },
     "junk-skydives": {
       "activeIds": [
+        "junk-skydives-fib-headquarters",
         "junk-skydives-rockford-hills",
         "junk-skydives-mount-chiliad",
-        "junk-skydives-alamo-sea",
-        "junk-skydives-cassidy-creek",
-        "junk-skydives-la-puerta",
-        "junk-skydives-banham-canyon",
+        "junk-skydives-sandy-shores-airfield",
+        "junk-skydives-lsia",
+        "junk-skydives-grand-senora-desert",
         "junk-skydives-alta",
-        "junk-skydives-la-mesa",
         "junk-skydives-del-perro-pier",
-        "junk-skydives-land-act-dam"
+        "junk-skydives-baytree-canyon",
+        "junk-skydives-vespucci-canals"
       ],
-      "checkedAtUtc": "2026-12-04T06:00:00.000Z",
-      "validUntilUtc": "2026-12-05T06:00:00.000Z",
-      "source": "https://www.gtaboss.gg/gta-5-online/collectibles",
+      "checkedAtUtc": "2026-12-05T06:00:00.000Z",
+      "validUntilUtc": "2026-12-06T06:00:00.000Z",
+      "source": "https://gtadb.net/gta-online-map/junk-energy-skydives/?mode=current",
       "comparisonSource": "https://gtamap.io/gta-online/daily/junk-energy-skydives/",
       "confidence": "calculated_unconfirmed_in_game",
-      "sourceObservation": "GTA Boss Dec 4 ten challenge areas matched to GTAMap activation points; GTALens permanent #5 Mount Chiliad and #6 Alamo Sea distinguish two Mount Chiliad-area points. Cassidy Creek in Chiliad Mountain State Wilderness and Land Act Dam in Tataviam. Approximate, not independent dated confirmation."
+      "sourceObservation": "GTADB Dec 5 current-only map, ten individual popups marked today's activation point (#2,3,5,9,11,16,19,21,22,25). Popup source coordinates match eight existing GTAMap activation points plus Sandy Shores Airfield and LSIA within 0.1 game units. Static comparison only; no jump-start or landing coordinates and no gameplay verification."
     }
   },
-  "checkedAtUtc": "2026-12-05T15:10:16.000Z",
-  "status": "partial-current-groups-calculated-not-gameplay-verified",
-  "notes": "7/9 current groups, 24/44 selected locations; calculated, not gameplay verified. Expired groups retained only as historical; some coordinate references approximate. Capture time records this publication check, not independent re-verification of carried groups.",
+  "checkedAtUtc": "2026-12-05T15:22:57.000Z",
+  "status": "current-groups-calculated-not-gameplay-verified",
+  "notes": "9/9 current groups, 44/44 selected locations; calculated, not gameplay verified. Some coordinate references approximate. Capture time records this publication check, not independent re-verification of carried groups.",
   "supportedGroups": [
     "cayo-chests",
     "gun-van",
@@ -1984,6 +1984,28 @@
       "y": -585.7,
       "sourceUrl": "https://gtamap.io/gta-online/daily/hidden-caches/",
       "confidence": "approximate"
+    },
+    {
+      "id": "junk-skydives-sandy-shores-airfield",
+      "activityId": "junk-skydives",
+      "name": "Junk Energy Skydive · Sandy Shores Airfield",
+      "x": 1717.7,
+      "y": 3295.5,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/junk-energy-skydives/",
+      "comparisonSource": "https://gtadb.net/gta-online-map/junk-energy-skydives/?mode=current",
+      "confidence": "approximate",
+      "sourceObservation": "GTADB Dec 5 selected activation point #9, exact coordinate readback matches named GTAMap permanent activation location within 0.1 game units. Not independently verified in game."
+    },
+    {
+      "id": "junk-skydives-lsia",
+      "activityId": "junk-skydives",
+      "name": "Junk Energy Skydive · LSIA",
+      "x": -1167.2,
+      "y": -2494.6,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/junk-energy-skydives/",
+      "comparisonSource": "https://gtadb.net/gta-online-map/junk-energy-skydives/?mode=current",
+      "confidence": "approximate",
+      "sourceObservation": "GTADB Dec 5 selected activation point #11, exact coordinate readback matches named GTAMap permanent activation location within 0.1 game units. Not independently verified in game."
     }
   ],
   "islandCatalog": [
