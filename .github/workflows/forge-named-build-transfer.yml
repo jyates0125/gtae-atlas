@@ -1,0 +1,21 @@
+name: FORGE named build transfer
+on:
+  pull_request:
+    paths:
+      - 'atlas144-cloud-transfer.js'
+      - 'atlas-forge-detailed-builds.js'
+      - 'atlas-account.html'
+      - 'atlas355-account-auth.js'
+      - 'scripts/test-forge-cloud-transfer.cjs'
+      - '.github/workflows/forge-named-build-transfer.yml'
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/test-forge-cloud-transfer.cjs

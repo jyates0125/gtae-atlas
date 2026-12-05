@@ -65,10 +65,10 @@ assert 'atlas97-proposed-loki-scaly-hero.webp' in style and 'atlas130-launch.css
 for name,html in [('index.html',index),('atlas-dashboard.html',dash),('atlas-share.html',social),('one-last-ride.html',film)]:
  local_ok(name,html)
 robots=read('robots.txt')
-assert 'Sitemap: https://gtae-online.pages.dev/sitemap.xml' in robots
+assert 'Sitemap: https://gtae.elariostudios.com/sitemap.xml' in robots
 sitemap=ET.fromstring(read('sitemap.xml'))
 urls=[e.text for e in sitemap.iter() if e.tag.endswith('loc')]
 for suffix in ('/','/atlas-dashboard.html','/atlas-share.html','/one-last-ride.html','/maps.html'):
- assert 'https://gtae-online.pages.dev'+suffix in urls
+ assert 'https://gtae.elariostudios.com'+suffix in urls
 assert len(urls)==len(set(urls))
 print('PASS Atlas 13.0: welcome + preserved dashboard + cross-platform share + Last Ride + crawl discovery')
