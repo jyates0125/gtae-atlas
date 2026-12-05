@@ -18,6 +18,7 @@
   owned_vehicles:'team-jura-atlas90-collection-v1',
   parking_ledger:'team-jura-atlas96-parking-v1',
   garage_details:'team-jura-atlas93-garage-v1',
+  forge_named_builds:'elario-forge-detailed-builds-v1',
   map_routes:'jura-atlas-routes',
   map_favorites:'jura-atlas-favorites'
  });
@@ -38,6 +39,10 @@
  }
  function payload(namespace,value){
   const data={format:FORMAT,localKey:keyFor(namespace),value:parseLocal(value)};
+  if(namespace==='forge_named_builds'){
+   const validator=typeof module==='object'&&module.exports?require('./atlas-forge-detailed-builds.js'):window.ElarioDetailedBuilds;
+   try{if(!validator)throw Error('Missing validator');validator.decode(value)}catch{throw new TransferError('Invalid named build collection. No transfer performed.','INVALID_LOCAL_PROGRESS')}
+  }
   if(bytes(JSON.stringify(data))>MAX_BYTES)throw new TransferError('This record exceeds the safe cloud size limit. Export it manually instead.','TOO_LARGE');
   return data;
  }
@@ -81,6 +86,7 @@
     return Object.freeze({status:'created',record:await repository.create(name,data)});
    }
    if(options.mode==='replace'){
+    if(name==='forge_named_builds'&&JSON.parse(raw).builds.length===0&&cloud&&JSON.parse(cloud.payload.value).builds.length>0)throw new TransferError('An empty Garage cannot replace existing cloud builds.','CONFLICT');
     if(!cloud)throw new TransferError('No existing cloud version to replace.','CONFLICT');
     if(!Number.isSafeInteger(options.expectedRevision)||options.expectedRevision!==cloud.revision)
      throw new TransferError('The cloud version has changed. Review again before overwriting.','CONFLICT');
