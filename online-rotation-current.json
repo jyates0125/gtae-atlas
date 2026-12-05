@@ -13,13 +13,13 @@
     },
     "shipwreck": {
       "activeIds": [
-        "shipwreck-gtamap-5"
+        "shipwreck-paleto-forest-845-6046"
       ],
-      "checkedAtUtc": "2026-12-04T06:00:00.000Z",
-      "validUntilUtc": "2026-12-05T06:00:00.000Z",
+      "checkedAtUtc": "2026-12-05T06:00:00.000Z",
+      "validUntilUtc": "2026-12-06T06:00:00.000Z",
       "source": "https://gtamap.io/gta-online/daily/shipwreck/",
       "confidence": "calculated_unconfirmed_in_game",
-      "sourceObservation": "GTAMap.io dated December 4 active locations; matched by XY or added individual approximate reference; not gameplay verified."
+      "sourceObservation": "Dated December 5, 06:00 UTC report; Paleto Bay south headland coordinates match existing catalog."
     },
     "street-dealers": {
       "activeIds": [
@@ -35,17 +35,17 @@
     },
     "ls-tags": {
       "activeIds": [
-        "ls-tags-gtamap-3",
-        "ls-tags-gtamap-14",
+        "ls-tags-gtamap-5",
+        "ls-tags-gtamap-11",
+        "ls-tags-legion-square",
         "ls-tags-gtamap-26",
-        "ls-tags-tataviam-bishops-chicken",
-        "ls-tags-gtamap-30"
+        "ls-tags-tataviam-bishops-chicken"
       ],
-      "checkedAtUtc": "2026-12-04T06:00:00.000Z",
-      "validUntilUtc": "2026-12-05T06:00:00.000Z",
+      "checkedAtUtc": "2026-12-05T06:00:00.000Z",
+      "validUntilUtc": "2026-12-06T06:00:00.000Z",
       "source": "https://gtamap.io/gta-online/daily/ls-tags/",
       "confidence": "calculated_unconfirmed_in_game",
-      "sourceObservation": "GTAMap.io dated December 4 active locations; matched by XY or added individual approximate reference; not gameplay verified."
+      "sourceObservation": "December 5 dated five locations, individually matched by landmark and coordinates; Legion Square new single-source approximate reference."
     },
     "cayo-chests": {
       "activeIds": [
@@ -130,9 +130,9 @@
       "sourceObservation": "GTA Boss Dec 4 ten challenge areas matched to GTAMap activation points; GTALens permanent #5 Mount Chiliad and #6 Alamo Sea distinguish two Mount Chiliad-area points. Cassidy Creek in Chiliad Mountain State Wilderness and Land Act Dam in Tataviam. Approximate, not independent dated confirmation."
     }
   },
-  "checkedAtUtc": "2026-12-04T16:24:22.000Z",
-  "status": "all-nine-groups-calculated-not-gameplay-verified",
-  "notes": "9/9 current groups, 44 selected locations; calculated, not gameplay verified. Some coordinate references approximate; independent daily corroboration varies.",
+  "checkedAtUtc": "2026-12-05T15:08:44.000Z",
+  "status": "partial-current-groups-calculated-not-gameplay-verified",
+  "notes": "5/9 current groups, 12/44 selected locations; calculated, not gameplay verified. Expired groups retained only as historical; some coordinate references approximate. Capture time records this publication check, not independent re-verification of carried groups.",
   "supportedGroups": [
     "cayo-chests",
     "gun-van",
@@ -1956,6 +1956,15 @@
       "x": 1001.7,
       "y": -2162.4,
       "sourceUrl": "https://gtamap.io/gta-online/daily/street-dealers/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "ls-tags-legion-square",
+      "activityId": "ls-tags",
+      "name": "LS Tags · Pillbox Hill · Legion Square",
+      "x": 182,
+      "y": -941.3,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/ls-tags/",
       "confidence": "approximate"
     }
   ],
