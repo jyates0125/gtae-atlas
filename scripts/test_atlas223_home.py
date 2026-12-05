@@ -62,7 +62,16 @@ for h,c in p.links:
 for src in p.images:
  if src.startswith('./'):
   assert (R/src[2:]).is_file(),('missing bundled original art',src)
-assert 'https://gtae-online.pages.dev/atlas-dashboard.html' in page
+class MetadataParser(HTMLParser):
+ def __init__(self): super().__init__();self.canonical=[];self.social=[]
+ def handle_starttag(self,t,attrs):
+  d=dict(attrs)
+  if t=='link' and 'canonical' in d.get('rel','').split():self.canonical.append(d.get('href'))
+  if t=='meta' and d.get('property')=='og:url':self.social.append(d.get('content'))
+metadata=MetadataParser();metadata.feed(page)
+expected='https://gtae.elariostudios.com/atlas-dashboard.html'
+assert metadata.canonical==[expected],metadata.canonical
+assert metadata.social==[expected],metadata.social
 assert 'team-jura-atlas-preview.pages.dev/atlas-dashboard.html' not in page
 assert 'original' in page.lower() and 'provisional' in page.lower()
 assert 'atlas132-nav.js' in (R/'scripts/build-cloudflare.cjs').read_text(encoding='utf-8'), 'Global page navigation must still load'
