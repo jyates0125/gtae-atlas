@@ -49,15 +49,14 @@
     },
     "cayo-chests": {
       "activeIds": [
-        "cayo-chest-2",
-        "cayo-chest-18"
+        "cayo-chest-5",
+        "cayo-chest-17"
       ],
-      "checkedAtUtc": "2026-12-04T06:00:00.000Z",
-      "validUntilUtc": "2026-12-05T06:00:00.000Z",
+      "checkedAtUtc": "2026-12-05T06:00:00.000Z",
+      "validUntilUtc": "2026-12-06T06:00:00.000Z",
       "source": "https://gtamap.io/gta-online/daily/treasure-chests/",
-      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/collectibles",
       "confidence": "calculated_unconfirmed_in_game",
-      "sourceObservation": "Dec 4 GTAMap.io dated land #2 north airstrip beach (4178.3,-4357.8), underwater #18 west of dirt roundabout (4777.6,-5394.6). GTA Boss dated Airstrip and West Coast match regions, not numbering."
+      "sourceObservation": "Dec 5 dated North Dock east land and bay north of lighthouse underwater; canonical IDs."
     },
     "hidden-caches": {
       "activeIds": [
