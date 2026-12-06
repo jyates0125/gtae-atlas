@@ -49,14 +49,14 @@
     },
     "cayo-chests": {
       "activeIds": [
-        "cayo-chest-5",
-        "cayo-chest-17"
+        "cayo-chest-4",
+        "cayo-chest-13"
       ],
-      "checkedAtUtc": "2026-12-05T06:00:00.000Z",
-      "validUntilUtc": "2026-12-06T06:00:00.000Z",
+      "checkedAtUtc": "2026-12-06T06:00:00.000Z",
+      "validUntilUtc": "2026-12-07T06:00:00.000Z",
       "source": "https://gtamap.io/gta-online/daily/treasure-chests/",
       "confidence": "calculated_unconfirmed_in_game",
-      "sourceObservation": "Dec 5 dated North Dock east land and bay north of lighthouse underwater; canonical IDs."
+      "sourceObservation": "December 6 dated GTAMap selection; canonical north drop zone land and west islet underwater IDs."
     },
     "hidden-caches": {
       "activeIds": [
