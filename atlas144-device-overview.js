@@ -16,6 +16,7 @@ function init(){
   owned_vehicles:'Owned vehicle catalog',
   parking_ledger:'Garage parking ledger',
   garage_details:'Garage assignments and notes',
+  forge_named_builds:'Named FORGE vehicle builds',
   map_routes:'Saved Atlas map routes',
   map_favorites:'Favorite map locations'
  });
