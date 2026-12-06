@@ -13,7 +13,7 @@ const ORDER=[
  ['atlas169-heist-views.js','169','j169-views'],
  ['atlas171-cayo-board.js','171','j171-cayo-board'],
  ['atlas180-cayo-flagship.js','4746-chest1','j180-shell'],
- ['atlas181-cayo-hotspots.js','191','j181-hotspots'],
+ ['atlas181-cayo-hotspots.js','4751','j181-hotspots'],
  ['atlas185-cayo-polish.js','4742','j185-polish'],
  ['atlas186-cayo-route.js','4747','j186-route'],
  ['atlas188-cayo-flow.js','4741','j188-quickbar']
