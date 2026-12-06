@@ -8,6 +8,7 @@ on:
       - 'atlas-vi.html'
       - 'atlas-activities.html'
       - 'tests/atlas450-vi-progress.test.cjs'
+      - 'scripts/test_leonida_activity_draft_browser.py'
       - '.github/workflows/atlas450-vi-progress.yml'
   workflow_dispatch:
 permissions:
@@ -21,3 +22,8 @@ jobs:
         with:
           node-version: '22'
       - run: node --check atlas450-vi-progress.js && node tests/atlas450-vi-progress.test.cjs
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright==1.58.0 && python -m playwright install --with-deps chromium
+      - run: python scripts/test_leonida_activity_draft_browser.py
