@@ -97,16 +97,16 @@ const strokes=[],fills=[],recorder={};
 glyphContext.ctx=new Proxy(recorder,{get:(o,k)=>k==='stroke'?()=>strokes.push(o.strokeStyle):k==='fill'?()=>fills.push(o.fillStyle):o[k]||(()=>{})});
 glyphContext.conditionForRecord=()=>({status:'active'});
 for(const k of mainland){for(const selected of [false,true]){strokes.length=0;fills.length=0;assert(glyph.draw({id:k,category:k},20,20,null,selected));assert(strokes.includes(activityColors[k])||fills.includes(activityColors[k]),k+' category color must survive active/selected');assert(fills.includes('#ffe48b'),k+' active dot');if(selected)assert(strokes.includes('#ffe48b'),k+' selected ring')}}
-// The approximate reference retains the SAME activity geometry and color, with a dashed outline.
+// The approximate reference retains the SAME activity geometry and color, without a permanent outline.
 glyphContext.mode='online';const textCalls=[],dashes=[];
 glyphContext.ctx=new Proxy(recorder,{get:(o,k)=>k==='fillText'?text=>textCalls.push(text):k==='setLineDash'?dash=>dashes.push(Array.from(dash)):k==='stroke'?()=>strokes.push(o.strokeStyle):k==='fill'?()=>fills.push(o.fillStyle):o[k]||(()=>{})});
 for(const selected of [false,true]){strokes.length=0;fills.length=0;textCalls.length=0;dashes.length=0;
  assert(glyph.draw(approximateVan,20,20,null,selected));
  assert.deepEqual(textCalls,[],'Approximate pins must not render question-mark text');
  assert(strokes.includes(activityColors['gun-van'])||fills.includes(activityColors['gun-van']),'Approximate reference must retain Gun Van category paint');
- assert(dashes.some(d=>d.join(',')==='3,2.5'),'Approximate reference must retain a dashed outline');
+ assert(!dashes.some(d=>d.length),'Approximate reference must not render a permanent dashed ring');
  assert(!fills.includes('#ffe48b'),'Approximate reference must not acquire active gold dot');
- assert(strokes.includes('#cbd5e1'),'Approximate reference must retain neutral outline');
+ assert(strokes.includes('#cbd5e1'),'Dark van keeps contrasting silhouette edge');
  if(selected)assert(strokes.includes('#ffe48b'),'Selected approximate reference must still have selection ring');
 }
 glyphContext.mode='story';
