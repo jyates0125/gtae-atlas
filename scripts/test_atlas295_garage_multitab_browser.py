@@ -81,7 +81,7 @@ try:
           localStorage.setItem(g,JSON.stringify(x));
         }""", G)
         before_remove = page.evaluate("g => localStorage.getItem(g)", G)
-        page.locator('#garageList .location-row').filter(has_text='Spare').locator('button').click()
+        page.get_by_role('button',name='Remove empty garage Spare',exact=True).click()
         expect(page.locator('#garageNotice')).to_contain_text('Move vehicles out of this garage')
         assert page.evaluate("g => localStorage.getItem(g)", G) == before_remove, (
             'Stale-tab deletion must never remove an occupied garage')

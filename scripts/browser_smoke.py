@@ -910,7 +910,12 @@ async def smoke():
                                     await pg.wait_for_function("document.querySelector('#j131ProgressStatus')?.textContent.includes('Backup exported')",timeout=2500)
                                     before_review=await pg.evaluate("localStorage.getItem('team-jura-passport-v74')")
                                     await pg.locator('#j144Review').click()
-                                    await pg.wait_for_function("document.querySelectorAll('#j144Entries li').length === 9",timeout=3000)
+                                    await pg.wait_for_function("document.querySelectorAll('#j144Entries li').length === 10",timeout=3000)
+                                    labels=await pg.locator('#j144Entries li strong').all_text_contents()
+                                    if set(labels)!={'GTA V Story discoveries','Atlas Passport','Collectibles headquarters','Collection checklist','Owned vehicle catalog','Garage parking ledger','Garage assignments and notes','Named FORGE vehicle builds','Saved Atlas map routes','Favorite map locations'}:
+                                        failures.append('Device progress category labels mismatch: '+str(labels))
+                                    if await pg.locator('#j144Entries .j144-present strong').filter(has_text='Atlas Passport').count()!=1:
+                                        failures.append('Saved Passport not identified by name')
                                     if await pg.locator('#j144Entries .j144-present').count()<1:
                                         failures.append('Device progress review did not find saved Passport')
                                     if 'No data was uploaded' not in await pg.locator('#j144Summary').inner_text():
