@@ -2055,11 +2055,13 @@
     {
       "id": "junk-skydives-gtadb-18",
       "activityId": "junk-skydives",
-      "name": "Junk Energy Skydive · Activation point #18",
+      "name": "Junk Energy Skydive · Tongva Valley",
       "x": -1522.113,
       "y": 1491.642,
       "sourceUrl": "https://gtadb.net/gta-online-map/junk-energy-skydives/?mode=current",
-      "confidence": "source-supported"
+      "confidence": "source-crosschecked",
+      "comparisonSource": "https://gtamap.io/gta-online/daily/junk-energy-skydives/",
+      "sourceObservation": "GTADB activation coordinates -1522.113,1491.642 independently matched GTAMap Tongva Valley -1522.1,1491.6."
     }
   ],
   "islandCatalog": [
