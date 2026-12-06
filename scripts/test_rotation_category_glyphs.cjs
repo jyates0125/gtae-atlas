@@ -16,7 +16,7 @@ const predicates = section('function isApproximateRotationReference(', 'function
 const routeSource = section('function autoRouteVisible(', 'function addDailyRoute(');
 const colors = section('function conditionPinColor(', 'function drawViLandmark(');
 const markerSource = section('function drawMarkers()', '\n}') + '\n}';
-assert(source.includes('Dashed-outlined activity icons are approximate references, not gameplay verified, and excluded from automatic routes.'));
+assert(source.includes('Activity details identify approximate references, not gameplay verified, and excluded from automatic routes.'));
 assert(!/fillText\(['"]\?['"]/.test(glyphSource));
 assert(source.includes("active:!isApproximateRotationReference(r)&&conditionForRecord(r)?.status==='active'"));
 const testBody = `
@@ -45,7 +45,7 @@ for(const [index,id] of groups.entries()){
   const a=displayGlyph(approximate),v=displayGlyph(verified);
   check(!!a.querySelector('path'),id+' approximate has SVG path');
   check(pathSignatures(a)===pathSignatures(legend)&&pathSignatures(v)===pathSignatures(legend),id+' same activity legend paths and colors');
-  check(a.querySelector('.jura-approximate-reference-outline')?.getAttribute('stroke-dasharray')==='3 2.5',id+' dashed SVG ring');
+  check(!a.querySelector('circle'),id+' approximate SVG has no permanent ring');
   check(!v.querySelector('circle'),id+' verified SVG has no uncertainty ring');
   check(!a.textContent.includes('?'),id+' no question mark DOM');
   check(displayGlyphColor(approximate)===displayGlyphColor(verified),id+' category color retained');
@@ -56,7 +56,7 @@ for(const [index,id] of groups.entries()){
     check(drawGameplayGlyph(r,x,y,undefined,false),id+' drew Path2D');
     check(calls.some(c=>c.key==='translate'&&c.args[0]===x&&c.args[1]===y),id+' exact coordinate anchor');
     check(calls.some(c=>['fill','stroke'].includes(c.key)&&c.args[0] instanceof Path2D&&(c.stroke===displayGlyphColor(r)||c.fill===displayGlyphColor(r))),id+' category path painted');
-    check(calls.some(c=>c.key==='stroke'&&c.stroke==='#cbd5e1'&&c.dash.length===2)===!j,id+' appropriate canvas outline');
+    check(!calls.some(c=>c.key==='stroke'&&c.dash.length===2),id+' no permanent canvas ring');
     check(calls.some(c=>c.key==='fill'&&c.fill==='#ffe48b')===!!j,id+' active badge only on verified pin');
     check(!calls.some(c=>c.key==='fillText'),id+' no literal question mark canvas');
     check(raw.getLineDash().length===0,id+' canvas dash restored');

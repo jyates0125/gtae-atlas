@@ -20,8 +20,8 @@ const markerIcons={
  entry:[['path',{d:'M12 22S4.7 14.6 4.7 9a7.3 7.3 0 0 1 14.6 0C19.3 14.6 12 22 12 22Z',fill:'currentColor',stroke:'currentColor'}],['circle',{cx:12,cy:9,r:3,fill:'#191127',stroke:'#fff5cf','stroke-width':1.3}]],
  exit:[['path',{d:'M12 2 23 22H1L12 2Z',fill:'currentColor',stroke:'#f5ffc6','stroke-width':.7}]],
  drainage:[['circle',{cx:12,cy:12,r:10,fill:'#181824',stroke:'currentColor','stroke-width':2}],['path',{d:'M7 3v18M12 2v20M17 3v18M3 7h18M2 12h20M3 17h18',stroke:'currentColor','stroke-width':1.2,fill:'none'}]],
- secondary:[['circle',{cx:12,cy:12,r:8.2,fill:'currentColor',stroke:'#f2ffff','stroke-width':1}]],
- gated:[['circle',{cx:12,cy:12,r:8.9,fill:'none',stroke:'currentColor','stroke-width':2.6}],['circle',{cx:12,cy:12,r:4.7,fill:'currentColor',stroke:'#142137','stroke-width':1.2}]],
+ secondary:[['path',{d:'M3 7h18v14H3zM6 3h12v4H6z',fill:'currentColor'}],['path',{d:'M3 12h18M10 10h4v5h-4z',stroke:'#142137','stroke-width':1.5,fill:'none'}]],
+ gated:[['path',{d:'M5 10h14v11H5zM8 10V6a4 4 0 0 1 8 0v4',fill:'currentColor',stroke:'currentColor','stroke-width':2}],['path',{d:'M12 14v4',stroke:'#142137','stroke-width':2,'stroke-linecap':'round'}]],
  bolts:[['path',{d:'M7 3 16 18M17 3 8 18M5 3l7 10M19 3l-7 10',fill:'none',stroke:'currentColor','stroke-width':2.5,'stroke-linecap':'round'}],['circle',{cx:7,cy:19,r:3,fill:'none',stroke:'currentColor','stroke-width':1.8}],['circle',{cx:17,cy:19,r:3,fill:'none',stroke:'currentColor','stroke-width':1.8}]],
  grapple:[['path',{d:'M3 19 14 7c3-3 8-2 8 2 0 3-3 5-5 3-2-2-1-5 2-5M9 12l5 5M13 18l-3 3',fill:'none',stroke:'currentColor','stroke-width':2.5,'stroke-linecap':'round','stroke-linejoin':'round'}]],
  clothes:[['path',{d:'m7 3 5 2 5-2 5 5-4 4-2-2v11H8V10l-2 2-4-4 5-5Z',fill:'currentColor',stroke:'#26192f','stroke-width':1}]],
@@ -30,7 +30,7 @@ const markerIcons={
  power:[['path',{d:'m14 1-9 13h7l-2 9 10-14h-7l1-8Z',fill:'currentColor',stroke:'#18202b','stroke-width':.9}]],
  powder:[['path',{d:'M6 3h12l2 18H4L6 3Z',fill:'currentColor',stroke:'#f0d5aa','stroke-width':1.2}],['path',{d:'M7 9h10M8 13h8',fill:'none',stroke:'#312138','stroke-width':1.5}]],
  water:[['path',{d:'M12 2C9 7 5 11 5 15a7 7 0 0 0 14 0c0-4-4-8-7-13Z',fill:'currentColor',stroke:'#ceffff','stroke-width':1}],['path',{d:'M8 16c0 2 1 3 3 3',fill:'none',stroke:'#0e5872','stroke-width':1.5,'stroke-linecap':'round'}]],
- chest:[['circle',{cx:12,cy:12,r:6,fill:'currentColor',stroke:'#202025','stroke-width':1.2}]]
+ chest:[['path',{d:'M2 10Q2 4 8 4h8q6 0 6 6v10H2z',fill:'currentColor',stroke:'#202025','stroke-width':1.2}],['path',{d:'M2 11h20M10 10h4v5h-4z',fill:'none',stroke:'#202025','stroke-width':1.5}]]
 };
 const makeMarkerIcon=cat=>{
  const image=svg('svg',{viewBox:'0 0 24 24',width:22,height:22,'aria-hidden':'true',focusable:'false',class:'j183-svg'});
