@@ -13,13 +13,13 @@
     },
     "shipwreck": {
       "activeIds": [
-        "shipwreck-paleto-forest-845-6046"
+        "shipwreck-dec6-cape-catfish"
       ],
-      "checkedAtUtc": "2026-12-05T06:00:00.000Z",
-      "validUntilUtc": "2026-12-06T06:00:00.000Z",
+      "checkedAtUtc": "2026-12-06T06:00:00.000Z",
+      "validUntilUtc": "2026-12-07T06:00:00.000Z",
       "source": "https://gtamap.io/gta-online/daily/shipwreck/",
       "confidence": "calculated_unconfirmed_in_game",
-      "sourceObservation": "Dated December 5, 06:00 UTC report; Paleto Bay south headland coordinates match existing catalog."
+      "sourceObservation": "December 6 dated active location, Cape Catfish jetty; approximate coordinates."
     },
     "street-dealers": {
       "activeIds": [
@@ -132,7 +132,7 @@
   },
   "checkedAtUtc": "2026-12-06T13:20:16.046Z",
   "status": "current-groups-calculated-not-gameplay-verified",
-  "notes": "6/9 current groups, 23/44 selected locations; other groups historical only; calculated, not gameplay verified.",
+  "notes": "7/9 current groups, 24/44 selected locations; other groups historical only; calculated, not gameplay verified.",
   "supportedGroups": [
     "cayo-chests",
     "gun-van",
@@ -2041,6 +2041,15 @@
       "x": -2557.9,
       "y": 2302,
       "sourceUrl": "https://gtamap.io/gta-online/daily/ls-tags/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "shipwreck-dec6-cape-catfish",
+      "activityId": "shipwreck",
+      "name": "Cape Catfish · south of jetty",
+      "x": 3947.4,
+      "y": 4403.3,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/shipwreck/",
       "confidence": "approximate"
     }
   ],
