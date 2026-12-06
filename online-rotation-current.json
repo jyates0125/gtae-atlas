@@ -60,22 +60,22 @@
     },
     "hidden-caches": {
       "activeIds": [
-        "hidden-caches-gtamap-16",
-        "hidden-caches-gtamap-25",
-        "hidden-caches-gtamap-56",
-        "hidden-caches-gtamap-59",
-        "hidden-caches-gtamap-69",
-        "hidden-caches-gtamap-70",
-        "hidden-caches-gtamap-77",
-        "hidden-caches-gtamap-78",
-        "hidden-caches-gtamap-83",
-        "hidden-caches-gtamap-97"
+        "hidden-caches-gtamap-5",
+        "hidden-caches-dec6-vespucci-jetty",
+        "hidden-caches-lago-zancudo-north",
+        "hidden-caches-gtamap-57",
+        "hidden-caches-gtamap-68",
+        "hidden-caches-gtamap-73",
+        "hidden-caches-gtamap-82",
+        "hidden-caches-gtamap-92",
+        "hidden-caches-gtamap-97",
+        "hidden-caches-gtamap-98"
       ],
-      "checkedAtUtc": "2026-12-05T06:00:00.000Z",
-      "validUntilUtc": "2026-12-06T06:00:00.000Z",
+      "checkedAtUtc": "2026-12-06T06:00:00.000Z",
+      "validUntilUtc": "2026-12-07T06:00:00.000Z",
       "source": "https://gtamap.io/gta-online/daily/hidden-caches/",
       "confidence": "calculated_unconfirmed_in_game",
-      "sourceObservation": "December 5 dated report; ten individual active positions matched by game-world coordinates; two added approximate single-source references."
+      "sourceObservation": "December 6 dated GTAMap selection; matched by coordinates; new references approximate."
     },
     "smoke-products": {
       "activeIds": [
@@ -2014,6 +2014,15 @@
       "x": 1101,
       "y": -335.2,
       "sourceUrl": "https://gtamap.io/gta-online/daily/gun-van/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "hidden-caches-dec6-vespucci-jetty",
+      "activityId": "hidden-caches",
+      "name": "Vespucci jetty",
+      "x": -1295.9,
+      "y": -1948.6,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/hidden-caches/",
       "confidence": "approximate"
     }
   ],
