@@ -79,23 +79,23 @@
     },
     "smoke-products": {
       "activeIds": [
-        "smoke-products-gtamap-1",
-        "smoke-products-gtamap-2",
-        "smoke-products-gtamap-5",
-        "smoke-products-kortz-center",
-        "smoke-products-gtamap-12",
-        "smoke-products-gentry-manor",
-        "smoke-products-gtamap-24",
+        "smoke-products-gtamap-13",
         "smoke-products-cockingend-drive",
-        "smoke-products-elysian-security-booth",
-        "smoke-products-sandy-shores-senora"
+        "smoke-products-gentry-manor",
+        "smoke-products-gtamap-16",
+        "smoke-products-gtamap-22",
+        "smoke-products-gtamap-24",
+        "smoke-products-west-mirror-drive",
+        "smoke-products-gtamap-15",
+        "smoke-products-gtamap-19",
+        "smoke-products-gtamap-21"
       ],
-      "checkedAtUtc": "2026-12-05T06:00:00.000Z",
-      "validUntilUtc": "2026-12-06T06:00:00.000Z",
+      "checkedAtUtc": "2026-12-06T06:00:00.000Z",
+      "validUntilUtc": "2026-12-07T06:00:00.000Z",
       "source": "https://gtadb.net/gta-online-map/smoke-on-the-water-products/?mode=current",
       "comparisonSource": "https://gtamap.io/gta-online/daily/smoke-on-the-water/",
       "confidence": "calculated_unconfirmed_in_game",
-      "sourceObservation": "GTADB Dec 5 current-only map, ten individual popups labeled today's location and active until Dec 6 06:00 UTC (#1,2,5,7,12,20,24,26,27,30). Each marker matched by cursor-read game-world position to nearest unique existing GTAMap reference within 26 game units (not source display number); some geographic labels differ. Static comparison is not another dated active list."
+      "sourceObservation": "December 6 dated GTADB current map: ten active locations #13,26,20,16,22,24,18,15,19,21; matched by cursor coordinates to ten unique existing catalog IDs within 22 game units, not display numbers. Calculated, not gameplay verified."
     },
     "cayo-stashes": {
       "activeIds": [
@@ -130,9 +130,9 @@
       "sourceObservation": "GTADB December 6 current-only map: ten individually observed active popups #24,9,16,18,12,3,19,21,25,13. Nine coordinate matches within 0.07 game units; #18 added using displayed source coordinates. Activation points only, not gameplay verified."
     }
   },
-  "checkedAtUtc": "2026-12-06T13:28:43.760Z",
+  "checkedAtUtc": "2026-12-06T13:31:25.694Z",
   "status": "current-groups-calculated-not-gameplay-verified",
-  "notes": "8/9 current groups, 34/44 selected locations; smoke products historical only; calculated, not gameplay verified.",
+  "notes": "9/9 current groups, 44/44 selected locations; calculated, not gameplay verified.",
   "supportedGroups": [
     "cayo-chests",
     "gun-van",
