@@ -99,15 +99,15 @@
     },
     "cayo-stashes": {
       "activeIds": [
-        "cayo-stash-4",
-        "cayo-stash-11"
+        "cayo-stash-7",
+        "cayo-stash-10"
       ],
-      "checkedAtUtc": "2026-12-05T06:00:00.000Z",
-      "validUntilUtc": "2026-12-06T06:00:00.000Z",
+      "checkedAtUtc": "2026-12-06T06:00:00.000Z",
+      "validUntilUtc": "2026-12-07T06:00:00.000Z",
       "source": "https://gtamap.io/gta-online/daily/buried-stashes/",
       "comparisonSource": "https://www.gtaboss.gg/gta-5-online/collectibles/buried-stashes",
       "confidence": "calculated_unconfirmed_in_game",
-      "sourceObservation": "December 5 dated selection; campsite and North Dock channel road-end locations matched by physical landmark, comparison page used for landmark only (not current-date corroboration)."
+      "sourceObservation": "December 6 dated selection; water tower and northeast crop fields independently matched by landmark."
     },
     "junk-skydives": {
       "activeIds": [
@@ -132,7 +132,7 @@
   },
   "checkedAtUtc": "2026-12-06T13:20:16.046Z",
   "status": "current-groups-calculated-not-gameplay-verified",
-  "notes": "5/9 current groups, 21/44 selected locations; other groups historical only; calculated, not gameplay verified.",
+  "notes": "6/9 current groups, 23/44 selected locations; other groups historical only; calculated, not gameplay verified.",
   "supportedGroups": [
     "cayo-chests",
     "gun-van",
@@ -2205,6 +2205,17 @@
       "comparisonSource": "https://www.gtaboss.gg/gta-5-online/collectibles/buried-stashes",
       "confidence": "source-crosschecked",
       "sourceObservation": "Individual game-world XY reference; independently matching landmark description, not an independent coordinate survey."
+    },
+    {
+      "id": "cayo-stash-10",
+      "activityId": "cayo-stashes",
+      "name": "Northeast crop fields",
+      "x": 5362.1,
+      "y": -5170.1,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/buried-stashes/",
+      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/collectibles/buried-stashes",
+      "confidence": "source-crosschecked",
+      "sourceObservation": "Reported XY and independently matched permanent landmark; not gameplay verified."
     }
   ]
 }
