@@ -3,13 +3,13 @@
   "rotations": {
     "gun-van": {
       "activeIds": [
-        "gun-van-sandy-shores-1796-3900"
+        "gun-van-dec6-mirror-park-hearty-taco"
       ],
-      "checkedAtUtc": "2026-12-05T06:00:00.000Z",
-      "validUntilUtc": "2026-12-06T06:00:00.000Z",
+      "checkedAtUtc": "2026-12-06T06:00:00.000Z",
+      "validUntilUtc": "2026-12-07T06:00:00.000Z",
       "source": "https://gtamap.io/gta-online/daily/gun-van/",
       "confidence": "calculated_unconfirmed_in_game",
-      "sourceObservation": "Dec 5 GTAMap dated Sandy Shores; GTA Boss Dec 4 forecast agrees geographically."
+      "sourceObservation": "December 6 dated GTAMap selection; matched by coordinates; new references approximate."
     },
     "shipwreck": {
       "activeIds": [
@@ -2006,6 +2006,15 @@
       "comparisonSource": "https://gtadb.net/gta-online-map/junk-energy-skydives/?mode=current",
       "confidence": "approximate",
       "sourceObservation": "GTADB Dec 5 selected activation point #11, exact coordinate readback matches named GTAMap permanent activation location within 0.1 game units. Not independently verified in game."
+    },
+    {
+      "id": "gun-van-dec6-mirror-park-hearty-taco",
+      "activityId": "gun-van",
+      "name": "Mirror Park Hearty Taco",
+      "x": 1101,
+      "y": -335.2,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/gun-van/",
+      "confidence": "approximate"
     }
   ],
   "islandCatalog": [
