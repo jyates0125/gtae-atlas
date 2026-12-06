@@ -23,15 +23,15 @@
     },
     "street-dealers": {
       "activeIds": [
-        "street-dealers-dec5-grapeseed-ltd",
-        "street-dealers-dec5-cypress-flats-slaughterhouse",
-        "street-dealers-cape-catfish-3729-4525"
+        "street-dealers-dec6-lsia-customs",
+        "street-dealers-mirror-park-1173-388",
+        "street-dealers-dec5-cypress-flats-slaughterhouse"
       ],
-      "checkedAtUtc": "2026-12-05T07:00:00.000Z",
-      "validUntilUtc": "2026-12-06T07:00:00.000Z",
+      "checkedAtUtc": "2026-12-06T07:00:00.000Z",
+      "validUntilUtc": "2026-12-07T07:00:00.000Z",
       "source": "https://gtamap.io/gta-online/daily/street-dealers/",
       "confidence": "calculated_unconfirmed_in_game",
-      "sourceObservation": "GTAMap.io explicitly dated December 5; matched by XY, new coordinates approximate; source labels reset 06:00, feed uses deployed 07:00 contract."
+      "sourceObservation": "December 6 dated GTAMap locations matched by coordinates; new LSIA reference approximate; feed retains 07:00 UTC contract."
     },
     "ls-tags": {
       "activeIds": [
@@ -130,9 +130,9 @@
       "sourceObservation": "GTADB Dec 5 current-only map, ten individual popups marked today's activation point (#2,3,5,9,11,16,19,21,22,25). Popup source coordinates match eight existing GTAMap activation points plus Sandy Shores Airfield and LSIA within 0.1 game units. Static comparison only; no jump-start or landing coordinates and no gameplay verification."
     }
   },
-  "checkedAtUtc": "2026-12-05T15:22:57.000Z",
+  "checkedAtUtc": "2026-12-06T13:20:16.046Z",
   "status": "current-groups-calculated-not-gameplay-verified",
-  "notes": "9/9 current groups, 44/44 selected locations; calculated, not gameplay verified. Some coordinate references approximate. Capture time records this publication check, not independent re-verification of carried groups.",
+  "notes": "4/9 current groups, 16/44 selected locations; other groups historical only; calculated, not gameplay verified.",
   "supportedGroups": [
     "cayo-chests",
     "gun-van",
@@ -2023,6 +2023,15 @@
       "x": -1295.9,
       "y": -1948.6,
       "sourceUrl": "https://gtamap.io/gta-online/daily/hidden-caches/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "street-dealers-dec6-lsia-customs",
+      "activityId": "street-dealers",
+      "name": "LSIA · Los Santos Customs",
+      "x": -1145,
+      "y": -2048.5,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/street-dealers/",
       "confidence": "approximate"
     }
   ],
