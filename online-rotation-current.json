@@ -111,28 +111,28 @@
     },
     "junk-skydives": {
       "activeIds": [
-        "junk-skydives-fib-headquarters",
-        "junk-skydives-rockford-hills",
-        "junk-skydives-mount-chiliad",
+        "junk-skydives-zancudo-river",
         "junk-skydives-sandy-shores-airfield",
-        "junk-skydives-lsia",
         "junk-skydives-grand-senora-desert",
+        "junk-skydives-gtadb-18",
+        "junk-skydives-palmer-taylor",
+        "junk-skydives-rockford-hills",
         "junk-skydives-alta",
         "junk-skydives-del-perro-pier",
-        "junk-skydives-baytree-canyon",
-        "junk-skydives-vespucci-canals"
+        "junk-skydives-vespucci-canals",
+        "junk-skydives-la-puerta"
       ],
-      "checkedAtUtc": "2026-12-05T06:00:00.000Z",
-      "validUntilUtc": "2026-12-06T06:00:00.000Z",
+      "checkedAtUtc": "2026-12-06T06:00:00.000Z",
+      "validUntilUtc": "2026-12-07T06:00:00.000Z",
       "source": "https://gtadb.net/gta-online-map/junk-energy-skydives/?mode=current",
       "comparisonSource": "https://gtamap.io/gta-online/daily/junk-energy-skydives/",
       "confidence": "calculated_unconfirmed_in_game",
-      "sourceObservation": "GTADB Dec 5 current-only map, ten individual popups marked today's activation point (#2,3,5,9,11,16,19,21,22,25). Popup source coordinates match eight existing GTAMap activation points plus Sandy Shores Airfield and LSIA within 0.1 game units. Static comparison only; no jump-start or landing coordinates and no gameplay verification."
+      "sourceObservation": "GTADB December 6 current-only map: ten individually observed active popups #24,9,16,18,12,3,19,21,25,13. Nine coordinate matches within 0.07 game units; #18 added using displayed source coordinates. Activation points only, not gameplay verified."
     }
   },
-  "checkedAtUtc": "2026-12-06T13:20:16.046Z",
+  "checkedAtUtc": "2026-12-06T13:28:43.760Z",
   "status": "current-groups-calculated-not-gameplay-verified",
-  "notes": "7/9 current groups, 24/44 selected locations; other groups historical only; calculated, not gameplay verified.",
+  "notes": "8/9 current groups, 34/44 selected locations; smoke products historical only; calculated, not gameplay verified.",
   "supportedGroups": [
     "cayo-chests",
     "gun-van",
@@ -2051,6 +2051,15 @@
       "y": 4403.3,
       "sourceUrl": "https://gtamap.io/gta-online/daily/shipwreck/",
       "confidence": "approximate"
+    },
+    {
+      "id": "junk-skydives-gtadb-18",
+      "activityId": "junk-skydives",
+      "name": "Junk Energy Skydive · Activation point #18",
+      "x": -1522.113,
+      "y": 1491.642,
+      "sourceUrl": "https://gtadb.net/gta-online-map/junk-energy-skydives/?mode=current",
+      "confidence": "source-supported"
     }
   ],
   "islandCatalog": [
