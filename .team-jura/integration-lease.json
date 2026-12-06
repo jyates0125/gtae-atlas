@@ -1,14 +1,14 @@
 {
   "schema": 1,
   "resource": "public GTAE shared integration",
-  "state": "held",
-  "owner": "Aura charter integration",
-  "token": "manual-dec06-pr500-1796566054848",
-  "acquiredAtUtc": "2026-12-06T14:07:34.848Z",
-  "reviewAfterUtc": "2026-12-06T14:27:34.848Z",
+  "state": "free",
+  "owner": null,
+  "token": null,
+  "acquiredAtUtc": null,
+  "reviewAfterUtc": null,
   "notes": "Coordination ref only. Never merge into product branches. Acquire with a non-forced expected-head update to a direct child; reread token. Release only own token. Review-after is a stale-warning, not permission to steal.",
-  "previousToken": "manual-dec06-pr501-1796565898394",
-  "lastReleaseUtc": "2026-12-06T14:06:14.661Z",
+  "previousToken": "manual-dec06-pr500-1796566054848",
+  "lastReleaseUtc": "2026-12-06T14:07:51.004Z",
   "lastProbe": "competing update rejected",
-  "lastReleaseReceipt": "PR501 merged development 035c858; PR502 isolated production candidate awaiting CI"
+  "lastReleaseReceipt": "{\"sha\":\"0ae567c1f2090da5efa4fd05433c97c91e807ad4\",\"merged\":true,\"message\":\"Pull Request successfully merged\"}"
 }
