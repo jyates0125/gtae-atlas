@@ -74,7 +74,7 @@ try:
             expect(van).to_have_attribute("aria-pressed","false")
             van_glyph=van.locator("svg path").get_attribute("d")
             van_color=van.locator(".legend-symbol").evaluate("(e)=>getComputedStyle(e).color")
-            assert van_color=="rgb(244, 182, 106)",van_color
+            assert van_color=="rgb(82, 101, 125)",van_color
             assert van_glyph, "Gun Van must have a glyph geometry"
             van.click()
             expect(van).to_have_attribute("aria-pressed","true")
@@ -129,11 +129,11 @@ try:
                 approximate_glyph=ap.locator("#selectedName .j4730-selected-glyph")
                 expect(approximate_glyph.locator("path")).to_have_attribute("d",van_glyph)
                 expect(approximate_glyph.locator("path")).to_have_css("fill",van_color)
-                expect(approximate_glyph.locator("circle.jura-approximate-reference-outline")).to_have_attribute("stroke-dasharray","3 2.5")
+                expect(approximate_glyph.locator("circle.jura-approximate-reference-outline")).to_have_count(0)
                 assert "?" not in (approximate_glyph.text_content() or "")
                 expect(ap.locator("#j395-selected-guide")).to_contain_text("Approximate reference")
-                ap.wait_for_function("window.__approxDashStrokes>0",timeout=15000)
-                print(f"PASS {engine} {width}px approximate activity glyph, category paint, native canvas outline and uncertainty detail",flush=True)
+                assert ap.evaluate("window.__approxDashStrokes")==0
+                print(f"PASS {engine} {width}px approximate activity glyph, category paint, no enclosing circle and uncertainty detail",flush=True)
             finally:
                 approx_ctx.close()
             # Fresh visitor with an expired feed: no stale or unrelated default pins.
