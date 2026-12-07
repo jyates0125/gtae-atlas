@@ -3,13 +3,14 @@
   "rotations": {
     "gun-van": {
       "activeIds": [
-        "gun-van-dec6-mirror-park-hearty-taco"
+        "gun-van-terminal-779-3266"
       ],
-      "checkedAtUtc": "2026-12-06T06:00:00.000Z",
-      "validUntilUtc": "2026-12-07T06:00:00.000Z",
+      "checkedAtUtc": "2026-12-07T06:00:00.000Z",
+      "validUntilUtc": "2026-12-08T06:00:00.000Z",
       "source": "https://gtamap.io/gta-online/daily/gun-van/",
+      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/gun-van",
       "confidence": "calculated_unconfirmed_in_game",
-      "sourceObservation": "December 6 dated GTAMap selection; matched by coordinates; new references approximate."
+      "sourceObservation": "December 7 dated GTAMap and GTA Boss agree on Terminal; coordinates approximate, not gameplay verified."
     },
     "shipwreck": {
       "activeIds": [
@@ -130,9 +131,9 @@
       "sourceObservation": "GTADB December 6 current-only map: ten individually observed active popups #24,9,16,18,12,3,19,21,25,13. Nine coordinate matches within 0.07 game units; #18 added using displayed source coordinates. Activation points only, not gameplay verified."
     }
   },
-  "checkedAtUtc": "2026-12-06T13:31:25.694Z",
+  "checkedAtUtc": "2026-12-07T10:23:49.000Z",
   "status": "current-groups-calculated-not-gameplay-verified",
-  "notes": "9/9 current groups, 44/44 selected locations; calculated, not gameplay verified.",
+  "notes": "1/9 current groups, 1/44 selected locations; calculated, not gameplay verified.",
   "supportedGroups": [
     "cayo-chests",
     "gun-van",
@@ -2062,6 +2063,16 @@
       "confidence": "source-crosschecked",
       "comparisonSource": "https://gtamap.io/gta-online/daily/junk-energy-skydives/",
       "sourceObservation": "GTADB activation coordinates -1522.113,1491.642 independently matched GTAMap Tongva Valley -1522.1,1491.6."
+    },
+    {
+      "id": "gun-van-terminal-779-3266",
+      "activityId": "gun-van",
+      "name": "Gun Van · Terminal southwest corner",
+      "x": 779.1,
+      "y": -3266.3,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/gun-van/",
+      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/gun-van",
+      "confidence": "approximate"
     }
   ],
   "islandCatalog": [
