@@ -14,13 +14,13 @@
     },
     "shipwreck": {
       "activeIds": [
-        "shipwreck-dec6-cape-catfish"
+        "shipwreck-humane-labs-3647-3121"
       ],
-      "checkedAtUtc": "2026-12-06T06:00:00.000Z",
-      "validUntilUtc": "2026-12-07T06:00:00.000Z",
+      "checkedAtUtc": "2026-12-07T06:00:00.000Z",
+      "validUntilUtc": "2026-12-08T06:00:00.000Z",
       "source": "https://gtamap.io/gta-online/daily/shipwreck/",
       "confidence": "calculated_unconfirmed_in_game",
-      "sourceObservation": "December 6 dated active location, Cape Catfish jetty; approximate coordinates."
+      "sourceObservation": "December 7 dated current selection; physical coordinates reconciled against existing catalog and archive; new individual approximate entries where absent. Not gameplay verified."
     },
     "street-dealers": {
       "activeIds": [
@@ -100,15 +100,14 @@
     },
     "cayo-stashes": {
       "activeIds": [
-        "cayo-stash-7",
-        "cayo-stash-10"
+        "cayo-stash-5",
+        "cayo-stash-18"
       ],
-      "checkedAtUtc": "2026-12-06T06:00:00.000Z",
-      "validUntilUtc": "2026-12-07T06:00:00.000Z",
+      "checkedAtUtc": "2026-12-07T06:00:00.000Z",
+      "validUntilUtc": "2026-12-08T06:00:00.000Z",
       "source": "https://gtamap.io/gta-online/daily/buried-stashes/",
-      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/collectibles/buried-stashes",
       "confidence": "calculated_unconfirmed_in_game",
-      "sourceObservation": "December 6 dated selection; water tower and northeast crop fields independently matched by landmark."
+      "sourceObservation": "December 7 dated current selection; physical coordinates reconciled against existing catalog and archive; new individual approximate entries where absent. Not gameplay verified."
     },
     "junk-skydives": {
       "activeIds": [
@@ -133,7 +132,7 @@
   },
   "checkedAtUtc": "2026-12-07T13:24:00.000Z",
   "status": "current-groups-calculated-not-gameplay-verified",
-  "notes": "4/9 current groups, 19/44 selected locations; calculated, not gameplay verified.",
+  "notes": "6/9 current groups, 22/44 selected locations; calculated, not gameplay verified.",
   "supportedGroups": [
     "cayo-chests",
     "gun-van",
@@ -2100,6 +2099,15 @@
       "y": 165.9,
       "sourceUrl": "https://gtamap.io/gta-online/daily/hidden-caches/",
       "confidence": "approximate"
+    },
+    {
+      "id": "shipwreck-humane-labs-3647-3121",
+      "activityId": "shipwreck",
+      "name": "Humane Labs south coastline",
+      "x": 3646.9,
+      "y": 3120.7,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/shipwreck/",
+      "confidence": "approximate"
     }
   ],
   "islandCatalog": [
@@ -2274,6 +2282,15 @@
       "comparisonSource": "https://www.gtaboss.gg/gta-5-online/collectibles/buried-stashes",
       "confidence": "source-crosschecked",
       "sourceObservation": "Reported XY and independently matched permanent landmark; not gameplay verified."
+    },
+    {
+      "id": "cayo-stash-5",
+      "activityId": "cayo-stashes",
+      "name": "Lookout tower anti-aircraft battery",
+      "x": 5137,
+      "y": -5524.7,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/buried-stashes/",
+      "confidence": "approximate"
     }
   ]
 }
