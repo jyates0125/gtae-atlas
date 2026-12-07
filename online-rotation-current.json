@@ -50,14 +50,15 @@
     },
     "cayo-chests": {
       "activeIds": [
-        "cayo-chest-4",
-        "cayo-chest-13"
+        "cayo-chest-10",
+        "cayo-chest-19"
       ],
-      "checkedAtUtc": "2026-12-06T06:00:00.000Z",
-      "validUntilUtc": "2026-12-07T06:00:00.000Z",
+      "checkedAtUtc": "2026-12-07T06:00:00.000Z",
+      "validUntilUtc": "2026-12-08T06:00:00.000Z",
       "source": "https://gtamap.io/gta-online/daily/treasure-chests/",
+      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/dailies",
       "confidence": "calculated_unconfirmed_in_game",
-      "sourceObservation": "December 6 dated GTAMap selection; canonical north drop zone land and west islet underwater IDs."
+      "sourceObservation": "December 7 GTAMap active #10 red crane (4854.8,-5162.7) and #19 underwater jetty (4942.1,-5168.1); existing chest ID numbering follows GTAMap."
     },
     "hidden-caches": {
       "activeIds": [
@@ -80,23 +81,23 @@
     },
     "smoke-products": {
       "activeIds": [
+        "smoke-products-gtamap-4",
+        "smoke-products-kortz-center",
+        "smoke-products-gtamap-8",
+        "smoke-products-gtamap-9",
+        "smoke-products-gtamap-11",
         "smoke-products-gtamap-13",
-        "smoke-products-cockingend-drive",
-        "smoke-products-gentry-manor",
+        "smoke-products-vinewood-bowl",
         "smoke-products-gtamap-16",
-        "smoke-products-gtamap-22",
-        "smoke-products-gtamap-24",
         "smoke-products-west-mirror-drive",
-        "smoke-products-gtamap-15",
-        "smoke-products-gtamap-19",
-        "smoke-products-gtamap-21"
+        "smoke-products-gtamap-29"
       ],
-      "checkedAtUtc": "2026-12-06T06:00:00.000Z",
-      "validUntilUtc": "2026-12-07T06:00:00.000Z",
-      "source": "https://gtadb.net/gta-online-map/smoke-on-the-water-products/?mode=current",
+      "checkedAtUtc": "2026-12-07T06:00:00.000Z",
+      "validUntilUtc": "2026-12-08T06:00:00.000Z",
+      "source": "https://www.gtaboss.gg/gta-5-online/dailies",
       "comparisonSource": "https://gtamap.io/gta-online/daily/smoke-on-the-water/",
       "confidence": "calculated_unconfirmed_in_game",
-      "sourceObservation": "December 6 dated GTADB current map: ten active locations #13,26,20,16,22,24,18,15,19,21; matched by cursor coordinates to ten unique existing catalog IDs within 22 game units, not display numbers. Calculated, not gameplay verified."
+      "sourceObservation": "December 7 GTA Boss active list matched to GTAMap permanent location numbers, regions and physical XY; not gameplay verified."
     },
     "cayo-stashes": {
       "activeIds": [
@@ -132,7 +133,7 @@
   },
   "checkedAtUtc": "2026-12-07T13:24:00.000Z",
   "status": "current-groups-calculated-not-gameplay-verified",
-  "notes": "6/9 current groups, 22/44 selected locations; calculated, not gameplay verified.",
+  "notes": "8/9 current groups, 34/44 selected locations; calculated, not gameplay verified.",
   "supportedGroups": [
     "cayo-chests",
     "gun-van",
@@ -2107,6 +2108,16 @@
       "x": 3646.9,
       "y": 3120.7,
       "sourceUrl": "https://gtamap.io/gta-online/daily/shipwreck/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "smoke-products-gtamap-11",
+      "activityId": "smoke-products",
+      "name": "Arthur's Pass Trails sign",
+      "x": -373.6,
+      "y": 1257.9,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/smoke-on-the-water/",
+      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/dailies",
       "confidence": "approximate"
     }
   ],
