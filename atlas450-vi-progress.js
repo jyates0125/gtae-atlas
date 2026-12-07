@@ -41,7 +41,8 @@ function start(w){
   const profileEnabled=!!d.getElementById('viJourney')&&new URLSearchParams(w.location.search).get('mode')==='vi';
   const fragment='#activity-playthrough=',linked=profileEnabled&&w.location.hash.startsWith(fragment)?w.location.hash.slice(fragment.length):null;
   let invalid=linked!==null&&!PROFILE.test(linked),profile=invalid?null:linked,state=clean(null,profile),blocked=false,busy=false,rawRecovery=null;
-  const drafts=new Map(),shell=E('details');shell.className='j450-progress';shell.append(E('summary','Leonida activities & discoveries'));if(!w.JuraAtlas85)shell.open=true;
+  const drafts=new Map(),shell=E('details');let guarded=false;
+  function protectDraft(e){e.preventDefault();e.returnValue=''}shell.className='j450-progress';shell.append(E('summary','Leonida activities & discoveries'));if(!w.JuraAtlas85)shell.open=true;
   shell.append(E('p','Reported in-game Progress totals and 100% targets. Enter your own game counts; no account connection. These are selected completion requirements, not an overall percentage or a complete checklist.'));
   const select=E('select');select.id='j450-scope';select.setAttribute('aria-label','Activity count playthrough');
   const scopeNote=E('p');scopeNote.id='j450-scope-note';
@@ -51,7 +52,8 @@ function start(w){
   const stunt=E('p');stunt.id='j450-stunts';
   const discard=E('button','Discard unsaved count edits');discard.type='button';discard.id='j450-discard';
   const recover=E('button','Download unreadable original counts');recover.type='button';recover.id='j450-recover';
-  shell.append(stunt,status,discard,recover);
+  const exportDraft=E('button','Download unsaved count edits');exportDraft.type='button';exportDraft.id='j450-draft-download';
+  shell.append(stunt,status,discard,exportDraft,recover);
   const inputs=[];
   function refreshProfiles(){
    if(!profileEnabled)return true;
@@ -65,7 +67,7 @@ function start(w){
    scopeNote.textContent=invalid||missing?'Choose an available local playthrough or unassigned counts explicitly.': 'Choose independently of Discovery. Existing counts stay unassigned; no automatic transfer.';
    return !missing&&!invalid;
   }
-  function buttons(){select.disabled=busy;discard.hidden=drafts.size===0;discard.disabled=busy;recover.hidden=rawRecovery===null;for(const {input} of inputs)input.disabled=blocked||busy;}
+  function buttons(){const pending=drafts.size>0||busy;if(pending!==guarded){guarded=pending;if(guarded)w.addEventListener('beforeunload',protectDraft);else w.removeEventListener('beforeunload',protectDraft)}select.disabled=busy;discard.hidden=drafts.size===0;discard.disabled=busy;exportDraft.hidden=drafts.size===0;exportDraft.disabled=busy;recover.hidden=rawRecovery===null;for(const {input} of inputs)input.disabled=blocked||busy;}
   function refresh(){
    const available=refreshProfiles();
    try{
@@ -83,7 +85,8 @@ function start(w){
   }
   async function save(id,input){
    if(blocked||busy)return;
-   const selected=profile,draft=drafts.get(id)||{value:input.value,expected:state.counts[id]||0};drafts.set(id,draft);
+   const selected=profile,draft=drafts.get(id)||{value:input.value,expected:state.counts[id]||0,badInput:input.validity.badInput};drafts.set(id,draft);
+   if(draft.badInput){status.textContent='Enter a valid whole number. Draft retained.';buttons();return}
    busy=true;buttons();
    try{
     const task=()=>{if(selected!==null&&!w.JuraVIJourney.read(w.localStorage).state.profiles.some(p=>p.id===selected))throw Error('Playthrough unavailable');return set(w.localStorage,id,draft.value===''?0:Number(draft.value),selected,draft.expected)};
@@ -97,7 +100,7 @@ function start(w){
    for(const [id,name,max,target] of rows.filter(r=>r[4]===group)){
     const label=E('label'),input=E('input');input.type='number';input.min='0';input.max=String(max);input.step='1';input.dataset.progressId=id;
     label.append(E('span',name+' · total '+max+(target===null?'':' · 100% target '+target)),input);section.append(label);inputs.push({id,input});
-    input.oninput=()=>{drafts.set(id,{value:input.value,expected:drafts.get(id)?.expected??(state.counts[id]||0)});status.textContent='Unsaved count edit.';buttons()};
+    input.oninput=()=>{drafts.set(id,{value:input.value,expected:drafts.get(id)?.expected??(state.counts[id]||0),badInput:input.validity.badInput});status.textContent='Unsaved count edit.';buttons()};
     input.onchange=()=>save(id,input);
    }
    shell.append(section)
@@ -114,7 +117,9 @@ function start(w){
    invalid=next!==null&&!PROFILE.test(next);profile=invalid?null:next;status.textContent='Activity scope changed.';refresh();
   });
   discard.onclick=()=>{if(drafts.size&&w.confirm('Discard unsaved count edits? Saved progress is unchanged.')){drafts.clear();status.textContent='Unsaved counts discarded.';refresh()}};
-  recover.onclick=()=>{if(rawRecovery===null)return;const a=E('a'),url=w.URL.createObjectURL(new w.Blob([rawRecovery],{type:'text/plain'}));a.href=url;a.download='gtae-leonida-original-counts.txt';d.body.append(a);a.click();a.remove();w.setTimeout(()=>w.URL.revokeObjectURL(url),2000)};
+  function download(content,name,type){const a=E('a'),url=w.URL.createObjectURL(new w.Blob([content],{type}));a.href=url;a.download=name;d.body.append(a);a.click();a.remove();w.setTimeout(()=>w.URL.revokeObjectURL(url),2000)}
+  exportDraft.onclick=()=>{if(busy||!drafts.size)return;download(JSON.stringify({kind:'leonida-unsaved-activity-recovery',scope:'vi-story',profile,edits:[...drafts].map(([id,draft])=>({id,...draft}))},null,2),'gtae-leonida-unsaved-counts.json','application/json');status.textContent='Unsaved edits downloaded for manual recovery; no saved counts changed. Invalid partial numbers may need to be re-entered.'};
+  recover.onclick=()=>{if(rawRecovery!==null)download(rawRecovery,'gtae-leonida-original-counts.txt','text/plain')};
   const places=E('details');places.append(E('summary','Golf and pool location directory · 12 references'),E('p','Use the named area to search our map. Exact activity coordinates are not yet verified.'));
   for(const [name,area,type] of venues){const row=E('p');row.append(E('strong',name+' · '+type),E('span',' — '+area+' '));const a=E('a','Search map');a.href='./atlas-vi.html?search='+encodeURIComponent(name);row.append(a);places.append(row)}shell.append(places);
   const games=E('details');games.append(E('summary','Four playable video games'),E('p','Play each once for the reported completion requirement. Finish one for Stick Fiddler.'));for(const [name,location] of arcadeGames)games.append(E('p',name+' · '+location));shell.append(games);
