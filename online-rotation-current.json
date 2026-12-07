@@ -24,29 +24,29 @@
     },
     "street-dealers": {
       "activeIds": [
-        "street-dealers-dec6-lsia-customs",
-        "street-dealers-mirror-park-1173-388",
-        "street-dealers-dec5-cypress-flats-slaughterhouse"
+        "street-dealers-north-chumash-2177-4276",
+        "street-dealers-rockford-hills-760-208",
+        "street-dealers-dec7-broker-park"
       ],
-      "checkedAtUtc": "2026-12-06T07:00:00.000Z",
-      "validUntilUtc": "2026-12-07T07:00:00.000Z",
+      "checkedAtUtc": "2026-12-07T07:00:00.000Z",
+      "validUntilUtc": "2026-12-08T07:00:00.000Z",
       "source": "https://gtamap.io/gta-online/daily/street-dealers/",
       "confidence": "calculated_unconfirmed_in_game",
-      "sourceObservation": "December 6 dated GTAMap locations matched by coordinates; new LSIA reference approximate; feed retains 07:00 UTC contract."
+      "sourceObservation": "December 7 dated GTAMap current selection, matched by XY or individual approximate reference; not gameplay verified."
     },
     "ls-tags": {
       "activeIds": [
-        "ls-tags-gtamap-5",
-        "ls-tags-gtamap-7",
         "ls-tags-dec6-lago-zancudo-ron",
-        "ls-tags-legion-square",
-        "ls-tags-tataviam-bishops-chicken"
+        "ls-tags-gtamap-11",
+        "ls-tags-gtamap-17",
+        "ls-tags-strawberry-gabrielas-market",
+        "ls-tags-gtamap-26"
       ],
-      "checkedAtUtc": "2026-12-06T06:00:00.000Z",
-      "validUntilUtc": "2026-12-07T06:00:00.000Z",
+      "checkedAtUtc": "2026-12-07T06:00:00.000Z",
+      "validUntilUtc": "2026-12-08T06:00:00.000Z",
       "source": "https://gtamap.io/gta-online/daily/ls-tags/",
       "confidence": "calculated_unconfirmed_in_game",
-      "sourceObservation": "December 6 dated selection; five locations matched by coordinates, RON reference approximate."
+      "sourceObservation": "December 7 dated GTAMap current selection, matched by XY or individual approximate reference; not gameplay verified."
     },
     "cayo-chests": {
       "activeIds": [
@@ -61,22 +61,22 @@
     },
     "hidden-caches": {
       "activeIds": [
-        "hidden-caches-gtamap-5",
-        "hidden-caches-dec6-vespucci-jetty",
-        "hidden-caches-lago-zancudo-north",
-        "hidden-caches-gtamap-57",
-        "hidden-caches-gtamap-68",
-        "hidden-caches-gtamap-73",
-        "hidden-caches-gtamap-82",
-        "hidden-caches-gtamap-92",
-        "hidden-caches-gtamap-97",
-        "hidden-caches-gtamap-98"
+        "hidden-caches-dec7-banning",
+        "hidden-caches-gtamap-19",
+        "hidden-caches-dec7-banham-canyon",
+        "hidden-caches-north-chumash",
+        "hidden-caches-gtamap-52",
+        "hidden-caches-gtamap-56",
+        "hidden-caches-gtamap-58",
+        "hidden-caches-gtamap-74",
+        "hidden-caches-gtamap-87",
+        "hidden-caches-gtamap-88"
       ],
-      "checkedAtUtc": "2026-12-06T06:00:00.000Z",
-      "validUntilUtc": "2026-12-07T06:00:00.000Z",
+      "checkedAtUtc": "2026-12-07T06:00:00.000Z",
+      "validUntilUtc": "2026-12-08T06:00:00.000Z",
       "source": "https://gtamap.io/gta-online/daily/hidden-caches/",
       "confidence": "calculated_unconfirmed_in_game",
-      "sourceObservation": "December 6 dated GTAMap selection; matched by coordinates; new references approximate."
+      "sourceObservation": "December 7 dated GTAMap current selection, matched by XY or individual approximate reference; not gameplay verified."
     },
     "smoke-products": {
       "activeIds": [
@@ -131,9 +131,9 @@
       "sourceObservation": "GTADB December 6 current-only map: ten individually observed active popups #24,9,16,18,12,3,19,21,25,13. Nine coordinate matches within 0.07 game units; #18 added using displayed source coordinates. Activation points only, not gameplay verified."
     }
   },
-  "checkedAtUtc": "2026-12-07T10:23:49.000Z",
+  "checkedAtUtc": "2026-12-07T13:24:00.000Z",
   "status": "current-groups-calculated-not-gameplay-verified",
-  "notes": "1/9 current groups, 1/44 selected locations; calculated, not gameplay verified.",
+  "notes": "4/9 current groups, 19/44 selected locations; calculated, not gameplay verified.",
   "supportedGroups": [
     "cayo-chests",
     "gun-van",
@@ -2072,6 +2072,33 @@
       "y": -3266.3,
       "sourceUrl": "https://gtamap.io/gta-online/daily/gun-van/",
       "comparisonSource": "https://www.gtaboss.gg/gta-5-online/gun-van",
+      "confidence": "approximate"
+    },
+    {
+      "id": "street-dealers-dec7-broker-park",
+      "activityId": "street-dealers",
+      "name": "Broker Park",
+      "x": 814.6,
+      "y": -280.1,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/street-dealers/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "hidden-caches-dec7-banning",
+      "activityId": "hidden-caches",
+      "name": "Banning",
+      "x": 15.3,
+      "y": -2324,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/hidden-caches/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "hidden-caches-dec7-banham-canyon",
+      "activityId": "hidden-caches",
+      "name": "Banham Canyon",
+      "x": -3412.1,
+      "y": 165.9,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/hidden-caches/",
       "confidence": "approximate"
     }
   ],
