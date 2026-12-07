@@ -112,28 +112,28 @@
     },
     "junk-skydives": {
       "activeIds": [
-        "junk-skydives-zancudo-river",
+        "junk-skydives-mount-chiliad",
+        "junk-skydives-mount-josiah",
+        "junk-skydives-banham-canyon",
         "junk-skydives-sandy-shores-airfield",
-        "junk-skydives-grand-senora-desert",
-        "junk-skydives-gtadb-18",
-        "junk-skydives-palmer-taylor",
         "junk-skydives-rockford-hills",
-        "junk-skydives-alta",
-        "junk-skydives-del-perro-pier",
-        "junk-skydives-vespucci-canals",
-        "junk-skydives-la-puerta"
+        "junk-skydives-pillbox-hill",
+        "junk-skydives-palmer-taylor",
+        "junk-skydives-alamo-sea",
+        "junk-skydives-lsia",
+        "junk-skydives-gtadb-18"
       ],
-      "checkedAtUtc": "2026-12-06T06:00:00.000Z",
-      "validUntilUtc": "2026-12-07T06:00:00.000Z",
-      "source": "https://gtadb.net/gta-online-map/junk-energy-skydives/?mode=current",
+      "checkedAtUtc": "2026-12-07T06:00:00.000Z",
+      "validUntilUtc": "2026-12-08T06:00:00.000Z",
+      "source": "https://www.gtaboss.gg/gta-5-online/dailies",
       "comparisonSource": "https://gtamap.io/gta-online/daily/junk-energy-skydives/",
       "confidence": "calculated_unconfirmed_in_game",
-      "sourceObservation": "GTADB December 6 current-only map: ten individually observed active popups #24,9,16,18,12,3,19,21,25,13. Nine coordinate matches within 0.07 game units; #18 added using displayed source coordinates. Activation points only, not gameplay verified."
+      "sourceObservation": "December 7 GTA Boss #5,4,17,9,3,1,12,6,11,18; existing catalog historical crosswalk explicitly identifies #5 Mount Chiliad and #6 Alamo Sea; #9 Sandy Shores Airfield and #18 Tongva Valley reused; remaining landmark matches approximate. Not gameplay verified."
     }
   },
   "checkedAtUtc": "2026-12-07T13:24:00.000Z",
   "status": "current-groups-calculated-not-gameplay-verified",
-  "notes": "8/9 current groups, 34/44 selected locations; calculated, not gameplay verified.",
+  "notes": "9/9 current groups, 44/44 selected locations; calculated, not gameplay verified.",
   "supportedGroups": [
     "cayo-chests",
     "gun-van",
