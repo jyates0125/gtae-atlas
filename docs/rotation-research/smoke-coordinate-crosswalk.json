@@ -1,0 +1,458 @@
+{
+  "schemaVersion": 1,
+  "publishable": false,
+  "source": "https://gtamap.io/gta-online/daily/smoke-on-the-water/",
+  "method": "Individual factual coordinate comparison; provider numbering not game indices",
+  "rows": [
+    {
+      "providerIndex": 1,
+      "x": 2652.1,
+      "y": 4246.6,
+      "matches": [
+        {
+          "id": "smoke-products-gtamap-1",
+          "distance": 0
+        }
+      ],
+      "nearest": {
+        "id": "smoke-products-gtamap-1",
+        "distance": 0
+      }
+    },
+    {
+      "providerIndex": 2,
+      "x": -778.3,
+      "y": 5594.4,
+      "matches": [
+        {
+          "id": "smoke-products-gtamap-2",
+          "distance": 0
+        }
+      ],
+      "nearest": {
+        "id": "smoke-products-gtamap-2",
+        "distance": 0
+      }
+    },
+    {
+      "providerIndex": 3,
+      "x": 1734.1,
+      "y": 6409.9,
+      "matches": [
+        {
+          "id": "smoke-products-procopio-truck-stop",
+          "distance": 0
+        }
+      ],
+      "nearest": {
+        "id": "smoke-products-procopio-truck-stop",
+        "distance": 0
+      }
+    },
+    {
+      "providerIndex": 4,
+      "x": 468.4,
+      "y": 3553.3,
+      "matches": [
+        {
+          "id": "smoke-products-gtamap-4",
+          "distance": 0
+        }
+      ],
+      "nearest": {
+        "id": "smoke-products-gtamap-4",
+        "distance": 0
+      }
+    },
+    {
+      "providerIndex": 5,
+      "x": 2339.1,
+      "y": 2548.2,
+      "matches": [
+        {
+          "id": "smoke-products-gtamap-5",
+          "distance": 0
+        }
+      ],
+      "nearest": {
+        "id": "smoke-products-gtamap-5",
+        "distance": 0
+      }
+    },
+    {
+      "providerIndex": 6,
+      "x": -2226.6,
+      "y": 3409.3,
+      "matches": [
+        {
+          "id": "smoke-products-gtamap-6",
+          "distance": 0
+        }
+      ],
+      "nearest": {
+        "id": "smoke-products-gtamap-6",
+        "distance": 0
+      }
+    },
+    {
+      "providerIndex": 7,
+      "x": -2256.6,
+      "y": 242,
+      "matches": [
+        {
+          "id": "smoke-products-kortz-center",
+          "distance": 0
+        }
+      ],
+      "nearest": {
+        "id": "smoke-products-kortz-center",
+        "distance": 0
+      }
+    },
+    {
+      "providerIndex": 8,
+      "x": 466.4,
+      "y": 2608.1,
+      "matches": [
+        {
+          "id": "smoke-products-gtamap-8",
+          "distance": 0
+        }
+      ],
+      "nearest": {
+        "id": "smoke-products-gtamap-8",
+        "distance": 0
+      }
+    },
+    {
+      "providerIndex": 9,
+      "x": 2557,
+      "y": 380.1,
+      "matches": [
+        {
+          "id": "smoke-products-gtamap-9",
+          "distance": 0
+        }
+      ],
+      "nearest": {
+        "id": "smoke-products-gtamap-9",
+        "distance": 0
+      }
+    },
+    {
+      "providerIndex": 10,
+      "x": -1502.7,
+      "y": 1530.2,
+      "matches": [
+        {
+          "id": "smoke-products-gtamap-10",
+          "distance": 0
+        }
+      ],
+      "nearest": {
+        "id": "smoke-products-gtamap-10",
+        "distance": 0
+      }
+    },
+    {
+      "providerIndex": 11,
+      "x": -373.6,
+      "y": 1257.9,
+      "matches": [
+        {
+          "id": "smoke-products-gtamap-11",
+          "distance": 0
+        }
+      ],
+      "nearest": {
+        "id": "smoke-products-gtamap-11",
+        "distance": 0
+      }
+    },
+    {
+      "providerIndex": 12,
+      "x": -3172.7,
+      "y": 1073.1,
+      "matches": [
+        {
+          "id": "smoke-products-gtamap-12",
+          "distance": 0
+        }
+      ],
+      "nearest": {
+        "id": "smoke-products-gtamap-12",
+        "distance": 0
+      }
+    },
+    {
+      "providerIndex": 13,
+      "x": 1652.8,
+      "y": 4958.4,
+      "matches": [
+        {
+          "id": "smoke-products-gtamap-13",
+          "distance": 0
+        }
+      ],
+      "nearest": {
+        "id": "smoke-products-gtamap-13",
+        "distance": 0
+      }
+    },
+    {
+      "providerIndex": 14,
+      "x": 834.3,
+      "y": 506.6,
+      "matches": [
+        {
+          "id": "smoke-products-vinewood-bowl",
+          "distance": 0
+        }
+      ],
+      "nearest": {
+        "id": "smoke-products-vinewood-bowl",
+        "distance": 0
+      }
+    },
+    {
+      "providerIndex": 15,
+      "x": -1107.3,
+      "y": -1699,
+      "matches": [
+        {
+          "id": "smoke-products-gtamap-15",
+          "distance": 0
+        }
+      ],
+      "nearest": {
+        "id": "smoke-products-gtamap-15",
+        "distance": 0
+      }
+    },
+    {
+      "providerIndex": 16,
+      "x": -1908.9,
+      "y": -581,
+      "matches": [
+        {
+          "id": "smoke-products-gtamap-16",
+          "distance": 0
+        }
+      ],
+      "nearest": {
+        "id": "smoke-products-gtamap-16",
+        "distance": 0
+      }
+    },
+    {
+      "providerIndex": 17,
+      "x": 955.2,
+      "y": -2252.7,
+      "matches": [
+        {
+          "id": "smoke-products-gtamap-17",
+          "distance": 0
+        }
+      ],
+      "nearest": {
+        "id": "smoke-products-gtamap-17",
+        "distance": 0
+      }
+    },
+    {
+      "providerIndex": 18,
+      "x": 977.3,
+      "y": -739.3,
+      "matches": [
+        {
+          "id": "smoke-products-west-mirror-drive",
+          "distance": 0
+        }
+      ],
+      "nearest": {
+        "id": "smoke-products-west-mirror-drive",
+        "distance": 0
+      }
+    },
+    {
+      "providerIndex": 19,
+      "x": 59,
+      "y": -1936.6,
+      "matches": [
+        {
+          "id": "smoke-products-gtamap-19",
+          "distance": 0
+        }
+      ],
+      "nearest": {
+        "id": "smoke-products-gtamap-19",
+        "distance": 0
+      }
+    },
+    {
+      "providerIndex": 20,
+      "x": -39.9,
+      "y": 345.2,
+      "matches": [
+        {
+          "id": "smoke-products-gentry-manor",
+          "distance": 0
+        }
+      ],
+      "nearest": {
+        "id": "smoke-products-gentry-manor",
+        "distance": 0
+      }
+    },
+    {
+      "providerIndex": 21,
+      "x": -1049.7,
+      "y": -2732.2,
+      "matches": [
+        {
+          "id": "smoke-products-gtamap-21",
+          "distance": 0
+        }
+      ],
+      "nearest": {
+        "id": "smoke-products-gtamap-21",
+        "distance": 0
+      }
+    },
+    {
+      "providerIndex": 22,
+      "x": -873.6,
+      "y": -872.2,
+      "matches": [
+        {
+          "id": "smoke-products-gtamap-22",
+          "distance": 0
+        }
+      ],
+      "nearest": {
+        "id": "smoke-products-gtamap-22",
+        "distance": 0
+      }
+    },
+    {
+      "providerIndex": 23,
+      "x": -1291.3,
+      "y": -114.8,
+      "matches": [
+        {
+          "id": "smoke-products-rockford-tennis",
+          "distance": 0
+        }
+      ],
+      "nearest": {
+        "id": "smoke-products-rockford-tennis",
+        "distance": 0
+      }
+    },
+    {
+      "providerIndex": 24,
+      "x": 101.6,
+      "y": -1074.4,
+      "matches": [
+        {
+          "id": "smoke-products-gtamap-24",
+          "distance": 0
+        }
+      ],
+      "nearest": {
+        "id": "smoke-products-gtamap-24",
+        "distance": 0
+      }
+    },
+    {
+      "providerIndex": 25,
+      "x": -248.4,
+      "y": -335.1,
+      "matches": [
+        {
+          "id": "smoke-products-gtamap-25",
+          "distance": 0
+        }
+      ],
+      "nearest": {
+        "id": "smoke-products-gtamap-25",
+        "distance": 0
+      }
+    },
+    {
+      "providerIndex": 26,
+      "x": -963.8,
+      "y": 449,
+      "matches": [
+        {
+          "id": "smoke-products-cockingend-drive",
+          "distance": 0
+        }
+      ],
+      "nearest": {
+        "id": "smoke-products-cockingend-drive",
+        "distance": 0
+      }
+    },
+    {
+      "providerIndex": 27,
+      "x": 243.3,
+      "y": -2939.2,
+      "matches": [
+        {
+          "id": "smoke-products-elysian-security-booth",
+          "distance": 0
+        }
+      ],
+      "nearest": {
+        "id": "smoke-products-elysian-security-booth",
+        "distance": 0
+      }
+    },
+    {
+      "providerIndex": 28,
+      "x": 1429.2,
+      "y": -1494.4,
+      "matches": [
+        {
+          "id": "smoke-products-fudge-lane",
+          "distance": 0
+        }
+      ],
+      "nearest": {
+        "id": "smoke-products-fudge-lane",
+        "distance": 0
+      }
+    },
+    {
+      "providerIndex": 29,
+      "x": 835.4,
+      "y": -1224.9,
+      "matches": [
+        {
+          "id": "smoke-products-gtamap-29",
+          "distance": 0
+        }
+      ],
+      "nearest": {
+        "id": "smoke-products-gtamap-29",
+        "distance": 0
+      }
+    },
+    {
+      "providerIndex": 30,
+      "x": 2051.7,
+      "y": 3409.9,
+      "matches": [
+        {
+          "id": "smoke-products-sandy-shores-senora",
+          "distance": 0
+        }
+      ],
+      "nearest": {
+        "id": "smoke-products-sandy-shores-senora",
+        "distance": 0
+      }
+    }
+  ]
+}
