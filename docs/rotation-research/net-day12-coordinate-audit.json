@@ -1,0 +1,121 @@
+{
+  "schemaVersion": 1,
+  "publishable": false,
+  "source": "https://gtamap.net/gta-online/daily/hidden-caches",
+  "sourceObjectiveDay": 12,
+  "dayMatches": [
+    12
+  ],
+  "rows": [
+    {
+      "index": 11,
+      "x": -1295.9,
+      "y": -1948.6,
+      "matches": [
+        {
+          "id": "hidden-caches-dec6-vespucci-jetty",
+          "consistent": true
+        }
+      ]
+    },
+    {
+      "index": 22,
+      "x": -3183.3,
+      "y": 3051.8,
+      "matches": [
+        {
+          "id": "hidden-caches-lago-zancudo-north",
+          "consistent": true
+        }
+      ]
+    },
+    {
+      "index": 33,
+      "x": 1441.5,
+      "y": 6828.5,
+      "matches": [
+        {
+          "id": "hidden-caches-gtamap-57",
+          "consistent": true
+        }
+      ]
+    },
+    {
+      "index": 44,
+      "x": 4130.3,
+      "y": 3530.8,
+      "matches": [
+        {
+          "id": "hidden-caches-gtamap-73",
+          "consistent": true
+        }
+      ]
+    },
+    {
+      "index": 55,
+      "x": 2952.8,
+      "y": -2313.1,
+      "matches": [
+        {
+          "id": "hidden-caches-gtamap-92",
+          "consistent": true
+        }
+      ]
+    },
+    {
+      "index": 66,
+      "x": 3995.5,
+      "y": 4859,
+      "matches": [
+        {
+          "id": "hidden-caches-gtamap-68",
+          "consistent": true
+        }
+      ]
+    },
+    {
+      "index": 77,
+      "x": 668.4,
+      "y": -3173.1,
+      "matches": [
+        {
+          "id": "hidden-caches-gtamap-5",
+          "consistent": true
+        }
+      ]
+    },
+    {
+      "index": 88,
+      "x": 660.1,
+      "y": 3760.5,
+      "matches": [
+        {
+          "id": "hidden-caches-gtamap-97",
+          "consistent": true
+        }
+      ]
+    },
+    {
+      "index": 91,
+      "x": 857.9,
+      "y": 3959,
+      "matches": [
+        {
+          "id": "hidden-caches-gtamap-98",
+          "consistent": true
+        }
+      ]
+    },
+    {
+      "index": 92,
+      "x": 3431.5,
+      "y": 717.2,
+      "matches": [
+        {
+          "id": "hidden-caches-gtamap-82",
+          "consistent": true
+        }
+      ]
+    }
+  ]
+}
