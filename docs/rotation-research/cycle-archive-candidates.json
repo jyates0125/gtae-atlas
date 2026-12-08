@@ -1,0 +1,805 @@
+{
+  "schemaVersion": 1,
+  "epochUtc": "2019-04-23T06:00:00Z",
+  "periodDays": 84,
+  "publishable": false,
+  "source": "Supabase atlas_rotation_archive; historical observations, not independent verification",
+  "rows": [
+    {
+      "index": 0,
+      "groups": {}
+    },
+    {
+      "index": 1,
+      "groups": {}
+    },
+    {
+      "index": 2,
+      "groups": {}
+    },
+    {
+      "index": 3,
+      "groups": {}
+    },
+    {
+      "index": 4,
+      "groups": {}
+    },
+    {
+      "index": 5,
+      "groups": {
+        "hidden-caches": {
+          "observedDate": "2026-11-29",
+          "activeIds": [
+            "hidden-caches-gtamap-64",
+            "hidden-caches-gtamap-65",
+            "hidden-caches-gtamap-71",
+            "hidden-caches-gtamap-72",
+            "hidden-caches-gtamap-73",
+            "hidden-caches-gtamap-74",
+            "hidden-caches-gtamap-75",
+            "hidden-caches-gtamap-77",
+            "hidden-caches-gtamap-80",
+            "hidden-caches-gtamap-83"
+          ],
+          "confidence": "archive-observation-only"
+        },
+        "ls-tags": {
+          "observedDate": "2026-11-29",
+          "activeIds": [
+            "ls-tags-gtamap-3",
+            "ls-tags-gtamap-8",
+            "ls-tags-gtamap-9",
+            "ls-tags-gtamap-11",
+            "ls-tags-gtamap-30"
+          ],
+          "confidence": "archive-observation-only"
+        },
+        "shipwreck": {
+          "observedDate": "2026-11-29",
+          "activeIds": [
+            "shipwreck-el-burro-1818-2718"
+          ],
+          "confidence": "archive-observation-only"
+        }
+      }
+    },
+    {
+      "index": 6,
+      "groups": {
+        "hidden-caches": {
+          "observedDate": "2026-11-30",
+          "activeIds": [
+            "hidden-caches-gtamap-12",
+            "hidden-caches-gtamap-17",
+            "hidden-caches-gtamap-86",
+            "hidden-caches-gtamap-87",
+            "hidden-caches-gtamap-89",
+            "hidden-caches-gtamap-90",
+            "hidden-caches-gtamap-91",
+            "hidden-caches-gtamap-92",
+            "hidden-caches-gtamap-94",
+            "hidden-caches-gtamap-95"
+          ],
+          "confidence": "archive-observation-only"
+        },
+        "junk-skydives": {
+          "observedDate": "2026-11-30",
+          "activeIds": [
+            "junk-skydives-fib-headquarters",
+            "junk-skydives-rockford-hills",
+            "junk-skydives-mount-josiah",
+            "junk-skydives-mount-chiliad",
+            "junk-skydives-alamo-sea",
+            "junk-skydives-procopio-beach",
+            "junk-skydives-mckenzie-field",
+            "junk-skydives-palmer-taylor",
+            "junk-skydives-alta",
+            "junk-skydives-baytree-canyon"
+          ],
+          "confidence": "archive-observation-only"
+        },
+        "ls-tags": {
+          "observedDate": "2026-11-30",
+          "activeIds": [
+            "ls-tags-gtamap-14",
+            "ls-tags-gtamap-15",
+            "ls-tags-gtamap-17",
+            "ls-tags-gtamap-19",
+            "ls-tags-rockford-hills-eugenics"
+          ],
+          "confidence": "archive-observation-only"
+        },
+        "shipwreck": {
+          "observedDate": "2026-11-30",
+          "activeIds": [
+            "shipwreck-cypress-flats-987-2681"
+          ],
+          "confidence": "archive-observation-only"
+        }
+      }
+    },
+    {
+      "index": 7,
+      "groups": {
+        "hidden-caches": {
+          "observedDate": "2026-12-01",
+          "activeIds": [
+            "hidden-caches-gtamap-26",
+            "hidden-caches-gtamap-43",
+            "hidden-caches-gtamap-46",
+            "hidden-caches-gtamap-52",
+            "hidden-caches-gtamap-66",
+            "hidden-caches-gtamap-67",
+            "hidden-caches-gtamap-68",
+            "hidden-caches-gtamap-70",
+            "hidden-caches-gtamap-76",
+            "hidden-caches-gtamap-79"
+          ],
+          "confidence": "archive-observation-only"
+        },
+        "junk-skydives": {
+          "observedDate": "2026-12-01",
+          "activeIds": [
+            "junk-skydives-mount-josiah",
+            "junk-skydives-mckenzie-field",
+            "junk-skydives-la-puerta",
+            "junk-skydives-paleto-bay",
+            "junk-skydives-grand-senora-desert",
+            "junk-skydives-alta",
+            "junk-skydives-la-mesa",
+            "junk-skydives-land-act-dam",
+            "junk-skydives-zancudo-river",
+            "junk-skydives-vespucci-canals"
+          ],
+          "confidence": "archive-observation-only"
+        },
+        "ls-tags": {
+          "observedDate": "2026-12-01",
+          "activeIds": [
+            "ls-tags-gtamap-1",
+            "ls-tags-gtamap-14",
+            "ls-tags-gtamap-16",
+            "ls-tags-rockford-hills-eugenics",
+            "ls-tags-gtamap-23"
+          ],
+          "confidence": "archive-observation-only"
+        },
+        "shipwreck": {
+          "observedDate": "2026-12-01",
+          "activeIds": [
+            "shipwreck-paleto-cove-sonar-dock"
+          ],
+          "confidence": "archive-observation-only"
+        }
+      }
+    },
+    {
+      "index": 8,
+      "groups": {
+        "hidden-caches": {
+          "observedDate": "2026-12-02",
+          "activeIds": [
+            "hidden-caches-gtamap-5",
+            "hidden-caches-gtamap-7",
+            "hidden-caches-gtamap-10",
+            "hidden-caches-gtamap-41",
+            "hidden-caches-gtamap-44",
+            "hidden-caches-gtamap-55",
+            "hidden-caches-gtamap-56",
+            "hidden-caches-gtamap-81",
+            "hidden-caches-gtamap-84",
+            "hidden-caches-gtamap-93"
+          ],
+          "confidence": "archive-observation-only"
+        },
+        "junk-skydives": {
+          "observedDate": "2026-12-02",
+          "activeIds": [
+            "junk-skydives-mount-chiliad",
+            "junk-skydives-alamo-sea",
+            "junk-skydives-procopio-beach",
+            "junk-skydives-mckenzie-field",
+            "junk-skydives-palmer-taylor",
+            "junk-skydives-grand-senora-desert",
+            "junk-skydives-banham-canyon",
+            "junk-skydives-alta",
+            "junk-skydives-zancudo-river",
+            "junk-skydives-vespucci-canals"
+          ],
+          "confidence": "archive-observation-only"
+        },
+        "ls-tags": {
+          "observedDate": "2026-12-02",
+          "activeIds": [
+            "ls-tags-gtamap-5",
+            "ls-tags-gtamap-7",
+            "ls-tags-gtamap-11",
+            "ls-tags-gtamap-14",
+            "ls-tags-gtamap-26"
+          ],
+          "confidence": "archive-observation-only"
+        },
+        "shipwreck": {
+          "observedDate": "2026-12-02",
+          "activeIds": [
+            "shipwreck-north-chumash-cassidy-creek"
+          ],
+          "confidence": "archive-observation-only"
+        }
+      }
+    },
+    {
+      "index": 9,
+      "groups": {
+        "hidden-caches": {
+          "observedDate": "2026-12-03",
+          "activeIds": [
+            "hidden-caches-gtamap-19",
+            "hidden-caches-gtamap-35",
+            "hidden-caches-gtamap-47",
+            "hidden-caches-gtamap-50",
+            "hidden-caches-gtamap-69",
+            "hidden-caches-gtamap-78",
+            "hidden-caches-gtamap-85",
+            "hidden-caches-gtamap-96",
+            "hidden-caches-gtamap-97",
+            "hidden-caches-gtamap-100"
+          ],
+          "confidence": "archive-observation-only"
+        },
+        "junk-skydives": {
+          "observedDate": "2026-12-03",
+          "activeIds": [
+            "junk-skydives-pillbox-hill",
+            "junk-skydives-fib-headquarters",
+            "junk-skydives-mount-josiah",
+            "junk-skydives-mount-chiliad",
+            "junk-skydives-cassidy-creek",
+            "junk-skydives-mckenzie-field",
+            "junk-skydives-palmer-taylor",
+            "junk-skydives-little-seoul",
+            "junk-skydives-banham-canyon",
+            "junk-skydives-del-perro-pier"
+          ],
+          "confidence": "archive-observation-only"
+        },
+        "ls-tags": {
+          "observedDate": "2026-12-03",
+          "activeIds": [
+            "ls-tags-gtamap-4",
+            "ls-tags-rockford-hills-eugenics",
+            "ls-tags-sandy-shores-ace-liquor",
+            "ls-tags-gtamap-26",
+            "ls-tags-gtamap-28"
+          ],
+          "confidence": "archive-observation-only"
+        },
+        "shipwreck": {
+          "observedDate": "2026-12-03",
+          "activeIds": [
+            "shipwreck-paleto-forest-845-6046"
+          ],
+          "confidence": "archive-observation-only"
+        }
+      }
+    },
+    {
+      "index": 10,
+      "groups": {
+        "hidden-caches": {
+          "observedDate": "2026-12-04",
+          "activeIds": [
+            "hidden-caches-gtamap-15",
+            "hidden-caches-gtamap-20",
+            "hidden-caches-gtamap-28",
+            "hidden-caches-gtamap-32",
+            "hidden-caches-gtamap-38",
+            "hidden-caches-gtamap-42",
+            "hidden-caches-gtamap-82",
+            "hidden-caches-gtamap-88",
+            "hidden-caches-gtamap-98",
+            "hidden-caches-gtamap-99"
+          ],
+          "confidence": "archive-observation-only"
+        },
+        "junk-skydives": {
+          "observedDate": "2026-12-04",
+          "activeIds": [
+            "junk-skydives-rockford-hills",
+            "junk-skydives-mount-chiliad",
+            "junk-skydives-alamo-sea",
+            "junk-skydives-cassidy-creek",
+            "junk-skydives-la-puerta",
+            "junk-skydives-banham-canyon",
+            "junk-skydives-alta",
+            "junk-skydives-la-mesa",
+            "junk-skydives-del-perro-pier",
+            "junk-skydives-land-act-dam"
+          ],
+          "confidence": "archive-observation-only"
+        },
+        "ls-tags": {
+          "observedDate": "2026-12-04",
+          "activeIds": [
+            "ls-tags-gtamap-3",
+            "ls-tags-gtamap-14",
+            "ls-tags-gtamap-26",
+            "ls-tags-tataviam-bishops-chicken",
+            "ls-tags-gtamap-30"
+          ],
+          "confidence": "archive-observation-only"
+        },
+        "shipwreck": {
+          "observedDate": "2026-12-04",
+          "activeIds": [
+            "shipwreck-gtamap-5"
+          ],
+          "confidence": "archive-observation-only"
+        }
+      }
+    },
+    {
+      "index": 11,
+      "groups": {
+        "hidden-caches": {
+          "observedDate": "2026-12-05",
+          "activeIds": [
+            "hidden-caches-gtamap-16",
+            "hidden-caches-gtamap-25",
+            "hidden-caches-gtamap-56",
+            "hidden-caches-gtamap-59",
+            "hidden-caches-gtamap-69",
+            "hidden-caches-gtamap-70",
+            "hidden-caches-gtamap-77",
+            "hidden-caches-gtamap-78",
+            "hidden-caches-gtamap-83",
+            "hidden-caches-gtamap-97"
+          ],
+          "confidence": "archive-observation-only"
+        },
+        "junk-skydives": {
+          "observedDate": "2026-12-05",
+          "activeIds": [
+            "junk-skydives-fib-headquarters",
+            "junk-skydives-rockford-hills",
+            "junk-skydives-mount-chiliad",
+            "junk-skydives-sandy-shores-airfield",
+            "junk-skydives-lsia",
+            "junk-skydives-grand-senora-desert",
+            "junk-skydives-alta",
+            "junk-skydives-del-perro-pier",
+            "junk-skydives-baytree-canyon",
+            "junk-skydives-vespucci-canals"
+          ],
+          "confidence": "archive-observation-only"
+        },
+        "ls-tags": {
+          "observedDate": "2026-12-05",
+          "activeIds": [
+            "ls-tags-gtamap-5",
+            "ls-tags-gtamap-11",
+            "ls-tags-legion-square",
+            "ls-tags-gtamap-26",
+            "ls-tags-tataviam-bishops-chicken"
+          ],
+          "confidence": "archive-observation-only"
+        },
+        "shipwreck": {
+          "observedDate": "2026-12-05",
+          "activeIds": [
+            "shipwreck-paleto-forest-845-6046"
+          ],
+          "confidence": "archive-observation-only"
+        }
+      }
+    },
+    {
+      "index": 12,
+      "groups": {
+        "hidden-caches": {
+          "observedDate": "2026-12-06",
+          "activeIds": [
+            "hidden-caches-gtamap-5",
+            "hidden-caches-dec6-vespucci-jetty",
+            "hidden-caches-lago-zancudo-north",
+            "hidden-caches-gtamap-57",
+            "hidden-caches-gtamap-68",
+            "hidden-caches-gtamap-73",
+            "hidden-caches-gtamap-82",
+            "hidden-caches-gtamap-92",
+            "hidden-caches-gtamap-97",
+            "hidden-caches-gtamap-98"
+          ],
+          "confidence": "archive-observation-only"
+        },
+        "junk-skydives": {
+          "observedDate": "2026-12-06",
+          "activeIds": [
+            "junk-skydives-zancudo-river",
+            "junk-skydives-sandy-shores-airfield",
+            "junk-skydives-grand-senora-desert",
+            "junk-skydives-gtadb-18",
+            "junk-skydives-palmer-taylor",
+            "junk-skydives-rockford-hills",
+            "junk-skydives-alta",
+            "junk-skydives-del-perro-pier",
+            "junk-skydives-vespucci-canals",
+            "junk-skydives-la-puerta"
+          ],
+          "confidence": "archive-observation-only"
+        },
+        "ls-tags": {
+          "observedDate": "2026-12-06",
+          "activeIds": [
+            "ls-tags-gtamap-5",
+            "ls-tags-gtamap-7",
+            "ls-tags-dec6-lago-zancudo-ron",
+            "ls-tags-legion-square",
+            "ls-tags-tataviam-bishops-chicken"
+          ],
+          "confidence": "archive-observation-only"
+        },
+        "shipwreck": {
+          "observedDate": "2026-12-06",
+          "activeIds": [
+            "shipwreck-dec6-cape-catfish"
+          ],
+          "confidence": "archive-observation-only"
+        }
+      }
+    },
+    {
+      "index": 13,
+      "groups": {
+        "hidden-caches": {
+          "observedDate": "2026-12-07",
+          "activeIds": [
+            "hidden-caches-dec7-banning",
+            "hidden-caches-gtamap-19",
+            "hidden-caches-dec7-banham-canyon",
+            "hidden-caches-north-chumash",
+            "hidden-caches-gtamap-52",
+            "hidden-caches-gtamap-56",
+            "hidden-caches-gtamap-58",
+            "hidden-caches-gtamap-74",
+            "hidden-caches-gtamap-87",
+            "hidden-caches-gtamap-88"
+          ],
+          "confidence": "archive-observation-only"
+        },
+        "junk-skydives": {
+          "observedDate": "2026-12-07",
+          "activeIds": [
+            "junk-skydives-mount-chiliad",
+            "junk-skydives-mount-josiah",
+            "junk-skydives-banham-canyon",
+            "junk-skydives-sandy-shores-airfield",
+            "junk-skydives-rockford-hills",
+            "junk-skydives-pillbox-hill",
+            "junk-skydives-palmer-taylor",
+            "junk-skydives-alamo-sea",
+            "junk-skydives-lsia",
+            "junk-skydives-gtadb-18"
+          ],
+          "confidence": "archive-observation-only"
+        },
+        "ls-tags": {
+          "observedDate": "2026-12-07",
+          "activeIds": [
+            "ls-tags-dec6-lago-zancudo-ron",
+            "ls-tags-gtamap-11",
+            "ls-tags-gtamap-17",
+            "ls-tags-strawberry-gabrielas-market",
+            "ls-tags-gtamap-26"
+          ],
+          "confidence": "archive-observation-only"
+        },
+        "shipwreck": {
+          "observedDate": "2026-12-07",
+          "activeIds": [
+            "shipwreck-humane-labs-3647-3121"
+          ],
+          "confidence": "archive-observation-only"
+        }
+      }
+    },
+    {
+      "index": 14,
+      "groups": {
+        "hidden-caches": {
+          "observedDate": "2026-12-08",
+          "activeIds": [
+            "hidden-caches-dec8-terminal",
+            "hidden-caches-dec8-elysian",
+            "hidden-caches-gtamap-16",
+            "hidden-caches-paleto-cove",
+            "hidden-caches-gtamap-51",
+            "hidden-caches-gtamap-66",
+            "hidden-caches-gtamap-69",
+            "hidden-caches-gtamap-74",
+            "hidden-caches-gtamap-80",
+            "hidden-caches-gtamap-97"
+          ],
+          "confidence": "archive-observation-only"
+        }
+      }
+    },
+    {
+      "index": 15,
+      "groups": {}
+    },
+    {
+      "index": 16,
+      "groups": {}
+    },
+    {
+      "index": 17,
+      "groups": {}
+    },
+    {
+      "index": 18,
+      "groups": {}
+    },
+    {
+      "index": 19,
+      "groups": {}
+    },
+    {
+      "index": 20,
+      "groups": {}
+    },
+    {
+      "index": 21,
+      "groups": {}
+    },
+    {
+      "index": 22,
+      "groups": {}
+    },
+    {
+      "index": 23,
+      "groups": {}
+    },
+    {
+      "index": 24,
+      "groups": {}
+    },
+    {
+      "index": 25,
+      "groups": {}
+    },
+    {
+      "index": 26,
+      "groups": {}
+    },
+    {
+      "index": 27,
+      "groups": {}
+    },
+    {
+      "index": 28,
+      "groups": {}
+    },
+    {
+      "index": 29,
+      "groups": {}
+    },
+    {
+      "index": 30,
+      "groups": {}
+    },
+    {
+      "index": 31,
+      "groups": {}
+    },
+    {
+      "index": 32,
+      "groups": {}
+    },
+    {
+      "index": 33,
+      "groups": {}
+    },
+    {
+      "index": 34,
+      "groups": {}
+    },
+    {
+      "index": 35,
+      "groups": {}
+    },
+    {
+      "index": 36,
+      "groups": {}
+    },
+    {
+      "index": 37,
+      "groups": {}
+    },
+    {
+      "index": 38,
+      "groups": {}
+    },
+    {
+      "index": 39,
+      "groups": {}
+    },
+    {
+      "index": 40,
+      "groups": {}
+    },
+    {
+      "index": 41,
+      "groups": {}
+    },
+    {
+      "index": 42,
+      "groups": {}
+    },
+    {
+      "index": 43,
+      "groups": {}
+    },
+    {
+      "index": 44,
+      "groups": {}
+    },
+    {
+      "index": 45,
+      "groups": {}
+    },
+    {
+      "index": 46,
+      "groups": {}
+    },
+    {
+      "index": 47,
+      "groups": {}
+    },
+    {
+      "index": 48,
+      "groups": {}
+    },
+    {
+      "index": 49,
+      "groups": {}
+    },
+    {
+      "index": 50,
+      "groups": {}
+    },
+    {
+      "index": 51,
+      "groups": {}
+    },
+    {
+      "index": 52,
+      "groups": {}
+    },
+    {
+      "index": 53,
+      "groups": {}
+    },
+    {
+      "index": 54,
+      "groups": {}
+    },
+    {
+      "index": 55,
+      "groups": {}
+    },
+    {
+      "index": 56,
+      "groups": {}
+    },
+    {
+      "index": 57,
+      "groups": {}
+    },
+    {
+      "index": 58,
+      "groups": {}
+    },
+    {
+      "index": 59,
+      "groups": {}
+    },
+    {
+      "index": 60,
+      "groups": {}
+    },
+    {
+      "index": 61,
+      "groups": {}
+    },
+    {
+      "index": 62,
+      "groups": {}
+    },
+    {
+      "index": 63,
+      "groups": {}
+    },
+    {
+      "index": 64,
+      "groups": {}
+    },
+    {
+      "index": 65,
+      "groups": {}
+    },
+    {
+      "index": 66,
+      "groups": {}
+    },
+    {
+      "index": 67,
+      "groups": {}
+    },
+    {
+      "index": 68,
+      "groups": {}
+    },
+    {
+      "index": 69,
+      "groups": {}
+    },
+    {
+      "index": 70,
+      "groups": {}
+    },
+    {
+      "index": 71,
+      "groups": {}
+    },
+    {
+      "index": 72,
+      "groups": {}
+    },
+    {
+      "index": 73,
+      "groups": {}
+    },
+    {
+      "index": 74,
+      "groups": {}
+    },
+    {
+      "index": 75,
+      "groups": {}
+    },
+    {
+      "index": 76,
+      "groups": {}
+    },
+    {
+      "index": 77,
+      "groups": {}
+    },
+    {
+      "index": 78,
+      "groups": {}
+    },
+    {
+      "index": 79,
+      "groups": {}
+    },
+    {
+      "index": 80,
+      "groups": {}
+    },
+    {
+      "index": 81,
+      "groups": {}
+    },
+    {
+      "index": 82,
+      "groups": {}
+    },
+    {
+      "index": 83,
+      "groups": {}
+    }
+  ]
+}
