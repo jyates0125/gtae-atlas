@@ -1,0 +1,692 @@
+{
+  "schemaVersion": 1,
+  "publishable": false,
+  "sourceZoneBlob": "935979133792bb82f781886617d04c998a3b32e2",
+  "method": "Archive signature plus non-generic zone text agreement; not coordinate identity verification",
+  "rows": [
+    {
+      "group": "hidden-caches",
+      "index": 44,
+      "id": "hidden-caches-gtamap-73",
+      "zone": "Pacific Ocean",
+      "markerName": "Hidden Cache 73 · San Chianski",
+      "coordinates": [
+        4130.3,
+        3530.8
+      ],
+      "status": "requires-review"
+    },
+    {
+      "group": "hidden-caches",
+      "index": 45,
+      "id": "hidden-caches-gtamap-74",
+      "zone": "Pacific Ocean",
+      "markerName": "Hidden Cache 74 · Humane Labs",
+      "coordinates": [
+        3897.8,
+        3050.8
+      ],
+      "status": "requires-review"
+    },
+    {
+      "group": "hidden-caches",
+      "index": 48,
+      "id": "hidden-caches-gtamap-80",
+      "zone": "Pacific Ocean",
+      "markerName": "Hidden Cache 80 · Tataviam Mountains",
+      "coordinates": [
+        3410.8,
+        1225.3
+      ],
+      "status": "requires-review"
+    },
+    {
+      "group": "hidden-caches",
+      "index": 51,
+      "id": "hidden-caches-gtamap-87",
+      "zone": "Pacific Ocean",
+      "markerName": "Tataviam Mountains #87",
+      "coordinates": [
+        3192.4,
+        -367.9
+      ],
+      "status": "requires-review"
+    },
+    {
+      "group": "hidden-caches",
+      "index": 55,
+      "id": "hidden-caches-gtamap-92",
+      "zone": "Pacific Ocean",
+      "markerName": "Palomino Highlands #92",
+      "coordinates": [
+        2952.8,
+        -2313.1
+      ],
+      "status": "requires-review"
+    },
+    {
+      "group": "hidden-caches",
+      "index": 63,
+      "id": "hidden-caches-gtamap-52",
+      "zone": "Pacific Ocean",
+      "markerName": "Paleto Bay",
+      "coordinates": [
+        -6,
+        7464.3
+      ],
+      "status": "requires-review"
+    },
+    {
+      "group": "hidden-caches",
+      "index": 64,
+      "id": "hidden-caches-gtamap-66",
+      "zone": "Pacific Ocean",
+      "markerName": "Mount Gordo",
+      "coordinates": [
+        3627.2,
+        5286.1
+      ],
+      "status": "requires-review"
+    },
+    {
+      "group": "hidden-caches",
+      "index": 66,
+      "id": "hidden-caches-gtamap-68",
+      "zone": "Pacific Ocean",
+      "markerName": "San Chianski south",
+      "coordinates": [
+        3995.5,
+        4859
+      ],
+      "status": "requires-review"
+    },
+    {
+      "group": "hidden-caches",
+      "index": 67,
+      "id": "hidden-caches-gtamap-70",
+      "zone": "Pacific Ocean",
+      "markerName": "Cape Catfish offshore",
+      "coordinates": [
+        4218.1,
+        4116.6
+      ],
+      "status": "requires-review"
+    },
+    {
+      "group": "hidden-caches",
+      "index": 77,
+      "id": "hidden-caches-gtamap-5",
+      "zone": "San Andreas",
+      "markerName": "Hidden Cache · Terminal",
+      "coordinates": [
+        668.4,
+        -3173.1
+      ],
+      "status": "requires-review"
+    },
+    {
+      "group": "hidden-caches",
+      "index": 71,
+      "id": "hidden-caches-gtamap-56",
+      "zone": "Pacific Ocean",
+      "markerName": "Hidden Cache · Mount Chiliad offshore",
+      "coordinates": [
+        1061.5,
+        7157.5
+      ],
+      "status": "requires-review"
+    },
+    {
+      "group": "hidden-caches",
+      "index": 83,
+      "id": "hidden-caches-gtamap-19",
+      "zone": "San Andreas",
+      "markerName": "Hidden Cache · Puerto Del Sol marina",
+      "coordinates": [
+        -838.1,
+        -1436.6
+      ],
+      "status": "requires-review"
+    },
+    {
+      "group": "hidden-caches",
+      "index": 80,
+      "id": "hidden-caches-gtamap-69",
+      "zone": "Pacific Ocean",
+      "markerName": "Hidden Cache · Cape Catfish offshore",
+      "coordinates": [
+        4404.9,
+        4617.1
+      ],
+      "status": "requires-review"
+    },
+    {
+      "group": "hidden-caches",
+      "index": 81,
+      "id": "hidden-caches-gtamap-78",
+      "zone": "Pacific Ocean",
+      "markerName": "Hidden Cache · Palmer-Taylor offshore",
+      "coordinates": [
+        3276.7,
+        1648.1
+      ],
+      "status": "requires-review"
+    },
+    {
+      "group": "hidden-caches",
+      "index": 88,
+      "id": "hidden-caches-gtamap-97",
+      "zone": "Alamo Sea",
+      "markerName": "Hidden Cache · Alamo Sea south shore",
+      "coordinates": [
+        660.1,
+        3760.5
+      ],
+      "status": "zone-consistent-candidate"
+    },
+    {
+      "group": "hidden-caches",
+      "index": 97,
+      "id": "hidden-caches-gtamap-88",
+      "zone": "Pacific Ocean",
+      "markerName": "NOOSE",
+      "coordinates": [
+        3406.3,
+        -584.2
+      ],
+      "status": "requires-review"
+    },
+    {
+      "group": "hidden-caches",
+      "index": 10,
+      "id": "hidden-caches-gtamap-16",
+      "zone": "Pacific Ocean",
+      "markerName": "Hidden Cache · LSIA runway light",
+      "coordinates": [
+        -1983.7,
+        -2769.4
+      ],
+      "status": "requires-review"
+    },
+    {
+      "group": "shipwreck",
+      "index": 28,
+      "id": "shipwreck-el-burro-1818-2718",
+      "zone": "Palomino Highlands",
+      "markerName": "El Burro Heights",
+      "coordinates": [
+        1818.4,
+        -2718.4
+      ],
+      "status": "requires-review"
+    },
+    {
+      "group": "shipwreck",
+      "index": 29,
+      "id": "shipwreck-cypress-flats-987-2681",
+      "zone": "Cypress Flats",
+      "markerName": "Shipwreck · Cypress Flats shoreline / Terminal",
+      "coordinates": [
+        987.4,
+        -2681
+      ],
+      "status": "zone-consistent-candidate"
+    },
+    {
+      "group": "shipwreck",
+      "index": 12,
+      "id": "shipwreck-paleto-cove-sonar-dock",
+      "zone": "Paleto Cove",
+      "markerName": "Paleto Cove · north of Sonar Collections Dock",
+      "coordinates": [
+        -1356.3,
+        5379.1
+      ],
+      "status": "zone-consistent-candidate"
+    },
+    {
+      "group": "shipwreck",
+      "index": 11,
+      "id": "shipwreck-north-chumash-cassidy-creek",
+      "zone": "North Chumash",
+      "markerName": "Shipwreck · Cassidy Creek mouth, North Chumash",
+      "coordinates": [
+        -2198,
+        4606.6
+      ],
+      "status": "zone-consistent-candidate"
+    },
+    {
+      "group": "shipwreck",
+      "index": 13,
+      "id": "shipwreck-paleto-forest-845-6046",
+      "zone": "Paleto Forest",
+      "markerName": "Shipwreck · Paleto Bay south headland",
+      "coordinates": [
+        -844.7,
+        6045.5
+      ],
+      "status": "zone-consistent-candidate"
+    },
+    {
+      "group": "shipwreck",
+      "index": 4,
+      "id": "shipwreck-gtamap-5",
+      "zone": "Pacific Ocean",
+      "markerName": "Del Perro Pier",
+      "coordinates": [
+        -1684.5,
+        -1077.5
+      ],
+      "status": "requires-review"
+    },
+    {
+      "group": "shipwreck",
+      "index": 20,
+      "id": "shipwreck-dec6-cape-catfish",
+      "zone": "San Chianski Mountain Range",
+      "markerName": "Cape Catfish · south of jetty",
+      "coordinates": [
+        3947.4,
+        4403.3
+      ],
+      "status": "requires-review"
+    },
+    {
+      "group": "shipwreck",
+      "index": 22,
+      "id": "shipwreck-humane-labs-3647-3121",
+      "zone": "San Chianski Mountain Range",
+      "markerName": "Humane Labs south coastline",
+      "coordinates": [
+        3646.9,
+        3120.7
+      ],
+      "status": "requires-review"
+    },
+    {
+      "group": "ls-tags",
+      "index": 5,
+      "id": "ls-tags-gtamap-11",
+      "zone": "La Mesa",
+      "markerName": "LS Tags · La Mesa",
+      "coordinates": [
+        845.3,
+        -1203
+      ],
+      "status": "zone-consistent-candidate"
+    },
+    {
+      "group": "ls-tags",
+      "index": 8,
+      "id": "ls-tags-gtamap-14",
+      "zone": "Little Seoul",
+      "markerName": "Little Seoul #14",
+      "coordinates": [
+        -501.3,
+        -684.4
+      ],
+      "status": "zone-consistent-candidate"
+    },
+    {
+      "group": "ls-tags",
+      "index": 21,
+      "id": "ls-tags-gtamap-17",
+      "zone": "Grapeseed",
+      "markerName": "North Chumash #17",
+      "coordinates": [
+        -2220,
+        4222.5
+      ],
+      "status": "requires-review"
+    },
+    {
+      "group": "ls-tags",
+      "index": 12,
+      "id": "ls-tags-rockford-hills-eugenics",
+      "zone": "Rockford Hills",
+      "markerName": "LS Tags · Rockford Hills · Eugenics Incorporated",
+      "coordinates": [
+        -942.4,
+        -343.5
+      ],
+      "status": "zone-consistent-candidate"
+    },
+    {
+      "group": "ls-tags",
+      "index": 9,
+      "id": "ls-tags-gtamap-5",
+      "zone": "Del Perro Beach",
+      "markerName": "Del Perro Pier",
+      "coordinates": [
+        -1636.3,
+        -1063.9
+      ],
+      "status": "requires-review"
+    },
+    {
+      "group": "ls-tags",
+      "index": 22,
+      "id": "ls-tags-gtamap-7",
+      "zone": "Harmony",
+      "markerName": "Grapeseed motorcycle clubhouse",
+      "coordinates": [
+        2469.8,
+        4082.9
+      ],
+      "status": "requires-review"
+    },
+    {
+      "group": "ls-tags",
+      "index": 25,
+      "id": "ls-tags-gtamap-26",
+      "zone": "Grapeseed",
+      "markerName": "Sandy Shores barber shop",
+      "coordinates": [
+        1929,
+        3736.6
+      ],
+      "status": "requires-review"
+    },
+    {
+      "group": "ls-tags",
+      "index": 15,
+      "id": "ls-tags-tataviam-bishops-chicken",
+      "zone": "Tataviam Mountains",
+      "markerName": "LS Tags · Tataviam Mountains · Bishop's Chicken",
+      "coordinates": [
+        2581,
+        487.5
+      ],
+      "status": "zone-consistent-candidate"
+    },
+    {
+      "group": "ls-tags",
+      "index": 7,
+      "id": "ls-tags-legion-square",
+      "zone": "Legion Square",
+      "markerName": "LS Tags · Pillbox Hill · Legion Square",
+      "coordinates": [
+        182,
+        -941.3
+      ],
+      "status": "zone-consistent-candidate"
+    },
+    {
+      "group": "ls-tags",
+      "index": 20,
+      "id": "ls-tags-dec6-lago-zancudo-ron",
+      "zone": "North Chumash",
+      "markerName": "Lago Zancudo · RON",
+      "coordinates": [
+        -2557.9,
+        2302
+      ],
+      "status": "requires-review"
+    },
+    {
+      "group": "ls-tags",
+      "index": 2,
+      "id": "ls-tags-strawberry-gabrielas-market",
+      "zone": "Strawberry",
+      "markerName": "LS Tags · Strawberry · Gabriela's Market",
+      "coordinates": [
+        38,
+        -1469.2
+      ],
+      "status": "zone-consistent-candidate"
+    },
+    {
+      "group": "junk-skydives",
+      "index": 1,
+      "id": "junk-skydives-fib-headquarters",
+      "zone": "Pillbox Hill",
+      "markerName": "Junk Energy Skydive · FIB Headquarters",
+      "coordinates": [
+        153.6,
+        -721.1
+      ],
+      "status": "requires-review"
+    },
+    {
+      "group": "junk-skydives",
+      "index": 2,
+      "id": "junk-skydives-rockford-hills",
+      "zone": "Rockford Hills",
+      "markerName": "Junk Energy Skydive · Rockford Hills",
+      "coordinates": [
+        -812.5,
+        299.8
+      ],
+      "status": "zone-consistent-candidate"
+    },
+    {
+      "group": "junk-skydives",
+      "index": 3,
+      "id": "junk-skydives-mount-josiah",
+      "zone": "Mount Josiah",
+      "markerName": "Junk Energy Skydive · Mount Josiah",
+      "coordinates": [
+        -1223.3,
+        3856.4
+      ],
+      "status": "zone-consistent-candidate"
+    },
+    {
+      "group": "junk-skydives",
+      "index": 4,
+      "id": "junk-skydives-mount-chiliad",
+      "zone": "Mount Chiliad",
+      "markerName": "Junk Energy Skydive · Mount Chiliad",
+      "coordinates": [
+        426.3,
+        5612.7
+      ],
+      "status": "zone-consistent-candidate"
+    },
+    {
+      "group": "junk-skydives",
+      "index": 5,
+      "id": "junk-skydives-alamo-sea",
+      "zone": "Mount Chiliad",
+      "markerName": "Junk Energy Skydive · Alamo Sea",
+      "coordinates": [
+        503.8,
+        5506.4
+      ],
+      "status": "requires-review"
+    },
+    {
+      "group": "junk-skydives",
+      "index": 6,
+      "id": "junk-skydives-procopio-beach",
+      "zone": "Mount Chiliad",
+      "markerName": "Junk Energy Skydive · Procopio Beach",
+      "coordinates": [
+        813.5,
+        5720.6
+      ],
+      "status": "requires-review"
+    },
+    {
+      "group": "junk-skydives",
+      "index": 9,
+      "id": "junk-skydives-mckenzie-field",
+      "zone": "Grapeseed",
+      "markerName": "Junk Energy Skydive · McKenzie Field",
+      "coordinates": [
+        2033.5,
+        4733.4
+      ],
+      "status": "requires-review"
+    },
+    {
+      "group": "junk-skydives",
+      "index": 11,
+      "id": "junk-skydives-palmer-taylor",
+      "zone": "Palmer-Taylor Power Station",
+      "markerName": "Junk Energy Skydive · Palmer-Taylor Power Station",
+      "coordinates": [
+        2790.4,
+        1465.6
+      ],
+      "status": "zone-consistent-candidate"
+    },
+    {
+      "group": "junk-skydives",
+      "index": 18,
+      "id": "junk-skydives-alta",
+      "zone": "Alta",
+      "markerName": "Junk Energy Skydive · Alta",
+      "coordinates": [
+        261.6,
+        -209.3
+      ],
+      "status": "zone-consistent-candidate"
+    },
+    {
+      "group": "junk-skydives",
+      "index": 21,
+      "id": "junk-skydives-baytree-canyon",
+      "zone": "Vinewood Hills",
+      "markerName": "Junk Energy Skydive · Baytree Canyon",
+      "coordinates": [
+        736,
+        1303.2
+      ],
+      "status": "requires-review"
+    },
+    {
+      "group": "junk-skydives",
+      "index": 12,
+      "id": "junk-skydives-la-puerta",
+      "zone": "La Puerta",
+      "markerName": "La Puerta",
+      "coordinates": [
+        -782.2,
+        -1452.3
+      ],
+      "status": "zone-consistent-candidate"
+    },
+    {
+      "group": "junk-skydives",
+      "index": 14,
+      "id": "junk-skydives-paleto-bay",
+      "zone": "Paleto Bay",
+      "markerName": "Paleto Bay",
+      "coordinates": [
+        -136.6,
+        6357
+      ],
+      "status": "zone-consistent-candidate"
+    },
+    {
+      "group": "junk-skydives",
+      "index": 23,
+      "id": "junk-skydives-zancudo-river",
+      "zone": "Zancudo River",
+      "markerName": "Zancudo River",
+      "coordinates": [
+        -1143.6,
+        2683.3
+      ],
+      "status": "zone-consistent-candidate"
+    },
+    {
+      "group": "junk-skydives",
+      "index": 16,
+      "id": "junk-skydives-banham-canyon",
+      "zone": "Banham Canyon",
+      "markerName": "Junk Energy Skydive · Banham Canyon",
+      "coordinates": [
+        -2952.8,
+        441.4
+      ],
+      "status": "zone-consistent-candidate"
+    },
+    {
+      "group": "junk-skydives",
+      "index": 0,
+      "id": "junk-skydives-pillbox-hill",
+      "zone": "Pillbox Hill",
+      "markerName": "Pillbox Hill",
+      "coordinates": [
+        -121.2,
+        -962.6
+      ],
+      "status": "zone-consistent-candidate"
+    },
+    {
+      "group": "junk-skydives",
+      "index": 7,
+      "id": "junk-skydives-cassidy-creek",
+      "zone": "Chiliad Mountain State Wilderness",
+      "markerName": "Cassidy Creek",
+      "coordinates": [
+        -860.4,
+        4729.5
+      ],
+      "status": "requires-review"
+    },
+    {
+      "group": "junk-skydives",
+      "index": 13,
+      "id": "junk-skydives-little-seoul",
+      "zone": "Little Seoul",
+      "markerName": "Little Seoul",
+      "coordinates": [
+        -559.4,
+        -909
+      ],
+      "status": "zone-consistent-candidate"
+    },
+    {
+      "group": "junk-skydives",
+      "index": 20,
+      "id": "junk-skydives-del-perro-pier",
+      "zone": "Del Perro Beach",
+      "markerName": "Del Perro Pier",
+      "coordinates": [
+        -1724.4,
+        -1129.8
+      ],
+      "status": "requires-review"
+    },
+    {
+      "group": "junk-skydives",
+      "index": 8,
+      "id": "junk-skydives-sandy-shores-airfield",
+      "zone": "Grand Senora Desert",
+      "markerName": "Junk Energy Skydive · Sandy Shores Airfield",
+      "coordinates": [
+        1717.7,
+        3295.5
+      ],
+      "status": "requires-review"
+    },
+    {
+      "group": "junk-skydives",
+      "index": 10,
+      "id": "junk-skydives-lsia",
+      "zone": "Los Santos International Airport",
+      "markerName": "Junk Energy Skydive · LSIA",
+      "coordinates": [
+        -1167.2,
+        -2494.6
+      ],
+      "status": "requires-review"
+    },
+    {
+      "group": "junk-skydives",
+      "index": 17,
+      "id": "junk-skydives-gtadb-18",
+      "zone": "Tongva Valley",
+      "markerName": "Junk Energy Skydive · Tongva Valley",
+      "coordinates": [
+        -1522.113,
+        1491.642
+      ],
+      "status": "zone-consistent-candidate"
+    }
+  ]
+}
