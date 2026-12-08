@@ -1,0 +1,710 @@
+{
+  "schemaVersion": 1,
+  "publishable": false,
+  "method": "Exact presence/absence signatures across archived days; candidates only, physical verification required",
+  "sourceBlob": "935979133792bb82f781886617d04c998a3b32e2",
+  "maps": {
+    "hidden-caches": {
+      "observations": 10,
+      "candidates": {
+        "hidden-caches-gtamap-64": [
+          40,
+          41,
+          42,
+          43,
+          46
+        ],
+        "hidden-caches-gtamap-65": [
+          40,
+          41,
+          42,
+          43,
+          46
+        ],
+        "hidden-caches-gtamap-71": [
+          40,
+          41,
+          42,
+          43,
+          46
+        ],
+        "hidden-caches-gtamap-72": [
+          40,
+          41,
+          42,
+          43,
+          46
+        ],
+        "hidden-caches-gtamap-73": [
+          44
+        ],
+        "hidden-caches-gtamap-74": [
+          45
+        ],
+        "hidden-caches-gtamap-75": [
+          40,
+          41,
+          42,
+          43,
+          46
+        ],
+        "hidden-caches-gtamap-77": [
+          47,
+          49
+        ],
+        "hidden-caches-gtamap-80": [
+          48
+        ],
+        "hidden-caches-gtamap-83": [
+          47,
+          49
+        ],
+        "hidden-caches-gtamap-12": [
+          50,
+          52,
+          53,
+          54,
+          56,
+          57,
+          58,
+          59
+        ],
+        "hidden-caches-gtamap-17": [
+          50,
+          52,
+          53,
+          54,
+          56,
+          57,
+          58,
+          59
+        ],
+        "hidden-caches-gtamap-86": [
+          50,
+          52,
+          53,
+          54,
+          56,
+          57,
+          58,
+          59
+        ],
+        "hidden-caches-gtamap-87": [
+          51
+        ],
+        "hidden-caches-gtamap-89": [
+          50,
+          52,
+          53,
+          54,
+          56,
+          57,
+          58,
+          59
+        ],
+        "hidden-caches-gtamap-90": [
+          50,
+          52,
+          53,
+          54,
+          56,
+          57,
+          58,
+          59
+        ],
+        "hidden-caches-gtamap-91": [
+          50,
+          52,
+          53,
+          54,
+          56,
+          57,
+          58,
+          59
+        ],
+        "hidden-caches-gtamap-92": [
+          55
+        ],
+        "hidden-caches-gtamap-94": [
+          50,
+          52,
+          53,
+          54,
+          56,
+          57,
+          58,
+          59
+        ],
+        "hidden-caches-gtamap-95": [
+          50,
+          52,
+          53,
+          54,
+          56,
+          57,
+          58,
+          59
+        ],
+        "hidden-caches-gtamap-26": [
+          60,
+          61,
+          62,
+          65,
+          68,
+          69
+        ],
+        "hidden-caches-gtamap-43": [
+          60,
+          61,
+          62,
+          65,
+          68,
+          69
+        ],
+        "hidden-caches-gtamap-46": [
+          60,
+          61,
+          62,
+          65,
+          68,
+          69
+        ],
+        "hidden-caches-gtamap-52": [
+          63
+        ],
+        "hidden-caches-gtamap-66": [
+          64
+        ],
+        "hidden-caches-gtamap-67": [
+          60,
+          61,
+          62,
+          65,
+          68,
+          69
+        ],
+        "hidden-caches-gtamap-68": [
+          66
+        ],
+        "hidden-caches-gtamap-70": [
+          67
+        ],
+        "hidden-caches-gtamap-76": [
+          60,
+          61,
+          62,
+          65,
+          68,
+          69
+        ],
+        "hidden-caches-gtamap-79": [
+          60,
+          61,
+          62,
+          65,
+          68,
+          69
+        ],
+        "hidden-caches-gtamap-5": [
+          77
+        ],
+        "hidden-caches-gtamap-7": [
+          70,
+          72,
+          73,
+          74,
+          75,
+          76,
+          78,
+          79
+        ],
+        "hidden-caches-gtamap-10": [
+          70,
+          72,
+          73,
+          74,
+          75,
+          76,
+          78,
+          79
+        ],
+        "hidden-caches-gtamap-41": [
+          70,
+          72,
+          73,
+          74,
+          75,
+          76,
+          78,
+          79
+        ],
+        "hidden-caches-gtamap-44": [
+          70,
+          72,
+          73,
+          74,
+          75,
+          76,
+          78,
+          79
+        ],
+        "hidden-caches-gtamap-55": [
+          70,
+          72,
+          73,
+          74,
+          75,
+          76,
+          78,
+          79
+        ],
+        "hidden-caches-gtamap-56": [
+          71
+        ],
+        "hidden-caches-gtamap-81": [
+          70,
+          72,
+          73,
+          74,
+          75,
+          76,
+          78,
+          79
+        ],
+        "hidden-caches-gtamap-84": [
+          70,
+          72,
+          73,
+          74,
+          75,
+          76,
+          78,
+          79
+        ],
+        "hidden-caches-gtamap-93": [
+          70,
+          72,
+          73,
+          74,
+          75,
+          76,
+          78,
+          79
+        ],
+        "hidden-caches-gtamap-19": [
+          83
+        ],
+        "hidden-caches-gtamap-35": [
+          82,
+          84,
+          85,
+          86,
+          87,
+          89
+        ],
+        "hidden-caches-gtamap-47": [
+          82,
+          84,
+          85,
+          86,
+          87,
+          89
+        ],
+        "hidden-caches-gtamap-50": [
+          82,
+          84,
+          85,
+          86,
+          87,
+          89
+        ],
+        "hidden-caches-gtamap-69": [
+          80
+        ],
+        "hidden-caches-gtamap-78": [
+          81
+        ],
+        "hidden-caches-gtamap-85": [
+          82,
+          84,
+          85,
+          86,
+          87,
+          89
+        ],
+        "hidden-caches-gtamap-96": [
+          82,
+          84,
+          85,
+          86,
+          87,
+          89
+        ],
+        "hidden-caches-gtamap-97": [
+          88
+        ],
+        "hidden-caches-gtamap-100": [
+          82,
+          84,
+          85,
+          86,
+          87,
+          89
+        ],
+        "hidden-caches-gtamap-15": [
+          90,
+          93,
+          94,
+          95,
+          96,
+          98,
+          99
+        ],
+        "hidden-caches-gtamap-20": [
+          90,
+          93,
+          94,
+          95,
+          96,
+          98,
+          99
+        ],
+        "hidden-caches-gtamap-28": [
+          90,
+          93,
+          94,
+          95,
+          96,
+          98,
+          99
+        ],
+        "hidden-caches-gtamap-32": [
+          90,
+          93,
+          94,
+          95,
+          96,
+          98,
+          99
+        ],
+        "hidden-caches-gtamap-38": [
+          90,
+          93,
+          94,
+          95,
+          96,
+          98,
+          99
+        ],
+        "hidden-caches-gtamap-42": [
+          90,
+          93,
+          94,
+          95,
+          96,
+          98,
+          99
+        ],
+        "hidden-caches-gtamap-82": [
+          91,
+          92
+        ],
+        "hidden-caches-gtamap-88": [
+          97
+        ],
+        "hidden-caches-gtamap-98": [
+          91,
+          92
+        ],
+        "hidden-caches-gtamap-99": [
+          90,
+          93,
+          94,
+          95,
+          96,
+          98,
+          99
+        ],
+        "hidden-caches-gtamap-16": [
+          10
+        ],
+        "hidden-caches-gtamap-25": [
+          16,
+          35
+        ],
+        "hidden-caches-gtamap-59": [
+          16,
+          35
+        ],
+        "hidden-caches-dec6-vespucci-jetty": [
+          11,
+          22,
+          33
+        ],
+        "hidden-caches-lago-zancudo-north": [
+          11,
+          22,
+          33
+        ],
+        "hidden-caches-gtamap-57": [
+          11,
+          22,
+          33
+        ],
+        "hidden-caches-dec7-banning": [
+          2,
+          17,
+          24,
+          34
+        ],
+        "hidden-caches-dec7-banham-canyon": [
+          2,
+          17,
+          24,
+          34
+        ],
+        "hidden-caches-north-chumash": [
+          2,
+          17,
+          24,
+          34
+        ],
+        "hidden-caches-gtamap-58": [
+          2,
+          17,
+          24,
+          34
+        ],
+        "hidden-caches-dec8-terminal": [
+          4,
+          8,
+          27,
+          30
+        ],
+        "hidden-caches-dec8-elysian": [
+          4,
+          8,
+          27,
+          30
+        ],
+        "hidden-caches-paleto-cove": [
+          4,
+          8,
+          27,
+          30
+        ],
+        "hidden-caches-gtamap-51": [
+          4,
+          8,
+          27,
+          30
+        ]
+      }
+    },
+    "shipwreck": {
+      "observations": 9,
+      "candidates": {
+        "shipwreck-el-burro-1818-2718": [
+          28
+        ],
+        "shipwreck-cypress-flats-987-2681": [
+          29
+        ],
+        "shipwreck-paleto-cove-sonar-dock": [
+          12
+        ],
+        "shipwreck-north-chumash-cassidy-creek": [
+          11
+        ],
+        "shipwreck-paleto-forest-845-6046": [
+          13
+        ],
+        "shipwreck-gtamap-5": [
+          4
+        ],
+        "shipwreck-dec6-cape-catfish": [
+          20
+        ],
+        "shipwreck-humane-labs-3647-3121": [
+          22
+        ]
+      }
+    },
+    "ls-tags": {
+      "observations": 9,
+      "candidates": {
+        "ls-tags-gtamap-3": [
+          1,
+          14
+        ],
+        "ls-tags-gtamap-8": [
+          23,
+          26
+        ],
+        "ls-tags-gtamap-9": [
+          23,
+          26
+        ],
+        "ls-tags-gtamap-11": [
+          5
+        ],
+        "ls-tags-gtamap-30": [
+          1,
+          14
+        ],
+        "ls-tags-gtamap-14": [
+          8
+        ],
+        "ls-tags-gtamap-15": [
+          0,
+          28
+        ],
+        "ls-tags-gtamap-17": [
+          21
+        ],
+        "ls-tags-gtamap-19": [
+          0,
+          28
+        ],
+        "ls-tags-rockford-hills-eugenics": [
+          12
+        ],
+        "ls-tags-gtamap-1": [
+          10,
+          11,
+          24
+        ],
+        "ls-tags-gtamap-16": [
+          10,
+          11,
+          24
+        ],
+        "ls-tags-gtamap-23": [
+          10,
+          11,
+          24
+        ],
+        "ls-tags-gtamap-5": [
+          9
+        ],
+        "ls-tags-gtamap-7": [
+          22
+        ],
+        "ls-tags-gtamap-26": [
+          25
+        ],
+        "ls-tags-gtamap-4": [
+          6,
+          17,
+          29
+        ],
+        "ls-tags-sandy-shores-ace-liquor": [
+          6,
+          17,
+          29
+        ],
+        "ls-tags-gtamap-28": [
+          6,
+          17,
+          29
+        ],
+        "ls-tags-tataviam-bishops-chicken": [
+          15
+        ],
+        "ls-tags-legion-square": [
+          7
+        ],
+        "ls-tags-dec6-lago-zancudo-ron": [
+          20
+        ],
+        "ls-tags-strawberry-gabrielas-market": [
+          2
+        ]
+      }
+    },
+    "junk-skydives": {
+      "observations": 8,
+      "candidates": {
+        "junk-skydives-fib-headquarters": [
+          1
+        ],
+        "junk-skydives-rockford-hills": [
+          2
+        ],
+        "junk-skydives-mount-josiah": [
+          3
+        ],
+        "junk-skydives-mount-chiliad": [
+          4
+        ],
+        "junk-skydives-alamo-sea": [
+          5
+        ],
+        "junk-skydives-procopio-beach": [
+          6
+        ],
+        "junk-skydives-mckenzie-field": [
+          9
+        ],
+        "junk-skydives-palmer-taylor": [
+          11
+        ],
+        "junk-skydives-alta": [
+          18
+        ],
+        "junk-skydives-baytree-canyon": [
+          21
+        ],
+        "junk-skydives-la-puerta": [
+          12
+        ],
+        "junk-skydives-paleto-bay": [
+          14
+        ],
+        "junk-skydives-grand-senora-desert": [
+          24,
+          15
+        ],
+        "junk-skydives-la-mesa": [
+          19,
+          22
+        ],
+        "junk-skydives-land-act-dam": [
+          19,
+          22
+        ],
+        "junk-skydives-zancudo-river": [
+          23
+        ],
+        "junk-skydives-vespucci-canals": [
+          24,
+          15
+        ],
+        "junk-skydives-banham-canyon": [
+          16
+        ],
+        "junk-skydives-pillbox-hill": [
+          0
+        ],
+        "junk-skydives-cassidy-creek": [
+          7
+        ],
+        "junk-skydives-little-seoul": [
+          13
+        ],
+        "junk-skydives-del-perro-pier": [
+          20
+        ],
+        "junk-skydives-sandy-shores-airfield": [
+          8
+        ],
+        "junk-skydives-lsia": [
+          10
+        ],
+        "junk-skydives-gtadb-18": [
+          17
+        ]
+      }
+    }
+  }
+}
