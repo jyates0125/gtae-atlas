@@ -62,22 +62,22 @@
     },
     "hidden-caches": {
       "activeIds": [
-        "hidden-caches-dec7-banning",
-        "hidden-caches-gtamap-19",
-        "hidden-caches-dec7-banham-canyon",
-        "hidden-caches-north-chumash",
-        "hidden-caches-gtamap-52",
-        "hidden-caches-gtamap-56",
-        "hidden-caches-gtamap-58",
+        "hidden-caches-dec8-terminal",
+        "hidden-caches-dec8-elysian",
+        "hidden-caches-gtamap-16",
+        "hidden-caches-paleto-cove",
+        "hidden-caches-gtamap-51",
+        "hidden-caches-gtamap-66",
+        "hidden-caches-gtamap-69",
         "hidden-caches-gtamap-74",
-        "hidden-caches-gtamap-87",
-        "hidden-caches-gtamap-88"
+        "hidden-caches-gtamap-80",
+        "hidden-caches-gtamap-97"
       ],
-      "checkedAtUtc": "2026-12-07T06:00:00.000Z",
-      "validUntilUtc": "2026-12-08T06:00:00.000Z",
+      "checkedAtUtc": "2026-12-08T06:00:00.000Z",
+      "validUntilUtc": "2026-12-09T06:00:00.000Z",
       "source": "https://gtamap.io/gta-online/daily/hidden-caches/",
       "confidence": "calculated_unconfirmed_in_game",
-      "sourceObservation": "December 7 dated GTAMap current selection, matched by XY or individual approximate reference; not gameplay verified."
+      "sourceObservation": "December 8 dated active list; eight exact existing XY matches and two individual approximate source coordinates; not gameplay verified."
     },
     "smoke-products": {
       "activeIds": [
@@ -2118,6 +2118,24 @@
       "y": 1257.9,
       "sourceUrl": "https://gtamap.io/gta-online/daily/smoke-on-the-water/",
       "comparisonSource": "https://www.gtaboss.gg/gta-5-online/dailies",
+      "confidence": "approximate"
+    },
+    {
+      "id": "hidden-caches-dec8-terminal",
+      "name": "Terminal underwater wooden structure",
+      "x": 839.6,
+      "y": -2782.7,
+      "activityId": "hidden-caches",
+      "sourceUrl": "https://gtamap.io/gta-online/daily/hidden-caches/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "hidden-caches-dec8-elysian",
+      "name": "Elysian Island underwater wooden structure",
+      "x": 371.1,
+      "y": -3226.3,
+      "activityId": "hidden-caches",
+      "sourceUrl": "https://gtamap.io/gta-online/daily/hidden-caches/",
       "confidence": "approximate"
     }
   ],
