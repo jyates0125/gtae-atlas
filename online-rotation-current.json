@@ -35,17 +35,17 @@
     },
     "ls-tags": {
       "activeIds": [
-        "ls-tags-dec6-lago-zancudo-ron",
+        "ls-tags-gtamap-4",
+        "ls-tags-gtamap-5",
+        "ls-tags-gtamap-8",
         "ls-tags-gtamap-11",
-        "ls-tags-gtamap-17",
-        "ls-tags-strawberry-gabrielas-market",
         "ls-tags-gtamap-26"
       ],
-      "checkedAtUtc": "2026-12-07T06:00:00.000Z",
-      "validUntilUtc": "2026-12-08T06:00:00.000Z",
+      "checkedAtUtc": "2026-12-08T06:00:00.000Z",
+      "validUntilUtc": "2026-12-09T06:00:00.000Z",
       "source": "https://gtamap.io/gta-online/daily/ls-tags/",
       "confidence": "calculated_unconfirmed_in_game",
-      "sourceObservation": "December 7 dated GTAMap current selection, matched by XY or individual approximate reference; not gameplay verified."
+      "sourceObservation": "December 7 next-reset forecast for December 8; existing coordinates matched within 2 game units."
     },
     "cayo-chests": {
       "activeIds": [
@@ -99,14 +99,14 @@
     },
     "cayo-stashes": {
       "activeIds": [
-        "cayo-stash-5",
-        "cayo-stash-18"
+        "cayo-stash-8",
+        "cayo-stash-11"
       ],
-      "checkedAtUtc": "2026-12-07T06:00:00.000Z",
-      "validUntilUtc": "2026-12-08T06:00:00.000Z",
+      "checkedAtUtc": "2026-12-08T06:00:00.000Z",
+      "validUntilUtc": "2026-12-09T06:00:00.000Z",
       "source": "https://gtamap.io/gta-online/daily/buried-stashes/",
       "confidence": "calculated_unconfirmed_in_game",
-      "sourceObservation": "December 7 dated current selection; physical coordinates reconciled against existing catalog and archive; new individual approximate entries where absent. Not gameplay verified."
+      "sourceObservation": "December 7 next-reset forecast for December 8; existing coordinates matched within 2 game units."
     },
     "junk-skydives": {
       "activeIds": [
@@ -131,7 +131,7 @@
   },
   "checkedAtUtc": "2026-12-08T07:00:00.000Z",
   "status": "partial-current-groups-calculated-not-gameplay-verified",
-  "notes": "4/9 current groups, 16/44 selected locations; calculated, not gameplay verified.",
+  "notes": "6/9 current groups, 23/44 selected locations; calculated, not gameplay verified.",
   "supportedGroups": [
     "cayo-chests",
     "gun-van",
