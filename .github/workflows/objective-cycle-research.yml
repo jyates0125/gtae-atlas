@@ -14,3 +14,4 @@ jobs:
         with:
           node-version: '22'
       - run: node scripts/test_objective_cycle.cjs
+      - run: node scripts/objective_shadow_all.cjs
