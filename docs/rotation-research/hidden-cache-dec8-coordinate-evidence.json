@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "publishable": false,
+  "date": "2026-12-08",
+  "sources": [
+    "https://gtamap.net/gta-online/daily/hidden-caches",
+    "https://gtamap.io/gta-online/daily/hidden-caches/"
+  ],
+  "method": "Match displayed coordinates across providers; net ID minus one; check against historical candidate sets. Source independence unknown.",
+  "rows": [
+    {
+      "index": 4,
+      "providerId": 4,
+      "id": "hidden-caches-dec8-terminal",
+      "x": 839.6,
+      "y": -2782.7,
+      "consistent": true
+    },
+    {
+      "index": 8,
+      "providerId": 8,
+      "id": "hidden-caches-dec8-elysian",
+      "x": 371.1,
+      "y": -3226.3,
+      "consistent": true
+    },
+    {
+      "index": 10,
+      "providerId": 16,
+      "id": "hidden-caches-gtamap-16",
+      "x": -1983.7,
+      "y": -2769.4,
+      "consistent": true
+    },
+    {
+      "index": 27,
+      "providerId": 45,
+      "id": "hidden-caches-paleto-cove",
+      "x": -1408.6,
+      "y": 5734.1,
+      "consistent": true
+    },
+    {
+      "index": 30,
+      "providerId": 51,
+      "id": "hidden-caches-gtamap-51",
+      "x": -420.1,
+      "y": 7224.1,
+      "consistent": true
+    },
+    {
+      "index": 45,
+      "providerId": 74,
+      "id": "hidden-caches-gtamap-74",
+      "x": 3897.8,
+      "y": 3050.8,
+      "consistent": true
+    },
+    {
+      "index": 48,
+      "providerId": 80,
+      "id": "hidden-caches-gtamap-80",
+      "x": 3410.8,
+      "y": 1225.3,
+      "consistent": true
+    },
+    {
+      "index": 64,
+      "providerId": 66,
+      "id": "hidden-caches-gtamap-66",
+      "x": 3627.2,
+      "y": 5286.1,
+      "consistent": true
+    },
+    {
+      "index": 80,
+      "providerId": 69,
+      "id": "hidden-caches-gtamap-69",
+      "x": 4404.9,
+      "y": 4617.1,
+      "consistent": true
+    },
+    {
+      "index": 88,
+      "providerId": 97,
+      "id": "hidden-caches-gtamap-97",
+      "x": 660.1,
+      "y": 3760.5,
+      "consistent": true
+    }
+  ]
+}
