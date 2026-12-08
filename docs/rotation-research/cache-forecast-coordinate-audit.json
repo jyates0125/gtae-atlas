@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "publishable": false,
+  "source": "https://gtamap.io/gta-online/daily/hidden-caches/",
+  "catalogBlob": "a18a772365bf3188250fa4be3db1846dd9ca72ad",
+  "rows": [
+    {
+      "providerId": 2,
+      "x": 1309.9,
+      "y": -2985.8,
+      "matches": []
+    },
+    {
+      "providerId": 15,
+      "x": -2172.9,
+      "y": -3199.2,
+      "matches": [
+        "hidden-caches-gtamap-15"
+      ]
+    },
+    {
+      "providerId": 18,
+      "x": -1295.9,
+      "y": -1948.6,
+      "matches": [
+        "hidden-caches-dec6-vespucci-jetty"
+      ]
+    },
+    {
+      "providerId": 84,
+      "x": 3451.9,
+      "y": 278,
+      "matches": [
+        "hidden-caches-gtamap-84"
+      ]
+    },
+    {
+      "providerId": 100,
+      "x": 2241.5,
+      "y": 4022.9,
+      "matches": [
+        "hidden-caches-gtamap-100"
+      ]
+    }
+  ],
+  "note": "Provider 25 coordinate from prior saved evidence omitted pending fresh retrieval."
+}
