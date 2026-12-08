@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "publishable": false,
+  "report": {
+    "hidden-caches": {
+      "resolved": 293,
+      "total": 840,
+      "today": 10,
+      "tomorrow": 7
+    },
+    "shipwreck": {
+      "resolved": 29,
+      "total": 84,
+      "today": 0,
+      "tomorrow": 1
+    },
+    "ls-tags": {
+      "resolved": 239,
+      "total": 420,
+      "today": 4,
+      "tomorrow": 3
+    },
+    "junk-skydives": {
+      "resolved": 840,
+      "total": 840,
+      "today": 10,
+      "tomorrow": 10
+    },
+    "cayo-chests": {
+      "resolved": 65,
+      "total": 168,
+      "today": 0,
+      "tomorrow": 0
+    },
+    "cayo-stashes": {
+      "resolved": 168,
+      "total": 168,
+      "today": 2,
+      "tomorrow": 2
+    }
+  },
+  "source": "Internal candidate coverage; not independent game verification"
+}
