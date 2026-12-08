@@ -1,0 +1,3964 @@
+{
+  "schemaVersion": 1,
+  "epochUtc": "2019-04-23T06:00:00.000Z",
+  "periodDays": 84,
+  "indexBase": 0,
+  "namespace": "GTAO-Bot game indices",
+  "publishable": false,
+  "source": {
+    "repository": "https://github.com/ShinyWasabi/GTAO-Bot",
+    "path": "src/util/collectables_data.js",
+    "blobSha": "80628d7b0dc19a81fd1544d7f2440885d689ea46",
+    "license": "\nISC License\n\nCopyright (c) 2022, Expectatives\n\nPermission to use, copy, modify, and/or distribute this software for any\npurpose with or without fee is hereby granted, provided that the above\ncopyright notice and this permission notice appear in all copies.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\" AND THE AUTHOR DISCLAIMS ALL WARRANTIES\nWITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF\nMERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR\nANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES\nWHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN\nACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF\nOR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.\n"
+  },
+  "rows": [
+    {
+      "index": 0,
+      "groups": {
+        "cayo-chests": [
+          8,
+          16
+        ],
+        "hidden-caches": [
+          13,
+          32,
+          45,
+          48,
+          54,
+          69,
+          75,
+          81,
+          92,
+          93
+        ],
+        "shipwreck": [
+          15
+        ],
+        "cayo-stashes": [
+          19,
+          12
+        ],
+        "junk-skydives": [
+          16,
+          9,
+          23,
+          24,
+          6,
+          19,
+          12,
+          5,
+          2,
+          4
+        ],
+        "ls-tags": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      }
+    },
+    {
+      "index": 1,
+      "groups": {
+        "cayo-chests": [
+          0,
+          10
+        ],
+        "hidden-caches": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "shipwreck": [
+          7
+        ],
+        "cayo-stashes": [
+          8,
+          7
+        ],
+        "junk-skydives": [
+          4,
+          11,
+          23,
+          13,
+          3,
+          16,
+          6,
+          22,
+          24,
+          18
+        ],
+        "ls-tags": [
+          7,
+          17,
+          21,
+          24,
+          29
+        ]
+      }
+    },
+    {
+      "index": 2,
+      "groups": {
+        "cayo-chests": [
+          1,
+          11
+        ],
+        "hidden-caches": [
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19
+        ],
+        "shipwreck": [
+          26
+        ],
+        "cayo-stashes": [
+          9,
+          14
+        ],
+        "junk-skydives": [
+          0,
+          7,
+          6,
+          21,
+          1,
+          5,
+          15,
+          8,
+          23,
+          24
+        ],
+        "ls-tags": [
+          5,
+          6,
+          7,
+          11,
+          20
+        ]
+      }
+    },
+    {
+      "index": 3,
+      "groups": {
+        "cayo-chests": [
+          2,
+          12
+        ],
+        "hidden-caches": [
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29
+        ],
+        "shipwreck": [
+          24
+        ],
+        "cayo-stashes": [
+          17,
+          18
+        ],
+        "junk-skydives": [
+          6,
+          20,
+          14,
+          15,
+          22,
+          12,
+          13,
+          7,
+          18,
+          10
+        ],
+        "ls-tags": [
+          2,
+          12,
+          15,
+          18,
+          29
+        ]
+      }
+    },
+    {
+      "index": 4,
+      "groups": {
+        "cayo-chests": [
+          3,
+          13
+        ],
+        "hidden-caches": [
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39
+        ],
+        "shipwreck": [
+          25
+        ],
+        "cayo-stashes": [
+          3,
+          14
+        ],
+        "junk-skydives": [
+          13,
+          9,
+          0,
+          20,
+          22,
+          11,
+          19,
+          8,
+          16,
+          7
+        ],
+        "ls-tags": [
+          2,
+          4,
+          16,
+          17,
+          29
+        ]
+      }
+    },
+    {
+      "index": 5,
+      "groups": {
+        "cayo-chests": [
+          4,
+          14
+        ],
+        "hidden-caches": [
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49
+        ],
+        "shipwreck": [
+          28
+        ],
+        "cayo-stashes": [
+          1,
+          15
+        ],
+        "junk-skydives": [
+          11,
+          4,
+          7,
+          19,
+          14,
+          2,
+          20,
+          16,
+          9,
+          23
+        ],
+        "ls-tags": [
+          1,
+          5,
+          14,
+          23,
+          26
+        ]
+      }
+    },
+    {
+      "index": 6,
+      "groups": {
+        "cayo-chests": [
+          5,
+          15
+        ],
+        "hidden-caches": [
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59
+        ],
+        "shipwreck": [
+          29
+        ],
+        "cayo-stashes": [
+          0,
+          13
+        ],
+        "junk-skydives": [
+          6,
+          2,
+          18,
+          4,
+          21,
+          9,
+          1,
+          3,
+          11,
+          5
+        ],
+        "ls-tags": [
+          0,
+          8,
+          12,
+          21,
+          28
+        ]
+      }
+    },
+    {
+      "index": 7,
+      "groups": {
+        "cayo-chests": [
+          6,
+          16
+        ],
+        "hidden-caches": [
+          60,
+          61,
+          62,
+          63,
+          64,
+          65,
+          66,
+          67,
+          68,
+          69
+        ],
+        "shipwreck": [
+          12
+        ],
+        "cayo-stashes": [
+          6,
+          2
+        ],
+        "junk-skydives": [
+          18,
+          14,
+          24,
+          23,
+          19,
+          9,
+          12,
+          22,
+          3,
+          15
+        ],
+        "ls-tags": [
+          8,
+          10,
+          11,
+          12,
+          24
+        ]
+      }
+    },
+    {
+      "index": 8,
+      "groups": {
+        "cayo-chests": [
+          7,
+          17
+        ],
+        "hidden-caches": [
+          70,
+          71,
+          72,
+          73,
+          74,
+          75,
+          76,
+          77,
+          78,
+          79
+        ],
+        "shipwreck": [
+          11
+        ],
+        "cayo-stashes": [
+          5,
+          7
+        ],
+        "junk-skydives": [
+          6,
+          9,
+          24,
+          5,
+          16,
+          4,
+          11,
+          23,
+          15,
+          18
+        ],
+        "ls-tags": [
+          5,
+          8,
+          9,
+          22,
+          25
+        ]
+      }
+    },
+    {
+      "index": 9,
+      "groups": {
+        "cayo-chests": [
+          8,
+          18
+        ],
+        "hidden-caches": [
+          80,
+          81,
+          82,
+          83,
+          84,
+          85,
+          86,
+          87,
+          88,
+          89
+        ],
+        "shipwreck": [
+          13
+        ],
+        "cayo-stashes": [
+          16,
+          12
+        ],
+        "junk-skydives": [
+          13,
+          4,
+          7,
+          0,
+          3,
+          9,
+          1,
+          20,
+          16,
+          11
+        ],
+        "ls-tags": [
+          6,
+          12,
+          17,
+          25,
+          29
+        ]
+      }
+    },
+    {
+      "index": 10,
+      "groups": {
+        "cayo-chests": [
+          9,
+          19
+        ],
+        "hidden-caches": [
+          90,
+          91,
+          92,
+          93,
+          94,
+          95,
+          96,
+          97,
+          98,
+          99
+        ],
+        "shipwreck": [
+          4
+        ],
+        "cayo-stashes": [
+          11,
+          0
+        ],
+        "junk-skydives": [
+          19,
+          2,
+          22,
+          5,
+          16,
+          4,
+          7,
+          20,
+          12,
+          18
+        ],
+        "ls-tags": [
+          1,
+          8,
+          14,
+          15,
+          25
+        ]
+      }
+    },
+    {
+      "index": 11,
+      "groups": {
+        "cayo-chests": [
+          4,
+          12
+        ],
+        "hidden-caches": [
+          10,
+          16,
+          35,
+          47,
+          49,
+          67,
+          71,
+          80,
+          81,
+          88
+        ],
+        "shipwreck": [
+          13
+        ],
+        "cayo-stashes": [
+          3,
+          10
+        ],
+        "junk-skydives": [
+          15,
+          18,
+          1,
+          24,
+          8,
+          2,
+          20,
+          21,
+          10,
+          4
+        ],
+        "ls-tags": [
+          5,
+          7,
+          9,
+          15,
+          25
+        ]
+      }
+    },
+    {
+      "index": 12,
+      "groups": {
+        "cayo-chests": [
+          3,
+          18
+        ],
+        "hidden-caches": [
+          11,
+          22,
+          33,
+          44,
+          55,
+          66,
+          77,
+          88,
+          91,
+          92
+        ],
+        "shipwreck": [
+          20
+        ],
+        "cayo-stashes": [
+          6,
+          9
+        ],
+        "junk-skydives": [
+          18,
+          12,
+          8,
+          24,
+          11,
+          17,
+          23,
+          15,
+          20,
+          2
+        ],
+        "ls-tags": [
+          7,
+          9,
+          15,
+          20,
+          22
+        ]
+      }
+    },
+    {
+      "index": 13,
+      "groups": {
+        "cayo-chests": [
+          8,
+          10
+        ],
+        "hidden-caches": [
+          2,
+          17,
+          24,
+          34,
+          45,
+          51,
+          63,
+          71,
+          83,
+          97
+        ],
+        "shipwreck": [
+          22
+        ],
+        "cayo-stashes": [
+          4,
+          17
+        ],
+        "junk-skydives": [
+          4,
+          3,
+          16,
+          8,
+          2,
+          0,
+          11,
+          5,
+          10,
+          17
+        ],
+        "ls-tags": [
+          2,
+          5,
+          20,
+          21,
+          25
+        ]
+      }
+    },
+    {
+      "index": 14,
+      "groups": {
+        "cayo-chests": [
+          2,
+          17
+        ],
+        "hidden-caches": [
+          4,
+          8,
+          10,
+          27,
+          30,
+          45,
+          48,
+          64,
+          80,
+          88
+        ],
+        "shipwreck": [
+          10
+        ],
+        "cayo-stashes": [
+          7,
+          10
+        ],
+        "junk-skydives": [
+          4,
+          7,
+          16,
+          21,
+          22,
+          14,
+          20,
+          18,
+          3,
+          1
+        ],
+        "ls-tags": [
+          5,
+          6,
+          9,
+          25,
+          26
+        ]
+      }
+    },
+    {
+      "index": 15,
+      "groups": {
+        "cayo-chests": [
+          1,
+          15
+        ],
+        "hidden-caches": [
+          5,
+          11,
+          16,
+          19,
+          26,
+          66,
+          70,
+          80,
+          89,
+          99
+        ],
+        "shipwreck": [
+          28
+        ],
+        "cayo-stashes": [
+          19,
+          2
+        ],
+        "junk-skydives": [
+          10,
+          22,
+          3,
+          18,
+          1,
+          7,
+          5,
+          8,
+          2,
+          17
+        ],
+        "ls-tags": [
+          16,
+          17,
+          24,
+          26,
+          27
+        ]
+      }
+    },
+    {
+      "index": 16,
+      "groups": {
+        "cayo-chests": [
+          7,
+          14
+        ],
+        "hidden-caches": [
+          7,
+          8,
+          25,
+          28,
+          29,
+          44,
+          62,
+          86,
+          95,
+          96
+        ],
+        "shipwreck": [
+          11
+        ],
+        "cayo-stashes": [
+          3,
+          12
+        ],
+        "junk-skydives": [
+          5,
+          24,
+          11,
+          23,
+          14,
+          20,
+          2,
+          1,
+          21,
+          17
+        ],
+        "ls-tags": [
+          0,
+          1,
+          2,
+          9,
+          13
+        ]
+      }
+    },
+    {
+      "index": 17,
+      "groups": {
+        "cayo-chests": [
+          2,
+          13
+        ],
+        "hidden-caches": [
+          12,
+          16,
+          24,
+          27,
+          29,
+          62,
+          75,
+          81,
+          93,
+          97
+        ],
+        "shipwreck": [
+          10
+        ],
+        "cayo-stashes": [
+          9,
+          7
+        ],
+        "junk-skydives": [
+          9,
+          15,
+          5,
+          23,
+          24,
+          2,
+          14,
+          18,
+          0,
+          22
+        ],
+        "ls-tags": [
+          6,
+          14,
+          17,
+          25,
+          26
+        ]
+      }
+    },
+    {
+      "index": 18,
+      "groups": {
+        "cayo-chests": [
+          6,
+          15
+        ],
+        "hidden-caches": [
+          20,
+          26,
+          39,
+          52,
+          68,
+          77,
+          80,
+          81,
+          88,
+          98
+        ],
+        "shipwreck": [
+          6
+        ],
+        "cayo-stashes": [
+          11,
+          3
+        ],
+        "junk-skydives": [
+          17,
+          16,
+          22,
+          24,
+          14,
+          9,
+          18,
+          21,
+          2,
+          3
+        ],
+        "ls-tags": [
+          4,
+          8,
+          20,
+          21,
+          27
+        ]
+      }
+    },
+    {
+      "index": 19,
+      "groups": {
+        "cayo-chests": [
+          7,
+          17
+        ],
+        "hidden-caches": [
+          19,
+          26,
+          38,
+          56,
+          58,
+          63,
+          69,
+          71,
+          82,
+          99
+        ],
+        "shipwreck": [
+          16
+        ],
+        "cayo-stashes": [
+          0,
+          18
+        ],
+        "junk-skydives": [
+          20,
+          10,
+          15,
+          9,
+          23,
+          7,
+          24,
+          8,
+          6,
+          2
+        ],
+        "ls-tags": [
+          5,
+          6,
+          7,
+          8,
+          16
+        ]
+      }
+    },
+    {
+      "index": 20,
+      "groups": {
+        "cayo-chests": [
+          0,
+          19
+        ],
+        "hidden-caches": [
+          15,
+          24,
+          25,
+          43,
+          46,
+          58,
+          67,
+          73,
+          82,
+          95
+        ],
+        "shipwreck": [
+          23
+        ],
+        "cayo-stashes": [
+          17,
+          15
+        ],
+        "junk-skydives": [
+          2,
+          3,
+          11,
+          24,
+          10,
+          5,
+          7,
+          20,
+          23,
+          8
+        ],
+        "ls-tags": [
+          3,
+          10,
+          16,
+          20,
+          22
+        ]
+      }
+    },
+    {
+      "index": 21,
+      "groups": {
+        "cayo-chests": [
+          1,
+          13
+        ],
+        "hidden-caches": [
+          25,
+          27,
+          38,
+          45,
+          50,
+          63,
+          69,
+          71,
+          75,
+          77
+        ],
+        "shipwreck": [
+          8
+        ],
+        "cayo-stashes": [
+          3,
+          7
+        ],
+        "junk-skydives": [
+          6,
+          18,
+          0,
+          4,
+          22,
+          23,
+          15,
+          8,
+          20,
+          19
+        ],
+        "ls-tags": [
+          3,
+          5,
+          12,
+          17,
+          24
+        ]
+      }
+    },
+    {
+      "index": 22,
+      "groups": {
+        "cayo-chests": [
+          6,
+          14
+        ],
+        "hidden-caches": [
+          14,
+          35,
+          41,
+          43,
+          47,
+          51,
+          54,
+          90,
+          93,
+          99
+        ],
+        "shipwreck": [
+          3
+        ],
+        "cayo-stashes": [
+          4,
+          14
+        ],
+        "junk-skydives": [
+          14,
+          16,
+          20,
+          9,
+          24,
+          8,
+          0,
+          15,
+          18,
+          3
+        ],
+        "ls-tags": [
+          1,
+          5,
+          7,
+          10,
+          29
+        ]
+      }
+    },
+    {
+      "index": 23,
+      "groups": {
+        "cayo-chests": [
+          7,
+          11
+        ],
+        "hidden-caches": [
+          31,
+          44,
+          47,
+          49,
+          54,
+          61,
+          64,
+          69,
+          84,
+          97
+        ],
+        "shipwreck": [
+          11
+        ],
+        "cayo-stashes": [
+          12,
+          17
+        ],
+        "junk-skydives": [
+          22,
+          6,
+          14,
+          3,
+          11,
+          19,
+          21,
+          23,
+          1,
+          9
+        ],
+        "ls-tags": [
+          0,
+          4,
+          10,
+          19,
+          23
+        ]
+      }
+    },
+    {
+      "index": 24,
+      "groups": {
+        "cayo-chests": [
+          8,
+          16
+        ],
+        "hidden-caches": [
+          1,
+          15,
+          21,
+          24,
+          31,
+          41,
+          49,
+          74,
+          78,
+          99
+        ],
+        "shipwreck": [
+          13
+        ],
+        "cayo-stashes": [
+          7,
+          5
+        ],
+        "junk-skydives": [
+          21,
+          18,
+          3,
+          17,
+          22,
+          13,
+          5,
+          16,
+          2,
+          4
+        ],
+        "ls-tags": [
+          1,
+          4,
+          9,
+          12,
+          17
+        ]
+      }
+    },
+    {
+      "index": 25,
+      "groups": {
+        "cayo-chests": [
+          6,
+          14
+        ],
+        "hidden-caches": [
+          19,
+          30,
+          34,
+          41,
+          42,
+          57,
+          74,
+          77,
+          81,
+          91
+        ],
+        "shipwreck": [
+          14
+        ],
+        "cayo-stashes": [
+          14,
+          18
+        ],
+        "junk-skydives": [
+          20,
+          10,
+          24,
+          21,
+          19,
+          6,
+          2,
+          11,
+          17,
+          3
+        ],
+        "ls-tags": [
+          3,
+          12,
+          15,
+          27,
+          28
+        ]
+      }
+    },
+    {
+      "index": 26,
+      "groups": {
+        "cayo-chests": [
+          3,
+          19
+        ],
+        "hidden-caches": [
+          0,
+          5,
+          37,
+          38,
+          60,
+          62,
+          66,
+          81,
+          83,
+          85
+        ],
+        "shipwreck": [
+          12
+        ],
+        "cayo-stashes": [
+          15,
+          8
+        ],
+        "junk-skydives": [
+          16,
+          12,
+          20,
+          6,
+          24,
+          10,
+          0,
+          1,
+          3,
+          13
+        ],
+        "ls-tags": [
+          10,
+          16,
+          17,
+          19,
+          23
+        ]
+      }
+    },
+    {
+      "index": 27,
+      "groups": {
+        "cayo-chests": [
+          5,
+          15
+        ],
+        "hidden-caches": [
+          11,
+          19,
+          22,
+          30,
+          53,
+          60,
+          70,
+          74,
+          89,
+          94
+        ],
+        "shipwreck": [
+          4
+        ],
+        "cayo-stashes": [
+          2,
+          10
+        ],
+        "junk-skydives": [
+          21,
+          18,
+          11,
+          4,
+          24,
+          0,
+          19,
+          15,
+          5,
+          7
+        ],
+        "ls-tags": [
+          1,
+          7,
+          9,
+          14,
+          15
+        ]
+      }
+    },
+    {
+      "index": 28,
+      "groups": {
+        "cayo-chests": [
+          6,
+          12
+        ],
+        "hidden-caches": [
+          13,
+          17,
+          21,
+          26,
+          28,
+          30,
+          53,
+          61,
+          66,
+          69
+        ],
+        "shipwreck": [
+          27
+        ],
+        "cayo-stashes": [
+          13,
+          16
+        ],
+        "junk-skydives": [
+          22,
+          1,
+          18,
+          24,
+          17,
+          7,
+          9,
+          10,
+          5,
+          16
+        ],
+        "ls-tags": [
+          5,
+          13,
+          14,
+          16,
+          23
+        ]
+      }
+    },
+    {
+      "index": 29,
+      "groups": {
+        "cayo-chests": [
+          1,
+          19
+        ],
+        "hidden-caches": [
+          3,
+          8,
+          12,
+          39,
+          45,
+          61,
+          65,
+          77,
+          80,
+          85
+        ],
+        "shipwreck": [
+          2
+        ],
+        "cayo-stashes": [
+          1,
+          14
+        ],
+        "junk-skydives": [
+          16,
+          1,
+          15,
+          0,
+          11,
+          18,
+          7,
+          14,
+          13,
+          12
+        ],
+        "ls-tags": [
+          12,
+          17,
+          19,
+          27,
+          29
+        ]
+      }
+    },
+    {
+      "index": 30,
+      "groups": {
+        "cayo-chests": [
+          2,
+          10
+        ],
+        "hidden-caches": [
+          0,
+          2,
+          38,
+          39,
+          45,
+          46,
+          47,
+          54,
+          67,
+          81
+        ],
+        "shipwreck": [
+          9
+        ],
+        "cayo-stashes": [
+          6,
+          5
+        ],
+        "junk-skydives": [
+          9,
+          13,
+          2,
+          19,
+          21,
+          22,
+          11,
+          0,
+          10,
+          15
+        ],
+        "ls-tags": [
+          0,
+          9,
+          17,
+          24,
+          28
+        ]
+      }
+    },
+    {
+      "index": 31,
+      "groups": {
+        "cayo-chests": [
+          9,
+          14
+        ],
+        "hidden-caches": [
+          10,
+          18,
+          43,
+          45,
+          56,
+          60,
+          67,
+          74,
+          77,
+          88
+        ],
+        "shipwreck": [
+          8
+        ],
+        "cayo-stashes": [
+          19,
+          0
+        ],
+        "junk-skydives": [
+          1,
+          7,
+          15,
+          22,
+          14,
+          11,
+          16,
+          0,
+          12,
+          3
+        ],
+        "ls-tags": [
+          1,
+          2,
+          17,
+          18,
+          24
+        ]
+      }
+    },
+    {
+      "index": 32,
+      "groups": {
+        "cayo-chests": [
+          7,
+          18
+        ],
+        "hidden-caches": [
+          25,
+          27,
+          30,
+          48,
+          58,
+          59,
+          61,
+          62,
+          85,
+          91
+        ],
+        "shipwreck": [
+          15
+        ],
+        "cayo-stashes": [
+          3,
+          2
+        ],
+        "junk-skydives": [
+          14,
+          12,
+          1,
+          17,
+          20,
+          16,
+          2,
+          4,
+          9,
+          15
+        ],
+        "ls-tags": [
+          7,
+          12,
+          24,
+          25,
+          26
+        ]
+      }
+    },
+    {
+      "index": 33,
+      "groups": {
+        "cayo-chests": [
+          4,
+          14
+        ],
+        "hidden-caches": [
+          23,
+          28,
+          33,
+          50,
+          56,
+          63,
+          71,
+          77,
+          80,
+          95
+        ],
+        "shipwreck": [
+          13
+        ],
+        "cayo-stashes": [
+          9,
+          7
+        ],
+        "junk-skydives": [
+          0,
+          18,
+          7,
+          3,
+          15,
+          11,
+          13,
+          2,
+          6,
+          10
+        ],
+        "ls-tags": [
+          1,
+          12,
+          14,
+          17,
+          28
+        ]
+      }
+    },
+    {
+      "index": 34,
+      "groups": {
+        "cayo-chests": [
+          3,
+          10
+        ],
+        "hidden-caches": [
+          2,
+          17,
+          20,
+          24,
+          51,
+          60,
+          81,
+          84,
+          85,
+          94
+        ],
+        "shipwreck": [
+          5
+        ],
+        "cayo-stashes": [
+          11,
+          3
+        ],
+        "junk-skydives": [
+          16,
+          11,
+          20,
+          18,
+          12,
+          3,
+          6,
+          24,
+          1,
+          17
+        ],
+        "ls-tags": [
+          6,
+          11,
+          12,
+          23,
+          27
+        ]
+      }
+    },
+    {
+      "index": 35,
+      "groups": {
+        "cayo-chests": [
+          4,
+          14
+        ],
+        "hidden-caches": [
+          9,
+          20,
+          36,
+          51,
+          59,
+          66,
+          70,
+          76,
+          91,
+          96
+        ],
+        "shipwreck": [
+          16
+        ],
+        "cayo-stashes": [
+          0,
+          18
+        ],
+        "junk-skydives": [
+          19,
+          6,
+          2,
+          24,
+          14,
+          21,
+          12,
+          20,
+          16,
+          11
+        ],
+        "ls-tags": [
+          2,
+          12,
+          21,
+          26,
+          29
+        ]
+      }
+    },
+    {
+      "index": 36,
+      "groups": {
+        "cayo-chests": [
+          5,
+          15
+        ],
+        "hidden-caches": [
+          25,
+          27,
+          30,
+          31,
+          39,
+          47,
+          56,
+          57,
+          59,
+          94
+        ],
+        "shipwreck": [
+          1
+        ],
+        "cayo-stashes": [
+          8,
+          15
+        ],
+        "junk-skydives": [
+          14,
+          16,
+          0,
+          19,
+          11,
+          24,
+          7,
+          6,
+          2,
+          5
+        ],
+        "ls-tags": [
+          18,
+          19,
+          22,
+          23,
+          28
+        ]
+      }
+    },
+    {
+      "index": 37,
+      "groups": {
+        "cayo-chests": [
+          3,
+          17
+        ],
+        "hidden-caches": [
+          9,
+          19,
+          31,
+          50,
+          59,
+          60,
+          75,
+          84,
+          89,
+          99
+        ],
+        "shipwreck": [
+          8
+        ],
+        "cayo-stashes": [
+          4,
+          2
+        ],
+        "junk-skydives": [
+          9,
+          18,
+          22,
+          1,
+          14,
+          13,
+          7,
+          0,
+          11,
+          20
+        ],
+        "ls-tags": [
+          2,
+          5,
+          7,
+          14,
+          20
+        ]
+      }
+    },
+    {
+      "index": 38,
+      "groups": {
+        "cayo-chests": [
+          4,
+          15
+        ],
+        "hidden-caches": [
+          3,
+          4,
+          12,
+          62,
+          63,
+          71,
+          81,
+          84,
+          91,
+          92
+        ],
+        "shipwreck": [
+          23
+        ],
+        "cayo-stashes": [
+          12,
+          5
+        ],
+        "junk-skydives": [
+          23,
+          22,
+          3,
+          9,
+          17,
+          10,
+          15,
+          20,
+          21,
+          8
+        ],
+        "ls-tags": [
+          3,
+          16,
+          20,
+          22,
+          28
+        ]
+      }
+    },
+    {
+      "index": 39,
+      "groups": {
+        "cayo-chests": [
+          7,
+          13
+        ],
+        "hidden-caches": [
+          0,
+          4,
+          6,
+          9,
+          18,
+          25,
+          47,
+          62,
+          84,
+          96
+        ],
+        "shipwreck": [
+          6
+        ],
+        "cayo-stashes": [
+          1,
+          17
+        ],
+        "junk-skydives": [
+          15,
+          11,
+          7,
+          10,
+          23,
+          19,
+          6,
+          5,
+          20,
+          0
+        ],
+        "ls-tags": [
+          6,
+          19,
+          21,
+          25,
+          28
+        ]
+      }
+    },
+    {
+      "index": 40,
+      "groups": {
+        "cayo-chests": [
+          0,
+          18
+        ],
+        "hidden-caches": [
+          2,
+          5,
+          8,
+          17,
+          28,
+          32,
+          37,
+          63,
+          81,
+          98
+        ],
+        "shipwreck": [
+          2
+        ],
+        "cayo-stashes": [
+          14,
+          18
+        ],
+        "junk-skydives": [
+          23,
+          15,
+          5,
+          20,
+          22,
+          0,
+          8,
+          6,
+          3,
+          19
+        ],
+        "ls-tags": [
+          11,
+          13,
+          20,
+          24,
+          28
+        ]
+      }
+    },
+    {
+      "index": 41,
+      "groups": {
+        "cayo-chests": [
+          5,
+          14
+        ],
+        "hidden-caches": [
+          4,
+          19,
+          26,
+          34,
+          43,
+          53,
+          63,
+          82,
+          88,
+          97
+        ],
+        "shipwreck": [
+          15
+        ],
+        "cayo-stashes": [
+          15,
+          8
+        ],
+        "junk-skydives": [
+          22,
+          12,
+          7,
+          1,
+          14,
+          13,
+          16,
+          3,
+          8,
+          5
+        ],
+        "ls-tags": [
+          4,
+          5,
+          15,
+          16,
+          21
+        ]
+      }
+    },
+    {
+      "index": 42,
+      "groups": {
+        "cayo-chests": [
+          6,
+          12
+        ],
+        "hidden-caches": [
+          1,
+          6,
+          8,
+          20,
+          22,
+          32,
+          63,
+          65,
+          70,
+          85
+        ],
+        "shipwreck": [
+          24
+        ],
+        "cayo-stashes": [
+          2,
+          10
+        ],
+        "junk-skydives": [
+          16,
+          10,
+          17,
+          12,
+          2,
+          22,
+          5,
+          6,
+          8,
+          23
+        ],
+        "ls-tags": [
+          3,
+          10,
+          12,
+          13,
+          24
+        ]
+      }
+    },
+    {
+      "index": 43,
+      "groups": {
+        "cayo-chests": [
+          8,
+          16
+        ],
+        "hidden-caches": [
+          10,
+          13,
+          40,
+          44,
+          52,
+          62,
+          77,
+          78,
+          83,
+          86
+        ],
+        "shipwreck": [
+          7
+        ],
+        "cayo-stashes": [
+          13,
+          16
+        ],
+        "junk-skydives": [
+          24,
+          17,
+          20,
+          2,
+          11,
+          1,
+          10,
+          9,
+          12,
+          13
+        ],
+        "ls-tags": [
+          6,
+          12,
+          15,
+          18,
+          22
+        ]
+      }
+    },
+    {
+      "index": 44,
+      "groups": {
+        "cayo-chests": [
+          2,
+          19
+        ],
+        "hidden-caches": [
+          4,
+          6,
+          9,
+          28,
+          29,
+          33,
+          53,
+          55,
+          56,
+          61
+        ],
+        "shipwreck": [
+          12
+        ],
+        "cayo-stashes": [
+          1,
+          16
+        ],
+        "junk-skydives": [
+          15,
+          23,
+          16,
+          14,
+          1,
+          11,
+          0,
+          24,
+          6,
+          8
+        ],
+        "ls-tags": [
+          0,
+          12,
+          17,
+          23,
+          26
+        ]
+      }
+    },
+    {
+      "index": 45,
+      "groups": {
+        "cayo-chests": [
+          0,
+          11
+        ],
+        "hidden-caches": [
+          4,
+          19,
+          20,
+          27,
+          50,
+          87,
+          89,
+          90,
+          94,
+          98
+        ],
+        "shipwreck": [
+          14
+        ],
+        "cayo-stashes": [
+          6,
+          5
+        ],
+        "junk-skydives": [
+          17,
+          8,
+          7,
+          13,
+          23,
+          22,
+          20,
+          10,
+          14,
+          4
+        ],
+        "ls-tags": [
+          0,
+          2,
+          15,
+          25,
+          29
+        ]
+      }
+    },
+    {
+      "index": 46,
+      "groups": {
+        "cayo-chests": [
+          6,
+          12
+        ],
+        "hidden-caches": [
+          6,
+          14,
+          46,
+          50,
+          55,
+          61,
+          70,
+          80,
+          83,
+          96
+        ],
+        "shipwreck": [
+          11
+        ],
+        "cayo-stashes": [
+          19,
+          0
+        ],
+        "junk-skydives": [
+          8,
+          12,
+          11,
+          10,
+          23,
+          0,
+          2,
+          17,
+          16,
+          6
+        ],
+        "ls-tags": [
+          2,
+          4,
+          23,
+          25,
+          29
+        ]
+      }
+    },
+    {
+      "index": 47,
+      "groups": {
+        "cayo-chests": [
+          0,
+          13
+        ],
+        "hidden-caches": [
+          0,
+          5,
+          6,
+          33,
+          41,
+          61,
+          71,
+          75,
+          86,
+          94
+        ],
+        "shipwreck": [
+          0
+        ],
+        "cayo-stashes": [
+          3,
+          2
+        ],
+        "junk-skydives": [
+          9,
+          19,
+          20,
+          17,
+          23,
+          3,
+          10,
+          13,
+          5,
+          12
+        ],
+        "ls-tags": [
+          0,
+          7,
+          14,
+          19,
+          29
+        ]
+      }
+    },
+    {
+      "index": 48,
+      "groups": {
+        "cayo-chests": [
+          3,
+          17
+        ],
+        "hidden-caches": [
+          6,
+          7,
+          11,
+          28,
+          31,
+          32,
+          39,
+          42,
+          64,
+          65
+        ],
+        "shipwreck": [
+          27
+        ],
+        "cayo-stashes": [
+          9,
+          7
+        ],
+        "junk-skydives": [
+          16,
+          24,
+          2,
+          18,
+          13,
+          5,
+          15,
+          10,
+          12,
+          14
+        ],
+        "ls-tags": [
+          8,
+          12,
+          17,
+          22,
+          25
+        ]
+      }
+    },
+    {
+      "index": 49,
+      "groups": {
+        "cayo-chests": [
+          5,
+          10
+        ],
+        "hidden-caches": [
+          3,
+          6,
+          8,
+          22,
+          33,
+          42,
+          50,
+          57,
+          77,
+          98
+        ],
+        "shipwreck": [
+          9
+        ],
+        "cayo-stashes": [
+          11,
+          13
+        ],
+        "junk-skydives": [
+          7,
+          19,
+          8,
+          1,
+          0,
+          15,
+          12,
+          4,
+          24,
+          10
+        ],
+        "ls-tags": [
+          7,
+          11,
+          15,
+          19,
+          21
+        ]
+      }
+    },
+    {
+      "index": 50,
+      "groups": {
+        "cayo-chests": [
+          2,
+          11
+        ],
+        "hidden-caches": [
+          13,
+          16,
+          18,
+          32,
+          38,
+          43,
+          51,
+          67,
+          97,
+          99
+        ],
+        "shipwreck": [
+          4
+        ],
+        "cayo-stashes": [
+          0,
+          18
+        ],
+        "junk-skydives": [
+          20,
+          3,
+          23,
+          2,
+          4,
+          5,
+          13,
+          0,
+          24,
+          19
+        ],
+        "ls-tags": [
+          0,
+          10,
+          15,
+          25,
+          26
+        ]
+      }
+    },
+    {
+      "index": 51,
+      "groups": {
+        "cayo-chests": [
+          4,
+          12
+        ],
+        "hidden-caches": [
+          2,
+          13,
+          19,
+          23,
+          52,
+          63,
+          64,
+          72,
+          90,
+          92
+        ],
+        "shipwreck": [
+          0
+        ],
+        "cayo-stashes": [
+          11,
+          15
+        ],
+        "junk-skydives": [
+          3,
+          22,
+          11,
+          4,
+          1,
+          19,
+          20,
+          15,
+          2,
+          10
+        ],
+        "ls-tags": [
+          1,
+          3,
+          16,
+          20,
+          29
+        ]
+      }
+    },
+    {
+      "index": 52,
+      "groups": {
+        "cayo-chests": [
+          1,
+          13
+        ],
+        "hidden-caches": [
+          9,
+          14,
+          16,
+          35,
+          55,
+          56,
+          76,
+          79,
+          87,
+          89
+        ],
+        "shipwreck": [
+          10
+        ],
+        "cayo-stashes": [
+          4,
+          7
+        ],
+        "junk-skydives": [
+          17,
+          4,
+          10,
+          16,
+          23,
+          14,
+          6,
+          20,
+          5,
+          0
+        ],
+        "ls-tags": [
+          2,
+          9,
+          11,
+          16,
+          29
+        ]
+      }
+    },
+    {
+      "index": 53,
+      "groups": {
+        "cayo-chests": [
+          5,
+          17
+        ],
+        "hidden-caches": [
+          4,
+          9,
+          11,
+          15,
+          21,
+          26,
+          39,
+          44,
+          65,
+          85
+        ],
+        "shipwreck": [
+          28
+        ],
+        "cayo-stashes": [
+          12,
+          6
+        ],
+        "junk-skydives": [
+          14,
+          11,
+          22,
+          19,
+          0,
+          8,
+          24,
+          6,
+          20,
+          9
+        ],
+        "ls-tags": [
+          12,
+          18,
+          20,
+          25,
+          29
+        ]
+      }
+    },
+    {
+      "index": 54,
+      "groups": {
+        "cayo-chests": [
+          7,
+          18
+        ],
+        "hidden-caches": [
+          15,
+          40,
+          49,
+          53,
+          67,
+          70,
+          76,
+          78,
+          87,
+          90
+        ],
+        "shipwreck": [
+          23
+        ],
+        "cayo-stashes": [
+          8,
+          17
+        ],
+        "junk-skydives": [
+          14,
+          21,
+          22,
+          1,
+          16,
+          3,
+          15,
+          5,
+          7,
+          9
+        ],
+        "ls-tags": [
+          12,
+          13,
+          15,
+          17,
+          23
+        ]
+      }
+    },
+    {
+      "index": 55,
+      "groups": {
+        "cayo-chests": [
+          9,
+          13
+        ],
+        "hidden-caches": [
+          1,
+          12,
+          21,
+          29,
+          35,
+          39,
+          62,
+          71,
+          72,
+          84
+        ],
+        "shipwreck": [
+          15
+        ],
+        "cayo-stashes": [
+          14,
+          9
+        ],
+        "junk-skydives": [
+          14,
+          22,
+          17,
+          11,
+          19,
+          6,
+          2,
+          8,
+          13,
+          1
+        ],
+        "ls-tags": [
+          0,
+          3,
+          7,
+          12,
+          29
+        ]
+      }
+    },
+    {
+      "index": 56,
+      "groups": {
+        "cayo-chests": [
+          8,
+          17
+        ],
+        "hidden-caches": [
+          15,
+          58,
+          59,
+          61,
+          71,
+          79,
+          81,
+          96,
+          98,
+          99
+        ],
+        "shipwreck": [
+          5
+        ],
+        "cayo-stashes": [
+          4,
+          8
+        ],
+        "junk-skydives": [
+          3,
+          8,
+          20,
+          13,
+          15,
+          22,
+          5,
+          10,
+          2,
+          16
+        ],
+        "ls-tags": [
+          7,
+          9,
+          12,
+          20,
+          27
+        ]
+      }
+    },
+    {
+      "index": 57,
+      "groups": {
+        "cayo-chests": [
+          3,
+          12
+        ],
+        "hidden-caches": [
+          6,
+          11,
+          18,
+          48,
+          51,
+          56,
+          67,
+          73,
+          92,
+          96
+        ],
+        "shipwreck": [
+          7
+        ],
+        "cayo-stashes": [
+          2,
+          10
+        ],
+        "junk-skydives": [
+          12,
+          17,
+          19,
+          4,
+          5,
+          18,
+          14,
+          7,
+          2,
+          15
+        ],
+        "ls-tags": [
+          5,
+          8,
+          12,
+          15,
+          24
+        ]
+      }
+    },
+    {
+      "index": 58,
+      "groups": {
+        "cayo-chests": [
+          7,
+          11
+        ],
+        "hidden-caches": [
+          18,
+          21,
+          24,
+          36,
+          38,
+          48,
+          58,
+          62,
+          84,
+          91
+        ],
+        "shipwreck": [
+          6
+        ],
+        "cayo-stashes": [
+          13,
+          16
+        ],
+        "junk-skydives": [
+          1,
+          4,
+          2,
+          21,
+          12,
+          7,
+          16,
+          6,
+          20,
+          14
+        ],
+        "ls-tags": [
+          3,
+          21,
+          22,
+          24,
+          25
+        ]
+      }
+    },
+    {
+      "index": 59,
+      "groups": {
+        "cayo-chests": [
+          8,
+          19
+        ],
+        "hidden-caches": [
+          2,
+          5,
+          12,
+          32,
+          59,
+          64,
+          65,
+          67,
+          75,
+          85
+        ],
+        "shipwreck": [
+          2
+        ],
+        "cayo-stashes": [
+          1,
+          4
+        ],
+        "junk-skydives": [
+          9,
+          8,
+          13,
+          16,
+          23,
+          10,
+          24,
+          14,
+          11,
+          2
+        ],
+        "ls-tags": [
+          2,
+          6,
+          9,
+          18,
+          29
+        ]
+      }
+    },
+    {
+      "index": 60,
+      "groups": {
+        "cayo-chests": [
+          2,
+          18
+        ],
+        "hidden-caches": [
+          13,
+          16,
+          18,
+          33,
+          38,
+          43,
+          55,
+          61,
+          97,
+          94
+        ],
+        "shipwreck": [
+          13
+        ],
+        "cayo-stashes": [
+          6,
+          5
+        ],
+        "junk-skydives": [
+          11,
+          24,
+          23,
+          7,
+          2,
+          1,
+          9,
+          19,
+          14,
+          12
+        ],
+        "ls-tags": [
+          6,
+          11,
+          17,
+          28,
+          29
+        ]
+      }
+    },
+    {
+      "index": 61,
+      "groups": {
+        "cayo-chests": [
+          0,
+          10
+        ],
+        "hidden-caches": [
+          15,
+          19,
+          39,
+          41,
+          49,
+          64,
+          72,
+          76,
+          94,
+          96
+        ],
+        "shipwreck": [
+          16
+        ],
+        "cayo-stashes": [
+          3,
+          0
+        ],
+        "junk-skydives": [
+          2,
+          16,
+          4,
+          9,
+          12,
+          6,
+          22,
+          21,
+          18,
+          14
+        ],
+        "ls-tags": [
+          5,
+          12,
+          14,
+          23,
+          24
+        ]
+      }
+    },
+    {
+      "index": 62,
+      "groups": {
+        "cayo-chests": [
+          3,
+          17
+        ],
+        "hidden-caches": [
+          15,
+          17,
+          32,
+          33,
+          35,
+          37,
+          74,
+          75,
+          85,
+          90
+        ],
+        "shipwreck": [
+          22
+        ],
+        "cayo-stashes": [
+          19,
+          10
+        ],
+        "junk-skydives": [
+          23,
+          8,
+          2,
+          21,
+          13,
+          17,
+          18,
+          6,
+          16,
+          3
+        ],
+        "ls-tags": [
+          9,
+          23,
+          25,
+          27,
+          29
+        ]
+      }
+    },
+    {
+      "index": 63,
+      "groups": {
+        "cayo-chests": [
+          8,
+          13
+        ],
+        "hidden-caches": [
+          13,
+          36,
+          40,
+          64,
+          68,
+          72,
+          73,
+          84,
+          91,
+          94
+        ],
+        "shipwreck": [
+          9
+        ],
+        "cayo-stashes": [
+          4,
+          18
+        ],
+        "junk-skydives": [
+          11,
+          3,
+          23,
+          8,
+          6,
+          19,
+          24,
+          10,
+          16,
+          13
+        ],
+        "ls-tags": [
+          4,
+          5,
+          13,
+          22,
+          27
+        ]
+      }
+    },
+    {
+      "index": 64,
+      "groups": {
+        "cayo-chests": [
+          7,
+          14
+        ],
+        "hidden-caches": [
+          13,
+          36,
+          40,
+          64,
+          68,
+          72,
+          73,
+          84,
+          91,
+          94
+        ],
+        "shipwreck": [
+          21
+        ],
+        "cayo-stashes": [
+          11,
+          3
+        ],
+        "junk-skydives": [
+          12,
+          10,
+          19,
+          21,
+          15,
+          20,
+          4,
+          6,
+          8,
+          0
+        ],
+        "ls-tags": [
+          10,
+          12,
+          21,
+          22,
+          27
+        ]
+      }
+    },
+    {
+      "index": 65,
+      "groups": {
+        "cayo-chests": [
+          5,
+          10
+        ],
+        "hidden-caches": [
+          7,
+          26,
+          27,
+          35,
+          42,
+          50,
+          69,
+          73,
+          83,
+          97
+        ],
+        "shipwreck": [
+          14
+        ],
+        "cayo-stashes": [
+          16,
+          7
+        ],
+        "junk-skydives": [
+          18,
+          9,
+          22,
+          1,
+          12,
+          23,
+          8,
+          6,
+          19,
+          10
+        ],
+        "ls-tags": [
+          3,
+          5,
+          16,
+          25,
+          26
+        ]
+      }
+    },
+    {
+      "index": 66,
+      "groups": {
+        "cayo-chests": [
+          9,
+          14
+        ],
+        "hidden-caches": [
+          5,
+          14,
+          22,
+          23,
+          24,
+          30,
+          36,
+          42,
+          51,
+          86
+        ],
+        "shipwreck": [
+          11
+        ],
+        "cayo-stashes": [
+          5,
+          1
+        ],
+        "junk-skydives": [
+          15,
+          19,
+          10,
+          8,
+          12,
+          5,
+          13,
+          17,
+          22,
+          0
+        ],
+        "ls-tags": [
+          7,
+          8,
+          21,
+          25,
+          28
+        ]
+      }
+    },
+    {
+      "index": 67,
+      "groups": {
+        "cayo-chests": [
+          1,
+          16
+        ],
+        "hidden-caches": [
+          10,
+          27,
+          47,
+          74,
+          83,
+          89,
+          92,
+          95,
+          96,
+          98
+        ],
+        "shipwreck": [
+          25
+        ],
+        "cayo-stashes": [
+          12,
+          8
+        ],
+        "junk-skydives": [
+          0,
+          5,
+          7,
+          19,
+          9,
+          6,
+          10,
+          12,
+          1,
+          22
+        ],
+        "ls-tags": [
+          1,
+          3,
+          17,
+          21,
+          22
+        ]
+      }
+    },
+    {
+      "index": 68,
+      "groups": {
+        "cayo-chests": [
+          6,
+          13
+        ],
+        "hidden-caches": [
+          1,
+          3,
+          7,
+          8,
+          38,
+          55,
+          60,
+          63,
+          69,
+          72
+        ],
+        "shipwreck": [
+          21
+        ],
+        "cayo-stashes": [
+          7,
+          15
+        ],
+        "junk-skydives": [
+          20,
+          6,
+          18,
+          1,
+          11,
+          8,
+          3,
+          24,
+          16,
+          23
+        ],
+        "ls-tags": [
+          11,
+          18,
+          20,
+          21,
+          27
+        ]
+      }
+    },
+    {
+      "index": 69,
+      "groups": {
+        "cayo-chests": [
+          3,
+          11
+        ],
+        "hidden-caches": [
+          32,
+          33,
+          35,
+          36,
+          41,
+          48,
+          52,
+          53,
+          54,
+          91
+        ],
+        "shipwreck": [
+          3
+        ],
+        "cayo-stashes": [
+          12,
+          16
+        ],
+        "junk-skydives": [
+          13,
+          1,
+          18,
+          12,
+          22,
+          20,
+          0,
+          8,
+          16,
+          5
+        ],
+        "ls-tags": [
+          1,
+          7,
+          15,
+          27,
+          29
+        ]
+      }
+    },
+    {
+      "index": 70,
+      "groups": {
+        "cayo-chests": [
+          1,
+          10
+        ],
+        "hidden-caches": [
+          8,
+          14,
+          22,
+          28,
+          48,
+          57,
+          61,
+          88,
+          89,
+          90
+        ],
+        "shipwreck": [
+          2
+        ],
+        "cayo-stashes": [
+          19,
+          17
+        ],
+        "junk-skydives": [
+          22,
+          4,
+          7,
+          10,
+          12,
+          15,
+          16,
+          9,
+          6,
+          18
+        ],
+        "ls-tags": [
+          10,
+          11,
+          14,
+          17,
+          28
+        ]
+      }
+    },
+    {
+      "index": 71,
+      "groups": {
+        "cayo-chests": [
+          6,
+          16
+        ],
+        "hidden-caches": [
+          3,
+          15,
+          39,
+          42,
+          45,
+          66,
+          67,
+          91,
+          93,
+          95
+        ],
+        "shipwreck": [
+          13
+        ],
+        "cayo-stashes": [
+          14,
+          2
+        ],
+        "junk-skydives": [
+          17,
+          23,
+          24,
+          12,
+          22,
+          14,
+          7,
+          19,
+          4,
+          11
+        ],
+        "ls-tags": [
+          3,
+          9,
+          15,
+          16,
+          26
+        ]
+      }
+    },
+    {
+      "index": 72,
+      "groups": {
+        "cayo-chests": [
+          7,
+          17
+        ],
+        "hidden-caches": [
+          6,
+          9,
+          20,
+          26,
+          40,
+          63,
+          69,
+          82,
+          93,
+          94
+        ],
+        "shipwreck": [
+          12
+        ],
+        "cayo-stashes": [
+          3,
+          0
+        ],
+        "junk-skydives": [
+          21,
+          8,
+          1,
+          13,
+          23,
+          9,
+          20,
+          7,
+          0,
+          10
+        ],
+        "ls-tags": [
+          17,
+          18,
+          19,
+          21,
+          23
+        ]
+      }
+    },
+    {
+      "index": 73,
+      "groups": {
+        "cayo-chests": [
+          8,
+          18
+        ],
+        "hidden-caches": [
+          17,
+          21,
+          39,
+          48,
+          54,
+          65,
+          73,
+          82,
+          95,
+          97
+        ],
+        "shipwreck": [
+          11
+        ],
+        "cayo-stashes": [
+          13,
+          4
+        ],
+        "junk-skydives": [
+          10,
+          8,
+          11,
+          24,
+          19,
+          1,
+          18,
+          6,
+          20,
+          9
+        ],
+        "ls-tags": [
+          9,
+          12,
+          14,
+          18,
+          28
+        ]
+      }
+    },
+    {
+      "index": 74,
+      "groups": {
+        "cayo-chests": [
+          3,
+          13
+        ],
+        "hidden-caches": [
+          5,
+          32,
+          55,
+          56,
+          60,
+          61,
+          76,
+          77,
+          81,
+          95
+        ],
+        "shipwreck": [
+          15
+        ],
+        "cayo-stashes": [
+          12,
+          8
+        ],
+        "junk-skydives": [
+          7,
+          22,
+          10,
+          17,
+          14,
+          18,
+          4,
+          21,
+          0,
+          6
+        ],
+        "ls-tags": [
+          0,
+          5,
+          8,
+          9,
+          15
+        ]
+      }
+    },
+    {
+      "index": 75,
+      "groups": {
+        "cayo-chests": [
+          0,
+          12
+        ],
+        "hidden-caches": [
+          24,
+          32,
+          46,
+          55,
+          65,
+          70,
+          75,
+          81,
+          89,
+          94
+        ],
+        "shipwreck": [
+          27
+        ],
+        "cayo-stashes": [
+          9,
+          2
+        ],
+        "junk-skydives": [
+          2,
+          21,
+          7,
+          16,
+          24,
+          19,
+          3,
+          12,
+          6,
+          17
+        ],
+        "ls-tags": [
+          0,
+          11,
+          19,
+          20,
+          28
+        ]
+      }
+    },
+    {
+      "index": 76,
+      "groups": {
+        "cayo-chests": [
+          2,
+          14
+        ],
+        "hidden-caches": [
+          13,
+          14,
+          19,
+          25,
+          30,
+          36,
+          48,
+          60,
+          66,
+          97
+        ],
+        "shipwreck": [
+          6
+        ],
+        "cayo-stashes": [
+          17,
+          15
+        ],
+        "junk-skydives": [
+          21,
+          15,
+          5,
+          22,
+          18,
+          8,
+          13,
+          7,
+          1,
+          20
+        ],
+        "ls-tags": [
+          6,
+          10,
+          14,
+          22,
+          29
+        ]
+      }
+    },
+    {
+      "index": 77,
+      "groups": {
+        "cayo-chests": [
+          4,
+          14
+        ],
+        "hidden-caches": [
+          13,
+          14,
+          19,
+          25,
+          30,
+          36,
+          48,
+          60,
+          66,
+          97
+        ],
+        "shipwreck": [
+          9
+        ],
+        "cayo-stashes": [
+          6,
+          13
+        ],
+        "junk-skydives": [
+          4,
+          18,
+          5,
+          7,
+          20,
+          2,
+          11,
+          19,
+          21,
+          1
+        ],
+        "ls-tags": [
+          1,
+          4,
+          16,
+          25,
+          29
+        ]
+      }
+    },
+    {
+      "index": 78,
+      "groups": {
+        "cayo-chests": [
+          3,
+          16
+        ],
+        "hidden-caches": [
+          23,
+          42,
+          51,
+          56,
+          71,
+          75,
+          81,
+          82,
+          85,
+          99
+        ],
+        "shipwreck": [
+          13
+        ],
+        "cayo-stashes": [
+          5,
+          2
+        ],
+        "junk-skydives": [
+          14,
+          4,
+          17,
+          6,
+          20,
+          0,
+          8,
+          22,
+          16,
+          11
+        ],
+        "ls-tags": [
+          6,
+          12,
+          13,
+          19,
+          26
+        ]
+      }
+    },
+    {
+      "index": 79,
+      "groups": {
+        "cayo-chests": [
+          1,
+          14
+        ],
+        "hidden-caches": [
+          5,
+          15,
+          26,
+          44,
+          49,
+          68,
+          76,
+          78,
+          90,
+          99
+        ],
+        "shipwreck": [
+          20
+        ],
+        "cayo-stashes": [
+          15,
+          1
+        ],
+        "junk-skydives": [
+          6,
+          17,
+          7,
+          20,
+          4,
+          16,
+          14,
+          21,
+          22,
+          2
+        ],
+        "ls-tags": [
+          19,
+          20,
+          21,
+          25,
+          27
+        ]
+      }
+    },
+    {
+      "index": 80,
+      "groups": {
+        "cayo-chests": [
+          6,
+          15
+        ],
+        "hidden-caches": [
+          7,
+          13,
+          28,
+          32,
+          47,
+          56,
+          60,
+          85,
+          88,
+          97
+        ],
+        "shipwreck": [
+          10
+        ],
+        "cayo-stashes": [
+          6,
+          0
+        ],
+        "junk-skydives": [
+          3,
+          23,
+          17,
+          2,
+          9,
+          18,
+          7,
+          6,
+          13,
+          12
+        ],
+        "ls-tags": [
+          8,
+          11,
+          12,
+          13,
+          25
+        ]
+      }
+    },
+    {
+      "index": 81,
+      "groups": {
+        "cayo-chests": [
+          5,
+          15
+        ],
+        "hidden-caches": [
+          1,
+          6,
+          27,
+          52,
+          56,
+          64,
+          68,
+          83,
+          89,
+          92
+        ],
+        "shipwreck": [
+          25
+        ],
+        "cayo-stashes": [
+          12,
+          10
+        ],
+        "junk-skydives": [
+          15,
+          21,
+          10,
+          9,
+          4,
+          23,
+          18,
+          1,
+          6,
+          17
+        ],
+        "ls-tags": [
+          7,
+          8,
+          9,
+          13,
+          22
+        ]
+      }
+    },
+    {
+      "index": 82,
+      "groups": {
+        "cayo-chests": [
+          7,
+          18
+        ],
+        "hidden-caches": [
+          15,
+          28,
+          33,
+          35,
+          43,
+          49,
+          74,
+          86,
+          93,
+          96
+        ],
+        "shipwreck": [
+          4
+        ],
+        "cayo-stashes": [
+          4,
+          18
+        ],
+        "junk-skydives": [
+          10,
+          20,
+          6,
+          9,
+          0,
+          18,
+          12,
+          23,
+          19,
+          2
+        ],
+        "ls-tags": [
+          2,
+          7,
+          9,
+          25,
+          28
+        ]
+      }
+    },
+    {
+      "index": 83,
+      "groups": {
+        "cayo-chests": [
+          8,
+          19
+        ],
+        "hidden-caches": [
+          5,
+          10,
+          19,
+          72,
+          75,
+          78,
+          81,
+          84,
+          94,
+          99
+        ],
+        "shipwreck": [
+          14
+        ],
+        "cayo-stashes": [
+          11,
+          3
+        ],
+        "junk-skydives": [
+          7,
+          14,
+          21,
+          4,
+          8,
+          12,
+          6,
+          18,
+          24,
+          2
+        ],
+        "ls-tags": [
+          11,
+          12,
+          20,
+          22,
+          28
+        ]
+      }
+    }
+  ]
+}
