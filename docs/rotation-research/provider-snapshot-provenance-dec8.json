@@ -1,0 +1,109 @@
+{
+  "schemaVersion": 1,
+  "publishable": false,
+  "netDirectory": {
+    "url": "https://gtamap.net/gta-online/daily",
+    "nums": [
+      16,
+      29,
+      34,
+      36,
+      44,
+      50,
+      75,
+      87,
+      94,
+      97
+    ],
+    "cycleMatches": [
+      82
+    ]
+  },
+  "io": {
+    "url": "https://gtamap.io/gta-online/daily/hidden-caches/",
+    "snapshotDate": "2026-12-07",
+    "rows": [
+      {
+        "providerId": 9,
+        "x": 15.3,
+        "y": -2324,
+        "ids": [
+          "hidden-caches-dec7-banning"
+        ]
+      },
+      {
+        "providerId": 19,
+        "x": -838.1,
+        "y": -1436.6,
+        "ids": [
+          "hidden-caches-gtamap-19"
+        ]
+      },
+      {
+        "providerId": 27,
+        "x": -3412.1,
+        "y": 165.9,
+        "ids": [
+          "hidden-caches-dec7-banham-canyon"
+        ]
+      },
+      {
+        "providerId": 37,
+        "x": -2860.8,
+        "y": 3912.3,
+        "ids": [
+          "hidden-caches-north-chumash"
+        ]
+      },
+      {
+        "providerId": 52,
+        "x": -6,
+        "y": 7464.3,
+        "ids": [
+          "hidden-caches-gtamap-52"
+        ]
+      },
+      {
+        "providerId": 56,
+        "x": 1061.5,
+        "y": 7157.5,
+        "ids": [
+          "hidden-caches-gtamap-56"
+        ]
+      },
+      {
+        "providerId": 58,
+        "x": 1820.3,
+        "y": 7017.1,
+        "ids": [
+          "hidden-caches-gtamap-58"
+        ]
+      },
+      {
+        "providerId": 74,
+        "x": 3897.8,
+        "y": 3050.8,
+        "ids": [
+          "hidden-caches-gtamap-74"
+        ]
+      },
+      {
+        "providerId": 87,
+        "x": 3192.4,
+        "y": -367.9,
+        "ids": [
+          "hidden-caches-gtamap-87"
+        ]
+      },
+      {
+        "providerId": 88,
+        "x": 3406.3,
+        "y": -584.2,
+        "ids": [
+          "hidden-caches-gtamap-88"
+        ]
+      }
+    ]
+  },
+  "note": "Retrieved snapshots differ; no new game-index assignments inferred."
+}
