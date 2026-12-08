@@ -1,0 +1,328 @@
+{
+  "schemaVersion": 1,
+  "publishable": false,
+  "method": "Historical presence/absence comparison; empty candidates indicate disagreement, not permission to guess",
+  "maps": {
+    "cayo-chests": {
+      "observations": 9,
+      "candidates": {
+        "cayo-chest-5": [
+          4
+        ],
+        "cayo-chest-15": [
+          14
+        ],
+        "cayo-chest-7": [
+          5,
+          15
+        ],
+        "cayo-chest-14": [
+          5,
+          15
+        ],
+        "cayo-chest-8": [
+          6,
+          16
+        ],
+        "cayo-chest-11": [
+          6,
+          16
+        ],
+        "cayo-chest-9": [
+          7,
+          17
+        ],
+        "cayo-chest-12": [
+          7,
+          17
+        ],
+        "cayo-chest-10": [
+          8
+        ],
+        "cayo-chest-13": [
+          18
+        ],
+        "cayo-chest-2": [
+          9,
+          19
+        ],
+        "cayo-chest-18": [
+          9,
+          19
+        ],
+        "cayo-chest-17": [
+          12
+        ],
+        "cayo-chest-4": [
+          3
+        ],
+        "cayo-chest-19": [
+          10
+        ]
+      },
+      "rows": [
+        {
+          "activity": "cayo-chests",
+          "day": "2026-11-29T06:00:00.000Z",
+          "ids": [
+            "cayo-chest-5",
+            "cayo-chest-15"
+          ],
+          "indices": [
+            4,
+            14
+          ]
+        },
+        {
+          "activity": "cayo-chests",
+          "day": "2026-11-30T06:00:00.000Z",
+          "ids": [
+            "cayo-chest-7",
+            "cayo-chest-14"
+          ],
+          "indices": [
+            5,
+            15
+          ]
+        },
+        {
+          "activity": "cayo-chests",
+          "day": "2026-12-01T06:00:00.000Z",
+          "ids": [
+            "cayo-chest-8",
+            "cayo-chest-11"
+          ],
+          "indices": [
+            6,
+            16
+          ]
+        },
+        {
+          "activity": "cayo-chests",
+          "day": "2026-12-02T06:00:00.000Z",
+          "ids": [
+            "cayo-chest-9",
+            "cayo-chest-12"
+          ],
+          "indices": [
+            7,
+            17
+          ]
+        },
+        {
+          "activity": "cayo-chests",
+          "day": "2026-12-03T06:00:00.000Z",
+          "ids": [
+            "cayo-chest-10",
+            "cayo-chest-13"
+          ],
+          "indices": [
+            8,
+            18
+          ]
+        },
+        {
+          "activity": "cayo-chests",
+          "day": "2026-12-04T06:00:00.000Z",
+          "ids": [
+            "cayo-chest-2",
+            "cayo-chest-18"
+          ],
+          "indices": [
+            9,
+            19
+          ]
+        },
+        {
+          "activity": "cayo-chests",
+          "day": "2026-12-05T06:00:00.000Z",
+          "ids": [
+            "cayo-chest-5",
+            "cayo-chest-17"
+          ],
+          "indices": [
+            4,
+            12
+          ]
+        },
+        {
+          "activity": "cayo-chests",
+          "day": "2026-12-06T06:00:00.000Z",
+          "ids": [
+            "cayo-chest-4",
+            "cayo-chest-13"
+          ],
+          "indices": [
+            3,
+            18
+          ]
+        },
+        {
+          "activity": "cayo-chests",
+          "day": "2026-12-07T06:00:00.000Z",
+          "ids": [
+            "cayo-chest-10",
+            "cayo-chest-19"
+          ],
+          "indices": [
+            8,
+            10
+          ]
+        }
+      ]
+    },
+    "cayo-stashes": {
+      "observations": 8,
+      "candidates": {
+        "cayo-stash-1": [
+          0
+        ],
+        "cayo-stash-14": [
+          13
+        ],
+        "cayo-stash-3": [
+          2
+        ],
+        "cayo-stash-7": [
+          6
+        ],
+        "cayo-stash-6": [
+          5,
+          7
+        ],
+        "cayo-stash-8": [
+          5,
+          7
+        ],
+        "cayo-stash-13": [
+          12,
+          16
+        ],
+        "cayo-stash-17": [
+          12,
+          16
+        ],
+        "cayo-stash-12": [
+          11
+        ],
+        "cayo-stash-4": [
+          3,
+          10
+        ],
+        "cayo-stash-11": [
+          3,
+          10
+        ],
+        "cayo-stash-10": [
+          9
+        ],
+        "cayo-stash-5": [
+          4,
+          17
+        ],
+        "cayo-stash-18": [
+          4,
+          17
+        ]
+      },
+      "rows": [
+        {
+          "activity": "cayo-stashes",
+          "day": "2026-11-30T06:00:00.000Z",
+          "ids": [
+            "cayo-stash-1",
+            "cayo-stash-14"
+          ],
+          "indices": [
+            0,
+            13
+          ]
+        },
+        {
+          "activity": "cayo-stashes",
+          "day": "2026-12-01T06:00:00.000Z",
+          "ids": [
+            "cayo-stash-3",
+            "cayo-stash-7"
+          ],
+          "indices": [
+            6,
+            2
+          ]
+        },
+        {
+          "activity": "cayo-stashes",
+          "day": "2026-12-02T06:00:00.000Z",
+          "ids": [
+            "cayo-stash-6",
+            "cayo-stash-8"
+          ],
+          "indices": [
+            5,
+            7
+          ]
+        },
+        {
+          "activity": "cayo-stashes",
+          "day": "2026-12-03T06:00:00.000Z",
+          "ids": [
+            "cayo-stash-13",
+            "cayo-stash-17"
+          ],
+          "indices": [
+            16,
+            12
+          ]
+        },
+        {
+          "activity": "cayo-stashes",
+          "day": "2026-12-04T06:00:00.000Z",
+          "ids": [
+            "cayo-stash-1",
+            "cayo-stash-12"
+          ],
+          "indices": [
+            11,
+            0
+          ]
+        },
+        {
+          "activity": "cayo-stashes",
+          "day": "2026-12-05T06:00:00.000Z",
+          "ids": [
+            "cayo-stash-4",
+            "cayo-stash-11"
+          ],
+          "indices": [
+            3,
+            10
+          ]
+        },
+        {
+          "activity": "cayo-stashes",
+          "day": "2026-12-06T06:00:00.000Z",
+          "ids": [
+            "cayo-stash-7",
+            "cayo-stash-10"
+          ],
+          "indices": [
+            6,
+            9
+          ]
+        },
+        {
+          "activity": "cayo-stashes",
+          "day": "2026-12-07T06:00:00.000Z",
+          "ids": [
+            "cayo-stash-5",
+            "cayo-stash-18"
+          ],
+          "indices": [
+            4,
+            17
+          ]
+        }
+      ]
+    }
+  }
+}
