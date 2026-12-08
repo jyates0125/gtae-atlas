@@ -1,0 +1,132 @@
+{
+  "schemaVersion": 1,
+  "publishable": false,
+  "source": "GTAO-Bot zones.json and GTAE archive candidates",
+  "rows": [
+    {
+      "id": "junk-skydives-fib-headquarters",
+      "index": 1,
+      "evidence": "archive-signature"
+    },
+    {
+      "id": "junk-skydives-rockford-hills",
+      "index": 2,
+      "evidence": "archive-signature"
+    },
+    {
+      "id": "junk-skydives-mount-josiah",
+      "index": 3,
+      "evidence": "archive-signature"
+    },
+    {
+      "id": "junk-skydives-mount-chiliad",
+      "index": 4,
+      "evidence": "archive-signature"
+    },
+    {
+      "id": "junk-skydives-alamo-sea",
+      "index": 5,
+      "evidence": "archive-signature"
+    },
+    {
+      "id": "junk-skydives-procopio-beach",
+      "index": 6,
+      "evidence": "archive-signature"
+    },
+    {
+      "id": "junk-skydives-mckenzie-field",
+      "index": 9,
+      "evidence": "archive-signature"
+    },
+    {
+      "id": "junk-skydives-palmer-taylor",
+      "index": 11,
+      "evidence": "archive-signature"
+    },
+    {
+      "id": "junk-skydives-alta",
+      "index": 18,
+      "evidence": "archive-signature"
+    },
+    {
+      "id": "junk-skydives-baytree-canyon",
+      "index": 21,
+      "evidence": "archive-signature"
+    },
+    {
+      "id": "junk-skydives-la-puerta",
+      "index": 12,
+      "evidence": "archive-signature"
+    },
+    {
+      "id": "junk-skydives-paleto-bay",
+      "index": 14,
+      "evidence": "archive-signature"
+    },
+    {
+      "id": "junk-skydives-grand-senora-desert",
+      "index": 15,
+      "evidence": "archive-signature-and-source-zone"
+    },
+    {
+      "id": "junk-skydives-la-mesa",
+      "index": 19,
+      "evidence": "archive-signature-and-source-zone"
+    },
+    {
+      "id": "junk-skydives-land-act-dam",
+      "index": 22,
+      "evidence": "archive-signature-and-source-zone"
+    },
+    {
+      "id": "junk-skydives-zancudo-river",
+      "index": 23,
+      "evidence": "archive-signature"
+    },
+    {
+      "id": "junk-skydives-vespucci-canals",
+      "index": 24,
+      "evidence": "archive-signature-and-source-zone"
+    },
+    {
+      "id": "junk-skydives-banham-canyon",
+      "index": 16,
+      "evidence": "archive-signature"
+    },
+    {
+      "id": "junk-skydives-pillbox-hill",
+      "index": 0,
+      "evidence": "archive-signature"
+    },
+    {
+      "id": "junk-skydives-cassidy-creek",
+      "index": 7,
+      "evidence": "archive-signature"
+    },
+    {
+      "id": "junk-skydives-little-seoul",
+      "index": 13,
+      "evidence": "archive-signature"
+    },
+    {
+      "id": "junk-skydives-del-perro-pier",
+      "index": 20,
+      "evidence": "archive-signature"
+    },
+    {
+      "id": "junk-skydives-sandy-shores-airfield",
+      "index": 8,
+      "evidence": "archive-signature"
+    },
+    {
+      "id": "junk-skydives-lsia",
+      "index": 10,
+      "evidence": "archive-signature"
+    },
+    {
+      "id": "junk-skydives-gtadb-18",
+      "index": 17,
+      "evidence": "archive-signature"
+    }
+  ]
+}
