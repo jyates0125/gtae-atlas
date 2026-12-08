@@ -1,0 +1,1122 @@
+{
+  "schemaVersion": 1,
+  "source": "Supabase atlas_rotation_archive",
+  "publishable": false,
+  "warning": "Historical published selections, including calculated and unconfirmed records; not independent gameplay observations.",
+  "rows": [
+    {
+      "activity": "cayo-chests",
+      "day": "2026-11-29",
+      "selections": [
+        [
+          "cayo-chest-5",
+          "cayo-chest-15"
+        ]
+      ]
+    },
+    {
+      "activity": "gun-van",
+      "day": "2026-11-29",
+      "selections": [
+        [
+          "gun-van-paleto-forest-790-5401"
+        ]
+      ]
+    },
+    {
+      "activity": "hidden-caches",
+      "day": "2026-11-29",
+      "selections": [
+        [
+          "hidden-caches-gtamap-64",
+          "hidden-caches-gtamap-65",
+          "hidden-caches-gtamap-71",
+          "hidden-caches-gtamap-72",
+          "hidden-caches-gtamap-73",
+          "hidden-caches-gtamap-74",
+          "hidden-caches-gtamap-75",
+          "hidden-caches-gtamap-77",
+          "hidden-caches-gtamap-80",
+          "hidden-caches-gtamap-83"
+        ]
+      ]
+    },
+    {
+      "activity": "ls-tags",
+      "day": "2026-11-29",
+      "selections": [
+        [
+          "ls-tags-gtamap-3",
+          "ls-tags-gtamap-8",
+          "ls-tags-gtamap-9",
+          "ls-tags-gtamap-11",
+          "ls-tags-gtamap-30"
+        ]
+      ]
+    },
+    {
+      "activity": "shipwreck",
+      "day": "2026-11-29",
+      "selections": [
+        [
+          "shipwreck-el-burro-1818-2718"
+        ]
+      ]
+    },
+    {
+      "activity": "smoke-products",
+      "day": "2026-11-29",
+      "selections": [
+        [
+          "smoke-products-gtamap-2",
+          "smoke-products-gtamap-5",
+          "smoke-products-gtamap-6",
+          "smoke-products-gtamap-9",
+          "smoke-products-gtamap-17",
+          "smoke-products-gentry-manor",
+          "smoke-products-rockford-tennis",
+          "smoke-products-gtamap-24",
+          "smoke-products-cockingend-drive",
+          "smoke-products-elysian-security-booth"
+        ]
+      ]
+    },
+    {
+      "activity": "street-dealers",
+      "day": "2026-11-29",
+      "selections": [
+        [
+          "street-dealers-mirror-park-1173-388",
+          "street-dealers-cape-catfish-3729-4525",
+          "street-dealers-lago-zancudo-2521-2312"
+        ]
+      ]
+    },
+    {
+      "activity": "cayo-chests",
+      "day": "2026-11-30",
+      "selections": [
+        [
+          "cayo-chest-7",
+          "cayo-chest-14"
+        ]
+      ]
+    },
+    {
+      "activity": "cayo-stashes",
+      "day": "2026-11-30",
+      "selections": [
+        [
+          "cayo-stash-1",
+          "cayo-stash-14"
+        ]
+      ]
+    },
+    {
+      "activity": "gun-van",
+      "day": "2026-11-30",
+      "selections": [
+        [
+          "gun-van-little-seoul-478-742"
+        ]
+      ]
+    },
+    {
+      "activity": "hidden-caches",
+      "day": "2026-11-30",
+      "selections": [
+        [
+          "hidden-caches-gtamap-12",
+          "hidden-caches-gtamap-17",
+          "hidden-caches-gtamap-86",
+          "hidden-caches-gtamap-87",
+          "hidden-caches-gtamap-89",
+          "hidden-caches-gtamap-90",
+          "hidden-caches-gtamap-91",
+          "hidden-caches-gtamap-92",
+          "hidden-caches-gtamap-94",
+          "hidden-caches-gtamap-95"
+        ]
+      ]
+    },
+    {
+      "activity": "junk-skydives",
+      "day": "2026-11-30",
+      "selections": [
+        [
+          "junk-skydives-fib-headquarters",
+          "junk-skydives-rockford-hills",
+          "junk-skydives-mount-josiah",
+          "junk-skydives-mount-chiliad",
+          "junk-skydives-alamo-sea",
+          "junk-skydives-procopio-beach",
+          "junk-skydives-mckenzie-field",
+          "junk-skydives-palmer-taylor",
+          "junk-skydives-alta",
+          "junk-skydives-baytree-canyon"
+        ]
+      ]
+    },
+    {
+      "activity": "ls-tags",
+      "day": "2026-11-30",
+      "selections": [
+        [
+          "ls-tags-gtamap-14",
+          "ls-tags-gtamap-15",
+          "ls-tags-gtamap-17",
+          "ls-tags-gtamap-19",
+          "ls-tags-rockford-hills-eugenics"
+        ]
+      ]
+    },
+    {
+      "activity": "shipwreck",
+      "day": "2026-11-30",
+      "selections": [
+        [
+          "shipwreck-cypress-flats-987-2681"
+        ]
+      ]
+    },
+    {
+      "activity": "smoke-products",
+      "day": "2026-11-30",
+      "selections": [
+        [
+          "smoke-products-gtamap-4",
+          "smoke-products-kortz-center",
+          "smoke-products-gtamap-8",
+          "smoke-products-gtamap-15",
+          "smoke-products-gtamap-16",
+          "smoke-products-gtamap-17",
+          "smoke-products-gtamap-21",
+          "smoke-products-gtamap-25",
+          "smoke-products-cockingend-drive",
+          "smoke-products-gtamap-29"
+        ]
+      ]
+    },
+    {
+      "activity": "street-dealers",
+      "day": "2026-11-30",
+      "selections": [
+        [
+          "street-dealers-gtamap-3",
+          "street-dealers-gtamap-27",
+          "street-dealers-gtamap-38"
+        ]
+      ]
+    },
+    {
+      "activity": "cayo-chests",
+      "day": "2026-12-01",
+      "selections": [
+        [
+          "cayo-chest-8",
+          "cayo-chest-11"
+        ]
+      ]
+    },
+    {
+      "activity": "cayo-stashes",
+      "day": "2026-12-01",
+      "selections": [
+        [
+          "cayo-stash-3",
+          "cayo-stash-7"
+        ]
+      ]
+    },
+    {
+      "activity": "gun-van",
+      "day": "2026-12-01",
+      "selections": [
+        [
+          "gun-van-murrieta-heights-1137-1359"
+        ]
+      ]
+    },
+    {
+      "activity": "hidden-caches",
+      "day": "2026-12-01",
+      "selections": [
+        [
+          "hidden-caches-gtamap-26",
+          "hidden-caches-gtamap-43",
+          "hidden-caches-gtamap-46",
+          "hidden-caches-gtamap-52",
+          "hidden-caches-gtamap-66",
+          "hidden-caches-gtamap-67",
+          "hidden-caches-gtamap-68",
+          "hidden-caches-gtamap-70",
+          "hidden-caches-gtamap-76",
+          "hidden-caches-gtamap-79"
+        ]
+      ]
+    },
+    {
+      "activity": "junk-skydives",
+      "day": "2026-12-01",
+      "selections": [
+        [
+          "junk-skydives-mount-josiah",
+          "junk-skydives-mckenzie-field",
+          "junk-skydives-la-puerta",
+          "junk-skydives-paleto-bay",
+          "junk-skydives-grand-senora-desert",
+          "junk-skydives-alta",
+          "junk-skydives-la-mesa",
+          "junk-skydives-land-act-dam",
+          "junk-skydives-zancudo-river",
+          "junk-skydives-vespucci-canals"
+        ]
+      ]
+    },
+    {
+      "activity": "ls-tags",
+      "day": "2026-12-01",
+      "selections": [
+        [
+          "ls-tags-gtamap-1",
+          "ls-tags-gtamap-14",
+          "ls-tags-gtamap-16",
+          "ls-tags-rockford-hills-eugenics",
+          "ls-tags-gtamap-23"
+        ]
+      ]
+    },
+    {
+      "activity": "shipwreck",
+      "day": "2026-12-01",
+      "selections": [
+        [
+          "shipwreck-paleto-cove-sonar-dock"
+        ]
+      ]
+    },
+    {
+      "activity": "smoke-products",
+      "day": "2026-12-01",
+      "selections": [
+        [
+          "smoke-products-gtamap-1",
+          "smoke-products-gtamap-9",
+          "smoke-products-gtamap-12",
+          "smoke-products-gtamap-15",
+          "smoke-products-gtamap-22",
+          "smoke-products-rockford-tennis",
+          "smoke-products-gtamap-24",
+          "smoke-products-cockingend-drive",
+          "smoke-products-fudge-lane",
+          "smoke-products-gtamap-29"
+        ]
+      ]
+    },
+    {
+      "activity": "street-dealers",
+      "day": "2026-12-01",
+      "selections": [
+        [
+          "street-dealers-gtamap-48",
+          "street-dealers-gtamap-31",
+          "street-dealers-gtamap-6"
+        ]
+      ]
+    },
+    {
+      "activity": "cayo-chests",
+      "day": "2026-12-02",
+      "selections": [
+        [
+          "cayo-chest-9",
+          "cayo-chest-12"
+        ]
+      ]
+    },
+    {
+      "activity": "cayo-stashes",
+      "day": "2026-12-02",
+      "selections": [
+        [
+          "cayo-stash-6",
+          "cayo-stash-8"
+        ]
+      ]
+    },
+    {
+      "activity": "gun-van",
+      "day": "2026-12-02",
+      "selections": [
+        [
+          "gun-van-palmer-taylor-2667-1469"
+        ]
+      ]
+    },
+    {
+      "activity": "hidden-caches",
+      "day": "2026-12-02",
+      "selections": [
+        [
+          "hidden-caches-gtamap-5",
+          "hidden-caches-gtamap-7",
+          "hidden-caches-gtamap-10",
+          "hidden-caches-gtamap-41",
+          "hidden-caches-gtamap-44",
+          "hidden-caches-gtamap-55",
+          "hidden-caches-gtamap-56",
+          "hidden-caches-gtamap-81",
+          "hidden-caches-gtamap-84",
+          "hidden-caches-gtamap-93"
+        ]
+      ]
+    },
+    {
+      "activity": "junk-skydives",
+      "day": "2026-12-02",
+      "selections": [
+        [
+          "junk-skydives-mount-chiliad",
+          "junk-skydives-alamo-sea",
+          "junk-skydives-procopio-beach",
+          "junk-skydives-mckenzie-field",
+          "junk-skydives-palmer-taylor",
+          "junk-skydives-grand-senora-desert",
+          "junk-skydives-banham-canyon",
+          "junk-skydives-alta",
+          "junk-skydives-zancudo-river",
+          "junk-skydives-vespucci-canals"
+        ]
+      ]
+    },
+    {
+      "activity": "ls-tags",
+      "day": "2026-12-02",
+      "selections": [
+        [
+          "ls-tags-gtamap-5",
+          "ls-tags-gtamap-7",
+          "ls-tags-gtamap-11",
+          "ls-tags-gtamap-14",
+          "ls-tags-gtamap-26"
+        ]
+      ]
+    },
+    {
+      "activity": "shipwreck",
+      "day": "2026-12-02",
+      "selections": [
+        [
+          "shipwreck-north-chumash-cassidy-creek"
+        ]
+      ]
+    },
+    {
+      "activity": "smoke-products",
+      "day": "2026-12-02",
+      "selections": [
+        [
+          "smoke-products-gtamap-2",
+          "smoke-products-kortz-center",
+          "smoke-products-gtamap-9",
+          "smoke-products-gtamap-12",
+          "smoke-products-vinewood-bowl",
+          "smoke-products-gtamap-16",
+          "smoke-products-west-mirror-drive",
+          "smoke-products-gtamap-21",
+          "smoke-products-rockford-tennis",
+          "smoke-products-gtamap-25"
+        ]
+      ]
+    },
+    {
+      "activity": "street-dealers",
+      "day": "2026-12-02",
+      "selections": [
+        [
+          "street-dealers-gtamap-31",
+          "street-dealers-cape-catfish-3729-4525",
+          "street-dealers-gtamap-27"
+        ]
+      ]
+    },
+    {
+      "activity": "cayo-chests",
+      "day": "2026-12-03",
+      "selections": [
+        [
+          "cayo-chest-10",
+          "cayo-chest-13"
+        ]
+      ]
+    },
+    {
+      "activity": "cayo-stashes",
+      "day": "2026-12-03",
+      "selections": [
+        [
+          "cayo-stash-13",
+          "cayo-stash-17"
+        ]
+      ]
+    },
+    {
+      "activity": "gun-van",
+      "day": "2026-12-03",
+      "selections": [
+        [
+          "gun-van-north-chumash-2167-4290"
+        ]
+      ]
+    },
+    {
+      "activity": "hidden-caches",
+      "day": "2026-12-03",
+      "selections": [
+        [
+          "hidden-caches-gtamap-19",
+          "hidden-caches-gtamap-35",
+          "hidden-caches-gtamap-47",
+          "hidden-caches-gtamap-50",
+          "hidden-caches-gtamap-69",
+          "hidden-caches-gtamap-78",
+          "hidden-caches-gtamap-85",
+          "hidden-caches-gtamap-96",
+          "hidden-caches-gtamap-97",
+          "hidden-caches-gtamap-100"
+        ]
+      ]
+    },
+    {
+      "activity": "junk-skydives",
+      "day": "2026-12-03",
+      "selections": [
+        [
+          "junk-skydives-pillbox-hill",
+          "junk-skydives-fib-headquarters",
+          "junk-skydives-mount-josiah",
+          "junk-skydives-mount-chiliad",
+          "junk-skydives-cassidy-creek",
+          "junk-skydives-mckenzie-field",
+          "junk-skydives-palmer-taylor",
+          "junk-skydives-little-seoul",
+          "junk-skydives-banham-canyon",
+          "junk-skydives-del-perro-pier"
+        ]
+      ]
+    },
+    {
+      "activity": "ls-tags",
+      "day": "2026-12-03",
+      "selections": [
+        [
+          "ls-tags-gtamap-4",
+          "ls-tags-rockford-hills-eugenics",
+          "ls-tags-sandy-shores-ace-liquor",
+          "ls-tags-gtamap-26",
+          "ls-tags-gtamap-28"
+        ]
+      ]
+    },
+    {
+      "activity": "shipwreck",
+      "day": "2026-12-03",
+      "selections": [
+        [
+          "shipwreck-paleto-forest-845-6046"
+        ]
+      ]
+    },
+    {
+      "activity": "smoke-products",
+      "day": "2026-12-03",
+      "selections": [
+        [
+          "smoke-products-gtamap-1",
+          "smoke-products-gtamap-4",
+          "smoke-products-gtamap-8",
+          "smoke-products-gtamap-9",
+          "smoke-products-vinewood-bowl",
+          "smoke-products-gtamap-17",
+          "smoke-products-west-mirror-drive",
+          "smoke-products-rockford-tennis",
+          "smoke-products-gtamap-25",
+          "smoke-products-sandy-shores-senora"
+        ]
+      ]
+    },
+    {
+      "activity": "street-dealers",
+      "day": "2026-12-03",
+      "selections": [
+        [
+          "street-dealers-gtamap-12",
+          "street-dealers-gtamap-33",
+          "street-dealers-gtamap-34"
+        ]
+      ]
+    },
+    {
+      "activity": "cayo-chests",
+      "day": "2026-12-04",
+      "selections": [
+        [
+          "cayo-chest-2",
+          "cayo-chest-18"
+        ]
+      ]
+    },
+    {
+      "activity": "cayo-stashes",
+      "day": "2026-12-04",
+      "selections": [
+        [
+          "cayo-stash-1",
+          "cayo-stash-12"
+        ]
+      ]
+    },
+    {
+      "activity": "gun-van",
+      "day": "2026-12-04",
+      "selections": [
+        [
+          "gun-van-tataviam-reservoir-1905-565"
+        ]
+      ]
+    },
+    {
+      "activity": "hidden-caches",
+      "day": "2026-12-04",
+      "selections": [
+        [
+          "hidden-caches-gtamap-15",
+          "hidden-caches-gtamap-20",
+          "hidden-caches-gtamap-28",
+          "hidden-caches-gtamap-32",
+          "hidden-caches-gtamap-38",
+          "hidden-caches-gtamap-42",
+          "hidden-caches-gtamap-82",
+          "hidden-caches-gtamap-88",
+          "hidden-caches-gtamap-98",
+          "hidden-caches-gtamap-99"
+        ]
+      ]
+    },
+    {
+      "activity": "junk-skydives",
+      "day": "2026-12-04",
+      "selections": [
+        [
+          "junk-skydives-rockford-hills",
+          "junk-skydives-mount-chiliad",
+          "junk-skydives-alamo-sea",
+          "junk-skydives-cassidy-creek",
+          "junk-skydives-la-puerta",
+          "junk-skydives-banham-canyon",
+          "junk-skydives-alta",
+          "junk-skydives-la-mesa",
+          "junk-skydives-del-perro-pier",
+          "junk-skydives-land-act-dam"
+        ]
+      ]
+    },
+    {
+      "activity": "ls-tags",
+      "day": "2026-12-04",
+      "selections": [
+        [
+          "ls-tags-gtamap-3",
+          "ls-tags-gtamap-14",
+          "ls-tags-gtamap-26",
+          "ls-tags-tataviam-bishops-chicken",
+          "ls-tags-gtamap-30"
+        ]
+      ]
+    },
+    {
+      "activity": "shipwreck",
+      "day": "2026-12-04",
+      "selections": [
+        [
+          "shipwreck-gtamap-5"
+        ]
+      ]
+    },
+    {
+      "activity": "smoke-products",
+      "day": "2026-12-04",
+      "selections": [
+        [
+          "smoke-products-gtamap-1",
+          "smoke-products-procopio-truck-stop",
+          "smoke-products-gtamap-4",
+          "smoke-products-gtamap-5",
+          "smoke-products-gtamap-8",
+          "smoke-products-gtamap-13",
+          "smoke-products-gtamap-19",
+          "smoke-products-gtamap-21",
+          "smoke-products-rockford-tennis",
+          "smoke-products-gtamap-29"
+        ]
+      ]
+    },
+    {
+      "activity": "street-dealers",
+      "day": "2026-12-04",
+      "selections": [
+        [
+          "street-dealers-gtamap-6",
+          "street-dealers-lago-zancudo-2521-2312",
+          "street-dealers-gtamap-7"
+        ]
+      ]
+    },
+    {
+      "activity": "cayo-chests",
+      "day": "2026-12-05",
+      "selections": [
+        [
+          "cayo-chest-5",
+          "cayo-chest-17"
+        ]
+      ]
+    },
+    {
+      "activity": "cayo-stashes",
+      "day": "2026-12-05",
+      "selections": [
+        [
+          "cayo-stash-4",
+          "cayo-stash-11"
+        ]
+      ]
+    },
+    {
+      "activity": "gun-van",
+      "day": "2026-12-05",
+      "selections": [
+        [
+          "gun-van-sandy-shores-1796-3900"
+        ]
+      ]
+    },
+    {
+      "activity": "hidden-caches",
+      "day": "2026-12-05",
+      "selections": [
+        [
+          "hidden-caches-gtamap-16",
+          "hidden-caches-gtamap-25",
+          "hidden-caches-gtamap-56",
+          "hidden-caches-gtamap-59",
+          "hidden-caches-gtamap-69",
+          "hidden-caches-gtamap-70",
+          "hidden-caches-gtamap-77",
+          "hidden-caches-gtamap-78",
+          "hidden-caches-gtamap-83",
+          "hidden-caches-gtamap-97"
+        ]
+      ]
+    },
+    {
+      "activity": "junk-skydives",
+      "day": "2026-12-05",
+      "selections": [
+        [
+          "junk-skydives-fib-headquarters",
+          "junk-skydives-rockford-hills",
+          "junk-skydives-mount-chiliad",
+          "junk-skydives-sandy-shores-airfield",
+          "junk-skydives-lsia",
+          "junk-skydives-grand-senora-desert",
+          "junk-skydives-alta",
+          "junk-skydives-del-perro-pier",
+          "junk-skydives-baytree-canyon",
+          "junk-skydives-vespucci-canals"
+        ]
+      ]
+    },
+    {
+      "activity": "ls-tags",
+      "day": "2026-12-05",
+      "selections": [
+        [
+          "ls-tags-gtamap-5",
+          "ls-tags-gtamap-11",
+          "ls-tags-legion-square",
+          "ls-tags-gtamap-26",
+          "ls-tags-tataviam-bishops-chicken"
+        ]
+      ]
+    },
+    {
+      "activity": "shipwreck",
+      "day": "2026-12-05",
+      "selections": [
+        [
+          "shipwreck-paleto-forest-845-6046"
+        ]
+      ]
+    },
+    {
+      "activity": "smoke-products",
+      "day": "2026-12-05",
+      "selections": [
+        [
+          "smoke-products-gtamap-1",
+          "smoke-products-gtamap-2",
+          "smoke-products-gtamap-5",
+          "smoke-products-kortz-center",
+          "smoke-products-gtamap-12",
+          "smoke-products-gentry-manor",
+          "smoke-products-gtamap-24",
+          "smoke-products-cockingend-drive",
+          "smoke-products-elysian-security-booth",
+          "smoke-products-sandy-shores-senora"
+        ]
+      ]
+    },
+    {
+      "activity": "street-dealers",
+      "day": "2026-12-05",
+      "selections": [
+        [
+          "street-dealers-dec5-grapeseed-ltd",
+          "street-dealers-dec5-cypress-flats-slaughterhouse",
+          "street-dealers-cape-catfish-3729-4525"
+        ]
+      ]
+    },
+    {
+      "activity": "cayo-chests",
+      "day": "2026-12-06",
+      "selections": [
+        [
+          "cayo-chest-4",
+          "cayo-chest-13"
+        ]
+      ]
+    },
+    {
+      "activity": "cayo-stashes",
+      "day": "2026-12-06",
+      "selections": [
+        [
+          "cayo-stash-7",
+          "cayo-stash-10"
+        ]
+      ]
+    },
+    {
+      "activity": "gun-van",
+      "day": "2026-12-06",
+      "selections": [
+        [
+          "gun-van-dec6-mirror-park-hearty-taco"
+        ]
+      ]
+    },
+    {
+      "activity": "hidden-caches",
+      "day": "2026-12-06",
+      "selections": [
+        [
+          "hidden-caches-gtamap-5",
+          "hidden-caches-dec6-vespucci-jetty",
+          "hidden-caches-lago-zancudo-north",
+          "hidden-caches-gtamap-57",
+          "hidden-caches-gtamap-68",
+          "hidden-caches-gtamap-73",
+          "hidden-caches-gtamap-82",
+          "hidden-caches-gtamap-92",
+          "hidden-caches-gtamap-97",
+          "hidden-caches-gtamap-98"
+        ]
+      ]
+    },
+    {
+      "activity": "junk-skydives",
+      "day": "2026-12-06",
+      "selections": [
+        [
+          "junk-skydives-zancudo-river",
+          "junk-skydives-sandy-shores-airfield",
+          "junk-skydives-grand-senora-desert",
+          "junk-skydives-gtadb-18",
+          "junk-skydives-palmer-taylor",
+          "junk-skydives-rockford-hills",
+          "junk-skydives-alta",
+          "junk-skydives-del-perro-pier",
+          "junk-skydives-vespucci-canals",
+          "junk-skydives-la-puerta"
+        ]
+      ]
+    },
+    {
+      "activity": "ls-tags",
+      "day": "2026-12-06",
+      "selections": [
+        [
+          "ls-tags-gtamap-5",
+          "ls-tags-gtamap-7",
+          "ls-tags-dec6-lago-zancudo-ron",
+          "ls-tags-legion-square",
+          "ls-tags-tataviam-bishops-chicken"
+        ]
+      ]
+    },
+    {
+      "activity": "shipwreck",
+      "day": "2026-12-06",
+      "selections": [
+        [
+          "shipwreck-dec6-cape-catfish"
+        ]
+      ]
+    },
+    {
+      "activity": "smoke-products",
+      "day": "2026-12-06",
+      "selections": [
+        [
+          "smoke-products-gtamap-13",
+          "smoke-products-cockingend-drive",
+          "smoke-products-gentry-manor",
+          "smoke-products-gtamap-16",
+          "smoke-products-gtamap-22",
+          "smoke-products-gtamap-24",
+          "smoke-products-west-mirror-drive",
+          "smoke-products-gtamap-15",
+          "smoke-products-gtamap-19",
+          "smoke-products-gtamap-21"
+        ]
+      ]
+    },
+    {
+      "activity": "street-dealers",
+      "day": "2026-12-06",
+      "selections": [
+        [
+          "street-dealers-dec6-lsia-customs",
+          "street-dealers-mirror-park-1173-388",
+          "street-dealers-dec5-cypress-flats-slaughterhouse"
+        ]
+      ]
+    },
+    {
+      "activity": "cayo-chests",
+      "day": "2026-12-07",
+      "selections": [
+        [
+          "cayo-chest-10",
+          "cayo-chest-19"
+        ]
+      ]
+    },
+    {
+      "activity": "cayo-stashes",
+      "day": "2026-12-07",
+      "selections": [
+        [
+          "cayo-stash-5",
+          "cayo-stash-18"
+        ]
+      ]
+    },
+    {
+      "activity": "gun-van",
+      "day": "2026-12-07",
+      "selections": [
+        [
+          "gun-van-terminal-779-3266"
+        ]
+      ]
+    },
+    {
+      "activity": "hidden-caches",
+      "day": "2026-12-07",
+      "selections": [
+        [
+          "hidden-caches-dec7-banning",
+          "hidden-caches-gtamap-19",
+          "hidden-caches-dec7-banham-canyon",
+          "hidden-caches-north-chumash",
+          "hidden-caches-gtamap-52",
+          "hidden-caches-gtamap-56",
+          "hidden-caches-gtamap-58",
+          "hidden-caches-gtamap-74",
+          "hidden-caches-gtamap-87",
+          "hidden-caches-gtamap-88"
+        ]
+      ]
+    },
+    {
+      "activity": "junk-skydives",
+      "day": "2026-12-07",
+      "selections": [
+        [
+          "junk-skydives-mount-chiliad",
+          "junk-skydives-mount-josiah",
+          "junk-skydives-banham-canyon",
+          "junk-skydives-sandy-shores-airfield",
+          "junk-skydives-rockford-hills",
+          "junk-skydives-pillbox-hill",
+          "junk-skydives-palmer-taylor",
+          "junk-skydives-alamo-sea",
+          "junk-skydives-lsia",
+          "junk-skydives-gtadb-18"
+        ]
+      ]
+    },
+    {
+      "activity": "ls-tags",
+      "day": "2026-12-07",
+      "selections": [
+        [
+          "ls-tags-dec6-lago-zancudo-ron",
+          "ls-tags-gtamap-11",
+          "ls-tags-gtamap-17",
+          "ls-tags-strawberry-gabrielas-market",
+          "ls-tags-gtamap-26"
+        ]
+      ]
+    },
+    {
+      "activity": "shipwreck",
+      "day": "2026-12-07",
+      "selections": [
+        [
+          "shipwreck-humane-labs-3647-3121"
+        ]
+      ]
+    },
+    {
+      "activity": "smoke-products",
+      "day": "2026-12-07",
+      "selections": [
+        [
+          "smoke-products-gtamap-4",
+          "smoke-products-kortz-center",
+          "smoke-products-gtamap-8",
+          "smoke-products-gtamap-9",
+          "smoke-products-gtamap-11",
+          "smoke-products-gtamap-13",
+          "smoke-products-vinewood-bowl",
+          "smoke-products-gtamap-16",
+          "smoke-products-west-mirror-drive",
+          "smoke-products-gtamap-29"
+        ]
+      ]
+    },
+    {
+      "activity": "street-dealers",
+      "day": "2026-12-07",
+      "selections": [
+        [
+          "street-dealers-north-chumash-2177-4276",
+          "street-dealers-rockford-hills-760-208",
+          "street-dealers-dec7-broker-park"
+        ]
+      ]
+    },
+    {
+      "activity": "cayo-chests",
+      "day": "2026-12-08",
+      "selections": [
+        [
+          "cayo-chest-1",
+          "cayo-chest-12"
+        ]
+      ]
+    },
+    {
+      "activity": "cayo-stashes",
+      "day": "2026-12-08",
+      "selections": [
+        [
+          "cayo-stash-8",
+          "cayo-stash-11"
+        ]
+      ]
+    },
+    {
+      "activity": "gun-van",
+      "day": "2026-12-08",
+      "selections": [
+        [
+          "gun-van-dec8-zancudo-river"
+        ]
+      ]
+    },
+    {
+      "activity": "hidden-caches",
+      "day": "2026-12-08",
+      "selections": [
+        [
+          "hidden-caches-dec8-terminal",
+          "hidden-caches-dec8-elysian",
+          "hidden-caches-gtamap-16",
+          "hidden-caches-paleto-cove",
+          "hidden-caches-gtamap-51",
+          "hidden-caches-gtamap-66",
+          "hidden-caches-gtamap-69",
+          "hidden-caches-gtamap-74",
+          "hidden-caches-gtamap-80",
+          "hidden-caches-gtamap-97"
+        ]
+      ]
+    },
+    {
+      "activity": "junk-skydives",
+      "day": "2026-12-08",
+      "selections": [
+        [
+          "junk-skydives-mount-chiliad",
+          "junk-skydives-cassidy-creek",
+          "junk-skydives-banham-canyon",
+          "junk-skydives-baytree-canyon",
+          "junk-skydives-land-act-dam",
+          "junk-skydives-paleto-bay",
+          "junk-skydives-del-perro-pier",
+          "junk-skydives-alta",
+          "junk-skydives-mount-josiah",
+          "junk-skydives-fib-headquarters"
+        ]
+      ]
+    },
+    {
+      "activity": "ls-tags",
+      "day": "2026-12-08",
+      "selections": [
+        [
+          "ls-tags-gtamap-4",
+          "ls-tags-gtamap-5",
+          "ls-tags-gtamap-8",
+          "ls-tags-gtamap-11",
+          "ls-tags-gtamap-26"
+        ]
+      ]
+    },
+    {
+      "activity": "shipwreck",
+      "day": "2026-12-08",
+      "selections": [
+        [
+          "shipwreck-great-chaparral-181-3082"
+        ]
+      ]
+    },
+    {
+      "activity": "street-dealers",
+      "day": "2026-12-08",
+      "selections": [
+        [
+          "street-dealers-dec5-grapeseed-ltd",
+          "street-dealers-dec7-broker-park",
+          "street-dealers-gtamap-31"
+        ]
+      ]
+    }
+  ]
+}
