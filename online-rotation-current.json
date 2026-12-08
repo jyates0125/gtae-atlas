@@ -13,13 +13,13 @@
     },
     "shipwreck": {
       "activeIds": [
-        "shipwreck-humane-labs-3647-3121"
+        "shipwreck-great-chaparral-181-3082"
       ],
-      "checkedAtUtc": "2026-12-07T06:00:00.000Z",
-      "validUntilUtc": "2026-12-08T06:00:00.000Z",
+      "checkedAtUtc": "2026-12-08T06:00:00.000Z",
+      "validUntilUtc": "2026-12-09T06:00:00.000Z",
       "source": "https://gtamap.io/gta-online/daily/shipwreck/",
       "confidence": "calculated_unconfirmed_in_game",
-      "sourceObservation": "December 7 dated current selection; physical coordinates reconciled against existing catalog and archive; new individual approximate entries where absent. Not gameplay verified."
+      "sourceObservation": "Dec 7 next-day forecast #11 Great Chaparral, XY -180.9,3081.6; objective cycle index 14 shipwreck game index 10 agrees with provider numbering candidate."
     },
     "street-dealers": {
       "activeIds": [
@@ -131,7 +131,7 @@
   },
   "checkedAtUtc": "2026-12-08T07:00:00.000Z",
   "status": "partial-current-groups-calculated-not-gameplay-verified",
-  "notes": "6/9 current groups, 23/44 selected locations; calculated, not gameplay verified.",
+  "notes": "7/9 current groups, 24/44 selected locations; calculated, not gameplay verified.",
   "supportedGroups": [
     "cayo-chests",
     "gun-van",
@@ -2143,6 +2143,15 @@
       "x": -24.4,
       "y": 3048.2,
       "sourceUrl": "https://gtamap.io/gta-online/daily/gun-van/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "shipwreck-great-chaparral-181-3082",
+      "activityId": "shipwreck",
+      "name": "Shipwreck · Great Chaparral",
+      "x": -180.9,
+      "y": 3081.6,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/shipwreck/",
       "confidence": "approximate"
     }
   ],
