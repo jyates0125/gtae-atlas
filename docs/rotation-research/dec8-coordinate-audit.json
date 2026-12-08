@@ -1,0 +1,128 @@
+{
+  "schemaVersion": 1,
+  "publishable": false,
+  "catalogBlob": "a18a772365bf3188250fa4be3db1846dd9ca72ad",
+  "method": "Compare saved research coordinates to production catalog by canonical ID; not independent source validation",
+  "rows": [
+    {
+      "id": "cayo-stash-1",
+      "distance": 0
+    },
+    {
+      "id": "cayo-stash-2",
+      "distance": 0
+    },
+    {
+      "id": "cayo-stash-3",
+      "distance": 0
+    },
+    {
+      "id": "cayo-stash-4",
+      "distance": 0
+    },
+    {
+      "id": "cayo-stash-5",
+      "distance": 0
+    },
+    {
+      "id": "cayo-stash-6",
+      "distance": 0
+    },
+    {
+      "id": "cayo-stash-7",
+      "distance": 0
+    },
+    {
+      "id": "cayo-stash-8",
+      "distance": 0
+    },
+    {
+      "id": "cayo-stash-9",
+      "distance": null
+    },
+    {
+      "id": "cayo-stash-10",
+      "distance": 0
+    },
+    {
+      "id": "cayo-stash-11",
+      "distance": 0
+    },
+    {
+      "id": "cayo-stash-12",
+      "distance": 0
+    },
+    {
+      "id": "cayo-stash-13",
+      "distance": 0
+    },
+    {
+      "id": "cayo-stash-14",
+      "distance": 0
+    },
+    {
+      "id": "cayo-stash-15",
+      "distance": null
+    },
+    {
+      "id": "cayo-stash-16",
+      "distance": 0
+    },
+    {
+      "id": "cayo-stash-17",
+      "distance": 0
+    },
+    {
+      "id": "cayo-stash-18",
+      "distance": 0
+    },
+    {
+      "id": "cayo-stash-19",
+      "distance": 0
+    },
+    {
+      "id": "cayo-stash-20",
+      "distance": null
+    },
+    {
+      "id": "hidden-caches-dec8-terminal",
+      "distance": 0
+    },
+    {
+      "id": "hidden-caches-dec8-elysian",
+      "distance": 0
+    },
+    {
+      "id": "hidden-caches-gtamap-16",
+      "distance": 0
+    },
+    {
+      "id": "hidden-caches-paleto-cove",
+      "distance": 0
+    },
+    {
+      "id": "hidden-caches-gtamap-51",
+      "distance": 0
+    },
+    {
+      "id": "hidden-caches-gtamap-74",
+      "distance": 0
+    },
+    {
+      "id": "hidden-caches-gtamap-80",
+      "distance": 0
+    },
+    {
+      "id": "hidden-caches-gtamap-66",
+      "distance": 0
+    },
+    {
+      "id": "hidden-caches-gtamap-69",
+      "distance": 0
+    },
+    {
+      "id": "hidden-caches-gtamap-97",
+      "distance": 0
+    }
+  ]
+}
