@@ -1,0 +1,1402 @@
+{
+  "schemaVersion": 1,
+  "policy": "Preserve all observations. Experimental estimates must not train or validate calculators. Archived publication alone is not independent confirmation.",
+  "rows": [
+    {
+      "activity": "cayo-chests",
+      "day": "2026-11-29",
+      "ids": [
+        "cayo-chest-5",
+        "cayo-chest-15"
+      ],
+      "confidence": "calculated_unconfirmed_in_game",
+      "source": "https://gtamap.io/gta-online/daily/treasure-chests/",
+      "observation": "Nov 29 North Dock land and northeast North Drop Zone underwater; GTAMap.io #5/#15, GTA Boss land #5 and underwater #5.",
+      "classification": "calculated",
+      "eligibleForIndependentCalibration": false
+    },
+    {
+      "activity": "gun-van",
+      "day": "2026-11-29",
+      "ids": [
+        "gun-van-paleto-forest-790-5401"
+      ],
+      "confidence": "calculated_unconfirmed_in_game",
+      "source": "https://gtamap.io/gta-online/daily/",
+      "observation": "Nov 29 GTAMap.io #10 and GTA Boss #7 agree Paleto Forest; exact XY from GTAMap.io. Not gameplay verified.",
+      "classification": "calculated",
+      "eligibleForIndependentCalibration": false
+    },
+    {
+      "activity": "hidden-caches",
+      "day": "2026-11-29",
+      "ids": [
+        "hidden-caches-gtamap-64",
+        "hidden-caches-gtamap-65",
+        "hidden-caches-gtamap-71",
+        "hidden-caches-gtamap-72",
+        "hidden-caches-gtamap-73",
+        "hidden-caches-gtamap-74",
+        "hidden-caches-gtamap-75",
+        "hidden-caches-gtamap-77",
+        "hidden-caches-gtamap-80",
+        "hidden-caches-gtamap-83"
+      ],
+      "confidence": "calculated_unconfirmed_in_game",
+      "source": "https://gtamap.io/gta-online/daily/hidden-caches/",
+      "observation": "Dated Nov 29 GTAMap.io selection with exact source XY; independent confirmation pending, approximate catalog status.",
+      "classification": "calculated",
+      "eligibleForIndependentCalibration": false
+    },
+    {
+      "activity": "ls-tags",
+      "day": "2026-11-29",
+      "ids": [
+        "ls-tags-gtamap-3",
+        "ls-tags-gtamap-8",
+        "ls-tags-gtamap-9",
+        "ls-tags-gtamap-11",
+        "ls-tags-gtamap-30"
+      ],
+      "confidence": "calculated_unconfirmed_in_game",
+      "source": "https://gtamap.io/gta-online/daily/ls-tags/",
+      "observation": "Nov 29 dated sources agree five districts; GTAMap.io XY, not gameplay verified.",
+      "classification": "calculated",
+      "eligibleForIndependentCalibration": false
+    },
+    {
+      "activity": "shipwreck",
+      "day": "2026-11-29",
+      "ids": [
+        "shipwreck-el-burro-1818-2718"
+      ],
+      "confidence": "calculated_unconfirmed_in_game",
+      "source": "https://gtamap.io/gta-online/daily/shipwreck/",
+      "observation": "Nov 29 dated selection; source comparison by coordinates for dealers and spot 29 for shipwreck.",
+      "classification": "calculated",
+      "eligibleForIndependentCalibration": false
+    },
+    {
+      "activity": "smoke-products",
+      "day": "2026-11-29",
+      "ids": [
+        "smoke-products-gtamap-2",
+        "smoke-products-gtamap-5",
+        "smoke-products-gtamap-6",
+        "smoke-products-gtamap-9",
+        "smoke-products-gtamap-17",
+        "smoke-products-gentry-manor",
+        "smoke-products-rockford-tennis",
+        "smoke-products-gtamap-24",
+        "smoke-products-cockingend-drive",
+        "smoke-products-elysian-security-booth"
+      ],
+      "confidence": "calculated_unconfirmed_in_game",
+      "source": "https://www.gtaboss.gg/gta-5-online/collectibles",
+      "observation": "GTA Boss Nov 29 daily numbers matched GTAMap.io permanent pool by number and district; independent daily selection not confirmed.",
+      "classification": "calculated",
+      "eligibleForIndependentCalibration": false
+    },
+    {
+      "activity": "street-dealers",
+      "day": "2026-11-29",
+      "ids": [
+        "street-dealers-mirror-park-1173-388",
+        "street-dealers-cape-catfish-3729-4525",
+        "street-dealers-lago-zancudo-2521-2312"
+      ],
+      "confidence": "calculated_unconfirmed_in_game",
+      "source": "https://gtamap.io/gta-online/daily/street-dealers/",
+      "observation": "Nov 29 dated selection; source comparison by coordinates for dealers and spot 29 for shipwreck.",
+      "classification": "calculated",
+      "eligibleForIndependentCalibration": false
+    },
+    {
+      "activity": "cayo-chests",
+      "day": "2026-11-30",
+      "ids": [
+        "cayo-chest-7",
+        "cayo-chest-14"
+      ],
+      "confidence": "calculated_unconfirmed_in_game",
+      "source": "https://gtamap.io/gta-online/daily/treasure-chests/",
+      "observation": "GTAMap.io #7 land and #14 underwater; GTA Boss region comparison only.",
+      "classification": "calculated",
+      "eligibleForIndependentCalibration": false
+    },
+    {
+      "activity": "cayo-stashes",
+      "day": "2026-11-30",
+      "ids": [
+        "cayo-stash-1",
+        "cayo-stash-14"
+      ],
+      "confidence": "calculated_unconfirmed_in_game",
+      "source": "https://gtamap.io/gta-online/daily/buried-stashes/",
+      "observation": null,
+      "classification": "calculated",
+      "eligibleForIndependentCalibration": false
+    },
+    {
+      "activity": "gun-van",
+      "day": "2026-11-30",
+      "ids": [
+        "gun-van-little-seoul-478-742"
+      ],
+      "confidence": "calculated_unconfirmed_in_game",
+      "source": "https://gtamap.io/gta-online/daily/",
+      "observation": "Nov 30 GTAMap.io #16 and GTAMap.net #25 match XY; GTA Boss confirms Little Seoul.",
+      "classification": "calculated",
+      "eligibleForIndependentCalibration": false
+    },
+    {
+      "activity": "hidden-caches",
+      "day": "2026-11-30",
+      "ids": [
+        "hidden-caches-gtamap-12",
+        "hidden-caches-gtamap-17",
+        "hidden-caches-gtamap-86",
+        "hidden-caches-gtamap-87",
+        "hidden-caches-gtamap-89",
+        "hidden-caches-gtamap-90",
+        "hidden-caches-gtamap-91",
+        "hidden-caches-gtamap-92",
+        "hidden-caches-gtamap-94",
+        "hidden-caches-gtamap-95"
+      ],
+      "confidence": "calculated_unconfirmed_in_game",
+      "source": "https://gtamap.io/gta-online/daily/hidden-caches/",
+      "observation": "Dated GTAMap.io calculated selection; independent exact-location confirmation pending.",
+      "classification": "calculated",
+      "eligibleForIndependentCalibration": false
+    },
+    {
+      "activity": "junk-skydives",
+      "day": "2026-11-30",
+      "ids": [
+        "junk-skydives-fib-headquarters",
+        "junk-skydives-rockford-hills",
+        "junk-skydives-mount-josiah",
+        "junk-skydives-mount-chiliad",
+        "junk-skydives-alamo-sea",
+        "junk-skydives-procopio-beach",
+        "junk-skydives-mckenzie-field",
+        "junk-skydives-palmer-taylor",
+        "junk-skydives-alta",
+        "junk-skydives-baytree-canyon"
+      ],
+      "confidence": "calculated_unconfirmed_in_game",
+      "source": "https://www.gtaboss.gg/gta-5-online/dailies",
+      "observation": "GTA Boss dated Nov 30 ten selections. GTALens permanent identity #2 FIB and #1 Pillbox distinguished; multiple matching numbered identities; all three Mount Chiliad-area activation points selected. GTAMap.io coordinates are permanent references; Nov 29 selection is stale and excluded. Approximate crosswalk, not independent current-day confirmation.",
+      "classification": "calculated",
+      "eligibleForIndependentCalibration": false
+    },
+    {
+      "activity": "ls-tags",
+      "day": "2026-11-30",
+      "ids": [
+        "ls-tags-gtamap-14",
+        "ls-tags-gtamap-15",
+        "ls-tags-gtamap-17",
+        "ls-tags-gtamap-19",
+        "ls-tags-rockford-hills-eugenics"
+      ],
+      "confidence": "calculated_unconfirmed_in_game",
+      "source": "https://gtamap.io/gta-online/daily/ls-tags/",
+      "observation": "Five districts agree with GTA Boss; GTAMap.io numbering.",
+      "classification": "calculated",
+      "eligibleForIndependentCalibration": false
+    },
+    {
+      "activity": "shipwreck",
+      "day": "2026-11-30",
+      "ids": [
+        "shipwreck-cypress-flats-987-2681"
+      ],
+      "confidence": "calculated_unconfirmed_in_game",
+      "source": "https://gtamap.io/gta-online/daily/shipwreck/",
+      "observation": null,
+      "classification": "calculated",
+      "eligibleForIndependentCalibration": false
+    },
+    {
+      "activity": "smoke-products",
+      "day": "2026-11-30",
+      "ids": [
+        "smoke-products-gtamap-4",
+        "smoke-products-kortz-center",
+        "smoke-products-gtamap-8",
+        "smoke-products-gtamap-15",
+        "smoke-products-gtamap-16",
+        "smoke-products-gtamap-17",
+        "smoke-products-gtamap-21",
+        "smoke-products-gtamap-25",
+        "smoke-products-cockingend-drive",
+        "smoke-products-gtamap-29"
+      ],
+      "confidence": "calculated_unconfirmed_in_game",
+      "source": "https://www.gtaboss.gg/gta-5-online/collectibles",
+      "observation": "Nov 30 GTA Boss selection matched by number and district to permanent GTAMap.io pool; independently dated selection pending.",
+      "classification": "calculated",
+      "eligibleForIndependentCalibration": false
+    },
+    {
+      "activity": "street-dealers",
+      "day": "2026-11-30",
+      "ids": [
+        "street-dealers-gtamap-3",
+        "street-dealers-gtamap-27",
+        "street-dealers-gtamap-38"
+      ],
+      "confidence": "calculated_unconfirmed_in_game",
+      "source": "https://gtamap.io/gta-online/daily/street-dealers/",
+      "observation": "GTA Boss agrees regional selections; numbered GTAMap.io coordinates.",
+      "classification": "calculated",
+      "eligibleForIndependentCalibration": false
+    },
+    {
+      "activity": "cayo-chests",
+      "day": "2026-12-01",
+      "ids": [
+        "cayo-chest-8",
+        "cayo-chest-11"
+      ],
+      "confidence": "calculated_unconfirmed_in_game",
+      "source": "https://gtamap.io/gta-online/daily/treasure-chests/",
+      "observation": "Dec 1 dated source reports land #8 and underwater #11; existing canonical chest identifiers.",
+      "classification": "calculated",
+      "eligibleForIndependentCalibration": false
+    },
+    {
+      "activity": "cayo-stashes",
+      "day": "2026-12-01",
+      "ids": [
+        "cayo-stash-3",
+        "cayo-stash-7"
+      ],
+      "confidence": "calculated_unconfirmed_in_game",
+      "source": "https://gtamap.io/gta-online/daily/buried-stashes/",
+      "observation": "Dec 1 dated GTAMap.io pair; prior reviewed permanent landmark crosswalk in #399; not gameplay verified.",
+      "classification": "calculated",
+      "eligibleForIndependentCalibration": false
+    },
+    {
+      "activity": "gun-van",
+      "day": "2026-12-01",
+      "ids": [
+        "gun-van-murrieta-heights-1137-1359"
+      ],
+      "confidence": "calculated_unconfirmed_in_game",
+      "source": "https://gtamap.io/pt/gta-online/daily/",
+      "observation": "Dec 1 dated GTAMap.io Portuguese page #14 coordinates and GTA Boss #13 Murrieta Heights agree geographically.",
+      "classification": "calculated",
+      "eligibleForIndependentCalibration": false
+    },
+    {
+      "activity": "hidden-caches",
+      "day": "2026-12-01",
+      "ids": [
+        "hidden-caches-gtamap-26",
+        "hidden-caches-gtamap-43",
+        "hidden-caches-gtamap-46",
+        "hidden-caches-gtamap-52",
+        "hidden-caches-gtamap-66",
+        "hidden-caches-gtamap-67",
+        "hidden-caches-gtamap-68",
+        "hidden-caches-gtamap-70",
+        "hidden-caches-gtamap-76",
+        "hidden-caches-gtamap-79"
+      ],
+      "confidence": "calculated_unconfirmed_in_game",
+      "source": "https://gtamap.io/gta-online/daily/hidden-caches/",
+      "observation": "Dec 1 dated GTAMap.io calculated selection; individual factual coordinate references; new positions approximate pending independent exact-location confirmation.",
+      "classification": "calculated",
+      "eligibleForIndependentCalibration": false
+    },
+    {
+      "activity": "junk-skydives",
+      "day": "2026-12-01",
+      "ids": [
+        "junk-skydives-mount-josiah",
+        "junk-skydives-mckenzie-field",
+        "junk-skydives-la-puerta",
+        "junk-skydives-paleto-bay",
+        "junk-skydives-grand-senora-desert",
+        "junk-skydives-alta",
+        "junk-skydives-la-mesa",
+        "junk-skydives-land-act-dam",
+        "junk-skydives-zancudo-river",
+        "junk-skydives-vespucci-canals"
+      ],
+      "confidence": "calculated_unconfirmed_in_game",
+      "source": "https://www.gtaboss.gg/gta-5-online/collectibles",
+      "observation": "Dec 1 GTA Boss #4/10/13/15/16/19/20/23/24/25 geographic names mapped to permanent GTAMap.io activation coordinates; GTALens #23 Land Act Dam and #15 Paleto Bay identity confirmed; source-reported approximate crosswalk, not gameplay verified.",
+      "classification": "calculated",
+      "eligibleForIndependentCalibration": false
+    },
+    {
+      "activity": "ls-tags",
+      "day": "2026-12-01",
+      "ids": [
+        "ls-tags-gtamap-1",
+        "ls-tags-gtamap-14",
+        "ls-tags-gtamap-16",
+        "ls-tags-rockford-hills-eugenics",
+        "ls-tags-gtamap-23"
+      ],
+      "confidence": "calculated_unconfirmed_in_game",
+      "source": "https://gtamap.io/gta-online/daily/ls-tags/",
+      "observation": "Dec 1 dated GTAMap.io calculated selection; individual factual coordinate references; new positions approximate pending independent exact-location confirmation.",
+      "classification": "calculated",
+      "eligibleForIndependentCalibration": false
+    },
+    {
+      "activity": "shipwreck",
+      "day": "2026-12-01",
+      "ids": [
+        "shipwreck-paleto-cove-sonar-dock"
+      ],
+      "confidence": "calculated_unconfirmed_in_game",
+      "source": "https://www.gtaboss.gg/gta-5-online/shipwreck",
+      "observation": "Dec 1 GTA Boss #13 Paleto Forest, Nov 30 GTAMap.io next-day #13 Paleto Cove and Hold to Reset current landmark agree on Sonar Collections Dock isthmus. Coordinate reference approximate, not gameplay verified.",
+      "classification": "calculated",
+      "eligibleForIndependentCalibration": false
+    },
+    {
+      "activity": "smoke-products",
+      "day": "2026-12-01",
+      "ids": [
+        "smoke-products-gtamap-1",
+        "smoke-products-gtamap-9",
+        "smoke-products-gtamap-12",
+        "smoke-products-gtamap-15",
+        "smoke-products-gtamap-22",
+        "smoke-products-rockford-tennis",
+        "smoke-products-gtamap-24",
+        "smoke-products-cockingend-drive",
+        "smoke-products-fudge-lane",
+        "smoke-products-gtamap-29"
+      ],
+      "confidence": "calculated_unconfirmed_in_game",
+      "source": "https://www.gtaboss.gg/gta-5-online/collectibles",
+      "observation": "Dec 1 GTA Boss ten numbered district selections matched to GTAMap.io permanent coordinate references; no independent current-day selection confirmation.",
+      "classification": "calculated",
+      "eligibleForIndependentCalibration": false
+    },
+    {
+      "activity": "street-dealers",
+      "day": "2026-12-01",
+      "ids": [
+        "street-dealers-gtamap-48",
+        "street-dealers-gtamap-31",
+        "street-dealers-gtamap-6"
+      ],
+      "confidence": "calculated_unconfirmed_in_game",
+      "source": "https://gtamap.io/gta-online/daily/street-dealers/",
+      "observation": "Dec 1 dated GTAMap.io calculated selection; individual factual coordinate references; new positions approximate pending independent exact-location confirmation.",
+      "classification": "calculated",
+      "eligibleForIndependentCalibration": false
+    },
+    {
+      "activity": "cayo-chests",
+      "day": "2026-12-02",
+      "ids": [
+        "cayo-chest-9",
+        "cayo-chest-12"
+      ],
+      "confidence": "calculated_unconfirmed_in_game",
+      "source": "https://gtamap.io/gta-online/daily/treasure-chests/",
+      "observation": "Dec 2 dated sources agree on compound north fence and water south of airstrip; canonical GTAMap numbering, not GTA Boss ordinals; not gameplay verified.",
+      "classification": "calculated",
+      "eligibleForIndependentCalibration": false
+    },
+    {
+      "activity": "cayo-stashes",
+      "day": "2026-12-02",
+      "ids": [
+        "cayo-stash-6",
+        "cayo-stash-8"
+      ],
+      "confidence": "calculated_unconfirmed_in_game",
+      "source": "https://gtamap.io/gta-online/daily/buried-stashes/",
+      "observation": "Dec 2 dated sources agree on northwest compound fence and northern Main Dock buildings.",
+      "classification": "calculated",
+      "eligibleForIndependentCalibration": false
+    },
+    {
+      "activity": "gun-van",
+      "day": "2026-12-02",
+      "ids": [
+        "gun-van-palmer-taylor-2667-1469"
+      ],
+      "confidence": "calculated_unconfirmed_in_game",
+      "source": "https://gtamap.io/gta-online/daily/",
+      "observation": "Dec 2 GTAMap.io #1 and GTA Boss #9 agree on Palmer-Taylor Power Station; geographic match, not ordinal equivalence.",
+      "classification": "calculated",
+      "eligibleForIndependentCalibration": false
+    },
+    {
+      "activity": "hidden-caches",
+      "day": "2026-12-02",
+      "ids": [
+        "hidden-caches-gtamap-5",
+        "hidden-caches-gtamap-7",
+        "hidden-caches-gtamap-10",
+        "hidden-caches-gtamap-41",
+        "hidden-caches-gtamap-44",
+        "hidden-caches-gtamap-55",
+        "hidden-caches-gtamap-56",
+        "hidden-caches-gtamap-81",
+        "hidden-caches-gtamap-84",
+        "hidden-caches-gtamap-93"
+      ],
+      "confidence": "calculated_unconfirmed_in_game",
+      "source": "https://gtamap.io/gta-online/daily/hidden-caches/",
+      "observation": "Dec 2 dated source reports ten current selections; stable IDs matched by coordinate where present. Single-source references approximate, not independently gameplay verified.",
+      "classification": "calculated",
+      "eligibleForIndependentCalibration": false
+    },
+    {
+      "activity": "junk-skydives",
+      "day": "2026-12-02",
+      "ids": [
+        "junk-skydives-mount-chiliad",
+        "junk-skydives-alamo-sea",
+        "junk-skydives-procopio-beach",
+        "junk-skydives-mckenzie-field",
+        "junk-skydives-palmer-taylor",
+        "junk-skydives-grand-senora-desert",
+        "junk-skydives-banham-canyon",
+        "junk-skydives-alta",
+        "junk-skydives-zancudo-river",
+        "junk-skydives-vespucci-canals"
+      ],
+      "confidence": "calculated_unconfirmed_in_game",
+      "source": "https://www.gtaboss.gg/gta-5-online/collectibles",
+      "observation": "Dec 2 GTA Boss selects all three Mount Chiliad sites, Grapeseed, Palmer-Taylor, Grand Senora, Banham Canyon, Alta, Zancudo River and Vespucci Canals; existing geographic references retained, Banham single-source XY approximate. Not independently gameplay verified.",
+      "classification": "calculated",
+      "eligibleForIndependentCalibration": false
+    },
+    {
+      "activity": "ls-tags",
+      "day": "2026-12-02",
+      "ids": [
+        "ls-tags-gtamap-5",
+        "ls-tags-gtamap-7",
+        "ls-tags-gtamap-11",
+        "ls-tags-gtamap-14",
+        "ls-tags-gtamap-26"
+      ],
+      "confidence": "calculated_unconfirmed_in_game",
+      "source": "https://gtamap.io/gta-online/daily/ls-tags/",
+      "observation": "Dec 2 dated five positions; GTA Boss district list corroborates. New single-source coordinate references remain approximate.",
+      "classification": "calculated",
+      "eligibleForIndependentCalibration": false
+    },
+    {
+      "activity": "shipwreck",
+      "day": "2026-12-02",
+      "ids": [
+        "shipwreck-north-chumash-cassidy-creek"
+      ],
+      "confidence": "calculated_unconfirmed_in_game",
+      "source": "https://gtamap.io/gta-online/daily/shipwreck/",
+      "observation": "Dec 2 dated sources agree on North Chumash coast at the Cassidy Creek mouth; geographic crosscheck, not independently gameplay verified.",
+      "classification": "calculated",
+      "eligibleForIndependentCalibration": false
+    },
+    {
+      "activity": "smoke-products",
+      "day": "2026-12-02",
+      "ids": [
+        "smoke-products-gtamap-2",
+        "smoke-products-kortz-center",
+        "smoke-products-gtamap-9",
+        "smoke-products-gtamap-12",
+        "smoke-products-vinewood-bowl",
+        "smoke-products-gtamap-16",
+        "smoke-products-west-mirror-drive",
+        "smoke-products-gtamap-21",
+        "smoke-products-rockford-tennis",
+        "smoke-products-gtamap-25"
+      ],
+      "confidence": "calculated_unconfirmed_in_game",
+      "source": "https://www.gtaboss.gg/gta-5-online/collectibles",
+      "observation": "Dec 2 GTA Boss daily list matched to existing geographic references and reviewed aliases; GTAMap.io permanent positions, not independent daily selection confirmation.",
+      "classification": "calculated",
+      "eligibleForIndependentCalibration": false
+    },
+    {
+      "activity": "street-dealers",
+      "day": "2026-12-02",
+      "ids": [
+        "street-dealers-gtamap-31",
+        "street-dealers-cape-catfish-3729-4525",
+        "street-dealers-gtamap-27"
+      ],
+      "confidence": "calculated_unconfirmed_in_game",
+      "source": "https://gtamap.io/gta-online/daily/",
+      "observation": "Dec 2 dated GTAMap.io #31/#29/#27; GTA Boss reports the same broad districts. Existing stable coordinate references retained.",
+      "classification": "calculated",
+      "eligibleForIndependentCalibration": false
+    },
+    {
+      "activity": "cayo-chests",
+      "day": "2026-12-03",
+      "ids": [
+        "cayo-chest-10",
+        "cayo-chest-13"
+      ],
+      "confidence": "calculated_unconfirmed_in_game",
+      "source": "https://www.gtaboss.gg/gta-5-online/collectibles",
+      "observation": "Dec 3 GTA Boss Main Dock land and West Islet water agree with Dec 2 next-day GTAMap #10/#13 forecast; canonical GTAMap IDs.",
+      "classification": "calculated",
+      "eligibleForIndependentCalibration": false
+    },
+    {
+      "activity": "cayo-stashes",
+      "day": "2026-12-03",
+      "ids": [
+        "cayo-stash-13",
+        "cayo-stash-17"
+      ],
+      "confidence": "calculated_unconfirmed_in_game",
+      "source": "https://www.gtaboss.gg/gta-5-online/collectibles",
+      "observation": "Dec 3 GTA Boss #13/#17 matches GTAMap dated next-day forecast and geographic descriptions.",
+      "classification": "calculated",
+      "eligibleForIndependentCalibration": false
+    },
+    {
+      "activity": "gun-van",
+      "day": "2026-12-03",
+      "ids": [
+        "gun-van-north-chumash-2167-4290"
+      ],
+      "confidence": "calculated_unconfirmed_in_game",
+      "source": "https://www.gtaboss.gg/gta-5-online/gun-van",
+      "observation": "GTA Boss explicitly dated Dec 3 selects North Chumash #27; GTAMap.io permanent Hookies coordinate #2 and Dec 2 next-day forecast agree geographically. Not gameplay verified.",
+      "classification": "calculated",
+      "eligibleForIndependentCalibration": false
+    },
+    {
+      "activity": "hidden-caches",
+      "day": "2026-12-03",
+      "ids": [
+        "hidden-caches-gtamap-19",
+        "hidden-caches-gtamap-35",
+        "hidden-caches-gtamap-47",
+        "hidden-caches-gtamap-50",
+        "hidden-caches-gtamap-69",
+        "hidden-caches-gtamap-78",
+        "hidden-caches-gtamap-85",
+        "hidden-caches-gtamap-96",
+        "hidden-caches-gtamap-97",
+        "hidden-caches-gtamap-100"
+      ],
+      "confidence": "calculated_unconfirmed_in_game",
+      "source": "https://gtamap.io/gta-online/daily/hidden-caches/",
+      "observation": "Dec 2 GTAMap forecast explicitly for Dec 3; GTA Boss Dec 3 list confirms ten and broad regions (different numbering); single-source XY approximate.",
+      "classification": "calculated",
+      "eligibleForIndependentCalibration": false
+    },
+    {
+      "activity": "junk-skydives",
+      "day": "2026-12-03",
+      "ids": [
+        "junk-skydives-pillbox-hill",
+        "junk-skydives-fib-headquarters",
+        "junk-skydives-mount-josiah",
+        "junk-skydives-mount-chiliad",
+        "junk-skydives-cassidy-creek",
+        "junk-skydives-mckenzie-field",
+        "junk-skydives-palmer-taylor",
+        "junk-skydives-little-seoul",
+        "junk-skydives-banham-canyon",
+        "junk-skydives-del-perro-pier"
+      ],
+      "confidence": "calculated_unconfirmed_in_game",
+      "source": "https://www.gtaboss.gg/gta-5-online/collectibles",
+      "observation": "Dec 3 GTA Boss reports ten challenge areas; crosswalk to GTAMap permanent start positions and existing IDs. Approximate coordinates, not gameplay confirmed.",
+      "classification": "calculated",
+      "eligibleForIndependentCalibration": false
+    },
+    {
+      "activity": "ls-tags",
+      "day": "2026-12-03",
+      "ids": [
+        "ls-tags-gtamap-4",
+        "ls-tags-rockford-hills-eugenics",
+        "ls-tags-sandy-shores-ace-liquor",
+        "ls-tags-gtamap-26",
+        "ls-tags-gtamap-28"
+      ],
+      "confidence": "calculated_unconfirmed_in_game",
+      "source": "https://gtamap.io/gta-online/daily/ls-tags/",
+      "observation": "Dec 3 dated GTAMap #4/22/24/26/28 and GTA Boss districts agree; retained existing coordinate identities.",
+      "classification": "calculated",
+      "eligibleForIndependentCalibration": false
+    },
+    {
+      "activity": "shipwreck",
+      "day": "2026-12-03",
+      "ids": [
+        "shipwreck-paleto-forest-845-6046"
+      ],
+      "confidence": "calculated_unconfirmed_in_game",
+      "source": "https://gtamap.io/gta-online/daily/shipwreck/",
+      "observation": "Dec 3 dated GTAMap #14 and GTA Boss #14 geographically agree; not gameplay verified.",
+      "classification": "calculated",
+      "eligibleForIndependentCalibration": false
+    },
+    {
+      "activity": "smoke-products",
+      "day": "2026-12-03",
+      "ids": [
+        "smoke-products-gtamap-1",
+        "smoke-products-gtamap-4",
+        "smoke-products-gtamap-8",
+        "smoke-products-gtamap-9",
+        "smoke-products-vinewood-bowl",
+        "smoke-products-gtamap-17",
+        "smoke-products-west-mirror-drive",
+        "smoke-products-rockford-tennis",
+        "smoke-products-gtamap-25",
+        "smoke-products-sandy-shores-senora"
+      ],
+      "confidence": "calculated_unconfirmed_in_game",
+      "source": "https://www.gtaboss.gg/gta-5-online/collectibles",
+      "observation": "GTA Boss Dec 3 numbers and districts mapped against GTAMap permanent order and existing geographic catalog; no independent daily confirmation.",
+      "classification": "calculated",
+      "eligibleForIndependentCalibration": false
+    },
+    {
+      "activity": "street-dealers",
+      "day": "2026-12-03",
+      "ids": [
+        "street-dealers-gtamap-12",
+        "street-dealers-gtamap-33",
+        "street-dealers-gtamap-34"
+      ],
+      "confidence": "calculated_unconfirmed_in_game",
+      "source": "https://www.gtaboss.gg/gta-5-online/collectibles",
+      "observation": "Dec 3 GTA Boss districts match Dec 2 GTAMap forecast #12/#33/#34 and permanent XY references. Distinct numbering; approximate.",
+      "classification": "calculated",
+      "eligibleForIndependentCalibration": false
+    },
+    {
+      "activity": "cayo-chests",
+      "day": "2026-12-04",
+      "ids": [
+        "cayo-chest-2",
+        "cayo-chest-18"
+      ],
+      "confidence": "calculated_unconfirmed_in_game",
+      "source": "https://gtamap.io/gta-online/daily/treasure-chests/",
+      "observation": "Dec 4 GTAMap.io dated land #2 north airstrip beach (4178.3,-4357.8), underwater #18 west of dirt roundabout (4777.6,-5394.6). GTA Boss dated Airstrip and West Coast match regions, not numbering.",
+      "classification": "calculated",
+      "eligibleForIndependentCalibration": false
+    },
+    {
+      "activity": "cayo-stashes",
+      "day": "2026-12-04",
+      "ids": [
+        "cayo-stash-1",
+        "cayo-stash-12"
+      ],
+      "confidence": "calculated_unconfirmed_in_game",
+      "source": "https://gtamap.io/gta-online/daily/buried-stashes/",
+      "observation": "Dec 4 both sources agree by anti-aircraft site east of crop fields and small beach between West Beach and fishing jetty.",
+      "classification": "calculated",
+      "eligibleForIndependentCalibration": false
+    },
+    {
+      "activity": "gun-van",
+      "day": "2026-12-04",
+      "ids": [
+        "gun-van-tataviam-reservoir-1905-565"
+      ],
+      "confidence": "calculated_unconfirmed_in_game",
+      "source": "https://gtamap.io/gta-online/daily/gun-van/",
+      "observation": "GTAMap.io explicitly dated Dec 4 identifies north end of Land Act Reservoir; single-source coordinates approximate; not gameplay verified.",
+      "classification": "calculated",
+      "eligibleForIndependentCalibration": false
+    },
+    {
+      "activity": "hidden-caches",
+      "day": "2026-12-04",
+      "ids": [
+        "hidden-caches-gtamap-15",
+        "hidden-caches-gtamap-20",
+        "hidden-caches-gtamap-28",
+        "hidden-caches-gtamap-32",
+        "hidden-caches-gtamap-38",
+        "hidden-caches-gtamap-42",
+        "hidden-caches-gtamap-82",
+        "hidden-caches-gtamap-88",
+        "hidden-caches-gtamap-98",
+        "hidden-caches-gtamap-99"
+      ],
+      "confidence": "calculated_unconfirmed_in_game",
+      "source": "https://gtamap.io/gta-online/daily/hidden-caches/",
+      "observation": "GTAMap.io dated December 4 active locations; matched by XY or added individual approximate reference; not gameplay verified.",
+      "classification": "calculated",
+      "eligibleForIndependentCalibration": false
+    },
+    {
+      "activity": "junk-skydives",
+      "day": "2026-12-04",
+      "ids": [
+        "junk-skydives-rockford-hills",
+        "junk-skydives-mount-chiliad",
+        "junk-skydives-alamo-sea",
+        "junk-skydives-cassidy-creek",
+        "junk-skydives-la-puerta",
+        "junk-skydives-banham-canyon",
+        "junk-skydives-alta",
+        "junk-skydives-la-mesa",
+        "junk-skydives-del-perro-pier",
+        "junk-skydives-land-act-dam"
+      ],
+      "confidence": "calculated_unconfirmed_in_game",
+      "source": "https://www.gtaboss.gg/gta-5-online/collectibles",
+      "observation": "GTA Boss Dec 4 ten challenge areas matched to GTAMap activation points; GTALens permanent #5 Mount Chiliad and #6 Alamo Sea distinguish two Mount Chiliad-area points. Cassidy Creek in Chiliad Mountain State Wilderness and Land Act Dam in Tataviam. Approximate, not independent dated confirmation.",
+      "classification": "calculated",
+      "eligibleForIndependentCalibration": false
+    },
+    {
+      "activity": "ls-tags",
+      "day": "2026-12-04",
+      "ids": [
+        "ls-tags-gtamap-3",
+        "ls-tags-gtamap-14",
+        "ls-tags-gtamap-26",
+        "ls-tags-tataviam-bishops-chicken",
+        "ls-tags-gtamap-30"
+      ],
+      "confidence": "calculated_unconfirmed_in_game",
+      "source": "https://gtamap.io/gta-online/daily/ls-tags/",
+      "observation": "GTAMap.io dated December 4 active locations; matched by XY or added individual approximate reference; not gameplay verified.",
+      "classification": "calculated",
+      "eligibleForIndependentCalibration": false
+    },
+    {
+      "activity": "shipwreck",
+      "day": "2026-12-04",
+      "ids": [
+        "shipwreck-gtamap-5"
+      ],
+      "confidence": "calculated_unconfirmed_in_game",
+      "source": "https://gtamap.io/gta-online/daily/shipwreck/",
+      "observation": "GTAMap.io dated December 4 active locations; matched by XY or added individual approximate reference; not gameplay verified.",
+      "classification": "calculated",
+      "eligibleForIndependentCalibration": false
+    },
+    {
+      "activity": "smoke-products",
+      "day": "2026-12-04",
+      "ids": [
+        "smoke-products-gtamap-1",
+        "smoke-products-procopio-truck-stop",
+        "smoke-products-gtamap-4",
+        "smoke-products-gtamap-5",
+        "smoke-products-gtamap-8",
+        "smoke-products-gtamap-13",
+        "smoke-products-gtamap-19",
+        "smoke-products-gtamap-21",
+        "smoke-products-rockford-tennis",
+        "smoke-products-gtamap-29"
+      ],
+      "confidence": "calculated_unconfirmed_in_game",
+      "source": "https://www.gtaboss.gg/gta-5-online/collectibles",
+      "observation": "GTA Boss Dec 4 ten selected locations matched geographically to GTAMap permanent references, including both distinct Grapeseed points, Procopio Truck Stop and Rockford tennis. No independently dated second active list; calculated.",
+      "classification": "calculated",
+      "eligibleForIndependentCalibration": false
+    },
+    {
+      "activity": "street-dealers",
+      "day": "2026-12-04",
+      "ids": [
+        "street-dealers-gtamap-6",
+        "street-dealers-lago-zancudo-2521-2312",
+        "street-dealers-gtamap-7"
+      ],
+      "confidence": "calculated_unconfirmed_in_game",
+      "source": "https://gtamap.io/gta-online/daily/street-dealers/",
+      "observation": "GTAMap.io dated December 4 active locations; matched by XY or added individual approximate reference; not gameplay verified.",
+      "classification": "calculated",
+      "eligibleForIndependentCalibration": false
+    },
+    {
+      "activity": "cayo-chests",
+      "day": "2026-12-05",
+      "ids": [
+        "cayo-chest-5",
+        "cayo-chest-17"
+      ],
+      "confidence": "calculated_unconfirmed_in_game",
+      "source": "https://gtamap.io/gta-online/daily/treasure-chests/",
+      "observation": "Dec 5 dated North Dock east land and bay north of lighthouse underwater; canonical IDs.",
+      "classification": "calculated",
+      "eligibleForIndependentCalibration": false
+    },
+    {
+      "activity": "cayo-stashes",
+      "day": "2026-12-05",
+      "ids": [
+        "cayo-stash-4",
+        "cayo-stash-11"
+      ],
+      "confidence": "calculated_unconfirmed_in_game",
+      "source": "https://gtamap.io/gta-online/daily/buried-stashes/",
+      "observation": "December 5 dated selection; campsite and North Dock channel road-end locations matched by physical landmark, comparison page used for landmark only (not current-date corroboration).",
+      "classification": "calculated",
+      "eligibleForIndependentCalibration": false
+    },
+    {
+      "activity": "gun-van",
+      "day": "2026-12-05",
+      "ids": [
+        "gun-van-sandy-shores-1796-3900"
+      ],
+      "confidence": "calculated_unconfirmed_in_game",
+      "source": "https://gtamap.io/gta-online/daily/gun-van/",
+      "observation": "Dec 5 GTAMap dated Sandy Shores; GTA Boss Dec 4 forecast agrees geographically.",
+      "classification": "calculated",
+      "eligibleForIndependentCalibration": false
+    },
+    {
+      "activity": "hidden-caches",
+      "day": "2026-12-05",
+      "ids": [
+        "hidden-caches-gtamap-16",
+        "hidden-caches-gtamap-25",
+        "hidden-caches-gtamap-56",
+        "hidden-caches-gtamap-59",
+        "hidden-caches-gtamap-69",
+        "hidden-caches-gtamap-70",
+        "hidden-caches-gtamap-77",
+        "hidden-caches-gtamap-78",
+        "hidden-caches-gtamap-83",
+        "hidden-caches-gtamap-97"
+      ],
+      "confidence": "calculated_unconfirmed_in_game",
+      "source": "https://gtamap.io/gta-online/daily/hidden-caches/",
+      "observation": "December 5 dated report; ten individual active positions matched by game-world coordinates; two added approximate single-source references.",
+      "classification": "calculated",
+      "eligibleForIndependentCalibration": false
+    },
+    {
+      "activity": "junk-skydives",
+      "day": "2026-12-05",
+      "ids": [
+        "junk-skydives-fib-headquarters",
+        "junk-skydives-rockford-hills",
+        "junk-skydives-mount-chiliad",
+        "junk-skydives-sandy-shores-airfield",
+        "junk-skydives-lsia",
+        "junk-skydives-grand-senora-desert",
+        "junk-skydives-alta",
+        "junk-skydives-del-perro-pier",
+        "junk-skydives-baytree-canyon",
+        "junk-skydives-vespucci-canals"
+      ],
+      "confidence": "calculated_unconfirmed_in_game",
+      "source": "https://gtadb.net/gta-online-map/junk-energy-skydives/?mode=current",
+      "observation": "GTADB Dec 5 current-only map, ten individual popups marked today's activation point (#2,3,5,9,11,16,19,21,22,25). Popup source coordinates match eight existing GTAMap activation points plus Sandy Shores Airfield and LSIA within 0.1 game units. Static comparison only; no jump-start or landing coordinates and no gameplay verification.",
+      "classification": "calculated",
+      "eligibleForIndependentCalibration": false
+    },
+    {
+      "activity": "ls-tags",
+      "day": "2026-12-05",
+      "ids": [
+        "ls-tags-gtamap-5",
+        "ls-tags-gtamap-11",
+        "ls-tags-legion-square",
+        "ls-tags-gtamap-26",
+        "ls-tags-tataviam-bishops-chicken"
+      ],
+      "confidence": "calculated_unconfirmed_in_game",
+      "source": "https://gtamap.io/gta-online/daily/ls-tags/",
+      "observation": "December 5 dated five locations, individually matched by landmark and coordinates; Legion Square new single-source approximate reference.",
+      "classification": "calculated",
+      "eligibleForIndependentCalibration": false
+    },
+    {
+      "activity": "shipwreck",
+      "day": "2026-12-05",
+      "ids": [
+        "shipwreck-paleto-forest-845-6046"
+      ],
+      "confidence": "calculated_unconfirmed_in_game",
+      "source": "https://gtamap.io/gta-online/daily/shipwreck/",
+      "observation": "Dated December 5, 06:00 UTC report; Paleto Bay south headland coordinates match existing catalog.",
+      "classification": "calculated",
+      "eligibleForIndependentCalibration": false
+    },
+    {
+      "activity": "smoke-products",
+      "day": "2026-12-05",
+      "ids": [
+        "smoke-products-gtamap-1",
+        "smoke-products-gtamap-2",
+        "smoke-products-gtamap-5",
+        "smoke-products-kortz-center",
+        "smoke-products-gtamap-12",
+        "smoke-products-gentry-manor",
+        "smoke-products-gtamap-24",
+        "smoke-products-cockingend-drive",
+        "smoke-products-elysian-security-booth",
+        "smoke-products-sandy-shores-senora"
+      ],
+      "confidence": "calculated_unconfirmed_in_game",
+      "source": "https://gtadb.net/gta-online-map/smoke-on-the-water-products/?mode=current",
+      "observation": "GTADB Dec 5 current-only map, ten individual popups labeled today's location and active until Dec 6 06:00 UTC (#1,2,5,7,12,20,24,26,27,30). Each marker matched by cursor-read game-world position to nearest unique existing GTAMap reference within 26 game units (not source display number); some geographic labels differ. Static comparison is not another dated active list.",
+      "classification": "calculated",
+      "eligibleForIndependentCalibration": false
+    },
+    {
+      "activity": "street-dealers",
+      "day": "2026-12-05",
+      "ids": [
+        "street-dealers-dec5-grapeseed-ltd",
+        "street-dealers-dec5-cypress-flats-slaughterhouse",
+        "street-dealers-cape-catfish-3729-4525"
+      ],
+      "confidence": "calculated_unconfirmed_in_game",
+      "source": "https://gtamap.io/gta-online/daily/street-dealers/",
+      "observation": "GTAMap.io explicitly dated December 5; matched by XY, new coordinates approximate; source labels reset 06:00, feed uses deployed 07:00 contract.",
+      "classification": "calculated",
+      "eligibleForIndependentCalibration": false
+    },
+    {
+      "activity": "cayo-chests",
+      "day": "2026-12-06",
+      "ids": [
+        "cayo-chest-4",
+        "cayo-chest-13"
+      ],
+      "confidence": "calculated_unconfirmed_in_game",
+      "source": "https://gtamap.io/gta-online/daily/treasure-chests/",
+      "observation": "December 6 dated GTAMap selection; canonical north drop zone land and west islet underwater IDs.",
+      "classification": "calculated",
+      "eligibleForIndependentCalibration": false
+    },
+    {
+      "activity": "cayo-stashes",
+      "day": "2026-12-06",
+      "ids": [
+        "cayo-stash-7",
+        "cayo-stash-10"
+      ],
+      "confidence": "calculated_unconfirmed_in_game",
+      "source": "https://gtamap.io/gta-online/daily/buried-stashes/",
+      "observation": "December 6 dated selection; water tower and northeast crop fields independently matched by landmark.",
+      "classification": "calculated",
+      "eligibleForIndependentCalibration": false
+    },
+    {
+      "activity": "gun-van",
+      "day": "2026-12-06",
+      "ids": [
+        "gun-van-dec6-mirror-park-hearty-taco"
+      ],
+      "confidence": "calculated_unconfirmed_in_game",
+      "source": "https://gtamap.io/gta-online/daily/gun-van/",
+      "observation": "December 6 dated GTAMap selection; matched by coordinates; new references approximate.",
+      "classification": "calculated",
+      "eligibleForIndependentCalibration": false
+    },
+    {
+      "activity": "hidden-caches",
+      "day": "2026-12-06",
+      "ids": [
+        "hidden-caches-gtamap-5",
+        "hidden-caches-dec6-vespucci-jetty",
+        "hidden-caches-lago-zancudo-north",
+        "hidden-caches-gtamap-57",
+        "hidden-caches-gtamap-68",
+        "hidden-caches-gtamap-73",
+        "hidden-caches-gtamap-82",
+        "hidden-caches-gtamap-92",
+        "hidden-caches-gtamap-97",
+        "hidden-caches-gtamap-98"
+      ],
+      "confidence": "calculated_unconfirmed_in_game",
+      "source": "https://gtamap.io/gta-online/daily/hidden-caches/",
+      "observation": "December 6 dated GTAMap selection; matched by coordinates; new references approximate.",
+      "classification": "calculated",
+      "eligibleForIndependentCalibration": false
+    },
+    {
+      "activity": "junk-skydives",
+      "day": "2026-12-06",
+      "ids": [
+        "junk-skydives-zancudo-river",
+        "junk-skydives-sandy-shores-airfield",
+        "junk-skydives-grand-senora-desert",
+        "junk-skydives-gtadb-18",
+        "junk-skydives-palmer-taylor",
+        "junk-skydives-rockford-hills",
+        "junk-skydives-alta",
+        "junk-skydives-del-perro-pier",
+        "junk-skydives-vespucci-canals",
+        "junk-skydives-la-puerta"
+      ],
+      "confidence": "calculated_unconfirmed_in_game",
+      "source": "https://gtadb.net/gta-online-map/junk-energy-skydives/?mode=current",
+      "observation": "GTADB December 6 current-only map: ten individually observed active popups #24,9,16,18,12,3,19,21,25,13. Nine coordinate matches within 0.07 game units; #18 added using displayed source coordinates. Activation points only, not gameplay verified.",
+      "classification": "calculated",
+      "eligibleForIndependentCalibration": false
+    },
+    {
+      "activity": "ls-tags",
+      "day": "2026-12-06",
+      "ids": [
+        "ls-tags-gtamap-5",
+        "ls-tags-gtamap-7",
+        "ls-tags-dec6-lago-zancudo-ron",
+        "ls-tags-legion-square",
+        "ls-tags-tataviam-bishops-chicken"
+      ],
+      "confidence": "calculated_unconfirmed_in_game",
+      "source": "https://gtamap.io/gta-online/daily/ls-tags/",
+      "observation": "December 6 dated selection; five locations matched by coordinates, RON reference approximate.",
+      "classification": "calculated",
+      "eligibleForIndependentCalibration": false
+    },
+    {
+      "activity": "shipwreck",
+      "day": "2026-12-06",
+      "ids": [
+        "shipwreck-dec6-cape-catfish"
+      ],
+      "confidence": "calculated_unconfirmed_in_game",
+      "source": "https://gtamap.io/gta-online/daily/shipwreck/",
+      "observation": "December 6 dated active location, Cape Catfish jetty; approximate coordinates.",
+      "classification": "calculated",
+      "eligibleForIndependentCalibration": false
+    },
+    {
+      "activity": "smoke-products",
+      "day": "2026-12-06",
+      "ids": [
+        "smoke-products-gtamap-13",
+        "smoke-products-cockingend-drive",
+        "smoke-products-gentry-manor",
+        "smoke-products-gtamap-16",
+        "smoke-products-gtamap-22",
+        "smoke-products-gtamap-24",
+        "smoke-products-west-mirror-drive",
+        "smoke-products-gtamap-15",
+        "smoke-products-gtamap-19",
+        "smoke-products-gtamap-21"
+      ],
+      "confidence": "calculated_unconfirmed_in_game",
+      "source": "https://gtadb.net/gta-online-map/smoke-on-the-water-products/?mode=current",
+      "observation": "December 6 dated GTADB current map: ten active locations #13,26,20,16,22,24,18,15,19,21; matched by cursor coordinates to ten unique existing catalog IDs within 22 game units, not display numbers. Calculated, not gameplay verified.",
+      "classification": "calculated",
+      "eligibleForIndependentCalibration": false
+    },
+    {
+      "activity": "street-dealers",
+      "day": "2026-12-06",
+      "ids": [
+        "street-dealers-dec6-lsia-customs",
+        "street-dealers-mirror-park-1173-388",
+        "street-dealers-dec5-cypress-flats-slaughterhouse"
+      ],
+      "confidence": "calculated_unconfirmed_in_game",
+      "source": "https://gtamap.io/gta-online/daily/street-dealers/",
+      "observation": "December 6 dated GTAMap locations matched by coordinates; new LSIA reference approximate; feed retains 07:00 UTC contract.",
+      "classification": "calculated",
+      "eligibleForIndependentCalibration": false
+    },
+    {
+      "activity": "cayo-chests",
+      "day": "2026-12-07",
+      "ids": [
+        "cayo-chest-10",
+        "cayo-chest-19"
+      ],
+      "confidence": "calculated_unconfirmed_in_game",
+      "source": "https://gtamap.io/gta-online/daily/treasure-chests/",
+      "observation": "December 7 GTAMap active #10 red crane (4854.8,-5162.7) and #19 underwater jetty (4942.1,-5168.1); existing chest ID numbering follows GTAMap.",
+      "classification": "calculated",
+      "eligibleForIndependentCalibration": false
+    },
+    {
+      "activity": "cayo-stashes",
+      "day": "2026-12-07",
+      "ids": [
+        "cayo-stash-5",
+        "cayo-stash-18"
+      ],
+      "confidence": "calculated_unconfirmed_in_game",
+      "source": "https://gtamap.io/gta-online/daily/buried-stashes/",
+      "observation": "December 7 dated current selection; physical coordinates reconciled against existing catalog and archive; new individual approximate entries where absent. Not gameplay verified.",
+      "classification": "calculated",
+      "eligibleForIndependentCalibration": false
+    },
+    {
+      "activity": "gun-van",
+      "day": "2026-12-07",
+      "ids": [
+        "gun-van-terminal-779-3266"
+      ],
+      "confidence": "calculated_unconfirmed_in_game",
+      "source": "https://gtamap.io/gta-online/daily/gun-van/",
+      "observation": "December 7 dated GTAMap and GTA Boss agree on Terminal; coordinates approximate, not gameplay verified.",
+      "classification": "calculated",
+      "eligibleForIndependentCalibration": false
+    },
+    {
+      "activity": "hidden-caches",
+      "day": "2026-12-07",
+      "ids": [
+        "hidden-caches-dec7-banning",
+        "hidden-caches-gtamap-19",
+        "hidden-caches-dec7-banham-canyon",
+        "hidden-caches-north-chumash",
+        "hidden-caches-gtamap-52",
+        "hidden-caches-gtamap-56",
+        "hidden-caches-gtamap-58",
+        "hidden-caches-gtamap-74",
+        "hidden-caches-gtamap-87",
+        "hidden-caches-gtamap-88"
+      ],
+      "confidence": "calculated_unconfirmed_in_game",
+      "source": "https://gtamap.io/gta-online/daily/hidden-caches/",
+      "observation": "December 7 dated GTAMap current selection, matched by XY or individual approximate reference; not gameplay verified.",
+      "classification": "calculated",
+      "eligibleForIndependentCalibration": false
+    },
+    {
+      "activity": "junk-skydives",
+      "day": "2026-12-07",
+      "ids": [
+        "junk-skydives-mount-chiliad",
+        "junk-skydives-mount-josiah",
+        "junk-skydives-banham-canyon",
+        "junk-skydives-sandy-shores-airfield",
+        "junk-skydives-rockford-hills",
+        "junk-skydives-pillbox-hill",
+        "junk-skydives-palmer-taylor",
+        "junk-skydives-alamo-sea",
+        "junk-skydives-lsia",
+        "junk-skydives-gtadb-18"
+      ],
+      "confidence": "calculated_unconfirmed_in_game",
+      "source": "https://www.gtaboss.gg/gta-5-online/dailies",
+      "observation": "December 7 GTA Boss #5,4,17,9,3,1,12,6,11,18; existing catalog historical crosswalk explicitly identifies #5 Mount Chiliad and #6 Alamo Sea; #9 Sandy Shores Airfield and #18 Tongva Valley reused; remaining landmark matches approximate. Not gameplay verified.",
+      "classification": "calculated",
+      "eligibleForIndependentCalibration": false
+    },
+    {
+      "activity": "ls-tags",
+      "day": "2026-12-07",
+      "ids": [
+        "ls-tags-dec6-lago-zancudo-ron",
+        "ls-tags-gtamap-11",
+        "ls-tags-gtamap-17",
+        "ls-tags-strawberry-gabrielas-market",
+        "ls-tags-gtamap-26"
+      ],
+      "confidence": "calculated_unconfirmed_in_game",
+      "source": "https://gtamap.io/gta-online/daily/ls-tags/",
+      "observation": "December 7 dated GTAMap current selection, matched by XY or individual approximate reference; not gameplay verified.",
+      "classification": "calculated",
+      "eligibleForIndependentCalibration": false
+    },
+    {
+      "activity": "shipwreck",
+      "day": "2026-12-07",
+      "ids": [
+        "shipwreck-humane-labs-3647-3121"
+      ],
+      "confidence": "calculated_unconfirmed_in_game",
+      "source": "https://gtamap.io/gta-online/daily/shipwreck/",
+      "observation": "December 7 dated current selection; physical coordinates reconciled against existing catalog and archive; new individual approximate entries where absent. Not gameplay verified.",
+      "classification": "calculated",
+      "eligibleForIndependentCalibration": false
+    },
+    {
+      "activity": "smoke-products",
+      "day": "2026-12-07",
+      "ids": [
+        "smoke-products-gtamap-4",
+        "smoke-products-kortz-center",
+        "smoke-products-gtamap-8",
+        "smoke-products-gtamap-9",
+        "smoke-products-gtamap-11",
+        "smoke-products-gtamap-13",
+        "smoke-products-vinewood-bowl",
+        "smoke-products-gtamap-16",
+        "smoke-products-west-mirror-drive",
+        "smoke-products-gtamap-29"
+      ],
+      "confidence": "calculated_unconfirmed_in_game",
+      "source": "https://www.gtaboss.gg/gta-5-online/dailies",
+      "observation": "December 7 GTA Boss active list matched to GTAMap permanent location numbers, regions and physical XY; not gameplay verified.",
+      "classification": "calculated",
+      "eligibleForIndependentCalibration": false
+    },
+    {
+      "activity": "street-dealers",
+      "day": "2026-12-07",
+      "ids": [
+        "street-dealers-north-chumash-2177-4276",
+        "street-dealers-rockford-hills-760-208",
+        "street-dealers-dec7-broker-park"
+      ],
+      "confidence": "calculated_unconfirmed_in_game",
+      "source": "https://gtamap.io/gta-online/daily/street-dealers/",
+      "observation": "December 7 dated GTAMap current selection, matched by XY or individual approximate reference; not gameplay verified.",
+      "classification": "calculated",
+      "eligibleForIndependentCalibration": false
+    },
+    {
+      "activity": "cayo-chests",
+      "day": "2026-12-08",
+      "ids": [
+        "cayo-chest-1",
+        "cayo-chest-12"
+      ],
+      "confidence": "calculated_unconfirmed_in_game",
+      "source": "https://gtamap.io/gta-online/daily/treasure-chests/",
+      "observation": "Dec 8 dated land #1 and underwater #12; existing canonical numbering.",
+      "classification": "calculated",
+      "eligibleForIndependentCalibration": false
+    },
+    {
+      "activity": "cayo-stashes",
+      "day": "2026-12-08",
+      "ids": [
+        "cayo-stash-8",
+        "cayo-stash-11"
+      ],
+      "confidence": "calculated_unconfirmed_in_game",
+      "source": "https://gtamap.io/gta-online/daily/buried-stashes/",
+      "observation": "December 7 next-reset forecast for December 8; existing coordinates matched within 2 game units.",
+      "classification": "calculated",
+      "eligibleForIndependentCalibration": false
+    },
+    {
+      "activity": "gun-van",
+      "day": "2026-12-08",
+      "ids": [
+        "gun-van-dec8-zancudo-river"
+      ],
+      "confidence": "calculated_unconfirmed_in_game",
+      "source": "https://gtamap.io/gta-online/daily/gun-van/",
+      "observation": "Dec 8 dated Zancudo River XY; single source.",
+      "classification": "calculated",
+      "eligibleForIndependentCalibration": false
+    },
+    {
+      "activity": "hidden-caches",
+      "day": "2026-12-08",
+      "ids": [
+        "hidden-caches-dec8-terminal",
+        "hidden-caches-dec8-elysian",
+        "hidden-caches-gtamap-16",
+        "hidden-caches-paleto-cove",
+        "hidden-caches-gtamap-51",
+        "hidden-caches-gtamap-66",
+        "hidden-caches-gtamap-69",
+        "hidden-caches-gtamap-74",
+        "hidden-caches-gtamap-80",
+        "hidden-caches-gtamap-97"
+      ],
+      "confidence": "calculated_unconfirmed_in_game",
+      "source": "https://gtamap.io/gta-online/daily/hidden-caches/",
+      "observation": "December 8 dated active list; eight exact existing XY matches and two individual approximate source coordinates; not gameplay verified.",
+      "classification": "calculated",
+      "eligibleForIndependentCalibration": false
+    },
+    {
+      "activity": "junk-skydives",
+      "day": "2026-12-08",
+      "ids": [
+        "junk-skydives-mount-chiliad",
+        "junk-skydives-cassidy-creek",
+        "junk-skydives-banham-canyon",
+        "junk-skydives-baytree-canyon",
+        "junk-skydives-land-act-dam",
+        "junk-skydives-paleto-bay",
+        "junk-skydives-del-perro-pier",
+        "junk-skydives-alta",
+        "junk-skydives-mount-josiah",
+        "junk-skydives-fib-headquarters"
+      ],
+      "confidence": "calculated_unconfirmed_in_game",
+      "source": "https://gtamap.io/gta-online/daily/junk-energy-skydives/",
+      "observation": "Internal 84-day cycle day 14; nine historical unique mappings; index 22 inferred from upstream zone Tataviam Mountains and existing Land Act Dam coordinates. Not a fresh provider observation.",
+      "classification": "calculated",
+      "eligibleForIndependentCalibration": false
+    },
+    {
+      "activity": "ls-tags",
+      "day": "2026-12-08",
+      "ids": [
+        "ls-tags-gtamap-4",
+        "ls-tags-gtamap-5",
+        "ls-tags-gtamap-8",
+        "ls-tags-gtamap-11",
+        "ls-tags-gtamap-26"
+      ],
+      "confidence": "calculated_unconfirmed_in_game",
+      "source": "https://gtamap.io/gta-online/daily/ls-tags/",
+      "observation": "December 7 next-reset forecast for December 8; existing coordinates matched within 2 game units.",
+      "classification": "calculated",
+      "eligibleForIndependentCalibration": false
+    },
+    {
+      "activity": "shipwreck",
+      "day": "2026-12-08",
+      "ids": [
+        "shipwreck-great-chaparral-181-3082"
+      ],
+      "confidence": "calculated_unconfirmed_in_game",
+      "source": "https://gtamap.io/gta-online/daily/shipwreck/",
+      "observation": "Dec 7 next-day forecast #11 Great Chaparral, XY -180.9,3081.6; objective cycle index 14 shipwreck game index 10 agrees with provider numbering candidate.",
+      "classification": "calculated",
+      "eligibleForIndependentCalibration": false
+    },
+    {
+      "activity": "smoke-products",
+      "day": "2026-12-08",
+      "ids": [
+        "smoke-products-gtamap-1",
+        "smoke-products-gtamap-4",
+        "smoke-products-kortz-center",
+        "smoke-products-gtamap-8",
+        "smoke-products-gtamap-9",
+        "smoke-products-gtamap-16",
+        "smoke-products-west-mirror-drive",
+        "smoke-products-gtamap-21",
+        "smoke-products-rockford-tennis",
+        "smoke-products-cockingend-drive"
+      ],
+      "confidence": "calculated_unconfirmed_in_game",
+      "source": "https://github.com/jyates0125/gtae-atlas/blob/research/rotation-cycle-archive-dec8/docs/rotation-research/smoke-archive-calibration.json",
+      "observation": "OWNER-AUTHORIZED EXPERIMENTAL ESTIMATE ONLY: historical frequency heuristic, 21/80 walk-forward matches (26.25%); below random baseline. Not actual game algorithm or current provider observation. Replace on dated evidence.",
+      "classification": "experimental",
+      "eligibleForIndependentCalibration": false
+    },
+    {
+      "activity": "street-dealers",
+      "day": "2026-12-08",
+      "ids": [
+        "street-dealers-dec5-grapeseed-ltd",
+        "street-dealers-dec7-broker-park",
+        "street-dealers-gtamap-31"
+      ],
+      "confidence": "calculated_unconfirmed_in_game",
+      "source": "https://gtamap.io/es/gta-online/daily/",
+      "observation": "Dec 8 dated three exact XY matches; dealer publication window 07 UTC.",
+      "classification": "calculated",
+      "eligibleForIndependentCalibration": false
+    }
+  ]
+}
