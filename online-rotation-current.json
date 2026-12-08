@@ -79,23 +79,22 @@
     },
     "smoke-products": {
       "activeIds": [
+        "smoke-products-gtamap-1",
         "smoke-products-gtamap-4",
         "smoke-products-kortz-center",
         "smoke-products-gtamap-8",
         "smoke-products-gtamap-9",
-        "smoke-products-gtamap-11",
-        "smoke-products-gtamap-13",
-        "smoke-products-vinewood-bowl",
         "smoke-products-gtamap-16",
         "smoke-products-west-mirror-drive",
-        "smoke-products-gtamap-29"
+        "smoke-products-gtamap-21",
+        "smoke-products-rockford-tennis",
+        "smoke-products-cockingend-drive"
       ],
-      "checkedAtUtc": "2026-12-07T06:00:00.000Z",
-      "validUntilUtc": "2026-12-08T06:00:00.000Z",
-      "source": "https://www.gtaboss.gg/gta-5-online/dailies",
-      "comparisonSource": "https://gtamap.io/gta-online/daily/smoke-on-the-water/",
+      "checkedAtUtc": "2026-12-08T06:00:00.000Z",
+      "validUntilUtc": "2026-12-09T06:00:00.000Z",
+      "source": "https://github.com/jyates0125/gtae-atlas/blob/research/rotation-cycle-archive-dec8/docs/rotation-research/smoke-archive-calibration.json",
       "confidence": "calculated_unconfirmed_in_game",
-      "sourceObservation": "December 7 GTA Boss active list matched to GTAMap permanent location numbers, regions and physical XY; not gameplay verified."
+      "sourceObservation": "OWNER-AUTHORIZED EXPERIMENTAL ESTIMATE ONLY: historical frequency heuristic, 21/80 walk-forward matches (26.25%); below random baseline. Not actual game algorithm or current provider observation. Replace on dated evidence."
     },
     "cayo-stashes": {
       "activeIds": [
@@ -130,7 +129,7 @@
   },
   "checkedAtUtc": "2026-12-08T07:00:00.000Z",
   "status": "partial-current-groups-calculated-not-gameplay-verified",
-  "notes": "8/9 current groups, 34/44 selected locations; calculated, not gameplay verified.",
+  "notes": "9/9 groups, 44/44 candidate locations; Smoke on the Water is a low-confidence experimental estimate (26.25% historical hit rate), not confirmed active selections.",
   "supportedGroups": [
     "cayo-chests",
     "gun-van",
