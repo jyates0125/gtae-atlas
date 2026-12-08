@@ -1,0 +1,153 @@
+{
+  "schemaVersion": 1,
+  "publishable": false,
+  "source": "https://gtamap.io/gta-online/daily/buried-stashes/",
+  "observedDate": "2026-12-08",
+  "rows": [
+    {
+      "providerId": 1,
+      "x": 5579.7,
+      "y": -5231.4,
+      "z": 14.3
+    },
+    {
+      "providerId": 2,
+      "x": 5481.6,
+      "y": -5855.2,
+      "z": 19.1
+    },
+    {
+      "providerId": 3,
+      "x": 5549.2,
+      "y": -5747.6,
+      "z": 10.4
+    },
+    {
+      "providerId": 4,
+      "x": 5295.5,
+      "y": -5587.4,
+      "z": 61.4
+    },
+    {
+      "providerId": 5,
+      "x": 5137,
+      "y": -5524.7,
+      "z": 52.8
+    },
+    {
+      "providerId": 6,
+      "x": 4794.9,
+      "y": -5546.5,
+      "z": 21.5
+    },
+    {
+      "providerId": 7,
+      "x": 4895.3,
+      "y": -5335.3,
+      "z": 9
+    },
+    {
+      "providerId": 8,
+      "x": 4995,
+      "y": -5136.4,
+      "z": 1.5
+    },
+    {
+      "providerId": 9,
+      "x": 5323.6,
+      "y": -5276.1,
+      "z": 33
+    },
+    {
+      "providerId": 10,
+      "x": 5362.1,
+      "y": -5170.1,
+      "z": 28
+    },
+    {
+      "providerId": 11,
+      "x": 5164.6,
+      "y": -4706.8,
+      "z": 1.2
+    },
+    {
+      "providerId": 12,
+      "x": 4888.6,
+      "y": -4789.5,
+      "z": 1.5
+    },
+    {
+      "providerId": 13,
+      "x": 4735.3,
+      "y": -4687.2,
+      "z": 1.3
+    },
+    {
+      "providerId": 14,
+      "x": 4887.2,
+      "y": -4630.1,
+      "z": 13.2
+    },
+    {
+      "providerId": 15,
+      "x": 4796.8,
+      "y": -4317.4,
+      "z": 4.3
+    },
+    {
+      "providerId": 16,
+      "x": 4522.9,
+      "y": -4649.6,
+      "z": 10
+    },
+    {
+      "providerId": 17,
+      "x": 4408.2,
+      "y": -4470.9,
+      "z": 3.4
+    },
+    {
+      "providerId": 18,
+      "x": 4348.8,
+      "y": -4311.3,
+      "z": 1.3
+    },
+    {
+      "providerId": 19,
+      "x": 4235.7,
+      "y": -4552.1,
+      "z": 4.1
+    },
+    {
+      "providerId": 20,
+      "x": 3901.9,
+      "y": -4720.2,
+      "z": 3.5
+    }
+  ],
+  "candidateConflicts": [],
+  "dayComparisons": [
+    {
+      "index": 14,
+      "predicted": [
+        8,
+        11
+      ],
+      "external": [
+        8,
+        11
+      ]
+    },
+    {
+      "index": 15,
+      "predicted": [
+        20,
+        3
+      ],
+      "external": [
+        3,
+        20
+      ]
+    }
+  ]
+}
