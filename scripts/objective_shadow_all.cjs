@@ -1,0 +1,6 @@
+'use strict';
+const table=require('../docs/rotation-research/objective-cycle-84.json');
+const maps={...require('../docs/rotation-research/archive-index-crosswalk-candidates.json').maps,...require('../docs/rotation-research/cayo-index-candidates.json').maps};
+function forecast(table,maps,index){return Object.fromEntries(Object.entries(table.rows[index].groups).map(([g,indices])=>{const entries=Object.entries(maps[g].candidates);const activeIds=[],unresolvedIndices=[];for(const i of indices){const matches=entries.filter(([id,ns])=>ns.includes(i));if(matches.length===1&&matches[0][1].length===1)activeIds.push(matches[0][0]);else unresolvedIndices.push(i);}return [g,{activeIds,unresolvedIndices,complete:!unresolvedIndices.length,publishable:false}]}))}
+module.exports={forecast:index=>forecast(table,maps,index)};
+if(require.main===module){const assert=require('node:assert/strict');for(const row of table.rows){for(const [g,v] of Object.entries(forecast(table,maps,row.index))){assert.equal(v.activeIds.length+v.unresolvedIndices.length,row.groups[g].length);assert.equal(new Set(v.activeIds).size,v.activeIds.length);assert.equal(v.publishable,false);}}console.log('504 group-day checks passed');}
