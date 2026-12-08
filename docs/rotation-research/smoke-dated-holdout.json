@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "publishable": false,
+  "observations": [
+    {
+      "date": "2026-12-07",
+      "source": "https://www.gtaboss.gg/gta-5-online/collectibles",
+      "providerIndices": [
+        4,
+        7,
+        8,
+        9,
+        11,
+        13,
+        14,
+        16,
+        18,
+        29
+      ],
+      "canonicalCandidates": [
+        "smoke-products-gtamap-4",
+        "smoke-products-kortz-center",
+        "smoke-products-gtamap-8",
+        "smoke-products-gtamap-9",
+        "smoke-products-gtamap-11",
+        "smoke-products-gtamap-13",
+        "smoke-products-vinewood-bowl",
+        "smoke-products-gtamap-16",
+        "smoke-products-west-mirror-drive",
+        "smoke-products-gtamap-29"
+      ],
+      "archiveAgreement": true
+    }
+  ]
+}
