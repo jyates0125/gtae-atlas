@@ -88,5 +88,14 @@
       "y": 3760.5,
       "consistent": true
     }
-  ]
+  ],
+  "retrievalVerification": {
+    "date": "2026-12-08",
+    "sources": [
+      "https://gtamap.io/gta-online/daily/hidden-caches/",
+      "https://gtamap.net/gta-online/daily/hidden-caches"
+    ],
+    "matched": 10,
+    "independentImplementationUnknown": true
+  }
 }
