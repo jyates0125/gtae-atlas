@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "publishable": false,
+  "date": "2026-12-08",
+  "sources": [
+    "https://gtamap.io/gta-online-map/",
+    "https://gtamap.net/gta-online/daily/hidden-caches",
+    "https://gtamap.io/gta-online/daily/hidden-caches/"
+  ],
+  "poolDiscrepancies": [
+    {
+      "group": "cayo-chests",
+      "gameIndices": 20,
+      "providerMapMarkers": 19
+    },
+    {
+      "group": "shipwreck",
+      "gameIndices": 30,
+      "providerMapMarkers": 27
+    }
+  ],
+  "cacheTomorrowCoordinates": [
+    {
+      "providerId": 2,
+      "x": 1309.9,
+      "y": -2985.8,
+      "z": -21.3
+    },
+    {
+      "providerId": 15,
+      "x": -2172.9,
+      "y": -3199.2,
+      "z": -33.3
+    },
+    {
+      "providerId": 18,
+      "x": -1295.9,
+      "y": -1948.6,
+      "z": -7.5
+    },
+    {
+      "providerId": 25,
+      "x": -2815.2,
+      "y": -585.7,
+      "z": -59.8
+    },
+    {
+      "providerId": 100,
+      "x": 2241.5,
+      "y": 4022.9,
+      "z": 25.7
+    }
+  ]
+}
