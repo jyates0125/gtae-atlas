@@ -3,14 +3,13 @@
   "rotations": {
     "gun-van": {
       "activeIds": [
-        "gun-van-terminal-779-3266"
+        "gun-van-dec8-zancudo-river"
       ],
-      "checkedAtUtc": "2026-12-07T06:00:00.000Z",
-      "validUntilUtc": "2026-12-08T06:00:00.000Z",
+      "checkedAtUtc": "2026-12-08T06:00:00.000Z",
+      "validUntilUtc": "2026-12-09T06:00:00.000Z",
       "source": "https://gtamap.io/gta-online/daily/gun-van/",
-      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/gun-van",
       "confidence": "calculated_unconfirmed_in_game",
-      "sourceObservation": "December 7 dated GTAMap and GTA Boss agree on Terminal; coordinates approximate, not gameplay verified."
+      "sourceObservation": "Dec 8 dated Zancudo River XY; single source."
     },
     "shipwreck": {
       "activeIds": [
@@ -24,15 +23,15 @@
     },
     "street-dealers": {
       "activeIds": [
-        "street-dealers-north-chumash-2177-4276",
-        "street-dealers-rockford-hills-760-208",
-        "street-dealers-dec7-broker-park"
+        "street-dealers-dec5-grapeseed-ltd",
+        "street-dealers-dec7-broker-park",
+        "street-dealers-gtamap-31"
       ],
-      "checkedAtUtc": "2026-12-07T07:00:00.000Z",
-      "validUntilUtc": "2026-12-08T07:00:00.000Z",
-      "source": "https://gtamap.io/gta-online/daily/street-dealers/",
+      "checkedAtUtc": "2026-12-08T07:00:00.000Z",
+      "validUntilUtc": "2026-12-09T07:00:00.000Z",
+      "source": "https://gtamap.io/es/gta-online/daily/",
       "confidence": "calculated_unconfirmed_in_game",
-      "sourceObservation": "December 7 dated GTAMap current selection, matched by XY or individual approximate reference; not gameplay verified."
+      "sourceObservation": "Dec 8 dated three exact XY matches; dealer publication window 07 UTC."
     },
     "ls-tags": {
       "activeIds": [
@@ -50,15 +49,14 @@
     },
     "cayo-chests": {
       "activeIds": [
-        "cayo-chest-10",
-        "cayo-chest-19"
+        "cayo-chest-1",
+        "cayo-chest-12"
       ],
-      "checkedAtUtc": "2026-12-07T06:00:00.000Z",
-      "validUntilUtc": "2026-12-08T06:00:00.000Z",
+      "checkedAtUtc": "2026-12-08T06:00:00.000Z",
+      "validUntilUtc": "2026-12-09T06:00:00.000Z",
       "source": "https://gtamap.io/gta-online/daily/treasure-chests/",
-      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/dailies",
       "confidence": "calculated_unconfirmed_in_game",
-      "sourceObservation": "December 7 GTAMap active #10 red crane (4854.8,-5162.7) and #19 underwater jetty (4942.1,-5168.1); existing chest ID numbering follows GTAMap."
+      "sourceObservation": "Dec 8 dated land #1 and underwater #12; existing canonical numbering."
     },
     "hidden-caches": {
       "activeIds": [
@@ -131,9 +129,9 @@
       "sourceObservation": "December 7 GTA Boss #5,4,17,9,3,1,12,6,11,18; existing catalog historical crosswalk explicitly identifies #5 Mount Chiliad and #6 Alamo Sea; #9 Sandy Shores Airfield and #18 Tongva Valley reused; remaining landmark matches approximate. Not gameplay verified."
     }
   },
-  "checkedAtUtc": "2026-12-07T13:24:00.000Z",
-  "status": "current-groups-calculated-not-gameplay-verified",
-  "notes": "9/9 current groups, 44/44 selected locations; calculated, not gameplay verified.",
+  "checkedAtUtc": "2026-12-08T07:00:00.000Z",
+  "status": "partial-current-groups-calculated-not-gameplay-verified",
+  "notes": "4/9 current groups, 16/44 selected locations; calculated, not gameplay verified.",
   "supportedGroups": [
     "cayo-chests",
     "gun-van",
@@ -2136,6 +2134,15 @@
       "y": -3226.3,
       "activityId": "hidden-caches",
       "sourceUrl": "https://gtamap.io/gta-online/daily/hidden-caches/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "gun-van-dec8-zancudo-river",
+      "activityId": "gun-van",
+      "name": "Gun Van · Zancudo River",
+      "x": -24.4,
+      "y": 3048.2,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/gun-van/",
       "confidence": "approximate"
     }
   ],
