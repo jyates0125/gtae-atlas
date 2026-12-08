@@ -1,0 +1,175 @@
+{
+  "schemaVersion": 1,
+  "publishable": false,
+  "forecastDate": "2026-12-09",
+  "sourceUrls": [
+    "https://gtamap.io/gta-online/daily/hidden-caches/",
+    "https://gtamap.io/gta-online/daily/ls-tags/"
+  ],
+  "method": "Intersect fresh provider forecast with archived candidate sets. New IDs are provisional aliases; do not promote without coordinate audit.",
+  "report": {
+    "hidden-caches": {
+      "indices": [
+        5,
+        11,
+        16,
+        19,
+        26,
+        66,
+        70,
+        80,
+        89,
+        99
+      ],
+      "rows": [
+        {
+          "id": "hidden-caches-gtamap-2",
+          "candidates": [
+            5,
+            11,
+            16,
+            19,
+            26,
+            66,
+            70,
+            80,
+            89,
+            99
+          ]
+        },
+        {
+          "id": "hidden-caches-gtamap-15",
+          "candidates": [
+            99
+          ]
+        },
+        {
+          "id": "hidden-caches-gtamap-18",
+          "candidates": [
+            5,
+            11,
+            16,
+            19,
+            26,
+            66,
+            70,
+            80,
+            89,
+            99
+          ]
+        },
+        {
+          "id": "hidden-caches-gtamap-25",
+          "candidates": [
+            16
+          ]
+        },
+        {
+          "id": "hidden-caches-gtamap-30",
+          "candidates": [
+            5,
+            11,
+            16,
+            19,
+            26,
+            66,
+            70,
+            80,
+            89,
+            99
+          ]
+        },
+        {
+          "id": "hidden-caches-gtamap-40",
+          "candidates": [
+            5,
+            11,
+            16,
+            19,
+            26,
+            66,
+            70,
+            80,
+            89,
+            99
+          ]
+        },
+        {
+          "id": "hidden-caches-gtamap-68",
+          "candidates": [
+            66
+          ]
+        },
+        {
+          "id": "hidden-caches-gtamap-69",
+          "candidates": [
+            80
+          ]
+        },
+        {
+          "id": "hidden-caches-gtamap-84",
+          "candidates": [
+            70
+          ]
+        },
+        {
+          "id": "hidden-caches-gtamap-100",
+          "candidates": [
+            89
+          ]
+        }
+      ],
+      "conflicts": []
+    },
+    "ls-tags": {
+      "indices": [
+        16,
+        17,
+        24,
+        26,
+        27
+      ],
+      "rows": [
+        {
+          "id": "ls-tags-gtamap-8",
+          "candidates": [
+            26
+          ]
+        },
+        {
+          "id": "ls-tags-gtamap-20",
+          "candidates": [
+            16,
+            17,
+            24,
+            26,
+            27
+          ]
+        },
+        {
+          "id": "ls-tags-gtamap-23",
+          "candidates": [
+            24
+          ]
+        },
+        {
+          "id": "ls-tags-gtamap-28",
+          "candidates": [
+            17
+          ]
+        },
+        {
+          "id": "ls-tags-gtamap-29",
+          "candidates": [
+            16,
+            17,
+            24,
+            26,
+            27
+          ]
+        }
+      ],
+      "conflicts": []
+    }
+  }
+}
