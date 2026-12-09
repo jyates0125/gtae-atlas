@@ -79,22 +79,22 @@
     },
     "smoke-products": {
       "activeIds": [
-        "smoke-products-gtamap-1",
-        "smoke-products-gtamap-4",
+        "smoke-products-gtamap-2",
+        "smoke-products-procopio-truck-stop",
+        "smoke-products-gtamap-5",
+        "smoke-products-gtamap-6",
         "smoke-products-kortz-center",
-        "smoke-products-gtamap-8",
-        "smoke-products-gtamap-9",
-        "smoke-products-gtamap-16",
-        "smoke-products-west-mirror-drive",
-        "smoke-products-gtamap-21",
-        "smoke-products-rockford-tennis",
-        "smoke-products-cockingend-drive"
+        "smoke-products-gtamap-13",
+        "smoke-products-gtamap-19",
+        "smoke-products-gtamap-22",
+        "smoke-products-elysian-security-booth",
+        "smoke-products-sandy-shores-senora"
       ],
-      "checkedAtUtc": "2026-12-08T06:00:00.000Z",
-      "validUntilUtc": "2026-12-09T06:00:00.000Z",
-      "source": "https://github.com/jyates0125/gtae-atlas/blob/research/rotation-cycle-archive-dec8/docs/rotation-research/smoke-archive-calibration.json",
+      "checkedAtUtc": "2026-12-09T06:00:00.000Z",
+      "validUntilUtc": "2026-12-10T06:00:00.000Z",
+      "source": "https://www.gtaboss.gg/gta-5-online/dailies",
       "confidence": "calculated_unconfirmed_in_game",
-      "sourceObservation": "OWNER-AUTHORIZED EXPERIMENTAL ESTIMATE ONLY: historical frequency heuristic, 21/80 walk-forward matches (26.25%); below random baseline. Not actual game algorithm or current provider observation. Replace on dated evidence."
+      "sourceObservation": "GTA Boss Today list; permanent coordinate catalog matched by location and historical numbering. Provider date inferred from other daily selections, not independently timestamped; approximate candidate, not gameplay verified."
     },
     "cayo-stashes": {
       "activeIds": [
@@ -109,27 +109,27 @@
     },
     "junk-skydives": {
       "activeIds": [
-        "junk-skydives-mount-chiliad",
-        "junk-skydives-cassidy-creek",
-        "junk-skydives-banham-canyon",
-        "junk-skydives-baytree-canyon",
+        "junk-skydives-lsia",
         "junk-skydives-land-act-dam",
-        "junk-skydives-paleto-bay",
-        "junk-skydives-del-perro-pier",
-        "junk-skydives-alta",
         "junk-skydives-mount-josiah",
-        "junk-skydives-fib-headquarters"
+        "junk-skydives-alta",
+        "junk-skydives-pillbox-hill",
+        "junk-skydives-cassidy-creek",
+        "junk-skydives-mount-chiliad",
+        "junk-skydives-grand-senora-desert",
+        "junk-skydives-rockford-hills",
+        "junk-skydives-gtadb-18"
       ],
-      "checkedAtUtc": "2026-12-08T06:00:00.000Z",
-      "validUntilUtc": "2026-12-09T06:00:00.000Z",
-      "source": "https://gtamap.io/gta-online/daily/junk-energy-skydives/",
+      "checkedAtUtc": "2026-12-09T06:00:00.000Z",
+      "validUntilUtc": "2026-12-10T06:00:00.000Z",
+      "source": "https://www.gtaboss.gg/gta-5-online/dailies",
       "confidence": "calculated_unconfirmed_in_game",
-      "sourceObservation": "Internal 84-day cycle day 14; nine historical unique mappings; index 22 inferred from upstream zone Tataviam Mountains and existing Land Act Dam coordinates. Not a fresh provider observation."
+      "sourceObservation": "GTA Boss Today list; permanent coordinate catalog matched by location and historical numbering. Provider date inferred from other daily selections, not independently timestamped; approximate candidate, not gameplay verified."
     }
   },
   "checkedAtUtc": "2026-12-09T07:00:00.000Z",
   "status": "partial-current-groups-calculated-not-gameplay-verified",
-  "notes": "Dec 9: 7/9 current groups, 24/44 locations; remaining groups expired.",
+  "notes": "Dec 9: 9/9 groups, 44/44 candidates; Smoke and Skydives use GTA Boss Today list with inferred date and historical coordinate mapping; not gameplay verified.",
   "supportedGroups": [
     "cayo-chests",
     "gun-van",
