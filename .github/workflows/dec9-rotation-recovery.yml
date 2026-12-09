@@ -1,0 +1,19 @@
+name: Actual rotation recovery
+on:
+  pull_request:
+    paths:
+      - 'atlas-conditions.js'
+      - 'data/online-rotation-current.json'
+      - 'scripts/test_dec9_real_rotation_recovery.cjs'
+      - '.github/workflows/dec9-rotation-recovery.yml'
+permissions:
+  contents: read
+jobs:
+  actual-feed:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/test_dec9_real_rotation_recovery.cjs
