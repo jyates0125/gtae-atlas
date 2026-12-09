@@ -180,8 +180,8 @@ if(authEnabled) {
         "Existing members can manually transfer supported cloud saves. Automatic syncing is not active."
       ],
       [
-        "These nine categories are the first planned optional cloud-transfer groups, not every Atlas save. Guest exploration and backups remain available while cloud sign-in is being tested.",
-        "These nine categories support optional cloud transfers, not every Atlas save. Guest exploration and backups remain available."
+        "These ten categories are the first planned optional cloud-transfer groups, not every Atlas save. Guest exploration and backups remain available while cloud sign-in is being tested.",
+        "These ten categories support optional cloud transfers, not every Atlas save. Guest exploration and backups remain available."
       ],
       [
         "FUTURE OPTIONAL ACCOUNT DESIGN",
