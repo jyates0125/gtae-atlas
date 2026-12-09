@@ -56,7 +56,7 @@
       "validUntilUtc": "2026-12-10T06:00:00.000Z",
       "source": "https://gtamap.io/gta-online/daily/treasure-chests/",
       "confidence": "calculated_unconfirmed_in_game",
-      "sourceObservation": "Dec 9 dated GTAMap.io selections, coordinate checked against catalog where present."
+      "sourceObservation": "December 9 dated GTAMap.io daily listing (06:00 UTC); both active IDs and XYZ coordinates match the catalog. Not independently gameplay verified."
     },
     "hidden-caches": {
       "activeIds": [
@@ -105,7 +105,7 @@
       "validUntilUtc": "2026-12-10T06:00:00.000Z",
       "source": "https://gtamap.io/gta-online/daily/buried-stashes/",
       "confidence": "calculated_unconfirmed_in_game",
-      "sourceObservation": "Dec 9 dated GTAMap.io selections, coordinate checked against catalog where present."
+      "sourceObservation": "December 9 dated GTAMap.io daily listing (06:00 UTC); both active IDs and XYZ coordinates match the catalog. Not independently gameplay verified."
     },
     "junk-skydives": {
       "activeIds": [
@@ -3022,7 +3022,8 @@
       "sourceUrl": "https://gtamap.io/gta-online/daily/buried-stashes/",
       "comparisonSource": "https://www.gtaboss.gg/gta-5-online/collectibles/buried-stashes",
       "confidence": "source-crosschecked",
-      "sourceObservation": "Reported XY from GTAMap.io; GTA Boss permanent landmark independently matches the cliff north of the lighthouse. Not gameplay-verified; approximate search area only."
+      "sourceObservation": "Reported XY from GTAMap.io; GTA Boss permanent landmark independently matches the cliff north of the lighthouse. Not gameplay-verified; approximate search area only.",
+      "z": 10.4
     },
     {
       "id": "cayo-stash-7",
@@ -3137,7 +3138,8 @@
       "y": -4703.8,
       "name": "Rowing boats south of runway",
       "sourceUrl": "https://gtamap.io/gta-online/daily/treasure-chests/",
-      "confidence": "approximate"
+      "confidence": "approximate",
+      "z": 1.1
     },
     {
       "id": "cayo-chest-14",
@@ -3146,7 +3148,8 @@
       "y": -4356.8,
       "name": "North of airstrip underwater",
       "sourceUrl": "https://gtamap.io/gta-online/daily/treasure-chests/",
-      "confidence": "approximate"
+      "confidence": "approximate",
+      "z": -7.9
     },
     {
       "id": "cayo-stash-20",
@@ -3155,7 +3158,8 @@
       "y": -4720.2,
       "name": "West airstrip containers",
       "sourceUrl": "https://gtamap.io/gta-online/daily/buried-stashes/",
-      "confidence": "approximate"
+      "confidence": "approximate",
+      "z": 3.5
     },
     {
       "id": "cayo-chest-1",
