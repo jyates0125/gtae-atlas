@@ -114,10 +114,11 @@ function safeCayoStashCatalog(raw){
  if(stashRows.length>20)return [];
  const out=[],seen=new Set();
  for(const row of stashRows){
-  if(!row||row.activityId!=='cayo-stashes'||typeof row.id!=='string'||!/^cayo-stash-(?:[1-9]|1[0-9]|20)$/.test(row.id)||seen.has(row.id)||typeof row.name!=='string'||!row.name.trim()||row.name.length>120||!Number.isFinite(row.x)||!Number.isFinite(row.y)||row.x<3803||row.x>5640||row.y< -6066||row.y> -4240||row.confidence!=='source-crosschecked')continue;
+  if(!row||row.activityId!=='cayo-stashes'||typeof row.id!=='string'||!/^cayo-stash-(?:[1-9]|1[0-9]|20)$/.test(row.id)||seen.has(row.id)||typeof row.name!=='string'||!row.name.trim()||row.name.length>120||!Number.isFinite(row.x)||!Number.isFinite(row.y)||row.x<3803||row.x>5640||row.y< -6066||row.y> -4240||!['source-crosschecked','approximate'].includes(row.confidence))continue;
   const sourceUrl=safeCatalogSource(row.sourceUrl),comparisonSource=safeCatalogSource(row.comparisonSource);
-  if(!sourceUrl||!comparisonSource||new URL(sourceUrl).hostname.replace(/^www\./,'')===new URL(comparisonSource).hostname.replace(/^www\./,''))continue;
-  seen.add(row.id);out.push({id:row.id,activityId:'cayo-stashes',name:row.name.trim(),x:row.x,y:row.y,sourceUrl,comparisonSource,confidence:'source-crosschecked'});
+  const independent=sourceUrl&&comparisonSource&&new URL(sourceUrl).hostname.replace(/^www\./,'')!==new URL(comparisonSource).hostname.replace(/^www\./,'');
+  if(!sourceUrl||!(row.confidence==='source-crosschecked'?independent:!row.comparisonSource||independent))continue;
+  seen.add(row.id);out.push({id:row.id,activityId:'cayo-stashes',name:row.name.trim(),x:row.x,y:row.y,sourceUrl,comparisonSource,confidence:row.confidence});
  }
  return out;
 }
