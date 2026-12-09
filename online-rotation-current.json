@@ -2806,6 +2806,36 @@
       "z": -0.1,
       "sourceUrl": "https://gtamap.io/gta-online/daily/shipwreck/",
       "confidence": "approximate"
+    },
+    {
+      "id": "ls-tags-gtamap-permanent-2",
+      "activityId": "ls-tags",
+      "name": "LS Tags Poster #2",
+      "x": -3195.2,
+      "y": 1318.3,
+      "z": 11.5,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/ls-tags/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "ls-tags-gtamap-permanent-12",
+      "activityId": "ls-tags",
+      "name": "LS Tags Poster #12",
+      "x": -769,
+      "y": -1321.7,
+      "z": 7.1,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/ls-tags/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "ls-tags-gtamap-permanent-18",
+      "activityId": "ls-tags",
+      "name": "LS Tags Poster #18",
+      "x": -2066,
+      "y": -345.2,
+      "z": 15.8,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/ls-tags/",
+      "confidence": "approximate"
     }
   ],
   "islandCatalog": [
