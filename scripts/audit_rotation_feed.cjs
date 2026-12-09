@@ -11,7 +11,10 @@ function audit(data,now=Date.now(),{requireAll=false,allowExpired=false,engine=C
  if(!data||data.schema!==1||!data.rotations||Array.isArray(data.rotations)||typeof data.rotations!=='object')
   throw Error('Expected schema 1 with rotations object');
  const rules=engine.RULES.filter(r=>r.kind==='rotation'),byId=new Map(rules.map(r=>[r.id,r]));
- const catalog=engine.safeMainlandCatalog(data.catalog),island=engine.safeCayoIslandCatalog(data.islandCatalog);
+ const catalog=engine.safeMainlandCatalog(data.catalog);
+ const mixedSupported=typeof engine.safeCayoIslandCatalog==='function';
+ const island=mixedSupported?engine.safeCayoIslandCatalog(data.islandCatalog):engine.safeCayoStashCatalog(data.islandCatalog);
+ if(!mixedSupported&&Array.isArray(data.islandCatalog)&&data.islandCatalog.some(r=>r?.activityId==='cayo-chests'))errors.push('Unsupported consumer capability: mixed Cayo catalog requires engine upgrade');
  if(data.catalog!=null&&(!Array.isArray(data.catalog)||catalog.length!==data.catalog.length))errors.push('Mainland catalog contains rejected records');
  if(data.islandCatalog!=null&&(!Array.isArray(data.islandCatalog)||island.length!==data.islandCatalog.length))errors.push('Island catalog contains rejected records');
  const refs=engine.mainlandRotationReferences('online',{catalog});
