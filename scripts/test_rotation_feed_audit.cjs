@@ -52,3 +52,12 @@ const expiredApprox=audit({...base,catalog:[{...row,confidence:'approximate'}]},
 assert.equal(expiredApprox.groups['gun-van'].approximateReferences,0);
 assert.equal(expiredApprox.groups['gun-van'].historicalMapped,1);
 console.log('PASS confidence-aware engine eligibility, distinct from browser evidence');
+
+// Mixed island catalog must not suppress valid stash selections.
+const chestRows=Array.from({length:19},(_,i)=>({id:`cayo-chest-${i+1}`,activityId:'cayo-chests'}));
+const mixed={...islands,islandCatalog:[stash,stash2,...chestRows]};
+assert.equal(C.safeCayoStashCatalog(mixed.islandCatalog).length,2);
+assert.equal(audit(mixed,now).valid,true);
+assert.equal(audit({...mixed,islandCatalog:[...mixed.islandCatalog,{activityId:'unknown'}]},now).valid,false);
+assert.equal(C.safeCayoStashCatalog(Array(40).fill(stash)).length,0);
+console.log('PASS mixed island catalog isolation');
