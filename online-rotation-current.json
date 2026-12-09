@@ -2836,6 +2836,116 @@
       "z": 15.8,
       "sourceUrl": "https://gtamap.io/gta-online/daily/ls-tags/",
       "confidence": "approximate"
+    },
+    {
+      "id": "hidden-caches-gtamap-permanent-1",
+      "activityId": "hidden-caches",
+      "name": "Hidden Cache #1",
+      "x": 1394.6,
+      "y": -3372,
+      "z": -17.9,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/hidden-caches/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "hidden-caches-gtamap-permanent-3",
+      "activityId": "hidden-caches",
+      "name": "Hidden Cache #3",
+      "x": 1067,
+      "y": -3610.5,
+      "z": -52.8,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/hidden-caches/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "hidden-caches-gtamap-permanent-6",
+      "activityId": "hidden-caches",
+      "name": "Hidden Cache #6",
+      "x": 461.5,
+      "y": -2386.2,
+      "z": -10.1,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/hidden-caches/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "hidden-caches-gtamap-permanent-11",
+      "activityId": "hidden-caches",
+      "name": "Hidden Cache #11",
+      "x": -150.6,
+      "y": -2852.3,
+      "z": -18,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/hidden-caches/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "hidden-caches-gtamap-permanent-13",
+      "activityId": "hidden-caches",
+      "name": "Hidden Cache #13",
+      "x": -541,
+      "y": -2465.6,
+      "z": -18.2,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/hidden-caches/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "hidden-caches-gtamap-permanent-14",
+      "activityId": "hidden-caches",
+      "name": "Hidden Cache #14",
+      "x": -1365.2,
+      "y": -3701.6,
+      "z": -32.1,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/hidden-caches/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "hidden-caches-gtamap-permanent-21",
+      "activityId": "hidden-caches",
+      "name": "Hidden Cache #21",
+      "x": -1791.5,
+      "y": -1284.3,
+      "z": -16.4,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/hidden-caches/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "hidden-caches-gtamap-permanent-22",
+      "activityId": "hidden-caches",
+      "name": "Hidden Cache #22",
+      "x": -1879.8,
+      "y": -1111.8,
+      "z": -19.3,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/hidden-caches/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "hidden-caches-gtamap-permanent-23",
+      "activityId": "hidden-caches",
+      "name": "Hidden Cache #23",
+      "x": -2086.5,
+      "y": -862.7,
+      "z": -37.5,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/hidden-caches/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "hidden-caches-gtamap-permanent-24",
+      "activityId": "hidden-caches",
+      "name": "Hidden Cache #24",
+      "x": -2614.5,
+      "y": -636.5,
+      "z": -35.3,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/hidden-caches/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "hidden-caches-gtamap-permanent-29",
+      "activityId": "hidden-caches",
+      "name": "Hidden Cache #29",
+      "x": -3554.1,
+      "y": 817.7,
+      "z": -28.6,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/hidden-caches/",
+      "confidence": "approximate"
     }
   ],
   "islandCatalog": [
