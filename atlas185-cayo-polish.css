@@ -158,3 +158,13 @@ body.j180-cayo.j185-cayo-polished .j132-nav #j132-nav-drawer{
   height:100dvh;
  }
 }
+
+/* Mobile map-first detail layout: keep the entire island viewport available. */
+@media(max-width:590px){
+ body.j180-cayo.j185-cayo-polished .j180-map-area .j180-pin-info:not([hidden]){
+  position:relative!important;inset:auto!important;width:auto!important;
+  max-width:100%!important;max-height:34dvh!important;
+  box-sizing:border-box;margin:8px!important;z-index:auto!important;
+  overflow:auto!important;overscroll-behavior:contain;
+ }
+}
