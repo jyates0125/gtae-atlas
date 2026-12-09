@@ -81,7 +81,7 @@ const juraCoord=p=>juraMapMode==='original'&&id==='cayo-perico'?(islandLandmarks
 let redraw=()=>{};
 function setView(){const world=sec.querySelector('.j167-world');if(world)world.style.transform='translate('+dx+'px,'+dy+'px) scale('+zoom+')'; const t=sec.querySelector('.j167-scale');if(t)t.textContent=zoom.toFixed(1)+'×';}
 zoomBtns.append(
- btn('−','j167-tool',()=>{zoom=Math.max(1,Math.round((zoom-.2)*10)/10);setView()}),
+ btn('−','j167-tool',()=>{zoom=Math.max(id==='cayo-perico'?.6:1,Math.round((zoom-.2)*10)/10);setView()}),
  btn('+','j167-tool',()=>{zoom=Math.min(2.8,Math.round((zoom+.2)*10)/10);setView()}),
  btn('Fit','j167-tool',()=>{zoom=1;dx=dy=0;setView()}));
 zoomBtns.append(el('strong','j167-scale','1.0×'));
@@ -94,13 +94,14 @@ const chips=el('div','j167-chips');chips.setAttribute('aria-label','Toggle point
 const enabled=new Set(Object.keys(kinds));
 for(const [key,val] of Object.entries(kinds)){const c=btn(val.symbol+' '+val.label,'j167-chip',()=>{enabled.has(key)?enabled.delete(key):enabled.add(key);c.setAttribute('aria-pressed',String(enabled.has(key)));paint()});c.dataset.cat=key;if(advancedRoutes)c.style.setProperty('--pin-color',val.color);c.setAttribute('aria-pressed','true');chips.append(c)}
 sec.append(chips);
-let moveMode=false,drag=null;
+let moveMode=false,drag=null;const touches=new Map();let pinch=null;
 const zone=el('div','j167-viewport');zone.setAttribute('aria-label','Illustrative mission-area map with selectable points of interest');
 zone.style.touchAction='pan-y';
-zone.addEventListener('pointerdown',e=>{if(!moveMode||e.target.closest('button'))return;drag={x:e.clientX,y:e.clientY,dx,dy};zone.setPointerCapture?.(e.pointerId)});
-zone.addEventListener('pointermove',e=>{if(!drag||!moveMode)return;dx=drag.dx+e.clientX-drag.x;dy=drag.dy+e.clientY-drag.y;setView()});
-zone.addEventListener('pointerup',()=>{drag=null});
-zone.addEventListener('pointercancel',()=>{drag=null});
+zone.addEventListener('pointerdown',e=>{if(moveMode&&id==='cayo-perico'&&e.pointerType==='touch'){touches.set(e.pointerId,{x:e.clientX,y:e.clientY});if(touches.size===2){const [a,b]=touches.values();pinch={distance:Math.hypot(a.x-b.x,a.y-b.y),zoom};drag=null;zone.setPointerCapture?.(e.pointerId);return;}}if(!moveMode||e.target.closest('button'))return;drag={x:e.clientX,y:e.clientY,dx,dy};zone.setPointerCapture?.(e.pointerId)});
+zone.addEventListener('pointermove',e=>{if(touches.has(e.pointerId)){touches.set(e.pointerId,{x:e.clientX,y:e.clientY});if(pinch&&touches.size===2&&moveMode){const [a,b]=touches.values();zoom=Math.max(.6,Math.min(2.8,pinch.zoom*Math.hypot(a.x-b.x,a.y-b.y)/Math.max(1,pinch.distance)));setView();return;}}if(!drag||!moveMode)return;dx=drag.dx+e.clientX-drag.x;dy=drag.dy+e.clientY-drag.y;setView()});
+const endPointer=e=>{touches.delete(e.pointerId);pinch=null;drag=null;};
+zone.addEventListener('pointerup',endPointer);
+zone.addEventListener('pointercancel',endPointer);
 const world=el('div','j167-world');const canvas=el('canvas','j167-canvas');canvas.width=1100;canvas.height=660;canvas.setAttribute('aria-hidden','true');
 world.append(canvas);const pinLayer=el('div','j167-pins');world.append(pinLayer);zone.append(world);
 const hint=el('span','j167-map-hint','Original Team Jura site-plan concept · Exact game positions are not asserted');zone.append(hint);
