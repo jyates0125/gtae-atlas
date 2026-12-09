@@ -44,7 +44,7 @@ function stashIcon(){
 }
 const stashToggle=btn('','j4740-stash-toggle',()=>{stashShown=!stashShown;paintStashes()});
 stashToggle.setAttribute('aria-label','Toggle buried stash search areas');stashToggle.setAttribute('aria-pressed','true');
-stashToggle.append(stashIcon(),el('span','','Buried stash search areas'));legend.append(stashToggle);
+stashToggle.append(stashIcon(),el('span','','Metal Detector · Buried stashes'));legend.append(stashToggle);
 const legendEntries=[
 ['Infiltration point','📍','entry','Access and landing areas'],['Exit point','▲','exit','Finale extraction choices'],
 ['Drainage tunnel','⊞','entry','Underwater compound approach'],['Secondary target','●','loot','Possible loot locations; verify in-game'],
@@ -235,7 +235,7 @@ function paintChests(){
  for(const s of chestData.spawns){
   const [x,y]=project(s);const active=activeIds.includes(s.id),inactive=activeIds.length===2&&!active;
   const b=btn('','j180-chest'+(active?' j180-chest-active':inactive?' j4740-chest-inactive':''),()=>showInfo('Treasure chest #'+s.id+(active?' · today’s '+activeLabel:''),s.landmark+' · '+(s.kind==='land'?'Land':'Underwater')+'. '+(inactive?'Not selected this cycle; reference only. ':active?'Current selection. ':'Current selection unconfirmed. ')+'Only one chest of this type appears daily.',s.id));
-  b.dataset.chest=String(s.id);b.style.left=x+'%';b.style.top=y+'%';b.textContent=active?'✦':'•';b.title='Chest #'+s.id+' · '+s.kind+(active?' · '+activeLabel:' · possible only');
+  b.dataset.chest=String(s.id);b.style.left=x+'%';b.style.top=y+'%';b.textContent=active?'▣ '+s.id:'•';if(active){b.style.setProperty('background','#ffd34e','important');b.style.setProperty('color','#24182c','important');b.style.setProperty('border','2px solid #fff3c2','important');b.style.setProperty('width','36px','important');b.style.setProperty('height','30px','important');b.style.setProperty('font-size','12px','important');b.style.setProperty('font-weight','800','important');b.style.setProperty('z-index','20','important');b.style.setProperty('box-shadow','0 0 0 2px #24182c,0 0 10px #ffd34e','important');}b.title='Chest #'+s.id+' · '+s.kind+(active?' · '+activeLabel:' · possible only');
   b.setAttribute('aria-label','Treasure chest '+s.id+', '+s.kind+', '+(active?'calculated or personally selected for current day':inactive?'not active this cycle':'possible spawn; current selection unconfirmed'));
   chestLayer.append(b);
  }
@@ -261,12 +261,12 @@ function renderDaily(){
  const now=new Date();dailyList.replaceChildren();
  if(!chestData){dailyStatus.textContent='Reference locations unavailable. Check the source map for today’s two chests.';return;}
  const current=activeIds.length===2;
- dailyStatus.textContent=current?('Current 06:00 UTC cycle · land #'+activeIds[0]+' + underwater #'+activeIds[1]+' highlighted in cyan · '+activeLabel+'. Other locations are dimmed and unavailable this cycle; Today’s two hides reference pins. Check gameplay if a location differs.'):
+ dailyStatus.textContent=current?('Current 06:00 UTC cycle · land #'+activeIds[0]+' + underwater #'+activeIds[1]+' highlighted in gold · '+activeLabel+'. Other locations are dimmed and unavailable this cycle; Today’s two hides reference pins. Check gameplay if a location differs.'):
   'No current dated chest selection available. All 19 possible locations are shown in yellow; none is falsely marked active. Check the live source or enter your own two.';
  todayBtn.disabled=!current;todayBtn.title=current?'Show only the two current selections':'Current daily selection unavailable; all 19 remain visible';
  const list=chestData.spawns; // retain every numbered legend/reference entry
  const chestLegend=legendRows.querySelector('[data-cat="chest"] .j180-legend-copy small');
- if(chestLegend)chestLegend.textContent=current?'2 active (cyan) · 17 unavailable today':'19 possible · current pair unconfirmed';
+ if(chestLegend)chestLegend.textContent=current?'2 active (gold) · 17 unavailable today':'19 possible · current pair unconfirmed';
  for(const s of list){
   const inactive=current&&!activeIds.includes(s.id);
   const row=btn('','j180-chest-row',()=>{
