@@ -48,9 +48,15 @@ function audit(data,now=Date.now(),{requireAll=false,allowExpired=false,engine=C
   const ids=[...feed.active];let mapped=0,visible=null,approximateReferences=null,nonApproximateReferences=null;
   if(ISLAND.has(id)){
    mapped=ids.filter(x=>rows.some(r=>r.id===x)).length;
-   if(id==='cayo-chests'&&!engine.cayoChestSelection(data,at))mapped=0;
+   if(id==='cayo-chests'){
+    const selection=engine.cayoChestSelection(data,at);
+    // Legacy feeds have built-in chest coordinates and no explicit chest pool.
+    if(!selection)mapped=0;
+    else if(rows.length===0)mapped=ids.length;
+   }
    approximateReferences=ids.filter(x=>rows.some(r=>r.id===x&&r.confidence==='approximate')).length;
    nonApproximateReferences=mapped-approximateReferences;
+   if(id==='cayo-chests'&&rows.length===0){approximateReferences=mapped;nonApproximateReferences=0;}
   }
   else {
    mapped=ids.filter(x=>acceptedIds.get(x)?.activityId===id).length;
