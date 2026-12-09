@@ -35,6 +35,7 @@ try:
         feed['islandCatalog']=[{'id':'cayo-stash-'+str(n),'activityId':'cayo-stashes','name':'QA stash '+str(n),'x':x,'y':y,'sourceUrl':'https://gtamap.io/gta-online/daily/buried-stashes/','comparisonSource':'https://www.gtaboss.gg/gta-5-online/dailies','confidence':'source-crosschecked'} for n,x,y in [(18,4348.8,-4311.3),(19,4235.7,-4552.1),(20,4500,-4650)]]
         feed['rotations']['cayo-stashes']={'activeIds':['cayo-stash-18','cayo-stash-19'],'checkedAtUtc':'2026-11-24T06:00:00Z','validUntilUtc':'2026-11-25T06:00:00Z','source':'QA fixture'}
         page.route('https://raw.githubusercontent.com/jyates0125/gtae-atlas/refs/heads/data/online-rotations/online-rotation-current.json',lambda route:route.fulfill(json=feed,headers={'Access-Control-Allow-Origin':'*'}))
+        page.route('**/data/online-rotation-current.json*',lambda route:route.fulfill(json=feed))
         page.goto(url,wait_until='domcontentloaded',timeout=50000)
         # The modern site header remains usable, but the old global floating
         # nav must not obstruct Cayo map search or its marker legend.

@@ -1,7 +1,3372 @@
 {
   "schema": 1,
-  "rotations": {},
-  "checkedAtUtc": "2026-11-18T00:00:00Z",
-  "status": "no-current-position-verification",
-  "notes": "Officially verified daily location selections have not been supplied. An empty pack intentionally claims no live spawn IDs. Refresh source-checked pack through reviewed site deployment."
+  "rotations": {
+    "gun-van": {
+      "activeIds": [
+        "gun-van-downtown-vinewood-276-67"
+      ],
+      "checkedAtUtc": "2026-12-09T06:00:00.000Z",
+      "validUntilUtc": "2026-12-10T06:00:00.000Z",
+      "source": "https://gtamap.io/gta-online/daily/gun-van/",
+      "confidence": "calculated_unconfirmed_in_game",
+      "sourceObservation": "Dec 9 dated provider coordinates; matched existing catalog within 2 units or added individual approximate point; not gameplay verified."
+    },
+    "shipwreck": {
+      "activeIds": [
+        "shipwreck-el-burro-1818-2718"
+      ],
+      "checkedAtUtc": "2026-12-09T06:00:00.000Z",
+      "validUntilUtc": "2026-12-10T06:00:00.000Z",
+      "source": "https://gtamap.io/gta-online/daily/shipwreck/",
+      "confidence": "calculated_unconfirmed_in_game",
+      "sourceObservation": "Dec 9 dated provider coordinates; matched existing catalog within 2 units or added individual approximate point; not gameplay verified."
+    },
+    "street-dealers": {
+      "activeIds": [
+        "street-dealers-dec9-1",
+        "street-dealers-dec9-2",
+        "street-dealers-gtamap-27"
+      ],
+      "checkedAtUtc": "2026-12-09T07:00:00.000Z",
+      "validUntilUtc": "2026-12-10T07:00:00.000Z",
+      "source": "https://gtamap.io/gta-online/daily/street-dealers/",
+      "confidence": "calculated_unconfirmed_in_game",
+      "sourceObservation": "Dec 9 dated provider coordinates; matched existing catalog within 2 units or added individual approximate point; not gameplay verified."
+    },
+    "ls-tags": {
+      "activeIds": [
+        "ls-tags-gtamap-8",
+        "ls-tags-dec9-2",
+        "ls-tags-gtamap-23",
+        "ls-tags-gtamap-28",
+        "ls-tags-gtamap-29"
+      ],
+      "checkedAtUtc": "2026-12-09T06:00:00.000Z",
+      "validUntilUtc": "2026-12-10T06:00:00.000Z",
+      "source": "https://gtamap.io/gta-online/daily/ls-tags/",
+      "confidence": "calculated_unconfirmed_in_game",
+      "sourceObservation": "Dec 9 dated provider coordinates; matched existing catalog within 2 units or added individual approximate point; not gameplay verified."
+    },
+    "cayo-chests": {
+      "activeIds": [
+        "cayo-chest-3",
+        "cayo-chest-14"
+      ],
+      "checkedAtUtc": "2026-12-09T06:00:00.000Z",
+      "validUntilUtc": "2026-12-10T06:00:00.000Z",
+      "source": "https://gtamap.io/gta-online/daily/treasure-chests/",
+      "confidence": "calculated_unconfirmed_in_game",
+      "sourceObservation": "December 9 dated GTAMap.io daily listing (06:00 UTC); both active IDs and XYZ coordinates match the catalog. Not independently gameplay verified."
+    },
+    "hidden-caches": {
+      "activeIds": [
+        "hidden-caches-dec9-1",
+        "hidden-caches-gtamap-15",
+        "hidden-caches-dec6-vespucci-jetty",
+        "hidden-caches-gtamap-25",
+        "hidden-caches-dec9-5",
+        "hidden-caches-raton-canyon-north",
+        "hidden-caches-gtamap-68",
+        "hidden-caches-gtamap-69",
+        "hidden-caches-gtamap-84",
+        "hidden-caches-gtamap-100"
+      ],
+      "checkedAtUtc": "2026-12-09T06:00:00.000Z",
+      "validUntilUtc": "2026-12-10T06:00:00.000Z",
+      "source": "https://gtamap.io/gta-online/daily/hidden-caches/",
+      "confidence": "calculated_unconfirmed_in_game",
+      "sourceObservation": "Dec 9 dated provider coordinates; matched existing catalog within 2 units or added individual approximate point; not gameplay verified."
+    },
+    "smoke-products": {
+      "activeIds": [
+        "smoke-products-gtamap-2",
+        "smoke-products-procopio-truck-stop",
+        "smoke-products-gtamap-5",
+        "smoke-products-gtamap-6",
+        "smoke-products-kortz-center",
+        "smoke-products-gtamap-13",
+        "smoke-products-gtamap-19",
+        "smoke-products-gtamap-22",
+        "smoke-products-elysian-security-booth",
+        "smoke-products-sandy-shores-senora"
+      ],
+      "checkedAtUtc": "2026-12-09T06:00:00.000Z",
+      "validUntilUtc": "2026-12-10T06:00:00.000Z",
+      "source": "https://www.gtaboss.gg/gta-5-online/dailies",
+      "confidence": "calculated_unconfirmed_in_game",
+      "sourceObservation": "GTA Boss Today list; permanent coordinate catalog matched by location and historical numbering. Provider date inferred from other daily selections, not independently timestamped; approximate candidate, not gameplay verified."
+    },
+    "cayo-stashes": {
+      "activeIds": [
+        "cayo-stash-3",
+        "cayo-stash-20"
+      ],
+      "checkedAtUtc": "2026-12-09T06:00:00.000Z",
+      "validUntilUtc": "2026-12-10T06:00:00.000Z",
+      "source": "https://gtamap.io/gta-online/daily/buried-stashes/",
+      "confidence": "calculated_unconfirmed_in_game",
+      "sourceObservation": "December 9 dated GTAMap.io daily listing (06:00 UTC); both active IDs and XYZ coordinates match the catalog. Not independently gameplay verified."
+    },
+    "junk-skydives": {
+      "activeIds": [
+        "junk-skydives-lsia",
+        "junk-skydives-land-act-dam",
+        "junk-skydives-mount-josiah",
+        "junk-skydives-alta",
+        "junk-skydives-pillbox-hill",
+        "junk-skydives-cassidy-creek",
+        "junk-skydives-mount-chiliad",
+        "junk-skydives-grand-senora-desert",
+        "junk-skydives-rockford-hills",
+        "junk-skydives-gtadb-18"
+      ],
+      "checkedAtUtc": "2026-12-09T06:00:00.000Z",
+      "validUntilUtc": "2026-12-10T06:00:00.000Z",
+      "source": "https://www.gtaboss.gg/gta-5-online/dailies",
+      "confidence": "calculated_unconfirmed_in_game",
+      "sourceObservation": "GTA Boss Today list; permanent coordinate catalog matched by location and historical numbering. Provider date inferred from other daily selections, not independently timestamped; approximate candidate, not gameplay verified."
+    }
+  },
+  "checkedAtUtc": "2026-12-09T07:00:00.000Z",
+  "status": "partial-current-groups-calculated-not-gameplay-verified",
+  "notes": "Dec 9: 9/9 groups, 44/44 candidates; Smoke and Skydives use GTA Boss Today list with inferred date and historical coordinate mapping; not gameplay verified.",
+  "supportedGroups": [
+    "cayo-chests",
+    "gun-van",
+    "shipwreck",
+    "street-dealers",
+    "ls-tags",
+    "hidden-caches",
+    "smoke-products",
+    "cayo-stashes",
+    "junk-skydives"
+  ],
+  "catalog": [
+    {
+      "id": "gun-van-downtown-vinewood-276-67",
+      "activityId": "gun-van",
+      "name": "Gun Van · Downtown Vinewood",
+      "x": 275.5,
+      "y": 66.5,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/gun-van/",
+      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/gun-van",
+      "confidence": "source-crosschecked"
+    },
+    {
+      "id": "shipwreck-tataviam-2780-1107",
+      "activityId": "shipwreck",
+      "name": "Shipwreck · South of Palmer-Taylor Power Station",
+      "x": 2779.9,
+      "y": 1106.5,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/shipwreck/",
+      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/shipwreck",
+      "confidence": "source-crosschecked"
+    },
+    {
+      "id": "street-dealers-north-chumash-2177-4276",
+      "activityId": "street-dealers",
+      "name": "Street Dealer · Hookies",
+      "x": -2177.4,
+      "y": 4275.9,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/street-dealers/",
+      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/collectibles",
+      "confidence": "source-crosschecked"
+    },
+    {
+      "id": "street-dealers-chumash-3163-1116",
+      "activityId": "street-dealers",
+      "name": "Street Dealer · Chumash Plaza",
+      "x": -3162.9,
+      "y": 1115.6,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/street-dealers/",
+      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/collectibles",
+      "confidence": "source-crosschecked"
+    },
+    {
+      "id": "ls-tags-richman-glen-ltd",
+      "activityId": "ls-tags",
+      "name": "LS Tags · Richman Glen · LTD",
+      "x": -1834.4,
+      "y": 788.6,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/ls-tags/",
+      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/collectibles/ls-tags",
+      "confidence": "source-crosschecked"
+    },
+    {
+      "id": "ls-tags-rockford-hills-eugenics",
+      "activityId": "ls-tags",
+      "name": "LS Tags · Rockford Hills · Eugenics Incorporated",
+      "x": -942.4,
+      "y": -343.5,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/ls-tags/",
+      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/collectibles/ls-tags",
+      "confidence": "source-crosschecked"
+    },
+    {
+      "id": "ls-tags-sandy-shores-ace-liquor",
+      "activityId": "ls-tags",
+      "name": "LS Tags · Sandy Shores · Ace Liquor",
+      "x": 1411.1,
+      "y": 3608.8,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/ls-tags/",
+      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/collectibles/ls-tags",
+      "confidence": "source-crosschecked"
+    },
+    {
+      "id": "ls-tags-strawberry-gabrielas-market",
+      "activityId": "ls-tags",
+      "name": "LS Tags · Strawberry · Gabriela's Market",
+      "x": 38,
+      "y": -1469.2,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/ls-tags/",
+      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/collectibles/ls-tags",
+      "confidence": "source-crosschecked"
+    },
+    {
+      "id": "ls-tags-tataviam-bishops-chicken",
+      "activityId": "ls-tags",
+      "name": "LS Tags · Tataviam Mountains · Bishop's Chicken",
+      "x": 2581,
+      "y": 487.5,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/ls-tags/",
+      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/collectibles/ls-tags",
+      "confidence": "source-crosschecked"
+    },
+    {
+      "id": "hidden-caches-lago-zancudo-south",
+      "activityId": "hidden-caches",
+      "name": "Hidden Cache · lago zancudo south",
+      "x": -3295.6,
+      "y": 2020.8,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/hidden-caches/",
+      "comparisonSource": "https://gtamap.net/gta-online/daily/hidden-caches",
+      "confidence": "source-crosschecked"
+    },
+    {
+      "id": "hidden-caches-lago-zancudo-mouth",
+      "activityId": "hidden-caches",
+      "name": "Hidden Cache · lago zancudo mouth",
+      "x": -3020.1,
+      "y": 2527,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/hidden-caches/",
+      "comparisonSource": "https://gtamap.net/gta-online/daily/hidden-caches",
+      "confidence": "source-crosschecked"
+    },
+    {
+      "id": "hidden-caches-lago-zancudo-north",
+      "activityId": "hidden-caches",
+      "name": "Hidden Cache · lago zancudo north",
+      "x": -3183.3,
+      "y": 3051.8,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/hidden-caches/",
+      "comparisonSource": "https://gtamap.net/gta-online/daily/hidden-caches",
+      "confidence": "source-crosschecked"
+    },
+    {
+      "id": "hidden-caches-fort-zancudo-west",
+      "activityId": "hidden-caches",
+      "name": "Hidden Cache · fort zancudo west",
+      "x": -3270.3,
+      "y": 3670.7,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/hidden-caches/",
+      "comparisonSource": "https://gtamap.net/gta-online/daily/hidden-caches",
+      "confidence": "source-crosschecked"
+    },
+    {
+      "id": "hidden-caches-north-chumash",
+      "activityId": "hidden-caches",
+      "name": "Hidden Cache · north chumash",
+      "x": -2860.8,
+      "y": 3912.3,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/hidden-caches/",
+      "comparisonSource": "https://gtamap.net/gta-online/daily/hidden-caches",
+      "confidence": "source-crosschecked"
+    },
+    {
+      "id": "hidden-caches-raton-canyon-south",
+      "activityId": "hidden-caches",
+      "name": "Hidden Cache · raton canyon south",
+      "x": -2752.2,
+      "y": 4572.6,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/hidden-caches/",
+      "comparisonSource": "https://gtamap.net/gta-online/daily/hidden-caches",
+      "confidence": "source-crosschecked"
+    },
+    {
+      "id": "hidden-caches-raton-canyon-north",
+      "activityId": "hidden-caches",
+      "name": "Hidden Cache · raton canyon north",
+      "x": -2407.7,
+      "y": 4898.8,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/hidden-caches/",
+      "comparisonSource": "https://gtamap.net/gta-online/daily/hidden-caches",
+      "confidence": "source-crosschecked"
+    },
+    {
+      "id": "hidden-caches-paleto-cove",
+      "activityId": "hidden-caches",
+      "name": "Hidden Cache · paleto cove",
+      "x": -1408.6,
+      "y": 5734.1,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/hidden-caches/",
+      "comparisonSource": "https://gtamap.net/gta-online/daily/hidden-caches",
+      "confidence": "source-crosschecked"
+    },
+    {
+      "id": "hidden-caches-paleto-forest",
+      "activityId": "hidden-caches",
+      "name": "Hidden Cache · paleto forest",
+      "x": -1008.7,
+      "y": 6531.7,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/hidden-caches/",
+      "comparisonSource": "https://gtamap.net/gta-online/daily/hidden-caches",
+      "confidence": "source-crosschecked"
+    },
+    {
+      "id": "hidden-caches-paleto-bay",
+      "activityId": "hidden-caches",
+      "name": "Hidden Cache · paleto bay",
+      "x": -811.5,
+      "y": 6667.6,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/hidden-caches/",
+      "comparisonSource": "https://gtamap.net/gta-online/daily/hidden-caches",
+      "confidence": "source-crosschecked"
+    },
+    {
+      "activityId": "smoke-products",
+      "id": "smoke-products-procopio-truck-stop",
+      "name": "Smoke on the Water · Procopio Truck Stop",
+      "x": 1734.1,
+      "y": 6409.9,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/smoke-on-the-water/",
+      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/dailies",
+      "confidence": "source-crosschecked"
+    },
+    {
+      "activityId": "smoke-products",
+      "id": "smoke-products-kortz-center",
+      "name": "Smoke on the Water · Kortz Center",
+      "x": -2256.6,
+      "y": 242,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/smoke-on-the-water/",
+      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/dailies",
+      "confidence": "source-crosschecked"
+    },
+    {
+      "activityId": "smoke-products",
+      "id": "smoke-products-vinewood-bowl",
+      "name": "Smoke on the Water · Vinewood Bowl",
+      "x": 834.3,
+      "y": 506.6,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/smoke-on-the-water/",
+      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/dailies",
+      "confidence": "source-crosschecked"
+    },
+    {
+      "activityId": "smoke-products",
+      "id": "smoke-products-west-mirror-drive",
+      "name": "Smoke on the Water · West Mirror Drive",
+      "x": 977.3,
+      "y": -739.3,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/smoke-on-the-water/",
+      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/dailies",
+      "confidence": "source-crosschecked"
+    },
+    {
+      "activityId": "smoke-products",
+      "id": "smoke-products-gentry-manor",
+      "name": "Smoke on the Water · Gentry Manor",
+      "x": -39.9,
+      "y": 345.2,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/smoke-on-the-water/",
+      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/dailies",
+      "confidence": "source-crosschecked"
+    },
+    {
+      "activityId": "smoke-products",
+      "id": "smoke-products-rockford-tennis",
+      "name": "Smoke on the Water · Rockford Hills tennis court",
+      "x": -1291.3,
+      "y": -114.8,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/smoke-on-the-water/",
+      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/dailies",
+      "confidence": "source-crosschecked"
+    },
+    {
+      "activityId": "smoke-products",
+      "id": "smoke-products-cockingend-drive",
+      "name": "Smoke on the Water · Cockingend Drive",
+      "x": -963.8,
+      "y": 449,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/smoke-on-the-water/",
+      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/dailies",
+      "confidence": "source-crosschecked"
+    },
+    {
+      "activityId": "smoke-products",
+      "id": "smoke-products-elysian-security-booth",
+      "name": "Smoke on the Water · Elysian Island security booth",
+      "x": 243.3,
+      "y": -2939.2,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/smoke-on-the-water/",
+      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/dailies",
+      "confidence": "source-crosschecked"
+    },
+    {
+      "activityId": "smoke-products",
+      "id": "smoke-products-fudge-lane",
+      "name": "Smoke on the Water · Fudge Lane",
+      "x": 1429.2,
+      "y": -1494.4,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/smoke-on-the-water/",
+      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/dailies",
+      "confidence": "source-crosschecked"
+    },
+    {
+      "activityId": "smoke-products",
+      "id": "smoke-products-sandy-shores-senora",
+      "name": "Smoke on the Water · Grand Senora Desert",
+      "x": 2051.7,
+      "y": 3409.9,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/smoke-on-the-water/",
+      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/dailies",
+      "confidence": "source-crosschecked"
+    },
+    {
+      "id": "gun-van-thomson-scrapyard-2340-3054",
+      "activityId": "gun-van",
+      "name": "Gun Van · Thomson Scrapyard",
+      "x": 2340.4,
+      "y": 3054.2,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/gun-van/",
+      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/gun-van",
+      "confidence": "source-crosschecked"
+    },
+    {
+      "id": "shipwreck-tataviam-truckstop-2784-83",
+      "activityId": "shipwreck",
+      "name": "Shipwreck · Tataviam Truckstop coast",
+      "x": 2783.5,
+      "y": 82.6,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/shipwreck/",
+      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/shipwreck",
+      "confidence": "source-crosschecked"
+    },
+    {
+      "id": "street-dealers-del-perro-pier-1667-1080",
+      "activityId": "street-dealers",
+      "name": "Street Dealer · Pleasure Pier",
+      "x": -1666.6,
+      "y": -1080,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/street-dealers/",
+      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/dailies",
+      "confidence": "source-crosschecked"
+    },
+    {
+      "id": "street-dealers-rockford-hills-760-208",
+      "activityId": "street-dealers",
+      "name": "Street Dealer · Rockford Hills",
+      "x": -759.7,
+      "y": -208.4,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/street-dealers/",
+      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/dailies",
+      "confidence": "source-crosschecked"
+    },
+    {
+      "id": "ls-tags-gtamap-6",
+      "activityId": "ls-tags",
+      "name": "El Burro Heights fire station #6",
+      "x": 1209.1,
+      "y": -1505.6,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/ls-tags/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "ls-tags-gtamap-28",
+      "activityId": "ls-tags",
+      "name": "Galileo Observatory #28",
+      "x": -481.1,
+      "y": 1112.6,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/ls-tags/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "ls-tags-gtamap-29",
+      "activityId": "ls-tags",
+      "name": "Vinewood Bowl #29",
+      "x": 760.2,
+      "y": 584,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/ls-tags/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "hidden-caches-gtamap-51",
+      "activityId": "hidden-caches",
+      "name": "Paleto Bay #51",
+      "x": -420.1,
+      "y": 7224.1,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/hidden-caches/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "hidden-caches-gtamap-53",
+      "activityId": "hidden-caches",
+      "name": "Paleto Bay #53",
+      "x": 425.8,
+      "y": 7385.2,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/hidden-caches/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "hidden-caches-gtamap-54",
+      "activityId": "hidden-caches",
+      "name": "Paleto Bay #54",
+      "x": 556.1,
+      "y": 7158.9,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/hidden-caches/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "hidden-caches-gtamap-57",
+      "activityId": "hidden-caches",
+      "name": "Mount Chiliad #57",
+      "x": 1441.5,
+      "y": 6828.5,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/hidden-caches/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "hidden-caches-gtamap-58",
+      "activityId": "hidden-caches",
+      "name": "Mount Chiliad #58",
+      "x": 1820.3,
+      "y": 7017.1,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/hidden-caches/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "hidden-caches-gtamap-59",
+      "activityId": "hidden-caches",
+      "name": "Mount Chiliad #59",
+      "x": 2396,
+      "y": 6939.9,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/hidden-caches/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "hidden-caches-gtamap-60",
+      "activityId": "hidden-caches",
+      "name": "Heart Attacks Beach #60",
+      "x": 2475.2,
+      "y": 6704.7,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/hidden-caches/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "hidden-caches-gtamap-61",
+      "activityId": "hidden-caches",
+      "name": "Heart Attacks Beach #61",
+      "x": 2696.6,
+      "y": 6655.2,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/hidden-caches/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "hidden-caches-gtamap-62",
+      "activityId": "hidden-caches",
+      "name": "Mount Gordo #62",
+      "x": 3049.3,
+      "y": 6549.2,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/hidden-caches/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "hidden-caches-gtamap-63",
+      "activityId": "hidden-caches",
+      "name": "Mount Gordo #63",
+      "x": 3411.3,
+      "y": 6308.5,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/hidden-caches/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "smoke-products-gtamap-6",
+      "activityId": "smoke-products",
+      "name": "Fort Zancudo #6",
+      "x": -2226.6,
+      "y": 3409.3,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/smoke-on-the-water/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "smoke-products-gtamap-10",
+      "activityId": "smoke-products",
+      "name": "Tongva Valley #10",
+      "x": -1502.7,
+      "y": 1530.2,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/smoke-on-the-water/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "smoke-products-gtamap-19",
+      "activityId": "smoke-products",
+      "name": "Davis #19",
+      "x": 59,
+      "y": -1936.6,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/smoke-on-the-water/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "smoke-products-gtamap-21",
+      "activityId": "smoke-products",
+      "name": "LSIA #21",
+      "x": -1049.7,
+      "y": -2732.2,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/smoke-on-the-water/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "smoke-products-gtamap-25",
+      "activityId": "smoke-products",
+      "name": "Burton Station #25",
+      "x": -248.4,
+      "y": -335.1,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/smoke-on-the-water/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "smoke-products-gtamap-29",
+      "activityId": "smoke-products",
+      "name": "La Mesa #29",
+      "x": 835.4,
+      "y": -1224.9,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/smoke-on-the-water/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "gun-van-paleto-forest-790-5401",
+      "activityId": "gun-van",
+      "name": "Gun Van · Paleto Forest Lumber Yard",
+      "x": -789.7,
+      "y": 5400.9,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/",
+      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/gun-van",
+      "confidence": "source-crosschecked"
+    },
+    {
+      "id": "ls-tags-gtamap-3",
+      "activityId": "ls-tags",
+      "name": "LS Tags · Cypress Flats",
+      "x": 819.4,
+      "y": -2227.2,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/ls-tags/",
+      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/collectibles",
+      "confidence": "source-crosschecked"
+    },
+    {
+      "id": "ls-tags-gtamap-8",
+      "activityId": "ls-tags",
+      "name": "LS Tags · Grapeseed Wonderama",
+      "x": 1723.1,
+      "y": 4790.2,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/ls-tags/",
+      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/collectibles",
+      "confidence": "source-crosschecked"
+    },
+    {
+      "id": "ls-tags-gtamap-9",
+      "activityId": "ls-tags",
+      "name": "LS Tags · Harmony Liquor Jr Market",
+      "x": 575.3,
+      "y": 2676.8,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/ls-tags/",
+      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/collectibles",
+      "confidence": "source-crosschecked"
+    },
+    {
+      "id": "ls-tags-gtamap-11",
+      "activityId": "ls-tags",
+      "name": "LS Tags · La Mesa",
+      "x": 845.3,
+      "y": -1203,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/ls-tags/",
+      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/collectibles",
+      "confidence": "source-crosschecked"
+    },
+    {
+      "id": "ls-tags-gtamap-30",
+      "activityId": "ls-tags",
+      "name": "LS Tags · West Vinewood",
+      "x": -359.7,
+      "y": 141.5,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/ls-tags/",
+      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/collectibles",
+      "confidence": "source-crosschecked"
+    },
+    {
+      "id": "shipwreck-el-burro-1818-2718",
+      "activityId": "shipwreck",
+      "name": "El Burro Heights",
+      "x": 1818.4,
+      "y": -2718.4,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/shipwreck/",
+      "comparisonSource": "https://gtadb.net/gta-online-map/interactive/",
+      "confidence": "source-crosschecked"
+    },
+    {
+      "id": "street-dealers-mirror-park-1173-388",
+      "activityId": "street-dealers",
+      "name": "Mirror Park",
+      "x": 1173.1,
+      "y": -388.3,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/street-dealers/",
+      "comparisonSource": "https://gtamap.net/gta-online/daily/street-dealers",
+      "confidence": "source-crosschecked"
+    },
+    {
+      "id": "street-dealers-cape-catfish-3729-4525",
+      "activityId": "street-dealers",
+      "name": "Cape Catfish",
+      "x": 3729.3,
+      "y": 4524.9,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/street-dealers/",
+      "comparisonSource": "https://gtamap.net/gta-online/daily/street-dealers",
+      "confidence": "source-crosschecked"
+    },
+    {
+      "id": "street-dealers-lago-zancudo-2521-2312",
+      "activityId": "street-dealers",
+      "name": "Lago Zancudo",
+      "x": -2521.2,
+      "y": 2311.8,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/street-dealers/",
+      "comparisonSource": "https://gtamap.net/gta-online/daily/street-dealers",
+      "confidence": "source-crosschecked"
+    },
+    {
+      "id": "hidden-caches-gtamap-64",
+      "activityId": "hidden-caches",
+      "name": "Hidden Cache 64 · Mount Gordo",
+      "x": 3770.5,
+      "y": 5838.5,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/hidden-caches/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "hidden-caches-gtamap-65",
+      "activityId": "hidden-caches",
+      "name": "Hidden Cache 65 · Mount Gordo",
+      "x": 3625,
+      "y": 5543.2,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/hidden-caches/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "hidden-caches-gtamap-71",
+      "activityId": "hidden-caches",
+      "name": "Hidden Cache 71 · San Chianski",
+      "x": 3986.1,
+      "y": 3867.6,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/hidden-caches/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "hidden-caches-gtamap-72",
+      "activityId": "hidden-caches",
+      "name": "Hidden Cache 72 · Humane Labs",
+      "x": 3846,
+      "y": 3683.5,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/hidden-caches/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "hidden-caches-gtamap-73",
+      "activityId": "hidden-caches",
+      "name": "Hidden Cache 73 · San Chianski",
+      "x": 4130.3,
+      "y": 3530.8,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/hidden-caches/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "hidden-caches-gtamap-74",
+      "activityId": "hidden-caches",
+      "name": "Hidden Cache 74 · Humane Labs",
+      "x": 3897.8,
+      "y": 3050.8,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/hidden-caches/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "hidden-caches-gtamap-75",
+      "activityId": "hidden-caches",
+      "name": "Hidden Cache 75 · Ron Alternates Wind Farm",
+      "x": 3751,
+      "y": 2672.4,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/hidden-caches/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "hidden-caches-gtamap-77",
+      "activityId": "hidden-caches",
+      "name": "Hidden Cache 77 · Ron Alternates Wind Farm",
+      "x": 3559.2,
+      "y": 2070.1,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/hidden-caches/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "hidden-caches-gtamap-80",
+      "activityId": "hidden-caches",
+      "name": "Hidden Cache 80 · Tataviam Mountains",
+      "x": 3410.8,
+      "y": 1225.3,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/hidden-caches/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "hidden-caches-gtamap-83",
+      "activityId": "hidden-caches",
+      "name": "Hidden Cache 83 · Tataviam Mountains",
+      "x": 3373.4,
+      "y": 323.8,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/hidden-caches/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "smoke-products-gtamap-2",
+      "activityId": "smoke-products",
+      "name": "Smoke Product · Paleto Forest",
+      "x": -778.3,
+      "y": 5594.4,
+      "sourceUrl": "https://www.gtaboss.gg/gta-5-online/collectibles",
+      "comparisonSource": "https://gtamap.io/gta-online/daily/smoke-on-the-water/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "smoke-products-gtamap-5",
+      "activityId": "smoke-products",
+      "name": "Smoke Product · RON Wind Farm",
+      "x": 2339.1,
+      "y": 2548.2,
+      "sourceUrl": "https://www.gtaboss.gg/gta-5-online/collectibles",
+      "comparisonSource": "https://gtamap.io/gta-online/daily/smoke-on-the-water/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "smoke-products-gtamap-9",
+      "activityId": "smoke-products",
+      "name": "Smoke Product · Tataviam Truckstop",
+      "x": 2557,
+      "y": 380.1,
+      "sourceUrl": "https://www.gtaboss.gg/gta-5-online/collectibles",
+      "comparisonSource": "https://gtamap.io/gta-online/daily/smoke-on-the-water/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "smoke-products-gtamap-17",
+      "activityId": "smoke-products",
+      "name": "Smoke Product · Raven Slaughterhouse",
+      "x": 955.2,
+      "y": -2252.7,
+      "sourceUrl": "https://www.gtaboss.gg/gta-5-online/collectibles",
+      "comparisonSource": "https://gtamap.io/gta-online/daily/smoke-on-the-water/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "smoke-products-gtamap-24",
+      "activityId": "smoke-products",
+      "name": "Smoke Product · Pillbox Hill",
+      "x": 101.6,
+      "y": -1074.4,
+      "sourceUrl": "https://www.gtaboss.gg/gta-5-online/collectibles",
+      "comparisonSource": "https://gtamap.io/gta-online/daily/smoke-on-the-water/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "gun-van-little-seoul-478-742",
+      "activityId": "gun-van",
+      "name": "Gun Van · Little Seoul",
+      "x": -478,
+      "y": -741.5,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/",
+      "comparisonSource": "https://gtamap.net/gta-online/daily/gun-van",
+      "confidence": "source-crosschecked"
+    },
+    {
+      "id": "street-dealers-gtamap-3",
+      "activityId": "street-dealers",
+      "name": "Harmony #3",
+      "x": 178.3,
+      "y": 3086.3,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/street-dealers/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "street-dealers-gtamap-27",
+      "activityId": "street-dealers",
+      "name": "Tataviam Truckstop #27",
+      "x": 2588,
+      "y": 433.7,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/street-dealers/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "street-dealers-gtamap-38",
+      "activityId": "street-dealers",
+      "name": "Hawick #38",
+      "x": 198.7,
+      "y": -167.1,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/street-dealers/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "ls-tags-gtamap-14",
+      "activityId": "ls-tags",
+      "name": "Little Seoul #14",
+      "x": -501.3,
+      "y": -684.4,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/ls-tags/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "ls-tags-gtamap-15",
+      "activityId": "ls-tags",
+      "name": "LSIA #15",
+      "x": -977.7,
+      "y": -2639.6,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/ls-tags/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "ls-tags-gtamap-17",
+      "activityId": "ls-tags",
+      "name": "North Chumash #17",
+      "x": -2220,
+      "y": 4222.5,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/ls-tags/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "ls-tags-gtamap-19",
+      "activityId": "ls-tags",
+      "name": "Paleto Bay #19",
+      "x": 1.8,
+      "y": 6410.2,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/ls-tags/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "hidden-caches-gtamap-12",
+      "activityId": "hidden-caches",
+      "name": "LSIA #12",
+      "x": -575.7,
+      "y": -3132.9,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/hidden-caches/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "hidden-caches-gtamap-17",
+      "activityId": "hidden-caches",
+      "name": "LSIA #17",
+      "x": -1873,
+      "y": -2087.9,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/hidden-caches/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "hidden-caches-gtamap-86",
+      "activityId": "hidden-caches",
+      "name": "Tataviam Mountains #86",
+      "x": 3153,
+      "y": -261.3,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/hidden-caches/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "hidden-caches-gtamap-87",
+      "activityId": "hidden-caches",
+      "name": "Tataviam Mountains #87",
+      "x": 3192.4,
+      "y": -367.9,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/hidden-caches/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "hidden-caches-gtamap-89",
+      "activityId": "hidden-caches",
+      "name": "NOOSE #89",
+      "x": 3178.7,
+      "y": -988.7,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/hidden-caches/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "hidden-caches-gtamap-90",
+      "activityId": "hidden-caches",
+      "name": "NOOSE #90",
+      "x": 2701.9,
+      "y": -1365.8,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/hidden-caches/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "hidden-caches-gtamap-91",
+      "activityId": "hidden-caches",
+      "name": "Palomino Highlands #91",
+      "x": 3045.4,
+      "y": -1683,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/hidden-caches/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "hidden-caches-gtamap-92",
+      "activityId": "hidden-caches",
+      "name": "Palomino Highlands #92",
+      "x": 2952.8,
+      "y": -2313.1,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/hidden-caches/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "hidden-caches-gtamap-94",
+      "activityId": "hidden-caches",
+      "name": "El Burro Heights #94",
+      "x": 2361.2,
+      "y": -2728.1,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/hidden-caches/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "hidden-caches-gtamap-95",
+      "activityId": "hidden-caches",
+      "name": "Terminal #95",
+      "x": 1824,
+      "y": -2973.2,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/hidden-caches/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "smoke-products-gtamap-4",
+      "activityId": "smoke-products",
+      "name": "Smoke on the Water · Grand Senora Desert",
+      "x": 468.4,
+      "y": 3553.3,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/smoke-on-the-water/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "smoke-products-gtamap-8",
+      "activityId": "smoke-products",
+      "name": "Smoke on the Water · Harmony",
+      "x": 466.4,
+      "y": 2608.1,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/smoke-on-the-water/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "smoke-products-gtamap-15",
+      "activityId": "smoke-products",
+      "name": "Smoke on the Water · Vespucci Beach",
+      "x": -1107.3,
+      "y": -1699,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/smoke-on-the-water/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "smoke-products-gtamap-16",
+      "activityId": "smoke-products",
+      "name": "Smoke on the Water · Pacific Bluffs",
+      "x": -1908.9,
+      "y": -581,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/smoke-on-the-water/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "shipwreck-cypress-flats-987-2681",
+      "activityId": "shipwreck",
+      "name": "Shipwreck · Cypress Flats shoreline / Terminal",
+      "x": 987.4,
+      "y": -2681,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/shipwreck/",
+      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/collectibles",
+      "confidence": "source-crosschecked"
+    },
+    {
+      "id": "junk-skydives-fib-headquarters",
+      "activityId": "junk-skydives",
+      "name": "Junk Energy Skydive · FIB Headquarters",
+      "x": 153.6,
+      "y": -721.1,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/junk-energy-skydives/",
+      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/dailies",
+      "confidence": "approximate",
+      "sourceObservation": "GTA Boss Nov 30 #2; GTAMap.io named activation coordinates; GTALens permanent identity crosswalk, not current activity confirmation."
+    },
+    {
+      "id": "junk-skydives-rockford-hills",
+      "activityId": "junk-skydives",
+      "name": "Junk Energy Skydive · Rockford Hills",
+      "x": -812.5,
+      "y": 299.8,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/junk-energy-skydives/",
+      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/dailies",
+      "confidence": "approximate",
+      "sourceObservation": "GTA Boss Nov 30 #3; GTAMap.io named activation coordinates; GTALens permanent identity crosswalk, not current activity confirmation."
+    },
+    {
+      "id": "junk-skydives-mount-josiah",
+      "activityId": "junk-skydives",
+      "name": "Junk Energy Skydive · Mount Josiah",
+      "x": -1223.3,
+      "y": 3856.4,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/junk-energy-skydives/",
+      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/dailies",
+      "confidence": "approximate",
+      "sourceObservation": "GTA Boss Nov 30 #4; GTAMap.io named activation coordinates; GTALens permanent identity crosswalk, not current activity confirmation."
+    },
+    {
+      "id": "junk-skydives-mount-chiliad",
+      "activityId": "junk-skydives",
+      "name": "Junk Energy Skydive · Mount Chiliad",
+      "x": 426.3,
+      "y": 5612.7,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/junk-energy-skydives/",
+      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/dailies",
+      "confidence": "approximate",
+      "sourceObservation": "GTA Boss Nov 30 #5; GTAMap.io named activation coordinates; GTALens permanent identity crosswalk, not current activity confirmation."
+    },
+    {
+      "id": "junk-skydives-alamo-sea",
+      "activityId": "junk-skydives",
+      "name": "Junk Energy Skydive · Alamo Sea",
+      "x": 503.8,
+      "y": 5506.4,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/junk-energy-skydives/",
+      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/dailies",
+      "confidence": "approximate",
+      "sourceObservation": "GTA Boss Nov 30 #6; GTAMap.io named activation coordinates; GTALens permanent identity crosswalk, not current activity confirmation."
+    },
+    {
+      "id": "junk-skydives-procopio-beach",
+      "activityId": "junk-skydives",
+      "name": "Junk Energy Skydive · Procopio Beach",
+      "x": 813.5,
+      "y": 5720.6,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/junk-energy-skydives/",
+      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/dailies",
+      "confidence": "approximate",
+      "sourceObservation": "GTA Boss Nov 30 #7; GTAMap.io named activation coordinates; GTALens permanent identity crosswalk, not current activity confirmation."
+    },
+    {
+      "id": "junk-skydives-mckenzie-field",
+      "activityId": "junk-skydives",
+      "name": "Junk Energy Skydive · McKenzie Field",
+      "x": 2033.5,
+      "y": 4733.4,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/junk-energy-skydives/",
+      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/dailies",
+      "confidence": "approximate",
+      "sourceObservation": "GTA Boss Nov 30 #10; GTAMap.io named activation coordinates; GTALens permanent identity crosswalk, not current activity confirmation."
+    },
+    {
+      "id": "junk-skydives-palmer-taylor",
+      "activityId": "junk-skydives",
+      "name": "Junk Energy Skydive · Palmer-Taylor Power Station",
+      "x": 2790.4,
+      "y": 1465.6,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/junk-energy-skydives/",
+      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/dailies",
+      "confidence": "approximate",
+      "sourceObservation": "GTA Boss Nov 30 #12; GTAMap.io named activation coordinates; GTALens permanent identity crosswalk, not current activity confirmation."
+    },
+    {
+      "id": "junk-skydives-alta",
+      "activityId": "junk-skydives",
+      "name": "Junk Energy Skydive · Alta",
+      "x": 261.6,
+      "y": -209.3,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/junk-energy-skydives/",
+      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/dailies",
+      "confidence": "approximate",
+      "sourceObservation": "GTA Boss Nov 30 #19; GTAMap.io named activation coordinates; GTALens permanent identity crosswalk, not current activity confirmation."
+    },
+    {
+      "id": "junk-skydives-baytree-canyon",
+      "activityId": "junk-skydives",
+      "name": "Junk Energy Skydive · Baytree Canyon",
+      "x": 736,
+      "y": 1303.2,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/junk-energy-skydives/",
+      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/dailies",
+      "confidence": "approximate",
+      "sourceObservation": "GTA Boss Nov 30 #22; GTAMap.io named activation coordinates; GTALens permanent identity crosswalk, not current activity confirmation."
+    },
+    {
+      "id": "gun-van-murrieta-heights-1137-1359",
+      "activityId": "gun-van",
+      "name": "Gun Van · Murrieta Heights",
+      "x": 1137.4,
+      "y": -1358.7,
+      "sourceUrl": "https://gtamap.io/pt/gta-online/daily/",
+      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/gun-van",
+      "confidence": "source-crosschecked"
+    },
+    {
+      "id": "street-dealers-gtamap-48",
+      "activityId": "street-dealers",
+      "name": "Great Chaparral",
+      "x": 167,
+      "y": 2228.9,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/street-dealers/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "street-dealers-gtamap-31",
+      "activityId": "street-dealers",
+      "name": "RON Wind Farm",
+      "x": 2351.6,
+      "y": 2524.2,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/street-dealers/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "street-dealers-gtamap-6",
+      "activityId": "street-dealers",
+      "name": "Procopio Truck Stop",
+      "x": 1594.9,
+      "y": 6452.8,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/street-dealers/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "ls-tags-gtamap-1",
+      "activityId": "ls-tags",
+      "name": "Alta café",
+      "x": 369.6,
+      "y": -326.8,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/ls-tags/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "ls-tags-gtamap-16",
+      "activityId": "ls-tags",
+      "name": "Mirror Park LTD",
+      "x": 1165.2,
+      "y": -314.1,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/ls-tags/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "ls-tags-gtamap-23",
+      "activityId": "ls-tags",
+      "name": "You Tool",
+      "x": 2741.6,
+      "y": 3453.5,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/ls-tags/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "hidden-caches-gtamap-26",
+      "activityId": "hidden-caches",
+      "name": "Pacific Bluffs",
+      "x": -3205.5,
+      "y": -144.9,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/hidden-caches/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "hidden-caches-gtamap-43",
+      "activityId": "hidden-caches",
+      "name": "Paleto Cove",
+      "x": -1760.5,
+      "y": 5721.3,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/hidden-caches/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "hidden-caches-gtamap-46",
+      "activityId": "hidden-caches",
+      "name": "Paleto Forest",
+      "x": -1293.9,
+      "y": 5886.8,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/hidden-caches/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "hidden-caches-gtamap-52",
+      "activityId": "hidden-caches",
+      "name": "Paleto Bay",
+      "x": -6,
+      "y": 7464.3,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/hidden-caches/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "hidden-caches-gtamap-66",
+      "activityId": "hidden-caches",
+      "name": "Mount Gordo",
+      "x": 3627.2,
+      "y": 5286.1,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/hidden-caches/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "hidden-caches-gtamap-67",
+      "activityId": "hidden-caches",
+      "name": "San Chianski north",
+      "x": 3978.6,
+      "y": 4987.3,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/hidden-caches/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "hidden-caches-gtamap-68",
+      "activityId": "hidden-caches",
+      "name": "San Chianski south",
+      "x": 3995.5,
+      "y": 4859,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/hidden-caches/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "hidden-caches-gtamap-70",
+      "activityId": "hidden-caches",
+      "name": "Cape Catfish offshore",
+      "x": 4218.1,
+      "y": 4116.6,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/hidden-caches/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "hidden-caches-gtamap-76",
+      "activityId": "hidden-caches",
+      "name": "Davis Quartz offshore",
+      "x": 3795.9,
+      "y": 2327.8,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/hidden-caches/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "hidden-caches-gtamap-79",
+      "activityId": "hidden-caches",
+      "name": "Palmer-Taylor offshore",
+      "x": 3247.8,
+      "y": 1395,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/hidden-caches/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "shipwreck-paleto-cove-sonar-dock",
+      "activityId": "shipwreck",
+      "name": "Paleto Cove · north of Sonar Collections Dock",
+      "x": -1356.3,
+      "y": 5379.1,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/shipwreck/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "smoke-products-gtamap-1",
+      "activityId": "smoke-products",
+      "name": "Grapeseed",
+      "x": 2652.1,
+      "y": 4246.6,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/smoke-on-the-water/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "smoke-products-gtamap-12",
+      "activityId": "smoke-products",
+      "name": "Chumash Plaza",
+      "x": -3172.7,
+      "y": 1073.1,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/smoke-on-the-water/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "smoke-products-gtamap-22",
+      "activityId": "smoke-products",
+      "name": "Vespucci Canals",
+      "x": -873.6,
+      "y": -872.2,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/smoke-on-the-water/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "junk-skydives-la-puerta",
+      "activityId": "junk-skydives",
+      "name": "La Puerta",
+      "x": -782.2,
+      "y": -1452.3,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/junk-energy-skydives/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "junk-skydives-paleto-bay",
+      "activityId": "junk-skydives",
+      "name": "Paleto Bay",
+      "x": -136.6,
+      "y": 6357,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/junk-energy-skydives/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "junk-skydives-grand-senora-desert",
+      "activityId": "junk-skydives",
+      "name": "Grand Senora Desert",
+      "x": 743,
+      "y": 2535.9,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/junk-energy-skydives/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "junk-skydives-la-mesa",
+      "activityId": "junk-skydives",
+      "name": "La Mesa",
+      "x": 739.4,
+      "y": -1223.2,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/junk-energy-skydives/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "junk-skydives-land-act-dam",
+      "activityId": "junk-skydives",
+      "name": "Land Act Dam",
+      "x": 2555.3,
+      "y": 301.1,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/junk-energy-skydives/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "junk-skydives-zancudo-river",
+      "activityId": "junk-skydives",
+      "name": "Zancudo River",
+      "x": -1143.6,
+      "y": 2683.3,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/junk-energy-skydives/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "junk-skydives-vespucci-canals",
+      "activityId": "junk-skydives",
+      "name": "Vespucci Canals",
+      "x": -917.6,
+      "y": -1155.1,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/junk-energy-skydives/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "gun-van-palmer-taylor-2667-1469",
+      "activityId": "gun-van",
+      "name": "Gun Van · Palmer-Taylor Power Station",
+      "x": 2666.8,
+      "y": 1469.3,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/",
+      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/gun-van",
+      "confidence": "source-crosschecked"
+    },
+    {
+      "id": "ls-tags-gtamap-5",
+      "activityId": "ls-tags",
+      "name": "Del Perro Pier",
+      "x": -1636.3,
+      "y": -1063.9,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/ls-tags/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "ls-tags-gtamap-7",
+      "activityId": "ls-tags",
+      "name": "Grapeseed motorcycle clubhouse",
+      "x": 2469.8,
+      "y": 4082.9,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/ls-tags/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "ls-tags-gtamap-26",
+      "activityId": "ls-tags",
+      "name": "Sandy Shores barber shop",
+      "x": 1929,
+      "y": 3736.6,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/ls-tags/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "shipwreck-north-chumash-cassidy-creek",
+      "activityId": "shipwreck",
+      "name": "Shipwreck · Cassidy Creek mouth, North Chumash",
+      "x": -2198,
+      "y": 4606.6,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/shipwreck/",
+      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/shipwreck",
+      "confidence": "source-crosschecked"
+    },
+    {
+      "id": "hidden-caches-gtamap-5",
+      "activityId": "hidden-caches",
+      "name": "Hidden Cache · Terminal",
+      "x": 668.4,
+      "y": -3173.1,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/hidden-caches/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "hidden-caches-gtamap-7",
+      "activityId": "hidden-caches",
+      "name": "Hidden Cache · Elysian Island canal",
+      "x": 423.3,
+      "y": -2864.3,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/hidden-caches/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "hidden-caches-gtamap-10",
+      "activityId": "hidden-caches",
+      "name": "Hidden Cache · Elysian Island offshore",
+      "x": -29.2,
+      "y": -3484.2,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/hidden-caches/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "hidden-caches-gtamap-41",
+      "activityId": "hidden-caches",
+      "name": "Hidden Cache · Raton Canyon",
+      "x": -2318.3,
+      "y": 4976.1,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/hidden-caches/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "hidden-caches-gtamap-44",
+      "activityId": "hidden-caches",
+      "name": "Hidden Cache · Paleto Cove",
+      "x": -1551.1,
+      "y": 5558.5,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/hidden-caches/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "hidden-caches-gtamap-55",
+      "activityId": "hidden-caches",
+      "name": "Hidden Cache · Procopio Beach",
+      "x": 806.9,
+      "y": 6846.9,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/hidden-caches/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "hidden-caches-gtamap-56",
+      "activityId": "hidden-caches",
+      "name": "Hidden Cache · Mount Chiliad offshore",
+      "x": 1061.5,
+      "y": 7157.5,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/hidden-caches/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "hidden-caches-gtamap-81",
+      "activityId": "hidden-caches",
+      "name": "Hidden Cache · Tataviam Mountains",
+      "x": 2981.1,
+      "y": 843.8,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/hidden-caches/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "hidden-caches-gtamap-84",
+      "activityId": "hidden-caches",
+      "name": "Hidden Cache · Tataviam Truckstop offshore",
+      "x": 3451.9,
+      "y": 278,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/hidden-caches/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "hidden-caches-gtamap-93",
+      "activityId": "hidden-caches",
+      "name": "Hidden Cache · Palomino Highlands",
+      "x": 2446.6,
+      "y": -2413.4,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/hidden-caches/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "junk-skydives-banham-canyon",
+      "activityId": "junk-skydives",
+      "name": "Junk Energy Skydive · Banham Canyon",
+      "x": -2952.8,
+      "y": 441.4,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/junk-energy-skydives/",
+      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/collectibles",
+      "confidence": "approximate"
+    },
+    {
+      "id": "gun-van-north-chumash-2167-4290",
+      "activityId": "gun-van",
+      "name": "Gun Van · North Chumash · Hookies",
+      "x": -2166.5,
+      "y": 4289.5,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/gun-van/",
+      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/gun-van",
+      "confidence": "source-crosschecked"
+    },
+    {
+      "id": "shipwreck-paleto-forest-845-6046",
+      "activityId": "shipwreck",
+      "name": "Shipwreck · Paleto Bay south headland",
+      "x": -844.7,
+      "y": 6045.5,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/shipwreck/",
+      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/collectibles",
+      "confidence": "source-crosschecked"
+    },
+    {
+      "id": "street-dealers-gtamap-12",
+      "activityId": "street-dealers",
+      "name": "North Alamo Pier",
+      "x": 726.8,
+      "y": 4169.1,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/street-dealers/",
+      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/collectibles",
+      "confidence": "approximate"
+    },
+    {
+      "id": "street-dealers-gtamap-33",
+      "activityId": "street-dealers",
+      "name": "Del Perro · Prosperity Street",
+      "x": -1560.6,
+      "y": -413.3,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/street-dealers/",
+      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/collectibles",
+      "confidence": "approximate"
+    },
+    {
+      "id": "street-dealers-gtamap-34",
+      "activityId": "street-dealers",
+      "name": "Pillbox Hill · Caesars Auto Parking",
+      "x": 124,
+      "y": -1039.9,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/street-dealers/",
+      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/collectibles",
+      "confidence": "approximate"
+    },
+    {
+      "id": "ls-tags-gtamap-4",
+      "activityId": "ls-tags",
+      "name": "Davis · Nails salon",
+      "x": 188.3,
+      "y": -1843.4,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/ls-tags/",
+      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/collectibles",
+      "confidence": "approximate"
+    },
+    {
+      "id": "hidden-caches-gtamap-19",
+      "activityId": "hidden-caches",
+      "name": "Hidden Cache · Puerto Del Sol marina",
+      "x": -838.1,
+      "y": -1436.6,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/hidden-caches/",
+      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/collectibles",
+      "confidence": "approximate"
+    },
+    {
+      "id": "hidden-caches-gtamap-35",
+      "activityId": "hidden-caches",
+      "name": "Hidden Cache · West of Fort Zancudo",
+      "x": -3334.4,
+      "y": 3276,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/hidden-caches/",
+      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/collectibles",
+      "confidence": "approximate"
+    },
+    {
+      "id": "hidden-caches-gtamap-47",
+      "activityId": "hidden-caches",
+      "name": "Hidden Cache · Paleto Forest peninsula",
+      "x": -808.5,
+      "y": 6165.3,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/hidden-caches/",
+      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/collectibles",
+      "confidence": "approximate"
+    },
+    {
+      "id": "hidden-caches-gtamap-50",
+      "activityId": "hidden-caches",
+      "name": "Hidden Cache · Paleto Bay offshore",
+      "x": -397.9,
+      "y": 6784,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/hidden-caches/",
+      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/collectibles",
+      "confidence": "approximate"
+    },
+    {
+      "id": "hidden-caches-gtamap-69",
+      "activityId": "hidden-caches",
+      "name": "Hidden Cache · Cape Catfish offshore",
+      "x": 4404.9,
+      "y": 4617.1,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/hidden-caches/",
+      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/collectibles",
+      "confidence": "approximate"
+    },
+    {
+      "id": "hidden-caches-gtamap-78",
+      "activityId": "hidden-caches",
+      "name": "Hidden Cache · Palmer-Taylor offshore",
+      "x": 3276.7,
+      "y": 1648.1,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/hidden-caches/",
+      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/collectibles",
+      "confidence": "approximate"
+    },
+    {
+      "id": "hidden-caches-gtamap-85",
+      "activityId": "hidden-caches",
+      "name": "Hidden Cache · NOOSE offshore",
+      "x": 2979.3,
+      "y": 1,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/hidden-caches/",
+      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/collectibles",
+      "confidence": "approximate"
+    },
+    {
+      "id": "hidden-caches-gtamap-96",
+      "activityId": "hidden-caches",
+      "name": "Hidden Cache · Stab City",
+      "x": 95.1,
+      "y": 3898.8,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/hidden-caches/",
+      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/collectibles",
+      "confidence": "approximate"
+    },
+    {
+      "id": "hidden-caches-gtamap-97",
+      "activityId": "hidden-caches",
+      "name": "Hidden Cache · Alamo Sea south shore",
+      "x": 660.1,
+      "y": 3760.5,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/hidden-caches/",
+      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/collectibles",
+      "confidence": "approximate"
+    },
+    {
+      "id": "hidden-caches-gtamap-100",
+      "activityId": "hidden-caches",
+      "name": "Hidden Cache · Sandy Shores northeast",
+      "x": 2241.5,
+      "y": 4022.9,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/hidden-caches/",
+      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/collectibles",
+      "confidence": "approximate"
+    },
+    {
+      "id": "junk-skydives-pillbox-hill",
+      "activityId": "junk-skydives",
+      "name": "Pillbox Hill",
+      "x": -121.2,
+      "y": -962.6,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/junk-energy-skydives/",
+      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/collectibles",
+      "confidence": "approximate"
+    },
+    {
+      "id": "junk-skydives-cassidy-creek",
+      "activityId": "junk-skydives",
+      "name": "Cassidy Creek",
+      "x": -860.4,
+      "y": 4729.5,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/junk-energy-skydives/",
+      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/collectibles",
+      "confidence": "approximate"
+    },
+    {
+      "id": "junk-skydives-little-seoul",
+      "activityId": "junk-skydives",
+      "name": "Little Seoul",
+      "x": -559.4,
+      "y": -909,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/junk-energy-skydives/",
+      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/collectibles",
+      "confidence": "approximate"
+    },
+    {
+      "id": "junk-skydives-del-perro-pier",
+      "activityId": "junk-skydives",
+      "name": "Del Perro Pier",
+      "x": -1724.4,
+      "y": -1129.8,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/junk-energy-skydives/",
+      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/collectibles",
+      "confidence": "approximate"
+    },
+    {
+      "id": "gun-van-tataviam-reservoir-1905-565",
+      "activityId": "gun-van",
+      "name": "Gun Van · Tataviam Mountains · Land Act Reservoir",
+      "x": 1905,
+      "y": 565.2,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/gun-van/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "shipwreck-gtamap-5",
+      "activityId": "shipwreck",
+      "name": "Del Perro Pier",
+      "x": -1684.5,
+      "y": -1077.5,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/shipwreck/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "street-dealers-gtamap-7",
+      "activityId": "street-dealers",
+      "name": "Sandy Shores gas station",
+      "x": 1986.3,
+      "y": 3786.8,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/street-dealers/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "hidden-caches-gtamap-15",
+      "activityId": "hidden-caches",
+      "name": "LSIA",
+      "x": -2173,
+      "y": -3199.2,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/hidden-caches/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "hidden-caches-gtamap-20",
+      "activityId": "hidden-caches",
+      "name": "Vespucci Beach",
+      "x": -1634.6,
+      "y": -1741.7,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/hidden-caches/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "hidden-caches-gtamap-28",
+      "activityId": "hidden-caches",
+      "name": "Banham Canyon",
+      "x": -3378.5,
+      "y": 503.9,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/hidden-caches/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "hidden-caches-gtamap-32",
+      "activityId": "hidden-caches",
+      "name": "Lago Zancudo",
+      "x": -3106.9,
+      "y": 2432.6,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/hidden-caches/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "hidden-caches-gtamap-38",
+      "activityId": "hidden-caches",
+      "name": "North Chumash",
+      "x": -2612.4,
+      "y": 4266.8,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/hidden-caches/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "hidden-caches-gtamap-42",
+      "activityId": "hidden-caches",
+      "name": "Paleto Cove",
+      "x": -1732.2,
+      "y": 5336.1,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/hidden-caches/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "hidden-caches-gtamap-82",
+      "activityId": "hidden-caches",
+      "name": "Tataviam Mountains",
+      "x": 3431.5,
+      "y": 717.2,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/hidden-caches/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "hidden-caches-gtamap-88",
+      "activityId": "hidden-caches",
+      "name": "NOOSE",
+      "x": 3406.3,
+      "y": -584.2,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/hidden-caches/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "hidden-caches-gtamap-98",
+      "activityId": "hidden-caches",
+      "name": "Alamo Sea",
+      "x": 857.9,
+      "y": 3959,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/hidden-caches/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "hidden-caches-gtamap-99",
+      "activityId": "hidden-caches",
+      "name": "Galilee",
+      "x": 1553.9,
+      "y": 4321.8,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/hidden-caches/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "smoke-products-gtamap-13",
+      "activityId": "smoke-products",
+      "name": "Grapeseed second product location",
+      "x": 1652.8,
+      "y": 4958.4,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/smoke-on-the-water/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "gun-van-sandy-shores-1796-3900",
+      "activityId": "gun-van",
+      "name": "Gun Van · Sandy Shores",
+      "x": 1795.5,
+      "y": 3899.8,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/gun-van/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "street-dealers-dec5-grapeseed-ltd",
+      "activityId": "street-dealers",
+      "name": "Grapeseed LTD",
+      "x": 1707.7,
+      "y": 4924.3,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/street-dealers/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "street-dealers-dec5-cypress-flats-slaughterhouse",
+      "activityId": "street-dealers",
+      "name": "Cypress Flats slaughterhouse",
+      "x": 1001.7,
+      "y": -2162.4,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/street-dealers/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "ls-tags-legion-square",
+      "activityId": "ls-tags",
+      "name": "LS Tags · Pillbox Hill · Legion Square",
+      "x": 182,
+      "y": -941.3,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/ls-tags/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "hidden-caches-gtamap-16",
+      "activityId": "hidden-caches",
+      "name": "Hidden Cache · LSIA runway light",
+      "x": -1983.7,
+      "y": -2769.4,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/hidden-caches/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "hidden-caches-gtamap-25",
+      "activityId": "hidden-caches",
+      "name": "Hidden Cache · Pacific Bluffs submersible",
+      "x": -2815.2,
+      "y": -585.7,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/hidden-caches/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "junk-skydives-sandy-shores-airfield",
+      "activityId": "junk-skydives",
+      "name": "Junk Energy Skydive · Sandy Shores Airfield",
+      "x": 1717.7,
+      "y": 3295.5,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/junk-energy-skydives/",
+      "comparisonSource": "https://gtadb.net/gta-online-map/junk-energy-skydives/?mode=current",
+      "confidence": "approximate",
+      "sourceObservation": "GTADB Dec 5 selected activation point #9, exact coordinate readback matches named GTAMap permanent activation location within 0.1 game units. Not independently verified in game."
+    },
+    {
+      "id": "junk-skydives-lsia",
+      "activityId": "junk-skydives",
+      "name": "Junk Energy Skydive · LSIA",
+      "x": -1167.2,
+      "y": -2494.6,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/junk-energy-skydives/",
+      "comparisonSource": "https://gtadb.net/gta-online-map/junk-energy-skydives/?mode=current",
+      "confidence": "approximate",
+      "sourceObservation": "GTADB Dec 5 selected activation point #11, exact coordinate readback matches named GTAMap permanent activation location within 0.1 game units. Not independently verified in game."
+    },
+    {
+      "id": "gun-van-dec6-mirror-park-hearty-taco",
+      "activityId": "gun-van",
+      "name": "Mirror Park Hearty Taco",
+      "x": 1101,
+      "y": -335.2,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/gun-van/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "hidden-caches-dec6-vespucci-jetty",
+      "activityId": "hidden-caches",
+      "name": "Vespucci jetty",
+      "x": -1295.9,
+      "y": -1948.6,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/hidden-caches/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "street-dealers-dec6-lsia-customs",
+      "activityId": "street-dealers",
+      "name": "LSIA · Los Santos Customs",
+      "x": -1145,
+      "y": -2048.5,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/street-dealers/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "ls-tags-dec6-lago-zancudo-ron",
+      "activityId": "ls-tags",
+      "name": "Lago Zancudo · RON",
+      "x": -2557.9,
+      "y": 2302,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/ls-tags/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "shipwreck-dec6-cape-catfish",
+      "activityId": "shipwreck",
+      "name": "Cape Catfish · south of jetty",
+      "x": 3947.4,
+      "y": 4403.3,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/shipwreck/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "junk-skydives-gtadb-18",
+      "activityId": "junk-skydives",
+      "name": "Junk Energy Skydive · Tongva Valley",
+      "x": -1522.113,
+      "y": 1491.642,
+      "sourceUrl": "https://gtadb.net/gta-online-map/junk-energy-skydives/?mode=current",
+      "confidence": "source-crosschecked",
+      "comparisonSource": "https://gtamap.io/gta-online/daily/junk-energy-skydives/",
+      "sourceObservation": "GTADB activation coordinates -1522.113,1491.642 independently matched GTAMap Tongva Valley -1522.1,1491.6."
+    },
+    {
+      "id": "gun-van-terminal-779-3266",
+      "activityId": "gun-van",
+      "name": "Gun Van · Terminal southwest corner",
+      "x": 779.1,
+      "y": -3266.3,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/gun-van/",
+      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/gun-van",
+      "confidence": "approximate"
+    },
+    {
+      "id": "street-dealers-dec7-broker-park",
+      "activityId": "street-dealers",
+      "name": "Broker Park",
+      "x": 814.6,
+      "y": -280.1,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/street-dealers/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "hidden-caches-dec7-banning",
+      "activityId": "hidden-caches",
+      "name": "Banning",
+      "x": 15.3,
+      "y": -2324,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/hidden-caches/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "hidden-caches-dec7-banham-canyon",
+      "activityId": "hidden-caches",
+      "name": "Banham Canyon",
+      "x": -3412.1,
+      "y": 165.9,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/hidden-caches/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "shipwreck-humane-labs-3647-3121",
+      "activityId": "shipwreck",
+      "name": "Humane Labs south coastline",
+      "x": 3646.9,
+      "y": 3120.7,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/shipwreck/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "smoke-products-gtamap-11",
+      "activityId": "smoke-products",
+      "name": "Arthur's Pass Trails sign",
+      "x": -373.6,
+      "y": 1257.9,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/smoke-on-the-water/",
+      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/dailies",
+      "confidence": "approximate"
+    },
+    {
+      "id": "hidden-caches-dec8-terminal",
+      "name": "Terminal underwater wooden structure",
+      "x": 839.6,
+      "y": -2782.7,
+      "activityId": "hidden-caches",
+      "sourceUrl": "https://gtamap.io/gta-online/daily/hidden-caches/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "hidden-caches-dec8-elysian",
+      "name": "Elysian Island underwater wooden structure",
+      "x": 371.1,
+      "y": -3226.3,
+      "activityId": "hidden-caches",
+      "sourceUrl": "https://gtamap.io/gta-online/daily/hidden-caches/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "gun-van-dec8-zancudo-river",
+      "activityId": "gun-van",
+      "name": "Gun Van · Zancudo River",
+      "x": -24.4,
+      "y": 3048.2,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/gun-van/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "shipwreck-great-chaparral-181-3082",
+      "activityId": "shipwreck",
+      "name": "Shipwreck · Great Chaparral",
+      "x": -180.9,
+      "y": 3081.6,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/shipwreck/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "street-dealers-dec9-1",
+      "activityId": "street-dealers",
+      "name": "Harmony",
+      "x": 1195.3,
+      "y": 2630.5,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/street-dealers/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "street-dealers-dec9-2",
+      "activityId": "street-dealers",
+      "name": "Terminal",
+      "x": 819.3,
+      "y": -2988.9,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/street-dealers/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "hidden-caches-dec9-1",
+      "activityId": "hidden-caches",
+      "name": "Terminal east",
+      "x": 1309.9,
+      "y": -2985.8,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/hidden-caches/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "hidden-caches-dec9-5",
+      "activityId": "hidden-caches",
+      "name": "Chumash northwest",
+      "x": -3440.3,
+      "y": 1416.2,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/hidden-caches/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "ls-tags-dec9-2",
+      "activityId": "ls-tags",
+      "name": "Pala Springs tramway",
+      "x": -756.7,
+      "y": 5600.4,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/ls-tags/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "gun-van-gtamap-permanent-7",
+      "activityId": "gun-van",
+      "name": "Gun Van · Vinewood Sign",
+      "x": 795.6,
+      "y": 1210.8,
+      "z": 339,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/gun-van/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "gun-van-gtamap-permanent-8",
+      "activityId": "gun-van",
+      "name": "Gun Van · Paleto Bay",
+      "x": -29.5,
+      "y": 6435.1,
+      "z": 31.2,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/gun-van/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "gun-van-gtamap-permanent-9",
+      "activityId": "gun-van",
+      "name": "Gun Van · La Mesa north",
+      "x": 734,
+      "y": -736.8,
+      "z": 26.2,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/gun-van/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "gun-van-gtamap-permanent-12",
+      "activityId": "gun-van",
+      "name": "Gun Van · Vespucci Beach",
+      "x": -1330.7,
+      "y": -1164,
+      "z": 4.3,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/gun-van/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "gun-van-gtamap-permanent-13",
+      "activityId": "gun-van",
+      "name": "Gun Van · El Burro Heights",
+      "x": 1509.2,
+      "y": -2146.8,
+      "z": 76.8,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/gun-van/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "gun-van-gtamap-permanent-15",
+      "activityId": "gun-van",
+      "name": "Gun Van · Port of Los Santos",
+      "x": -57.2,
+      "y": -2658.8,
+      "z": 5.7,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/gun-van/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "gun-van-gtamap-permanent-17",
+      "activityId": "gun-van",
+      "name": "Gun Van · Grand Senora Desert",
+      "x": 1335.5,
+      "y": 2758.8,
+      "z": 51.1,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/gun-van/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "gun-van-gtamap-permanent-18",
+      "activityId": "gun-van",
+      "name": "Gun Van · Procopio Beach",
+      "x": 1465.6,
+      "y": 6553.7,
+      "z": 13.8,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/gun-van/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "gun-van-gtamap-permanent-19",
+      "activityId": "gun-van",
+      "name": "Gun Van · La Mesa south",
+      "x": 974.5,
+      "y": -1718.8,
+      "z": 30.3,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/gun-van/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "gun-van-gtamap-permanent-21",
+      "activityId": "gun-van",
+      "name": "Gun Van · Alamo Sea",
+      "x": 894.9,
+      "y": 3603.9,
+      "z": 32.6,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/gun-van/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "gun-van-gtamap-permanent-22",
+      "activityId": "gun-van",
+      "name": "Gun Van · Chumash",
+      "x": -3192.7,
+      "y": 1077.2,
+      "z": 20.6,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/gun-van/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "gun-van-gtamap-permanent-23",
+      "activityId": "gun-van",
+      "name": "Gun Van · La Puerta",
+      "x": -587.7,
+      "y": -1637.2,
+      "z": 19.6,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/gun-van/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "gun-van-gtamap-permanent-24",
+      "activityId": "gun-van",
+      "name": "Gun Van · Fort Zancudo",
+      "x": -1455,
+      "y": 2667.5,
+      "z": 3.2,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/gun-van/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "gun-van-gtamap-permanent-26",
+      "activityId": "gun-van",
+      "name": "Gun Van · Davis",
+      "x": 149.7,
+      "y": -1655.7,
+      "z": 29,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/gun-van/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "gun-van-gtamap-permanent-27",
+      "activityId": "gun-van",
+      "name": "Gun Van · Del Perro",
+      "x": -1694.6,
+      "y": -454.1,
+      "z": 40.7,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/gun-van/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "gun-van-gtamap-permanent-28",
+      "activityId": "gun-van",
+      "name": "Gun Van · West Vinewood",
+      "x": -496.6,
+      "y": 40.2,
+      "z": 52.3,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/gun-van/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "gun-van-gtamap-permanent-29",
+      "activityId": "gun-van",
+      "name": "Gun Van · Grapeseed",
+      "x": 1705.2,
+      "y": 4819.2,
+      "z": 41.8,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/gun-van/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "gun-van-gtamap-permanent-30",
+      "activityId": "gun-van",
+      "name": "Gun Van · Pillbox Hill",
+      "x": 260.9,
+      "y": -763.4,
+      "z": 30.6,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/gun-van/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "street-dealers-gtamap-permanent-2",
+      "activityId": "street-dealers",
+      "name": "Street Dealer #2",
+      "x": 2375.9,
+      "y": 3163,
+      "z": 47.2,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/street-dealers/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "street-dealers-gtamap-permanent-4",
+      "activityId": "street-dealers",
+      "name": "Street Dealer #4",
+      "x": -1304.3,
+      "y": -1318.8,
+      "z": 3.9,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/street-dealers/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "street-dealers-gtamap-permanent-5",
+      "activityId": "street-dealers",
+      "name": "Street Dealer #5",
+      "x": -250.6,
+      "y": -1527.6,
+      "z": 30.6,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/street-dealers/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "street-dealers-gtamap-permanent-8",
+      "activityId": "street-dealers",
+      "name": "Street Dealer #8",
+      "x": 401,
+      "y": 2635.4,
+      "z": 43.5,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/street-dealers/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "street-dealers-gtamap-permanent-9",
+      "activityId": "street-dealers",
+      "name": "Street Dealer #9",
+      "x": -895.1,
+      "y": -776.6,
+      "z": 14.9,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/street-dealers/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "street-dealers-gtamap-permanent-10",
+      "activityId": "street-dealers",
+      "name": "Street Dealer #10",
+      "x": -72.9,
+      "y": 80.7,
+      "z": 70.6,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/street-dealers/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "street-dealers-gtamap-permanent-11",
+      "activityId": "street-dealers",
+      "name": "Street Dealer #11",
+      "x": 550.9,
+      "y": -1774.5,
+      "z": 28.3,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/street-dealers/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "street-dealers-gtamap-permanent-13",
+      "activityId": "street-dealers",
+      "name": "Street Dealer #13",
+      "x": -237,
+      "y": -256.5,
+      "z": 38.1,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/street-dealers/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "street-dealers-gtamap-permanent-14",
+      "activityId": "street-dealers",
+      "name": "Street Dealer #14",
+      "x": -43.7,
+      "y": -2015.2,
+      "z": 17,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/street-dealers/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "street-dealers-gtamap-permanent-16",
+      "activityId": "street-dealers",
+      "name": "Street Dealer #16",
+      "x": 2724,
+      "y": 1483.1,
+      "z": 23.5,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/street-dealers/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "street-dealers-gtamap-permanent-18",
+      "activityId": "street-dealers",
+      "name": "Street Dealer #18",
+      "x": 830.3,
+      "y": -1052.8,
+      "z": 27.7,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/street-dealers/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "street-dealers-gtamap-permanent-21",
+      "activityId": "street-dealers",
+      "name": "Street Dealer #21",
+      "x": 2713,
+      "y": 4324.1,
+      "z": 44.9,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/street-dealers/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "street-dealers-gtamap-permanent-22",
+      "activityId": "street-dealers",
+      "name": "Street Dealer #22",
+      "x": -154.9,
+      "y": 6434.4,
+      "z": 30.9,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/street-dealers/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "street-dealers-gtamap-permanent-23",
+      "activityId": "street-dealers",
+      "name": "Street Dealer #23",
+      "x": -1505.7,
+      "y": 1526.6,
+      "z": 114.3,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/street-dealers/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "street-dealers-gtamap-permanent-24",
+      "activityId": "street-dealers",
+      "name": "Street Dealer #24",
+      "x": 645.7,
+      "y": 242.2,
+      "z": 101.2,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/street-dealers/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "street-dealers-gtamap-permanent-26",
+      "activityId": "street-dealers",
+      "name": "Street Dealer #26",
+      "x": 959.7,
+      "y": 3619,
+      "z": 31.7,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/street-dealers/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "street-dealers-gtamap-permanent-36",
+      "activityId": "street-dealers",
+      "name": "Street Dealer #36",
+      "x": -946.7,
+      "y": 322.1,
+      "z": 70.4,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/street-dealers/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "street-dealers-gtamap-permanent-37",
+      "activityId": "street-dealers",
+      "name": "Street Dealer #37",
+      "x": -3054.6,
+      "y": 556.7,
+      "z": 0.7,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/street-dealers/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "street-dealers-gtamap-permanent-40",
+      "activityId": "street-dealers",
+      "name": "Street Dealer #40",
+      "x": -493.6,
+      "y": -720.7,
+      "z": 22.9,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/street-dealers/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "street-dealers-gtamap-permanent-41",
+      "activityId": "street-dealers",
+      "name": "Street Dealer #41",
+      "x": 389,
+      "y": 799.7,
+      "z": 186.7,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/street-dealers/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "street-dealers-gtamap-permanent-42",
+      "activityId": "street-dealers",
+      "name": "Street Dealer #42",
+      "x": 1533.8,
+      "y": 3796.8,
+      "z": 33.5,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/street-dealers/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "street-dealers-gtamap-permanent-43",
+      "activityId": "street-dealers",
+      "name": "Street Dealer #43",
+      "x": 156.2,
+      "y": 6656.5,
+      "z": 30.6,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/street-dealers/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "street-dealers-gtamap-permanent-45",
+      "activityId": "street-dealers",
+      "name": "Street Dealer #45",
+      "x": 1389,
+      "y": -1506.1,
+      "z": 57,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/street-dealers/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "street-dealers-gtamap-permanent-46",
+      "activityId": "street-dealers",
+      "name": "Street Dealer #46",
+      "x": -1801.8,
+      "y": 172.5,
+      "z": 67.8,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/street-dealers/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "street-dealers-gtamap-permanent-47",
+      "activityId": "street-dealers",
+      "name": "Street Dealer #47",
+      "x": -601.6,
+      "y": -1026.5,
+      "z": 21.6,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/street-dealers/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "street-dealers-gtamap-permanent-49",
+      "activityId": "street-dealers",
+      "name": "Street Dealer #49",
+      "x": 479.1,
+      "y": -597.5,
+      "z": 27.5,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/street-dealers/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "street-dealers-gtamap-permanent-50",
+      "activityId": "street-dealers",
+      "name": "Street Dealer #50",
+      "x": -685.6,
+      "y": 5762.9,
+      "z": 16.5,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/street-dealers/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "shipwreck-gtamap-permanent-1",
+      "activityId": "shipwreck",
+      "name": "Shipwreck #1",
+      "x": -390,
+      "y": -2215.9,
+      "z": 0.6,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/shipwreck/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "shipwreck-gtamap-permanent-2",
+      "activityId": "shipwreck",
+      "name": "Shipwreck #2",
+      "x": -872.6,
+      "y": -3121.2,
+      "z": 2.5,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/shipwreck/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "shipwreck-gtamap-permanent-3",
+      "activityId": "shipwreck",
+      "name": "Shipwreck #3",
+      "x": -1969.6,
+      "y": -3073.9,
+      "z": 1.9,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/shipwreck/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "shipwreck-gtamap-permanent-4",
+      "activityId": "shipwreck",
+      "name": "Shipwreck #4",
+      "x": -1227.4,
+      "y": -1863,
+      "z": 1.1,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/shipwreck/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "shipwreck-gtamap-permanent-6",
+      "activityId": "shipwreck",
+      "name": "Shipwreck #6",
+      "x": -2219.7,
+      "y": -438.3,
+      "z": 0.8,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/shipwreck/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "shipwreck-gtamap-permanent-7",
+      "activityId": "shipwreck",
+      "name": "Shipwreck #7",
+      "x": -3099.8,
+      "y": 495,
+      "z": 0.1,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/shipwreck/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "shipwreck-gtamap-permanent-8",
+      "activityId": "shipwreck",
+      "name": "Shipwreck #8",
+      "x": -3226.6,
+      "y": 1337.3,
+      "z": 0.6,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/shipwreck/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "shipwreck-gtamap-permanent-9",
+      "activityId": "shipwreck",
+      "name": "Shipwreck #9",
+      "x": -2879.2,
+      "y": 2247.6,
+      "z": 0.9,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/shipwreck/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "shipwreck-gtamap-permanent-10",
+      "activityId": "shipwreck",
+      "name": "Shipwreck #10",
+      "x": -1767.4,
+      "y": 2642.1,
+      "z": 0.1,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/shipwreck/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "shipwreck-gtamap-permanent-15",
+      "activityId": "shipwreck",
+      "name": "Shipwreck #15",
+      "x": 126.8,
+      "y": 7095.4,
+      "z": 0.5,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/shipwreck/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "shipwreck-gtamap-permanent-16",
+      "activityId": "shipwreck",
+      "name": "Shipwreck #16",
+      "x": 473.1,
+      "y": 6741.9,
+      "z": 0,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/shipwreck/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "shipwreck-gtamap-permanent-17",
+      "activityId": "shipwreck",
+      "name": "Shipwreck #17",
+      "x": 1469.8,
+      "y": 6629.3,
+      "z": -0.1,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/shipwreck/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "shipwreck-gtamap-permanent-22",
+      "activityId": "shipwreck",
+      "name": "Shipwreck #22",
+      "x": 3901.5,
+      "y": 3323.1,
+      "z": 0.6,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/shipwreck/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "shipwreck-gtamap-permanent-24",
+      "activityId": "shipwreck",
+      "name": "Shipwreck #24",
+      "x": 2891.8,
+      "y": 1790.7,
+      "z": 1.4,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/shipwreck/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "shipwreck-gtamap-permanent-27",
+      "activityId": "shipwreck",
+      "name": "Shipwreck #27",
+      "x": 2820.2,
+      "y": -759.2,
+      "z": 1.5,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/shipwreck/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "shipwreck-gtamap-permanent-28",
+      "activityId": "shipwreck",
+      "name": "Shipwreck #28",
+      "x": 2773,
+      "y": -1606,
+      "z": -0.1,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/shipwreck/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "ls-tags-gtamap-permanent-2",
+      "activityId": "ls-tags",
+      "name": "LS Tags Poster #2",
+      "x": -3195.2,
+      "y": 1318.3,
+      "z": 11.5,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/ls-tags/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "ls-tags-gtamap-permanent-12",
+      "activityId": "ls-tags",
+      "name": "LS Tags Poster #12",
+      "x": -769,
+      "y": -1321.7,
+      "z": 7.1,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/ls-tags/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "ls-tags-gtamap-permanent-18",
+      "activityId": "ls-tags",
+      "name": "LS Tags Poster #18",
+      "x": -2066,
+      "y": -345.2,
+      "z": 15.8,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/ls-tags/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "hidden-caches-gtamap-permanent-1",
+      "activityId": "hidden-caches",
+      "name": "Hidden Cache #1",
+      "x": 1394.6,
+      "y": -3372,
+      "z": -17.9,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/hidden-caches/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "hidden-caches-gtamap-permanent-3",
+      "activityId": "hidden-caches",
+      "name": "Hidden Cache #3",
+      "x": 1067,
+      "y": -3610.5,
+      "z": -52.8,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/hidden-caches/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "hidden-caches-gtamap-permanent-6",
+      "activityId": "hidden-caches",
+      "name": "Hidden Cache #6",
+      "x": 461.5,
+      "y": -2386.2,
+      "z": -10.1,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/hidden-caches/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "hidden-caches-gtamap-permanent-11",
+      "activityId": "hidden-caches",
+      "name": "Hidden Cache #11",
+      "x": -150.6,
+      "y": -2852.3,
+      "z": -18,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/hidden-caches/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "hidden-caches-gtamap-permanent-13",
+      "activityId": "hidden-caches",
+      "name": "Hidden Cache #13",
+      "x": -541,
+      "y": -2465.6,
+      "z": -18.2,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/hidden-caches/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "hidden-caches-gtamap-permanent-14",
+      "activityId": "hidden-caches",
+      "name": "Hidden Cache #14",
+      "x": -1365.2,
+      "y": -3701.6,
+      "z": -32.1,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/hidden-caches/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "hidden-caches-gtamap-permanent-21",
+      "activityId": "hidden-caches",
+      "name": "Hidden Cache #21",
+      "x": -1791.5,
+      "y": -1284.3,
+      "z": -16.4,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/hidden-caches/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "hidden-caches-gtamap-permanent-22",
+      "activityId": "hidden-caches",
+      "name": "Hidden Cache #22",
+      "x": -1879.8,
+      "y": -1111.8,
+      "z": -19.3,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/hidden-caches/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "hidden-caches-gtamap-permanent-23",
+      "activityId": "hidden-caches",
+      "name": "Hidden Cache #23",
+      "x": -2086.5,
+      "y": -862.7,
+      "z": -37.5,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/hidden-caches/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "hidden-caches-gtamap-permanent-24",
+      "activityId": "hidden-caches",
+      "name": "Hidden Cache #24",
+      "x": -2614.5,
+      "y": -636.5,
+      "z": -35.3,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/hidden-caches/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "hidden-caches-gtamap-permanent-29",
+      "activityId": "hidden-caches",
+      "name": "Hidden Cache #29",
+      "x": -3554.1,
+      "y": 817.7,
+      "z": -28.6,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/hidden-caches/",
+      "confidence": "approximate"
+    }
+  ],
+  "islandCatalog": [
+    {
+      "id": "cayo-stash-1",
+      "activityId": "cayo-stashes",
+      "name": "East crop fields anti-aircraft search area",
+      "x": 5579.7,
+      "y": -5231.4,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/buried-stashes/",
+      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/dailies",
+      "confidence": "source-crosschecked",
+      "z": 14.3
+    },
+    {
+      "id": "cayo-stash-2",
+      "activityId": "cayo-stashes",
+      "name": "South landing area road turnaround",
+      "x": 5481.6,
+      "y": -5855.2,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/buried-stashes/",
+      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/collectibles/buried-stashes",
+      "confidence": "source-crosschecked",
+      "sourceObservation": "Individual factual XY reference matched to independently described physical landmark; not an independent coordinate survey or current selection.",
+      "z": 19.1
+    },
+    {
+      "id": "cayo-stash-14",
+      "activityId": "cayo-stashes",
+      "name": "Ruins between fishing jetty and North Dock",
+      "x": 4887.2,
+      "y": -4630.1,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/buried-stashes/",
+      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/dailies",
+      "confidence": "source-crosschecked",
+      "z": 13.2
+    },
+    {
+      "id": "cayo-stash-16",
+      "activityId": "cayo-stashes",
+      "name": "Solar array eastern access road",
+      "x": 4522.9,
+      "y": -4649.6,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/buried-stashes/",
+      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/collectibles/buried-stashes",
+      "confidence": "source-crosschecked",
+      "sourceObservation": "Individual factual XY reference matched to independently described physical landmark; not an independent coordinate survey or current selection.",
+      "z": 10
+    },
+    {
+      "id": "cayo-stash-18",
+      "activityId": "cayo-stashes",
+      "name": "Airstrip north shoreline",
+      "x": 4348.8,
+      "y": -4311.3,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/buried-stashes/",
+      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/collectibles/buried-stashes",
+      "confidence": "source-crosschecked",
+      "sourceObservation": "Individual factual XY reference matched to independently described physical landmark; not an independent coordinate survey or current selection.",
+      "z": 1.3
+    },
+    {
+      "id": "cayo-stash-19",
+      "activityId": "cayo-stashes",
+      "name": "Airstrip north battery approach",
+      "x": 4235.7,
+      "y": -4552.1,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/buried-stashes/",
+      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/collectibles/buried-stashes",
+      "confidence": "source-crosschecked",
+      "sourceObservation": "Individual factual XY reference matched to independently described physical landmark; not an independent coordinate survey or current selection.",
+      "z": 4.1
+    },
+    {
+      "id": "cayo-stash-3",
+      "activityId": "cayo-stashes",
+      "name": "Cliff north of lighthouse",
+      "x": 5549.2,
+      "y": -5747.6,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/buried-stashes/",
+      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/collectibles/buried-stashes",
+      "confidence": "source-crosschecked",
+      "sourceObservation": "Reported XY from GTAMap.io; GTA Boss permanent landmark independently matches the cliff north of the lighthouse. Not gameplay-verified; approximate search area only.",
+      "z": 10.4
+    },
+    {
+      "id": "cayo-stash-7",
+      "activityId": "cayo-stashes",
+      "name": "Water tower south of Main Dock",
+      "x": 4895.3,
+      "y": -5335.3,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/buried-stashes/",
+      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/collectibles/buried-stashes",
+      "confidence": "source-crosschecked",
+      "sourceObservation": "Reported XY from GTAMap.io; GTA Boss permanent landmark independently matches the west side of the water tower. Not gameplay-verified; approximate search area only.",
+      "z": 9
+    },
+    {
+      "id": "cayo-stash-6",
+      "activityId": "cayo-stashes",
+      "name": "Northwest compound fence",
+      "x": 4794.9,
+      "y": -5546.5,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/buried-stashes/",
+      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/collectibles/buried-stashes",
+      "confidence": "source-crosschecked",
+      "sourceObservation": "Independent permanent landmark description matches individual XY reference; not gameplay verified.",
+      "z": 21.5
+    },
+    {
+      "id": "cayo-stash-8",
+      "activityId": "cayo-stashes",
+      "name": "Main Dock north buildings",
+      "x": 4995,
+      "y": -5136.4,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/buried-stashes/",
+      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/collectibles/buried-stashes",
+      "confidence": "source-crosschecked",
+      "sourceObservation": "Independent permanent landmark description matches individual XY reference; not gameplay verified.",
+      "z": 1.5
+    },
+    {
+      "id": "cayo-stash-13",
+      "activityId": "cayo-stashes",
+      "name": "West coast beach north of fishing jetty",
+      "x": 4735.3,
+      "y": -4687.2,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/buried-stashes/",
+      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/collectibles",
+      "confidence": "source-crosschecked",
+      "z": 1.3
+    },
+    {
+      "id": "cayo-stash-17",
+      "activityId": "cayo-stashes",
+      "name": "West of northern airstrip hangars",
+      "x": 4408.2,
+      "y": -4470.9,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/buried-stashes/",
+      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/collectibles",
+      "confidence": "source-crosschecked",
+      "z": 3.4
+    },
+    {
+      "id": "cayo-stash-12",
+      "activityId": "cayo-stashes",
+      "name": "Small beach between West Beach and fishing jetty",
+      "x": 4888.6,
+      "y": -4789.5,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/buried-stashes/",
+      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/collectibles/buried-stashes",
+      "confidence": "source-crosschecked",
+      "sourceObservation": "Individual reported XY and independently matched landmark; search area, not verified dig position.",
+      "z": 1.5
+    },
+    {
+      "id": "cayo-stash-4",
+      "activityId": "cayo-stashes",
+      "name": "Campsite south of communications tower",
+      "x": 5295.5,
+      "y": -5587.4,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/buried-stashes/",
+      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/collectibles/buried-stashes",
+      "confidence": "source-crosschecked",
+      "sourceObservation": "Individual game-world XY reference; independently matching landmark description, not an independent coordinate survey.",
+      "z": 61.4
+    },
+    {
+      "id": "cayo-stash-11",
+      "activityId": "cayo-stashes",
+      "name": "North Dock channel road end",
+      "x": 5164.6,
+      "y": -4706.8,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/buried-stashes/",
+      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/collectibles/buried-stashes",
+      "confidence": "source-crosschecked",
+      "sourceObservation": "Individual game-world XY reference; independently matching landmark description, not an independent coordinate survey.",
+      "z": 1.2
+    },
+    {
+      "id": "cayo-stash-10",
+      "activityId": "cayo-stashes",
+      "name": "Northeast crop fields",
+      "x": 5362.1,
+      "y": -5170.1,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/buried-stashes/",
+      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/collectibles/buried-stashes",
+      "confidence": "source-crosschecked",
+      "sourceObservation": "Reported XY and independently matched permanent landmark; not gameplay verified.",
+      "z": 28
+    },
+    {
+      "id": "cayo-stash-5",
+      "activityId": "cayo-stashes",
+      "name": "Lookout tower anti-aircraft battery",
+      "x": 5137,
+      "y": -5524.7,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/buried-stashes/",
+      "confidence": "approximate",
+      "z": 52.8
+    },
+    {
+      "id": "cayo-chest-3",
+      "activityId": "cayo-chests",
+      "x": 4535.2,
+      "y": -4703.8,
+      "name": "Rowing boats south of runway",
+      "sourceUrl": "https://gtamap.io/gta-online/daily/treasure-chests/",
+      "confidence": "approximate",
+      "z": 1.1
+    },
+    {
+      "id": "cayo-chest-14",
+      "activityId": "cayo-chests",
+      "x": 4560.8,
+      "y": -4356.8,
+      "name": "North of airstrip underwater",
+      "sourceUrl": "https://gtamap.io/gta-online/daily/treasure-chests/",
+      "confidence": "approximate",
+      "z": -7.9
+    },
+    {
+      "id": "cayo-stash-20",
+      "activityId": "cayo-stashes",
+      "x": 3901.9,
+      "y": -4720.2,
+      "name": "West airstrip containers",
+      "sourceUrl": "https://gtamap.io/gta-online/daily/buried-stashes/",
+      "confidence": "approximate",
+      "z": 3.5
+    },
+    {
+      "id": "cayo-chest-1",
+      "activityId": "cayo-chests",
+      "name": "Treasure Chest #1 (land)",
+      "x": 3900.6,
+      "y": -4704.9,
+      "z": 3.5,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/treasure-chests/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "cayo-chest-2",
+      "activityId": "cayo-chests",
+      "name": "Treasure Chest #2 (land)",
+      "x": 4178.3,
+      "y": -4357.8,
+      "z": 1.6,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/treasure-chests/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "cayo-chest-4",
+      "activityId": "cayo-chests",
+      "name": "Treasure Chest #4 (land)",
+      "x": 4823.5,
+      "y": -4323.2,
+      "z": 4.7,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/treasure-chests/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "cayo-chest-5",
+      "activityId": "cayo-chests",
+      "name": "Treasure Chest #5 (land)",
+      "x": 5175.1,
+      "y": -4678.9,
+      "z": 1.4,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/treasure-chests/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "cayo-chest-6",
+      "activityId": "cayo-chests",
+      "name": "Treasure Chest #6 (land)",
+      "x": 4877.8,
+      "y": -4781.1,
+      "z": 1.1,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/treasure-chests/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "cayo-chest-7",
+      "activityId": "cayo-chests",
+      "name": "Treasure Chest #7 (land)",
+      "x": 5590.9,
+      "y": -5216.9,
+      "z": 13.3,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/treasure-chests/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "cayo-chest-8",
+      "activityId": "cayo-chests",
+      "name": "Treasure Chest #8 (land)",
+      "x": 5457.8,
+      "y": -5860.8,
+      "z": 19.1,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/treasure-chests/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "cayo-chest-9",
+      "activityId": "cayo-chests",
+      "name": "Treasure Chest #9 (land)",
+      "x": 4855.6,
+      "y": -5561.8,
+      "z": 26.5,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/treasure-chests/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "cayo-chest-10",
+      "activityId": "cayo-chests",
+      "name": "Treasure Chest #10 (land)",
+      "x": 4854.8,
+      "y": -5162.7,
+      "z": 1.4,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/treasure-chests/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "cayo-chest-11",
+      "activityId": "cayo-chests",
+      "name": "Treasure Chest #11 (underwater)",
+      "x": 3983,
+      "y": -4540.2,
+      "z": -6.1,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/treasure-chests/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "cayo-chest-12",
+      "activityId": "cayo-chests",
+      "name": "Treasure Chest #12 (underwater)",
+      "x": 4414.7,
+      "y": -4651.5,
+      "z": -5.1,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/treasure-chests/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "cayo-chest-13",
+      "activityId": "cayo-chests",
+      "name": "Treasure Chest #13 (underwater)",
+      "x": 4540.1,
+      "y": -4774.9,
+      "z": -3.9,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/treasure-chests/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "cayo-chest-15",
+      "activityId": "cayo-chests",
+      "name": "Treasure Chest #15 (underwater)",
+      "x": 4944.2,
+      "y": -4293.7,
+      "z": -6.7,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/treasure-chests/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "cayo-chest-16",
+      "activityId": "cayo-chests",
+      "name": "Treasure Chest #16 (underwater)",
+      "x": 5264.7,
+      "y": -4920.7,
+      "z": -2.9,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/treasure-chests/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "cayo-chest-17",
+      "activityId": "cayo-chests",
+      "name": "Treasure Chest #17 (underwater)",
+      "x": 5599,
+      "y": -5604.2,
+      "z": -6,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/treasure-chests/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "cayo-chest-18",
+      "activityId": "cayo-chests",
+      "name": "Treasure Chest #18 (underwater)",
+      "x": 4777.6,
+      "y": -5394.6,
+      "z": -5,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/treasure-chests/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "cayo-chest-19",
+      "activityId": "cayo-chests",
+      "name": "Treasure Chest #19 (underwater)",
+      "x": 4942.1,
+      "y": -5168.1,
+      "z": -3.6,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/treasure-chests/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "cayo-stash-9",
+      "activityId": "cayo-stashes",
+      "name": "Crop fields west of storage sheds",
+      "x": 5323.6,
+      "y": -5276.1,
+      "z": 33,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/buried-stashes/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "cayo-stash-15",
+      "activityId": "cayo-stashes",
+      "name": "North drop zone boat",
+      "x": 4796.8,
+      "y": -4317.4,
+      "z": 4.3,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/buried-stashes/",
+      "confidence": "approximate",
+      "sourceObservation": "Provider-reported game coordinates; not gameplay verified."
+    }
+  ]
 }
