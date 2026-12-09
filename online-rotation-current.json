@@ -49,14 +49,14 @@
     },
     "cayo-chests": {
       "activeIds": [
-        "cayo-chest-1",
-        "cayo-chest-12"
+        "cayo-chest-3",
+        "cayo-chest-14"
       ],
-      "checkedAtUtc": "2026-12-08T06:00:00.000Z",
-      "validUntilUtc": "2026-12-09T06:00:00.000Z",
+      "checkedAtUtc": "2026-12-09T06:00:00.000Z",
+      "validUntilUtc": "2026-12-10T06:00:00.000Z",
       "source": "https://gtamap.io/gta-online/daily/treasure-chests/",
       "confidence": "calculated_unconfirmed_in_game",
-      "sourceObservation": "Dec 8 dated land #1 and underwater #12; existing canonical numbering."
+      "sourceObservation": "Dec 9 dated GTAMap.io selections, coordinate checked against catalog where present."
     },
     "hidden-caches": {
       "activeIds": [
@@ -98,14 +98,14 @@
     },
     "cayo-stashes": {
       "activeIds": [
-        "cayo-stash-8",
-        "cayo-stash-11"
+        "cayo-stash-3",
+        "cayo-stash-20"
       ],
-      "checkedAtUtc": "2026-12-08T06:00:00.000Z",
-      "validUntilUtc": "2026-12-09T06:00:00.000Z",
+      "checkedAtUtc": "2026-12-09T06:00:00.000Z",
+      "validUntilUtc": "2026-12-10T06:00:00.000Z",
       "source": "https://gtamap.io/gta-online/daily/buried-stashes/",
       "confidence": "calculated_unconfirmed_in_game",
-      "sourceObservation": "December 7 next-reset forecast for December 8; existing coordinates matched within 2 game units."
+      "sourceObservation": "Dec 9 dated GTAMap.io selections, coordinate checked against catalog where present."
     },
     "junk-skydives": {
       "activeIds": [
@@ -129,7 +129,7 @@
   },
   "checkedAtUtc": "2026-12-09T07:00:00.000Z",
   "status": "partial-current-groups-calculated-not-gameplay-verified",
-  "notes": "Dec 9: 5/9 current groups, 20/44 locations; remaining groups historical expired.",
+  "notes": "Dec 9: 7/9 current groups, 24/44 locations; remaining groups expired.",
   "supportedGroups": [
     "cayo-chests",
     "gun-van",
@@ -2377,6 +2377,33 @@
       "name": "Lookout tower anti-aircraft battery",
       "x": 5137,
       "y": -5524.7,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/buried-stashes/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "cayo-chest-3",
+      "activityId": "cayo-chests",
+      "x": 4535.2,
+      "y": -4703.8,
+      "name": "Rowing boats south of runway",
+      "sourceUrl": "https://gtamap.io/gta-online/daily/treasure-chests/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "cayo-chest-14",
+      "activityId": "cayo-chests",
+      "x": 4560.8,
+      "y": -4356.8,
+      "name": "North of airstrip underwater",
+      "sourceUrl": "https://gtamap.io/gta-online/daily/treasure-chests/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "cayo-stash-20",
+      "activityId": "cayo-stashes",
+      "x": 3901.9,
+      "y": -4720.2,
+      "name": "West airstrip containers",
       "sourceUrl": "https://gtamap.io/gta-online/daily/buried-stashes/",
       "confidence": "approximate"
     }
