@@ -8,7 +8,8 @@ const now=Date.parse('2026-12-09T20:00:00Z');
 (async()=>{
 const fetcher=async url=>{if(url===C.PUBLISHED_ROTATIONS_URL)throw Error('simulated remote outage');return {ok:true,text:async()=>raw};};
 const loaded=await C.loadPublishedRotations(fetcher,undefined,undefined,now);
-assert.equal(Object.keys(loaded.rotations).length,9);
+console.log('Group diagnostics',JSON.stringify(Object.keys(data.rotations).map(id=>({id,accepted:!!loaded.rotations[id],rawValid:!!C.rotationFeed(data,id,now),selected:data.rotations[id].activeIds,acceptedCatalog:id==='cayo-stashes'?C.safeCayoStashCatalog(data.islandCatalog).map(r=>r.id):undefined}))));
+assert.deepEqual(Object.keys(loaded.rotations).sort(),Object.keys(data.rotations).sort());
 assert.equal(Object.values(loaded.rotations).reduce((n,r)=>n+r.activeIds.length,0),44);
 assert.equal(C.cayoChestSelection(loaded,now).land,3);
 assert.equal(C.cayoChestSelection(loaded,now).underwater,14);
