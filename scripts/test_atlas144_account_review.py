@@ -9,10 +9,12 @@ style=(root/'atlas131-account.css').read_text(encoding='utf-8')
 assert 'id="j144Review"' in page
 assert 'id="j144Summary"' in page
 assert 'id="j144Entries"' in page
-assert './atlas144-cloud-transfer.js?v=144' in page
-assert './atlas144-device-overview.js?v=144' in page
+assert './atlas144-cloud-transfer.js?v=20261205' in page
+assert './atlas144-device-overview.js?v=20261206' in page
 assert 'type="button" disabled' in page and 'Sign in · Deferred' in page
 assert 'No data was uploaded' in inventory
+assert 'These ten categories' in page
+assert "forge_named_builds:'Named FORGE vehicle builds'" in inventory
 assert "window.AtlasCloudTransfer" in inventory
 assert 'localStorage.getItem' in inventory
 for unsafe in ('localStorage.setItem(', 'localStorage.removeItem(', 'fetch(', 'eval(', 'innerHTML'):

@@ -10,7 +10,7 @@ import re
 import xml.etree.ElementTree as ET
 
 ROOT=Path(__file__).resolve().parents[1]
-SITE='https://gtae-online.pages.dev'
+SITE='https://gtae.elariostudios.com'
 OLD='https://team-jura-atlas-preview.pages.dev'
 robots=(ROOT/'robots.txt').read_text(encoding='utf-8')
 sitemap=(ROOT/'sitemap.xml').read_text(encoding='utf-8')
