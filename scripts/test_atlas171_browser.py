@@ -301,6 +301,20 @@ try:
         assert page.locator('#j4740-stashes .j4740-stash-row[data-availability="inactive"]').count()==0
         assert page.locator('#j4740-stashes .j4740-stash-name').evaluate_all("nodes=>nodes.every(e=>getComputedStyle(e).textDecorationLine==='none')")
         assert 'No current dated chest selection' in page.locator('.j180-daily-status').inner_text()
+        # Real bundled December 9 data, with remote unavailable, on both viewports.
+        actual=context.new_page()
+        actual.clock.set_fixed_time(datetime(2026,12,9,21,tzinfo=timezone.utc))
+        actual.route('https://raw.githubusercontent.com/jyates0125/gtae-atlas/refs/heads/data/online-rotations/online-rotation-current.json',lambda route:route.abort())
+        actual.goto(url,wait_until='domcontentloaded',timeout=50000)
+        actual.wait_for_function("Array.from(document.querySelectorAll('.j180-chest-active')).map(n=>n.dataset.chest).join(',')==='3,14'",timeout=30000)
+        actual.wait_for_function("document.querySelectorAll('.j4740-stash-pin.is-current').length===2",timeout=30000)
+        actual.locator('.j180-map-controls button').filter(has_text='Fit').click()
+        actual.wait_for_function("getComputedStyle(document.querySelector('.j167-world')).transform === 'matrix(1, 0, 0, 1, 0, 0)' || getComputedStyle(document.querySelector('.j167-world')).transform === 'none'")
+        assert actual.evaluate("""()=>{const m=document.querySelector('.j167-viewport').getBoundingClientRect();const pins=[...document.querySelectorAll('.j180-chest-active,.j4740-stash-pin.is-current')];return pins.length===4&&pins.every(p=>{const r=p.getBoundingClientRect();return r.width>0&&r.height>0&&r.left>=m.left&&r.right<=m.right&&r.top>=m.top&&r.bottom<=m.bottom})}"""), 'All four real daily markers must fit within map'
+        actual.locator('.j180-map-controls button').filter(has_text='−').click()
+        actual.wait_for_function("parseFloat(document.querySelector('.j167-scale').textContent)<1")
+        actual.locator('#j180-shell').screenshot(path=str(path/('cayo-dec9-real-'+kind+'.png')),animations='disabled',timeout=35000)
+        actual.close()
         context.close();browser.close()
     print('Cayo 18.5 desktop and mobile interactions, map pan, filters, popup, backup and art PASS on '+engine)
 finally:
