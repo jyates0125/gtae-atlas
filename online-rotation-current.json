@@ -2376,6 +2376,276 @@
       "z": 30.6,
       "sourceUrl": "https://gtamap.io/gta-online/daily/gun-van/",
       "confidence": "approximate"
+    },
+    {
+      "id": "street-dealers-gtamap-permanent-2",
+      "activityId": "street-dealers",
+      "name": "Street Dealer #2",
+      "x": 2375.9,
+      "y": 3163,
+      "z": 47.2,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/street-dealers/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "street-dealers-gtamap-permanent-4",
+      "activityId": "street-dealers",
+      "name": "Street Dealer #4",
+      "x": -1304.3,
+      "y": -1318.8,
+      "z": 3.9,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/street-dealers/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "street-dealers-gtamap-permanent-5",
+      "activityId": "street-dealers",
+      "name": "Street Dealer #5",
+      "x": -250.6,
+      "y": -1527.6,
+      "z": 30.6,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/street-dealers/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "street-dealers-gtamap-permanent-8",
+      "activityId": "street-dealers",
+      "name": "Street Dealer #8",
+      "x": 401,
+      "y": 2635.4,
+      "z": 43.5,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/street-dealers/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "street-dealers-gtamap-permanent-9",
+      "activityId": "street-dealers",
+      "name": "Street Dealer #9",
+      "x": -895.1,
+      "y": -776.6,
+      "z": 14.9,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/street-dealers/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "street-dealers-gtamap-permanent-10",
+      "activityId": "street-dealers",
+      "name": "Street Dealer #10",
+      "x": -72.9,
+      "y": 80.7,
+      "z": 70.6,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/street-dealers/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "street-dealers-gtamap-permanent-11",
+      "activityId": "street-dealers",
+      "name": "Street Dealer #11",
+      "x": 550.9,
+      "y": -1774.5,
+      "z": 28.3,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/street-dealers/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "street-dealers-gtamap-permanent-13",
+      "activityId": "street-dealers",
+      "name": "Street Dealer #13",
+      "x": -237,
+      "y": -256.5,
+      "z": 38.1,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/street-dealers/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "street-dealers-gtamap-permanent-14",
+      "activityId": "street-dealers",
+      "name": "Street Dealer #14",
+      "x": -43.7,
+      "y": -2015.2,
+      "z": 17,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/street-dealers/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "street-dealers-gtamap-permanent-16",
+      "activityId": "street-dealers",
+      "name": "Street Dealer #16",
+      "x": 2724,
+      "y": 1483.1,
+      "z": 23.5,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/street-dealers/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "street-dealers-gtamap-permanent-18",
+      "activityId": "street-dealers",
+      "name": "Street Dealer #18",
+      "x": 830.3,
+      "y": -1052.8,
+      "z": 27.7,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/street-dealers/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "street-dealers-gtamap-permanent-21",
+      "activityId": "street-dealers",
+      "name": "Street Dealer #21",
+      "x": 2713,
+      "y": 4324.1,
+      "z": 44.9,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/street-dealers/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "street-dealers-gtamap-permanent-22",
+      "activityId": "street-dealers",
+      "name": "Street Dealer #22",
+      "x": -154.9,
+      "y": 6434.4,
+      "z": 30.9,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/street-dealers/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "street-dealers-gtamap-permanent-23",
+      "activityId": "street-dealers",
+      "name": "Street Dealer #23",
+      "x": -1505.7,
+      "y": 1526.6,
+      "z": 114.3,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/street-dealers/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "street-dealers-gtamap-permanent-24",
+      "activityId": "street-dealers",
+      "name": "Street Dealer #24",
+      "x": 645.7,
+      "y": 242.2,
+      "z": 101.2,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/street-dealers/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "street-dealers-gtamap-permanent-26",
+      "activityId": "street-dealers",
+      "name": "Street Dealer #26",
+      "x": 959.7,
+      "y": 3619,
+      "z": 31.7,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/street-dealers/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "street-dealers-gtamap-permanent-36",
+      "activityId": "street-dealers",
+      "name": "Street Dealer #36",
+      "x": -946.7,
+      "y": 322.1,
+      "z": 70.4,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/street-dealers/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "street-dealers-gtamap-permanent-37",
+      "activityId": "street-dealers",
+      "name": "Street Dealer #37",
+      "x": -3054.6,
+      "y": 556.7,
+      "z": 0.7,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/street-dealers/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "street-dealers-gtamap-permanent-40",
+      "activityId": "street-dealers",
+      "name": "Street Dealer #40",
+      "x": -493.6,
+      "y": -720.7,
+      "z": 22.9,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/street-dealers/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "street-dealers-gtamap-permanent-41",
+      "activityId": "street-dealers",
+      "name": "Street Dealer #41",
+      "x": 389,
+      "y": 799.7,
+      "z": 186.7,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/street-dealers/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "street-dealers-gtamap-permanent-42",
+      "activityId": "street-dealers",
+      "name": "Street Dealer #42",
+      "x": 1533.8,
+      "y": 3796.8,
+      "z": 33.5,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/street-dealers/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "street-dealers-gtamap-permanent-43",
+      "activityId": "street-dealers",
+      "name": "Street Dealer #43",
+      "x": 156.2,
+      "y": 6656.5,
+      "z": 30.6,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/street-dealers/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "street-dealers-gtamap-permanent-45",
+      "activityId": "street-dealers",
+      "name": "Street Dealer #45",
+      "x": 1389,
+      "y": -1506.1,
+      "z": 57,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/street-dealers/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "street-dealers-gtamap-permanent-46",
+      "activityId": "street-dealers",
+      "name": "Street Dealer #46",
+      "x": -1801.8,
+      "y": 172.5,
+      "z": 67.8,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/street-dealers/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "street-dealers-gtamap-permanent-47",
+      "activityId": "street-dealers",
+      "name": "Street Dealer #47",
+      "x": -601.6,
+      "y": -1026.5,
+      "z": 21.6,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/street-dealers/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "street-dealers-gtamap-permanent-49",
+      "activityId": "street-dealers",
+      "name": "Street Dealer #49",
+      "x": 479.1,
+      "y": -597.5,
+      "z": 27.5,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/street-dealers/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "street-dealers-gtamap-permanent-50",
+      "activityId": "street-dealers",
+      "name": "Street Dealer #50",
+      "x": -685.6,
+      "y": 5762.9,
+      "z": 16.5,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/street-dealers/",
+      "confidence": "approximate"
     }
   ],
   "islandCatalog": [
