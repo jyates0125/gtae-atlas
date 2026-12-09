@@ -3,49 +3,49 @@
   "rotations": {
     "gun-van": {
       "activeIds": [
-        "gun-van-dec8-zancudo-river"
+        "gun-van-downtown-vinewood-276-67"
       ],
-      "checkedAtUtc": "2026-12-08T06:00:00.000Z",
-      "validUntilUtc": "2026-12-09T06:00:00.000Z",
+      "checkedAtUtc": "2026-12-09T06:00:00.000Z",
+      "validUntilUtc": "2026-12-10T06:00:00.000Z",
       "source": "https://gtamap.io/gta-online/daily/gun-van/",
       "confidence": "calculated_unconfirmed_in_game",
-      "sourceObservation": "Dec 8 dated Zancudo River XY; single source."
+      "sourceObservation": "Dec 9 dated provider coordinates; matched existing catalog within 2 units or added individual approximate point; not gameplay verified."
     },
     "shipwreck": {
       "activeIds": [
-        "shipwreck-great-chaparral-181-3082"
+        "shipwreck-el-burro-1818-2718"
       ],
-      "checkedAtUtc": "2026-12-08T06:00:00.000Z",
-      "validUntilUtc": "2026-12-09T06:00:00.000Z",
+      "checkedAtUtc": "2026-12-09T06:00:00.000Z",
+      "validUntilUtc": "2026-12-10T06:00:00.000Z",
       "source": "https://gtamap.io/gta-online/daily/shipwreck/",
       "confidence": "calculated_unconfirmed_in_game",
-      "sourceObservation": "Dec 7 next-day forecast #11 Great Chaparral, XY -180.9,3081.6; objective cycle index 14 shipwreck game index 10 agrees with provider numbering candidate."
+      "sourceObservation": "Dec 9 dated provider coordinates; matched existing catalog within 2 units or added individual approximate point; not gameplay verified."
     },
     "street-dealers": {
       "activeIds": [
-        "street-dealers-dec5-grapeseed-ltd",
-        "street-dealers-dec7-broker-park",
-        "street-dealers-gtamap-31"
+        "street-dealers-dec9-1",
+        "street-dealers-dec9-2",
+        "street-dealers-gtamap-27"
       ],
-      "checkedAtUtc": "2026-12-08T07:00:00.000Z",
-      "validUntilUtc": "2026-12-09T07:00:00.000Z",
-      "source": "https://gtamap.io/es/gta-online/daily/",
+      "checkedAtUtc": "2026-12-09T07:00:00.000Z",
+      "validUntilUtc": "2026-12-10T07:00:00.000Z",
+      "source": "https://gtamap.io/gta-online/daily/street-dealers/",
       "confidence": "calculated_unconfirmed_in_game",
-      "sourceObservation": "Dec 8 dated three exact XY matches; dealer publication window 07 UTC."
+      "sourceObservation": "Dec 9 dated provider coordinates; matched existing catalog within 2 units or added individual approximate point; not gameplay verified."
     },
     "ls-tags": {
       "activeIds": [
-        "ls-tags-gtamap-4",
-        "ls-tags-gtamap-5",
         "ls-tags-gtamap-8",
-        "ls-tags-gtamap-11",
-        "ls-tags-gtamap-26"
+        "ls-tags-dec9-2",
+        "ls-tags-gtamap-23",
+        "ls-tags-gtamap-28",
+        "ls-tags-gtamap-29"
       ],
-      "checkedAtUtc": "2026-12-08T06:00:00.000Z",
-      "validUntilUtc": "2026-12-09T06:00:00.000Z",
+      "checkedAtUtc": "2026-12-09T06:00:00.000Z",
+      "validUntilUtc": "2026-12-10T06:00:00.000Z",
       "source": "https://gtamap.io/gta-online/daily/ls-tags/",
       "confidence": "calculated_unconfirmed_in_game",
-      "sourceObservation": "December 7 next-reset forecast for December 8; existing coordinates matched within 2 game units."
+      "sourceObservation": "Dec 9 dated provider coordinates; matched existing catalog within 2 units or added individual approximate point; not gameplay verified."
     },
     "cayo-chests": {
       "activeIds": [
@@ -60,22 +60,22 @@
     },
     "hidden-caches": {
       "activeIds": [
-        "hidden-caches-dec8-terminal",
-        "hidden-caches-dec8-elysian",
-        "hidden-caches-gtamap-16",
-        "hidden-caches-paleto-cove",
-        "hidden-caches-gtamap-51",
-        "hidden-caches-gtamap-66",
+        "hidden-caches-dec9-1",
+        "hidden-caches-gtamap-15",
+        "hidden-caches-dec6-vespucci-jetty",
+        "hidden-caches-gtamap-25",
+        "hidden-caches-dec9-5",
+        "hidden-caches-raton-canyon-north",
+        "hidden-caches-gtamap-68",
         "hidden-caches-gtamap-69",
-        "hidden-caches-gtamap-74",
-        "hidden-caches-gtamap-80",
-        "hidden-caches-gtamap-97"
+        "hidden-caches-gtamap-84",
+        "hidden-caches-gtamap-100"
       ],
-      "checkedAtUtc": "2026-12-08T06:00:00.000Z",
-      "validUntilUtc": "2026-12-09T06:00:00.000Z",
+      "checkedAtUtc": "2026-12-09T06:00:00.000Z",
+      "validUntilUtc": "2026-12-10T06:00:00.000Z",
       "source": "https://gtamap.io/gta-online/daily/hidden-caches/",
       "confidence": "calculated_unconfirmed_in_game",
-      "sourceObservation": "December 8 dated active list; eight exact existing XY matches and two individual approximate source coordinates; not gameplay verified."
+      "sourceObservation": "Dec 9 dated provider coordinates; matched existing catalog within 2 units or added individual approximate point; not gameplay verified."
     },
     "smoke-products": {
       "activeIds": [
@@ -127,9 +127,9 @@
       "sourceObservation": "Internal 84-day cycle day 14; nine historical unique mappings; index 22 inferred from upstream zone Tataviam Mountains and existing Land Act Dam coordinates. Not a fresh provider observation."
     }
   },
-  "checkedAtUtc": "2026-12-08T07:00:00.000Z",
+  "checkedAtUtc": "2026-12-09T07:00:00.000Z",
   "status": "partial-current-groups-calculated-not-gameplay-verified",
-  "notes": "9/9 groups, 44/44 candidate locations; Smoke on the Water is a low-confidence experimental estimate (26.25% historical hit rate), not confirmed active selections.",
+  "notes": "Dec 9: 5/9 current groups, 20/44 locations; remaining groups historical expired.",
   "supportedGroups": [
     "cayo-chests",
     "gun-van",
@@ -2150,6 +2150,51 @@
       "x": -180.9,
       "y": 3081.6,
       "sourceUrl": "https://gtamap.io/gta-online/daily/shipwreck/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "street-dealers-dec9-1",
+      "activityId": "street-dealers",
+      "name": "Harmony",
+      "x": 1195.3,
+      "y": 2630.5,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/street-dealers/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "street-dealers-dec9-2",
+      "activityId": "street-dealers",
+      "name": "Terminal",
+      "x": 819.3,
+      "y": -2988.9,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/street-dealers/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "hidden-caches-dec9-1",
+      "activityId": "hidden-caches",
+      "name": "Terminal east",
+      "x": 1309.9,
+      "y": -2985.8,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/hidden-caches/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "hidden-caches-dec9-5",
+      "activityId": "hidden-caches",
+      "name": "Chumash northwest",
+      "x": -3440.3,
+      "y": 1416.2,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/hidden-caches/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "ls-tags-dec9-2",
+      "activityId": "ls-tags",
+      "name": "Pala Springs tramway",
+      "x": -756.7,
+      "y": 5600.4,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/ls-tags/",
       "confidence": "approximate"
     }
   ],
