@@ -352,7 +352,7 @@ async function loadPublishedRotations(fetcher,localURL='./data/online-rotation-c
   try{
    const r=await fetcher(url,{cache:'no-cache',credentials:'omit',referrerPolicy:'no-referrer',...(controller?{signal:controller.signal}:{})});
    if(!r.ok)throw Error('Daily source unavailable');
-   const body=await r.text();if(body.length>100000)throw Error('Daily feed too large');
+   const body=await r.text();if(body.length>262144)throw Error('Daily feed too large');
    return safePublishedSnapshot(JSON.parse(body));
   }finally{if(timer!==null)clearTimeout(timer)}
  }
