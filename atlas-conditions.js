@@ -109,9 +109,11 @@ function safeMainlandCatalog(raw){
 }
 // Cayo search areas have a separate catalog, never mainland marker records.
 function safeCayoStashCatalog(raw){
- if(!Array.isArray(raw)||raw.length>20)return [];
+ if(!Array.isArray(raw)||raw.length>39)return [];
+ const stashRows=raw.filter(row=>row?.activityId==='cayo-stashes');
+ if(stashRows.length>20)return [];
  const out=[],seen=new Set();
- for(const row of raw){
+ for(const row of stashRows){
   if(!row||row.activityId!=='cayo-stashes'||typeof row.id!=='string'||!/^cayo-stash-(?:[1-9]|1[0-9]|20)$/.test(row.id)||seen.has(row.id)||typeof row.name!=='string'||!row.name.trim()||row.name.length>120||!Number.isFinite(row.x)||!Number.isFinite(row.y)||row.x<3803||row.x>5640||row.y< -6066||row.y> -4240||row.confidence!=='source-crosschecked')continue;
   const sourceUrl=safeCatalogSource(row.sourceUrl),comparisonSource=safeCatalogSource(row.comparisonSource);
   if(!sourceUrl||!comparisonSource||new URL(sourceUrl).hostname.replace(/^www\./,'')===new URL(comparisonSource).hostname.replace(/^www\./,''))continue;
