@@ -2646,6 +2646,166 @@
       "z": 16.5,
       "sourceUrl": "https://gtamap.io/gta-online/daily/street-dealers/",
       "confidence": "approximate"
+    },
+    {
+      "id": "shipwreck-gtamap-permanent-1",
+      "activityId": "shipwreck",
+      "name": "Shipwreck #1",
+      "x": -390,
+      "y": -2215.9,
+      "z": 0.6,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/shipwreck/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "shipwreck-gtamap-permanent-2",
+      "activityId": "shipwreck",
+      "name": "Shipwreck #2",
+      "x": -872.6,
+      "y": -3121.2,
+      "z": 2.5,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/shipwreck/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "shipwreck-gtamap-permanent-3",
+      "activityId": "shipwreck",
+      "name": "Shipwreck #3",
+      "x": -1969.6,
+      "y": -3073.9,
+      "z": 1.9,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/shipwreck/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "shipwreck-gtamap-permanent-4",
+      "activityId": "shipwreck",
+      "name": "Shipwreck #4",
+      "x": -1227.4,
+      "y": -1863,
+      "z": 1.1,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/shipwreck/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "shipwreck-gtamap-permanent-6",
+      "activityId": "shipwreck",
+      "name": "Shipwreck #6",
+      "x": -2219.7,
+      "y": -438.3,
+      "z": 0.8,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/shipwreck/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "shipwreck-gtamap-permanent-7",
+      "activityId": "shipwreck",
+      "name": "Shipwreck #7",
+      "x": -3099.8,
+      "y": 495,
+      "z": 0.1,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/shipwreck/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "shipwreck-gtamap-permanent-8",
+      "activityId": "shipwreck",
+      "name": "Shipwreck #8",
+      "x": -3226.6,
+      "y": 1337.3,
+      "z": 0.6,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/shipwreck/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "shipwreck-gtamap-permanent-9",
+      "activityId": "shipwreck",
+      "name": "Shipwreck #9",
+      "x": -2879.2,
+      "y": 2247.6,
+      "z": 0.9,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/shipwreck/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "shipwreck-gtamap-permanent-10",
+      "activityId": "shipwreck",
+      "name": "Shipwreck #10",
+      "x": -1767.4,
+      "y": 2642.1,
+      "z": 0.1,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/shipwreck/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "shipwreck-gtamap-permanent-15",
+      "activityId": "shipwreck",
+      "name": "Shipwreck #15",
+      "x": 126.8,
+      "y": 7095.4,
+      "z": 0.5,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/shipwreck/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "shipwreck-gtamap-permanent-16",
+      "activityId": "shipwreck",
+      "name": "Shipwreck #16",
+      "x": 473.1,
+      "y": 6741.9,
+      "z": 0,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/shipwreck/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "shipwreck-gtamap-permanent-17",
+      "activityId": "shipwreck",
+      "name": "Shipwreck #17",
+      "x": 1469.8,
+      "y": 6629.3,
+      "z": -0.1,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/shipwreck/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "shipwreck-gtamap-permanent-22",
+      "activityId": "shipwreck",
+      "name": "Shipwreck #22",
+      "x": 3901.5,
+      "y": 3323.1,
+      "z": 0.6,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/shipwreck/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "shipwreck-gtamap-permanent-24",
+      "activityId": "shipwreck",
+      "name": "Shipwreck #24",
+      "x": 2891.8,
+      "y": 1790.7,
+      "z": 1.4,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/shipwreck/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "shipwreck-gtamap-permanent-27",
+      "activityId": "shipwreck",
+      "name": "Shipwreck #27",
+      "x": 2820.2,
+      "y": -759.2,
+      "z": 1.5,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/shipwreck/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "shipwreck-gtamap-permanent-28",
+      "activityId": "shipwreck",
+      "name": "Shipwreck #28",
+      "x": 2773,
+      "y": -1606,
+      "z": -0.1,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/shipwreck/",
+      "confidence": "approximate"
     }
   ],
   "islandCatalog": [
