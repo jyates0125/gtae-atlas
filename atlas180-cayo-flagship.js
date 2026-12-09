@@ -197,7 +197,7 @@ try{const p=JSON.parse(localStorage.getItem('teamjura-cayo-daily-choice-v1')||'n
 let historical=null;
 const historyKey='teamjura-cayo-last-calculated-v1';
 try{historical=JSON.parse(localStorage.getItem(historyKey)||'null')}catch(_){}
-function validHistorical(d,now){const start=Date.parse(d?.windowStartUTC),end=Date.parse(d?.windowEndUTC);return d?.confidence==='calculated_unconfirmed_in_game'&&Number.isInteger(d.land)&&d.land>=1&&d.land<=10&&Number.isInteger(d.underwater)&&d.underwater>=11&&d.underwater<=19&&Number.isFinite(start)&&end-start===86400000&&new Date(start).getUTCHours()===6&&start<=now;}
+function validHistorical(d,now){const start=Date.parse(d?.windowStartUTC),end=Date.parse(d?.windowEndUTC);return d?.confidence==='calculated_unconfirmed_in_game'&&Number.isInteger(d.land)&&d.land>=1&&d.land<=10&&Number.isInteger(d.underwater)&&d.underwater>=11&&d.underwater<=19&&Number.isFinite(start)&&end-start===86400000&&start%86400000===21600000&&start<=now;}
 function dayKey(d){return new Date(d.getTime()-6*3600*1000).toISOString().slice(0,10)}
 function showInfo(title,description,number){
  info.hidden=false;info.replaceChildren(el('strong','',title),el('p','',description));
@@ -231,14 +231,14 @@ function paintStashes(view=stashView()){
   const describe=()=>{showInfo(row.name,(selected?'Current source-reported search area. ':inactive?'Not active this cycle; reference only. ':'Possible search area; current selection unconfirmed. ')+'Approximate projection, not an exact dig point. Metal Detector and Gather Intel required.');const link=el('a','','Source reference ↗');link.href=row.sourceUrl;link.target='_blank';link.rel='noopener noreferrer';info.append(link)};
   const pin=btn('','j4740-stash-pin'+(selected?' is-current':inactive?' is-inactive':''),describe);pin.dataset.stashId=row.id;pin.dataset.stashName=row.name;pin.style.left=x+'%';pin.style.top=y+'%';pin.hidden=!display;pin.append(stashIcon());pin.setAttribute('aria-label',row.name+' · '+(selected?'current search area':inactive?'not active this cycle':'unconfirmed search area'));stashLayer.append(pin);
   const item=btn('','j4740-stash-row',()=>{if(!display){stashStatus.textContent=row.name+' is not selected today. Use Show all known search areas for reference.';return}stashShown=true;activate('original');stashLayer.hidden=false;stashToggle.setAttribute('aria-pressed','true');mapFrame.scrollIntoView({block:'start',behavior:'instant'});requestAnimationFrame(()=>{const current=Array.from(stashLayer.querySelectorAll('.j4740-stash-pin')).find(node=>node.dataset.stashId===row.id);if(current&&!current.hidden&&!stashLayer.hidden){current.focus({preventScroll:true});current.click()}})});
-  const name=el('span','j4740-stash-name',row.name);name.style.textDecorationLine=inactive?'line-through':'none';item.append(stashIcon(),name,el('small','',selected?'TODAY':inactive?'NOT ACTIVE':prior?'LAST KNOWN':'UNCONFIRMED'));item.dataset.availability=selected?'active':inactive?'inactive':'unconfirmed';item.classList.toggle('j393-inactive',inactive);stashList.append(item);
+  const name=el('span','j4740-stash-name',row.name);name.style.textDecorationLine=inactive?'line-through':'none';item.append(stashIcon(),name,el('small','',selected?'TODAY':inactive?'NOT ACTIVE':'UNCONFIRMED'));item.dataset.availability=selected?'active':inactive?'inactive':'unconfirmed';item.classList.toggle('j393-inactive',inactive);stashList.append(item);
  }
 }
 function paintChests(){
  chestLayer.replaceChildren();if(!chestData)return;
  for(const s of chestData.spawns){
   const [x,y]=project(s);const active=activeIds.includes(s.id),inactive=activeIds.length===2&&!active,prior=!activeIds.length&&historical&&[historical.land,historical.underwater].includes(s.id);
-  const b=btn('','j180-chest'+(active?' j180-chest-active':inactive?' j4740-chest-inactive':''),()=>showInfo('Treasure chest #'+s.id+(active?' · today’s '+activeLabel:''),s.landmark+' · '+(s.kind==='land'?'Land':'Underwater')+'. '+(inactive?'Not selected this cycle; reference only. ':active?'Current selection. ':'Current selection unconfirmed. ')+'Only one chest of this type appears daily.',s.id));
+  const b=btn('','j180-chest'+(active?' j180-chest-active':inactive?' j4740-chest-inactive':''),()=>showInfo('Treasure chest #'+s.id+(active?' · today’s '+activeLabel:''),s.landmark+' · '+(s.kind==='land'?'Land':'Underwater')+'. '+(inactive?'Not selected this cycle; reference only. ':active?'Current selection. ':prior?'Last known selection; not confirmed today. ':'Current selection unconfirmed. ')+'Only one chest of this type appears daily.',s.id));
   if(prior){b.style.background='#e7a83b';b.style.boxShadow='0 0 0 3px #8b581c, 0 0 12px #e7a83b';}
   b.dataset.chest=String(s.id);b.style.left=x+'%';b.style.top=y+'%';b.textContent=active?'✦':'•';b.title='Chest #'+s.id+' · '+s.kind+(active?' · '+activeLabel:' · possible only');
   if(prior){b.title='Chest #'+s.id+' · last known '+historical.windowStartUTC.slice(0,10)+' · not confirmed today';}
@@ -300,7 +300,7 @@ function renderDaily(){
   name.style.textDecorationLine=inactive?'line-through':'none';
   row.append(el('span','j180-chest-dot'+(activeIds.includes(s.id)?' is-active':''),'●'),
              name,
-             el('small','',(s.kind==='land'?'LAND':'UNDERWATER')+' · '+(activeIds.includes(s.id)?'TODAY':inactive?'NOT ACTIVE':'UNCONFIRMED')));
+             el('small','',(s.kind==='land'?'LAND':'UNDERWATER')+' · '+(activeIds.includes(s.id)?'TODAY':inactive?'NOT ACTIVE':prior?'LAST KNOWN':'UNCONFIRMED')));
   row.classList.toggle('j393-inactive',inactive);row.setAttribute('data-availability',inactive?'inactive':activeIds.includes(s.id)?'active':'unconfirmed');
   row.title=inactive?'Not available this cycle; All 19 possible opens archived/reference locations':'Chest location reference';
   dailyList.append(row);
