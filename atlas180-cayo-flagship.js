@@ -194,6 +194,10 @@ for(const [category,name,x,y,symbol] of equipmentRef){
 let preference='all'; // All possible locations by default; Today is an explicit choice.
 let chestData=null,dailyData=null,bundledDaily=null,reviewedDaily={schema:1,rotations:{}},dailyPending=false,activeIds=[],todayOnly=false,personal=null,activeLabel='';
 try{const p=JSON.parse(localStorage.getItem('teamjura-cayo-daily-choice-v1')||'null');if(p&&typeof p==='object')personal=p;}catch(_){}
+let historical=null;
+const historyKey='teamjura-cayo-last-calculated-v1';
+try{historical=JSON.parse(localStorage.getItem(historyKey)||'null')}catch(_){}
+function validHistorical(d,now){const start=Date.parse(d?.windowStartUTC),end=Date.parse(d?.windowEndUTC);return d?.confidence==='calculated_unconfirmed_in_game'&&Number.isInteger(d.land)&&d.land>=1&&d.land<=10&&Number.isInteger(d.underwater)&&d.underwater>=11&&d.underwater<=19&&Number.isFinite(start)&&end-start===86400000&&new Date(start).getUTCHours()===6&&start<=now;}
 function dayKey(d){return new Date(d.getTime()-6*3600*1000).toISOString().slice(0,10)}
 function showInfo(title,description,number){
  info.hidden=false;info.replaceChildren(el('strong','',title),el('p','',description));
@@ -227,16 +231,18 @@ function paintStashes(view=stashView()){
   const describe=()=>{showInfo(row.name,(selected?'Current source-reported search area. ':inactive?'Not active this cycle; reference only. ':'Possible search area; current selection unconfirmed. ')+'Approximate projection, not an exact dig point. Metal Detector and Gather Intel required.');const link=el('a','','Source reference ↗');link.href=row.sourceUrl;link.target='_blank';link.rel='noopener noreferrer';info.append(link)};
   const pin=btn('','j4740-stash-pin'+(selected?' is-current':inactive?' is-inactive':''),describe);pin.dataset.stashId=row.id;pin.dataset.stashName=row.name;pin.style.left=x+'%';pin.style.top=y+'%';pin.hidden=!display;pin.append(stashIcon());pin.setAttribute('aria-label',row.name+' · '+(selected?'current search area':inactive?'not active this cycle':'unconfirmed search area'));stashLayer.append(pin);
   const item=btn('','j4740-stash-row',()=>{if(!display){stashStatus.textContent=row.name+' is not selected today. Use Show all known search areas for reference.';return}stashShown=true;activate('original');stashLayer.hidden=false;stashToggle.setAttribute('aria-pressed','true');mapFrame.scrollIntoView({block:'start',behavior:'instant'});requestAnimationFrame(()=>{const current=Array.from(stashLayer.querySelectorAll('.j4740-stash-pin')).find(node=>node.dataset.stashId===row.id);if(current&&!current.hidden&&!stashLayer.hidden){current.focus({preventScroll:true});current.click()}})});
-  const name=el('span','j4740-stash-name',row.name);name.style.textDecorationLine=inactive?'line-through':'none';item.append(stashIcon(),name,el('small','',selected?'TODAY':inactive?'NOT ACTIVE':'UNCONFIRMED'));item.dataset.availability=selected?'active':inactive?'inactive':'unconfirmed';item.classList.toggle('j393-inactive',inactive);stashList.append(item);
+  const name=el('span','j4740-stash-name',row.name);name.style.textDecorationLine=inactive?'line-through':'none';item.append(stashIcon(),name,el('small','',selected?'TODAY':inactive?'NOT ACTIVE':prior?'LAST KNOWN':'UNCONFIRMED'));item.dataset.availability=selected?'active':inactive?'inactive':'unconfirmed';item.classList.toggle('j393-inactive',inactive);stashList.append(item);
  }
 }
 function paintChests(){
  chestLayer.replaceChildren();if(!chestData)return;
  for(const s of chestData.spawns){
-  const [x,y]=project(s);const active=activeIds.includes(s.id),inactive=activeIds.length===2&&!active;
+  const [x,y]=project(s);const active=activeIds.includes(s.id),inactive=activeIds.length===2&&!active,prior=!activeIds.length&&historical&&[historical.land,historical.underwater].includes(s.id);
   const b=btn('','j180-chest'+(active?' j180-chest-active':inactive?' j4740-chest-inactive':''),()=>showInfo('Treasure chest #'+s.id+(active?' · today’s '+activeLabel:''),s.landmark+' · '+(s.kind==='land'?'Land':'Underwater')+'. '+(inactive?'Not selected this cycle; reference only. ':active?'Current selection. ':'Current selection unconfirmed. ')+'Only one chest of this type appears daily.',s.id));
+  if(prior){b.style.background='#e7a83b';b.style.boxShadow='0 0 0 3px #8b581c, 0 0 12px #e7a83b';}
   b.dataset.chest=String(s.id);b.style.left=x+'%';b.style.top=y+'%';b.textContent=active?'✦':'•';b.title='Chest #'+s.id+' · '+s.kind+(active?' · '+activeLabel:' · possible only');
-  b.setAttribute('aria-label','Treasure chest '+s.id+', '+s.kind+', '+(active?'calculated or personally selected for current day':inactive?'not active this cycle':'possible spawn; current selection unconfirmed'));
+  if(prior){b.title='Chest #'+s.id+' · last known '+historical.windowStartUTC.slice(0,10)+' · not confirmed today';}
+  b.setAttribute('aria-label','Treasure chest '+s.id+', '+s.kind+', '+(active?'calculated or personally selected for current day':inactive?'not active this cycle':prior?'last known selection; not confirmed today':'possible spawn; current selection unconfirmed'));
   chestLayer.append(b);
  }
  repaintLegend();
@@ -246,13 +252,15 @@ function updateActive(){
  const inWindow=dailyData&&Date.parse(dailyData.windowStartUTC)<=now.getTime()&&now.getTime()<Date.parse(dailyData.windowEndUTC);
  activeIds=[];activeLabel='';if(inWindow&&dailyData.confidence==='calculated_unconfirmed_in_game'&&Number.isInteger(dailyData.land)&&dailyData.land>=1&&dailyData.land<=10&&Number.isInteger(dailyData.underwater)&&dailyData.underwater>=11&&dailyData.underwater<=19){
   activeIds=[dailyData.land,dailyData.underwater];activeLabel='calculated / unverified';}
+ if(validHistorical(dailyData,now.getTime())&&(!validHistorical(historical,now.getTime())||Date.parse(dailyData.windowStartUTC)>=Date.parse(historical.windowStartUTC))){historical=dailyData;try{localStorage.setItem(historyKey,JSON.stringify(historical))}catch(_){}}
+ if(!validHistorical(historical,now.getTime()))historical=null;
  if(personal?.day===key&&Number.isInteger(personal.land)&&Number.isInteger(personal.underwater)&&personal.land>=1&&personal.land<=10&&personal.underwater>=11&&personal.underwater<=19){
   activeIds=[personal.land,personal.underwater];activeLabel='player-selected / not verified';}
  todayOnly=activeIds.length===2&&preference==='today';
  allBtn.setAttribute('aria-pressed',String(!todayOnly));todayBtn.setAttribute('aria-pressed',String(todayOnly));
  // Preserve actual DOM nodes, keyboard focus and player-selected messages when
  // a routine refresh returns equivalent data. Still recalculate expiry on every tick.
- const chestView=JSON.stringify([!!chestData,key,activeIds,activeLabel,todayOnly]);
+ const chestView=JSON.stringify([!!chestData,key,activeIds,activeLabel,todayOnly,historical?.windowStartUTC,historical?.land,historical?.underwater]);
  if(chestView!==lastChestView){lastChestView=chestView;paintChests();renderDaily()}
  const view=stashView(now.getTime()),stashKey=JSON.stringify([view.rows,[...view.active].sort(),view.feed?.validUntilUtc||null]);
  if(stashKey!==lastStashView)paintStashes(view);
@@ -262,13 +270,13 @@ function renderDaily(){
  if(!chestData){dailyStatus.textContent='Reference locations unavailable. Check the source map for today’s two chests.';return;}
  const current=activeIds.length===2;
  dailyStatus.textContent=current?('Current 06:00 UTC cycle · land #'+activeIds[0]+' + underwater #'+activeIds[1]+' highlighted in cyan · '+activeLabel+'. Other locations are dimmed and unavailable this cycle; Today’s two hides reference pins. Check gameplay if a location differs.'):
-  'No current dated chest selection available. All 19 possible locations are shown in yellow; none is falsely marked active. Check the live source or enter your own two.';
+  historical?('Last known pair · '+historical.windowStartUTC.slice(0,10)+' · land #'+historical.land+' + underwater #'+historical.underwater+' in amber. Not confirmed today; all 19 references remain available.'):'No current dated chest selection available. All 19 possible locations are shown in yellow; none is falsely marked active. Check the live source or enter your own two.';
  todayBtn.disabled=!current;todayBtn.title=current?'Show only the two current selections':'Current daily selection unavailable; all 19 remain visible';
  const list=chestData.spawns; // retain every numbered legend/reference entry
  const chestLegend=legendRows.querySelector('[data-cat="chest"] .j180-legend-copy small');
- if(chestLegend)chestLegend.textContent=current?'2 active (cyan) · 17 unavailable today':'19 possible · current pair unconfirmed';
+ if(chestLegend)chestLegend.textContent=current?'2 active (cyan) · 17 unavailable today':historical?'2 last known (amber) · current pair unconfirmed':'19 possible · current pair unconfirmed';
  for(const s of list){
-  const inactive=current&&!activeIds.includes(s.id);
+  const inactive=current&&!activeIds.includes(s.id),prior=!current&&historical&&[historical.land,historical.underwater].includes(s.id);
   const row=btn('','j180-chest-row',()=>{
    if(inactive&&todayOnly){dailyStatus.textContent='Chest #'+s.id+' · '+s.landmark+' is not selected this cycle. It may return on a later daily reset at 06:00 UTC. All 19 possible opens reference positions; today’s two remain highlighted.';return;}
    if(focus.dataset.mapSource!=='original')activate('original');
