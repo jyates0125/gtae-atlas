@@ -3156,6 +3156,186 @@
       "name": "West airstrip containers",
       "sourceUrl": "https://gtamap.io/gta-online/daily/buried-stashes/",
       "confidence": "approximate"
+    },
+    {
+      "id": "cayo-chest-1",
+      "activityId": "cayo-chests",
+      "name": "Treasure Chest #1 (land)",
+      "x": 3900.6,
+      "y": -4704.9,
+      "z": 3.5,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/treasure-chests/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "cayo-chest-2",
+      "activityId": "cayo-chests",
+      "name": "Treasure Chest #2 (land)",
+      "x": 4178.3,
+      "y": -4357.8,
+      "z": 1.6,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/treasure-chests/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "cayo-chest-4",
+      "activityId": "cayo-chests",
+      "name": "Treasure Chest #4 (land)",
+      "x": 4823.5,
+      "y": -4323.2,
+      "z": 4.7,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/treasure-chests/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "cayo-chest-5",
+      "activityId": "cayo-chests",
+      "name": "Treasure Chest #5 (land)",
+      "x": 5175.1,
+      "y": -4678.9,
+      "z": 1.4,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/treasure-chests/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "cayo-chest-6",
+      "activityId": "cayo-chests",
+      "name": "Treasure Chest #6 (land)",
+      "x": 4877.8,
+      "y": -4781.1,
+      "z": 1.1,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/treasure-chests/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "cayo-chest-7",
+      "activityId": "cayo-chests",
+      "name": "Treasure Chest #7 (land)",
+      "x": 5590.9,
+      "y": -5216.9,
+      "z": 13.3,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/treasure-chests/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "cayo-chest-8",
+      "activityId": "cayo-chests",
+      "name": "Treasure Chest #8 (land)",
+      "x": 5457.8,
+      "y": -5860.8,
+      "z": 19.1,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/treasure-chests/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "cayo-chest-9",
+      "activityId": "cayo-chests",
+      "name": "Treasure Chest #9 (land)",
+      "x": 4855.6,
+      "y": -5561.8,
+      "z": 26.5,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/treasure-chests/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "cayo-chest-10",
+      "activityId": "cayo-chests",
+      "name": "Treasure Chest #10 (land)",
+      "x": 4854.8,
+      "y": -5162.7,
+      "z": 1.4,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/treasure-chests/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "cayo-chest-11",
+      "activityId": "cayo-chests",
+      "name": "Treasure Chest #11 (underwater)",
+      "x": 3983,
+      "y": -4540.2,
+      "z": -6.1,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/treasure-chests/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "cayo-chest-12",
+      "activityId": "cayo-chests",
+      "name": "Treasure Chest #12 (underwater)",
+      "x": 4414.7,
+      "y": -4651.5,
+      "z": -5.1,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/treasure-chests/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "cayo-chest-13",
+      "activityId": "cayo-chests",
+      "name": "Treasure Chest #13 (underwater)",
+      "x": 4540.1,
+      "y": -4774.9,
+      "z": -3.9,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/treasure-chests/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "cayo-chest-15",
+      "activityId": "cayo-chests",
+      "name": "Treasure Chest #15 (underwater)",
+      "x": 4944.2,
+      "y": -4293.7,
+      "z": -6.7,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/treasure-chests/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "cayo-chest-16",
+      "activityId": "cayo-chests",
+      "name": "Treasure Chest #16 (underwater)",
+      "x": 5264.7,
+      "y": -4920.7,
+      "z": -2.9,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/treasure-chests/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "cayo-chest-17",
+      "activityId": "cayo-chests",
+      "name": "Treasure Chest #17 (underwater)",
+      "x": 5599,
+      "y": -5604.2,
+      "z": -6,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/treasure-chests/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "cayo-chest-18",
+      "activityId": "cayo-chests",
+      "name": "Treasure Chest #18 (underwater)",
+      "x": 4777.6,
+      "y": -5394.6,
+      "z": -5,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/treasure-chests/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "cayo-chest-19",
+      "activityId": "cayo-chests",
+      "name": "Treasure Chest #19 (underwater)",
+      "x": 4942.1,
+      "y": -5168.1,
+      "z": -3.6,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/treasure-chests/",
+      "confidence": "approximate"
+    },
+    {
+      "id": "cayo-stash-9",
+      "activityId": "cayo-stashes",
+      "name": "Crop fields west of storage sheds",
+      "x": 5323.6,
+      "y": -5276.1,
+      "z": 33,
+      "sourceUrl": "https://gtamap.io/gta-online/daily/buried-stashes/",
+      "confidence": "approximate"
     }
   ]
 }
