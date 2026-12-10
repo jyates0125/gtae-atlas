@@ -6,7 +6,9 @@ R=Path(__file__).resolve().parents[1]
 def src(name): return (R/name).read_text(encoding="utf8")
 pack=json.loads(src("data/online-rotation-current.json"))
 assert pack["schema"]==1
-assert pack["rotations"]=={}, "Do not ship fabricated current spawn IDs"
+assert isinstance(pack["rotations"],dict)
+if pack["rotations"]:
+ subprocess.run(["node","scripts/test_dec9_real_rotation_recovery.cjs"],cwd=R,check=True)
 conditions=src("atlas-conditions.js")
 assert "halloween2026" in conditions
 assert "Halloween 2026 ended November 4" in conditions

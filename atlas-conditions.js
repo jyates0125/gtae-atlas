@@ -109,13 +109,16 @@ function safeMainlandCatalog(raw){
 }
 // Cayo search areas have a separate catalog, never mainland marker records.
 function safeCayoStashCatalog(raw){
- if(!Array.isArray(raw)||raw.length>20)return [];
+ if(!Array.isArray(raw)||raw.length>39)return [];
+ const stashRows=raw.filter(row=>row?.activityId==='cayo-stashes');
+ if(stashRows.length>20)return [];
  const out=[],seen=new Set();
- for(const row of raw){
-  if(!row||row.activityId!=='cayo-stashes'||typeof row.id!=='string'||!/^cayo-stash-(?:[1-9]|1[0-9]|20)$/.test(row.id)||seen.has(row.id)||typeof row.name!=='string'||!row.name.trim()||row.name.length>120||!Number.isFinite(row.x)||!Number.isFinite(row.y)||row.x<3803||row.x>5640||row.y< -6066||row.y> -4240||row.confidence!=='source-crosschecked')continue;
+ for(const row of stashRows){
+  if(!row||row.activityId!=='cayo-stashes'||typeof row.id!=='string'||!/^cayo-stash-(?:[1-9]|1[0-9]|20)$/.test(row.id)||seen.has(row.id)||typeof row.name!=='string'||!row.name.trim()||row.name.length>120||!Number.isFinite(row.x)||!Number.isFinite(row.y)||row.x<3803||row.x>5640||row.y< -6066||row.y> -4240||!['source-crosschecked','approximate'].includes(row.confidence))continue;
   const sourceUrl=safeCatalogSource(row.sourceUrl),comparisonSource=safeCatalogSource(row.comparisonSource);
-  if(!sourceUrl||!comparisonSource||new URL(sourceUrl).hostname.replace(/^www\./,'')===new URL(comparisonSource).hostname.replace(/^www\./,''))continue;
-  seen.add(row.id);out.push({id:row.id,activityId:'cayo-stashes',name:row.name.trim(),x:row.x,y:row.y,sourceUrl,comparisonSource,confidence:'source-crosschecked'});
+  const independent=sourceUrl&&comparisonSource&&new URL(sourceUrl).hostname.replace(/^www\./,'')!==new URL(comparisonSource).hostname.replace(/^www\./,'');
+  if(!sourceUrl||!(row.confidence==='source-crosschecked'?independent:!row.comparisonSource||independent))continue;
+  seen.add(row.id);out.push({id:row.id,activityId:'cayo-stashes',name:row.name.trim(),x:row.x,y:row.y,sourceUrl,comparisonSource,confidence:row.confidence});
  }
  return out;
 }
@@ -352,7 +355,7 @@ async function loadPublishedRotations(fetcher,localURL='./data/online-rotation-c
   try{
    const r=await fetcher(url,{cache:'no-cache',credentials:'omit',referrerPolicy:'no-referrer',...(controller?{signal:controller.signal}:{})});
    if(!r.ok)throw Error('Daily source unavailable');
-   const body=await r.text();if(body.length>100000)throw Error('Daily feed too large');
+   const body=await r.text();if(body.length>262144)throw Error('Daily feed too large');
    return safePublishedSnapshot(JSON.parse(body));
   }finally{if(timer!==null)clearTimeout(timer)}
  }

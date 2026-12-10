@@ -13,7 +13,7 @@ function audit(data,now=Date.now(),{requireAll=false,allowExpired=false,engine=C
  const rules=engine.RULES.filter(r=>r.kind==='rotation'),byId=new Map(rules.map(r=>[r.id,r]));
  const catalog=engine.safeMainlandCatalog(data.catalog),island=engine.safeCayoStashCatalog(data.islandCatalog);
  if(data.catalog!=null&&(!Array.isArray(data.catalog)||catalog.length!==data.catalog.length))errors.push('Mainland catalog contains rejected records');
- if(data.islandCatalog!=null&&(!Array.isArray(data.islandCatalog)||island.length!==data.islandCatalog.length))errors.push('Island catalog contains rejected records');
+ if(data.islandCatalog!=null&&(!Array.isArray(data.islandCatalog)||data.islandCatalog.length>39||island.length!==data.islandCatalog.filter(row=>row?.activityId==='cayo-stashes').length||data.islandCatalog.some(row=>!row||!ISLAND.has(row.activityId))))errors.push('Island catalog contains rejected records');
  const refs=engine.mainlandRotationReferences('online',{catalog});
  if(engine.mainlandRotationReferences('story',{catalog}).length||engine.mainlandRotationReferences('vi',{catalog}).length)
   errors.push('Rotation catalog leaked to another game/mode');
@@ -72,7 +72,7 @@ if(require.main===module){
   if(!file)throw Error('Usage: node scripts/audit_rotation_feed.cjs FEED.json [--at ISO] [--require-all | --allow-expired] [--consumer PATH]');
   let now=Date.now(),requireAll=false,allowExpired=false,engine=C;
   while(args.length){const a=args.shift();if(a==='--at'&&args.length)now=Date.parse(args.shift());else if(a==='--consumer'&&args.length)engine=require(path.resolve(args.shift()));else if(a==='--require-all')requireAll=true;else if(a==='--allow-expired')allowExpired=true;else throw Error('Unknown argument '+a);}
-  const raw=fs.readFileSync(path.resolve(file),'utf8');if(raw.length>100000)throw Error('Feed exceeds deployed size cap');
+  const raw=fs.readFileSync(path.resolve(file),'utf8');if(raw.length>262144)throw Error('Feed exceeds deployed size cap');
   const report=audit(JSON.parse(raw),now,{requireAll,allowExpired,engine});console.log(JSON.stringify(report,null,2));if(!report.valid)process.exitCode=1;
  }catch(e){console.error(e.message);process.exitCode=1;}
 }

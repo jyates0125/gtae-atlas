@@ -15,7 +15,7 @@ function github(token){
  async function contents(file,sha){if(!shaOk(sha))throw Error('Bad file ref');const x=await api('/contents/'+file+'?ref='+sha);if(x.encoding!=='base64')throw Error('Unexpected content encoding');return Buffer.from(x.content,'base64').toString('utf8');}
  return {ref,contents,async read(){const sha=await ref(REF);return {sha,data:JSON.parse(await contents(FILE,sha))};},
  async stage(parent,data){const current=await ref(REF);if(current!==parent)throw Error('Parent advanced');const commit=await api('/git/commits/'+parent);
- const bytes=JSON.stringify(data,null,2)+'\n';if(Buffer.byteLength(bytes)>100000)throw Error('Feed exceeds size cap');
+ const bytes=JSON.stringify(data,null,2)+'\n';if(Buffer.byteLength(bytes)>262144)throw Error('Feed exceeds size cap');
  const tree=await api('/git/trees','POST',{base_tree:commit.tree.sha,tree:[{path:FILE,mode:'100644',type:'blob',content:bytes}]});
  const next=await api('/git/commits','POST',{message:'Publish validated GTAE daily rotation batch',tree:tree.sha,parents:[parent]});if(!shaOk(next.sha))throw Error('Bad staged SHA');return next.sha;},
  async advance(parent,next){if(await ref(REF)!==parent)throw Error('CAS conflict');await api('/git/refs/heads/'+REF,'PATCH',{sha:next,force:false});}};

@@ -1,0 +1,21 @@
+'use strict';
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const C=require('../atlas-conditions.js');
+const raw=fs.readFileSync(require('node:path').join(__dirname,'../data/online-rotation-current.json'),'utf8');
+const data=JSON.parse(raw);
+const now=Date.parse('2026-12-09T20:00:00Z');
+(async()=>{
+const fetcher=async url=>{if(url===C.PUBLISHED_ROTATIONS_URL)throw Error('simulated remote outage');return {ok:true,text:async()=>raw};};
+const loaded=await C.loadPublishedRotations(fetcher,undefined,undefined,now);
+console.log('Group diagnostics',JSON.stringify(Object.keys(data.rotations).map(id=>({id,accepted:!!loaded.rotations[id],rawValid:!!C.rotationFeed(data,id,now),selected:data.rotations[id].activeIds,acceptedCatalog:id==='cayo-stashes'?C.safeCayoStashCatalog(data.islandCatalog).map(r=>r.id):undefined}))));
+assert.deepEqual(Object.keys(loaded.rotations).sort(),Object.keys(data.rotations).sort());
+assert.equal(Object.values(loaded.rotations).reduce((n,r)=>n+r.activeIds.length,0),44);
+assert.equal(C.cayoChestSelection(loaded,now).land,3);
+assert.equal(C.cayoChestSelection(loaded,now).underwater,14);
+assert.equal(C.rotationFeed(loaded,'cayo-stashes',now).active.size,2);
+const ids=new Set(C.mainlandRotationReferences('online',loaded).map(r=>r.rotationMarkerId));
+for(const [group,r] of Object.entries(loaded.rotations))if(!group.startsWith('cayo-'))for(const id of r.activeIds)assert.ok(ids.has(id),group+': '+id);
+assert.equal(C.cayoChestSelection(loaded,Date.parse('2026-12-10T06:00:00Z')),null);
+console.log('PASS actual December 9 bundled snapshot, remote outage, all 44 selections, mainland marker resolution and Cayo expiry');
+})().catch(e=>{console.error(e);process.exitCode=1});
