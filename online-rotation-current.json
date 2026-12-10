@@ -35,17 +35,18 @@
     },
     "ls-tags": {
       "activeIds": [
-        "ls-tags-gtamap-8",
-        "ls-tags-dec9-2",
-        "ls-tags-gtamap-23",
-        "ls-tags-gtamap-28",
-        "ls-tags-gtamap-29"
+        "ls-tags-gtamap-3",
+        "ls-tags-gtamap-5",
+        "ls-tags-gtamap-15",
+        "ls-tags-gtamap-permanent-18",
+        "ls-tags-strawberry-gabrielas-market"
       ],
-      "checkedAtUtc": "2026-12-09T06:00:00.000Z",
-      "validUntilUtc": "2026-12-10T06:00:00.000Z",
+      "checkedAtUtc": "2026-12-10T06:00:00.000Z",
+      "validUntilUtc": "2026-12-11T06:00:00.000Z",
       "source": "https://gtamap.io/gta-online/daily/ls-tags/",
       "confidence": "calculated_unconfirmed_in_game",
-      "sourceObservation": "Dec 9 dated provider coordinates; matched existing catalog within 2 units or added individual approximate point; not gameplay verified."
+      "sourceObservation": "GTAMap.io Dec 10 06 UTC coordinates; internal table day 16.",
+      "comparisonSource": "https://gtamap.net/gta-online/daily/ls-tags"
     },
     "cayo-chests": {
       "activeIds": [
@@ -60,22 +61,23 @@
     },
     "hidden-caches": {
       "activeIds": [
-        "hidden-caches-dec9-1",
-        "hidden-caches-gtamap-15",
-        "hidden-caches-dec6-vespucci-jetty",
-        "hidden-caches-gtamap-25",
-        "hidden-caches-dec9-5",
-        "hidden-caches-raton-canyon-north",
-        "hidden-caches-gtamap-68",
-        "hidden-caches-gtamap-69",
-        "hidden-caches-gtamap-84",
-        "hidden-caches-gtamap-100"
+        "hidden-caches-gtamap-permanent-3",
+        "hidden-caches-dec8-elysian",
+        "hidden-caches-raton-canyon-south",
+        "hidden-caches-paleto-forest",
+        "hidden-caches-paleto-bay",
+        "hidden-caches-gtamap-73",
+        "hidden-caches-gtamap-46",
+        "hidden-caches-gtamap-50",
+        "hidden-caches-gtamap-42",
+        "hidden-caches-gtamap-38"
       ],
-      "checkedAtUtc": "2026-12-09T06:00:00.000Z",
-      "validUntilUtc": "2026-12-10T06:00:00.000Z",
+      "checkedAtUtc": "2026-12-10T06:00:00.000Z",
+      "validUntilUtc": "2026-12-11T06:00:00.000Z",
       "source": "https://gtamap.io/gta-online/daily/hidden-caches/",
       "confidence": "calculated_unconfirmed_in_game",
-      "sourceObservation": "Dec 9 dated provider coordinates; matched existing catalog within 2 units or added individual approximate point; not gameplay verified."
+      "sourceObservation": "GTAMap.net objective day 16 coordinates; GTAMap.io Dec 9 tomorrow forecast.",
+      "comparisonSource": "https://gtamap.net/gta-online/daily/hidden-caches"
     },
     "smoke-products": {
       "activeIds": [
@@ -129,7 +131,7 @@
   },
   "checkedAtUtc": "2026-12-10T07:00:00.000Z",
   "status": "partial-current-groups-calculated-not-gameplay-verified",
-  "notes": "6/9 current groups, 19/44 selected; calculated, not gameplay verified.",
+  "notes": "8/9 current groups, 34/44 selected; calculated, not gameplay verified.",
   "supportedGroups": [
     "cayo-chests",
     "gun-van",
