@@ -20,6 +20,8 @@ try:
             context=browser.new_context(viewport={"width":width,"height":height})
             context.route("https://**/*",lambda route:route.abort())
             page=context.new_page()
+            # Isolate historical session and local-storage fixtures from the newer bundled daily feed.
+            page.route("**/data/online-rotation-current.json*",lambda route:route.fulfill(json={"schema":1,"rotations":{}}))
             page.set_default_timeout(15000)
             page.clock.set_fixed_time(datetime(2026,10,25,12,tzinfo=timezone.utc))
             page.goto(url,wait_until="domcontentloaded",timeout=50000)

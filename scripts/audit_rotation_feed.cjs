@@ -11,7 +11,10 @@ function audit(data,now=Date.now(),{requireAll=false,allowExpired=false,engine=C
  if(!data||data.schema!==1||!data.rotations||Array.isArray(data.rotations)||typeof data.rotations!=='object')
   throw Error('Expected schema 1 with rotations object');
  const rules=engine.RULES.filter(r=>r.kind==='rotation'),byId=new Map(rules.map(r=>[r.id,r]));
- const catalog=engine.safeMainlandCatalog(data.catalog),island=engine.safeCayoStashCatalog(data.islandCatalog);
+ const catalog=engine.safeMainlandCatalog(data.catalog);
+ const mixedSupported=typeof engine.safeCayoIslandCatalog==='function';
+ const island=mixedSupported?engine.safeCayoIslandCatalog(data.islandCatalog):engine.safeCayoStashCatalog(data.islandCatalog);
+ if(!mixedSupported&&Array.isArray(data.islandCatalog)&&data.islandCatalog.some(r=>r?.activityId==='cayo-chests'))errors.push('Unsupported consumer capability: mixed Cayo catalog requires engine upgrade');
  if(data.catalog!=null&&(!Array.isArray(data.catalog)||catalog.length!==data.catalog.length))errors.push('Mainland catalog contains rejected records');
  if(data.islandCatalog!=null&&(!Array.isArray(data.islandCatalog)||island.length!==data.islandCatalog.length))errors.push('Island catalog contains rejected records');
  const refs=engine.mainlandRotationReferences('online',{catalog});
@@ -24,8 +27,8 @@ function audit(data,now=Date.now(),{requireAll=false,allowExpired=false,engine=C
  let selected=0,current=0;
  for(const rule of rules){
   const id=rule.id,v=data.rotations[id];
-  const rows=id==='cayo-stashes'?island:refs.filter(r=>r.activityId===id);
-  coverage[id]={known:id==='cayo-chests'?19:rows.length,pool:id==='cayo-chests'?19:rule.pool??null};
+  const rows=ISLAND.has(id)?island.filter(r=>r.activityId===id):refs.filter(r=>r.activityId===id);
+  coverage[id]={known:rows.length,pool:id==='cayo-chests'?19:rule.pool??null};
   if(!ISLAND.has(id)){
    // Flag near aliases for manual review; nearby distinct game locations are valid.
    for(let i=0;i<rows.length;i++)for(let j=i+1;j<rows.length;j++){
@@ -46,8 +49,18 @@ function audit(data,now=Date.now(),{requireAll=false,allowExpired=false,engine=C
   const end=engine.nextReset(Date.parse(v.checkedAtUtc),rule.reset??6);
   if(Date.parse(v.validUntilUtc)!==end)errors.push('Incorrect exact reset expiry '+id);
   const ids=[...feed.active];let mapped=0,visible=null,approximateReferences=null,nonApproximateReferences=null;
-  if(id==='cayo-chests')mapped=engine.cayoChestSelection(data,at)?ids.length:0;
-  else if(id==='cayo-stashes')mapped=ids.filter(x=>island.some(r=>r.id===x)).length;
+  if(ISLAND.has(id)){
+   mapped=ids.filter(x=>rows.some(r=>r.id===x)).length;
+   if(id==='cayo-chests'){
+    const selection=engine.cayoChestSelection(data,at);
+    // Legacy feeds have built-in chest coordinates and no explicit chest pool.
+    if(!selection)mapped=0;
+    else if(rows.length===0)mapped=ids.length;
+   }
+   approximateReferences=ids.filter(x=>rows.some(r=>r.id===x&&r.confidence==='approximate')).length;
+   nonApproximateReferences=mapped-approximateReferences;
+   if(id==='cayo-chests'&&rows.length===0){approximateReferences=mapped;nonApproximateReferences=0;}
+  }
   else {
    mapped=ids.filter(x=>acceptedIds.get(x)?.activityId===id).length;
    approximateReferences=ids.filter(x=>acceptedIds.get(x)?.activityId===id&&acceptedIds.get(x)?.uncertain===true).length;

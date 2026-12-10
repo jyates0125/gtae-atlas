@@ -52,3 +52,22 @@ const expiredApprox=audit({...base,catalog:[{...row,confidence:'approximate'}]},
 assert.equal(expiredApprox.groups['gun-van'].approximateReferences,0);
 assert.equal(expiredApprox.groups['gun-van'].historicalMapped,1);
 console.log('PASS confidence-aware engine eligibility, distinct from browser evidence');
+
+
+ // Mixed catalog regression: capability mismatch must be a structured rejection, not a crash.
+const land={...stash,id:'cayo-chest-7',activityId:'cayo-chests',x:5590.9,y:-5216.9,z:13.3,confidence:'approximate'};
+const water={...land,id:'cayo-chest-14',x:4560.8,y:-4356.8,z:-7.9};
+const mixed={...islands,islandCatalog:[stash,stash2,land,water]};
+const mixedResult=audit(mixed,now);
+assert.equal(mixedResult.valid,true);
+assert.equal(mixedResult.groups['cayo-chests'].mapped,2);
+assert.equal(mixedResult.groups['cayo-chests'].approximateReferences,2);
+assert.equal(mixedResult.coverage['cayo-chests'].known,2);
+const legacy={...C,safeCayoIslandCatalog:undefined,safeCayoStashCatalog:rows=>Array.isArray(rows)?rows.filter(r=>r.activityId==='cayo-stashes'):[]};
+assert.equal(audit(islands,now,{engine:legacy}).valid,true);
+const rejected=audit(mixed,now,{engine:legacy});
+assert.equal(rejected.valid,false);
+assert.ok(rejected.errors.some(e=>e.includes('Unsupported consumer capability')));
+assert.equal(audit({...mixed,islandCatalog:[stash,stash2,land]},now).valid,false);
+assert.equal(audit({...mixed,islandCatalog:[stash,stash2,land,water,water]},now).valid,false);
+console.log('PASS mixed island catalog and legacy capability rejection');
