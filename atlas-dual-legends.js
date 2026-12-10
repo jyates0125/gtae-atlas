@@ -10,9 +10,11 @@ function entry(record,mode,a){const row=node('div',undefined,'jura-floating-row'
 function render(){const a=api();if(!a)return;const state=a.state(),visible=state.game==='6'&&(state.style==='scaly,view'||state.style==='loki,view'||state.style==='research,view');left.hidden=right.hidden=!visible;if(!visible)return;
  const categories=a.categories().filter(c=>c.count>0),layers=a.namedLayers().filter(c=>c.count>0),trailer=a.trailerRecords();const sig=JSON.stringify([state,categories,layers,trailer.map(r=>r.id),mapSearch,trailerSearch]);if(sig===signature)return;signature=sig;
  const root=$('juraMapLegendRows');root.replaceChildren();const q=mapSearch.trim().toLowerCase();let n=0;
- const groups=[['Map categories',categories,'category'],['Named tool and data layers',layers,'layer']];
+ const referenceIds=new Set(['utility','industry','office','transport','government','other']);
+ const serviceIds=new Set(['gunstore','modshop','dealer','fuel','safehouse','marina','garage_site','business_site','shop','food','hotel','leisure']);
+ const groups=[['Gameplay & exploration',categories.filter(r=>!referenceIds.has(r.id)&&!serviceIds.has(r.id)),'category'],['Properties, shops & services',categories.filter(r=>serviceIds.has(r.id)),'category'],['World reference locations',categories.filter(r=>referenceIds.has(r.id)),'category'],['Source layers',layers,'layer']];
  for(const [name,rows,type] of groups){const matching=rows.filter(r=>r.label.toLowerCase().includes(q));if(!matching.length)continue;root.append(node('div',name,'jura-floating-section'));for(const r of matching){root.append(entry(r,type,a));n++}}
- $('juraMapLegendCount').textContent=`${categories.length} active map categories · ${layers.length} source layers · ${n} shown`; 
+ $('juraMapLegendCount').textContent=`${categories.filter(r=>r.enabled).length}/${categories.length} categories enabled · ${layers.filter(r=>r.enabled).length}/${layers.length} source layers enabled · ${n} matching`; 
  if(!n)root.append(node('p','No matching loaded layers. Try another search or load a licensed source in the left toolbar.','jura-floating-note'));
  const panel=$('juraTrailerLegendRows');panel.replaceChildren();const t=trailer.filter(r=>[r.name,r.district||'',r.source||'',r.evidence||''].join(' ').toLowerCase().includes(trailerSearch.trim().toLowerCase()));
  $('juraTrailerCount').textContent=`${trailer.length} source/scene-tagged research records · ${t.length} matches · provisional`; 
