@@ -230,9 +230,14 @@ function paintStashes(view=stashView()){
   const name=el('span','j4740-stash-name',row.name);name.style.textDecorationLine=inactive?'line-through':'none';item.append(stashIcon(),name,el('small','',selected?'TODAY':inactive?'NOT ACTIVE':'UNCONFIRMED'));item.dataset.availability=selected?'active':inactive?'inactive':'unconfirmed';item.classList.toggle('j393-inactive',inactive);stashList.append(item);
  }
 }
+function chestReferences(){
+ const rows=window.JuraConditions?.safeCayoIslandCatalog?.(reviewedDaily.islandCatalog)||[];
+ const byId=new Map(rows.filter(row=>row.activityId==='cayo-chests').map(row=>[row.id,row]));
+ return (chestData?.spawns||[]).map(spawn=>{const row=byId.get('cayo-chest-'+spawn.id);return row?{...spawn,worldX:row.x,worldY:row.y,worldZ:row.z,coordinateConfidence:row.confidence,coordinateSource:row.sourceUrl}:spawn;});
+}
 function paintChests(){
  chestLayer.replaceChildren();if(!chestData)return;
- for(const s of chestData.spawns){
+ for(const s of chestReferences()){
   const [x,y]=project(s);const active=activeIds.includes(s.id),inactive=activeIds.length===2&&!active;
   const b=btn('','j180-chest'+(active?' j180-chest-active':inactive?' j4740-chest-inactive':''),()=>showInfo('Treasure chest #'+s.id+(active?' · today’s '+activeLabel:''),s.landmark+' · '+(s.kind==='land'?'Land':'Underwater')+'. '+(inactive?'Not selected this cycle; reference only. ':active?'Current selection. ':'Current selection unconfirmed. ')+'Only one chest of this type appears daily.',s.id));
   b.dataset.chest=String(s.id);b.style.left=x+'%';b.style.top=y+'%';b.textContent=active?'✦':'•';b.title='Chest #'+s.id+' · '+s.kind+(active?' · '+activeLabel:' · possible only');
@@ -252,7 +257,7 @@ function updateActive(){
  allBtn.setAttribute('aria-pressed',String(!todayOnly));todayBtn.setAttribute('aria-pressed',String(todayOnly));
  // Preserve actual DOM nodes, keyboard focus and player-selected messages when
  // a routine refresh returns equivalent data. Still recalculate expiry on every tick.
- const chestView=JSON.stringify([!!chestData,key,activeIds,activeLabel,todayOnly]);
+ const chestView=JSON.stringify([chestReferences(),key,activeIds,activeLabel,todayOnly]);
  if(chestView!==lastChestView){lastChestView=chestView;paintChests();renderDaily()}
  const view=stashView(now.getTime()),stashKey=JSON.stringify([view.rows,[...view.active].sort(),view.feed?.validUntilUtc||null]);
  if(stashKey!==lastStashView)paintStashes(view);
@@ -264,7 +269,7 @@ function renderDaily(){
  dailyStatus.textContent=current?('Current 06:00 UTC cycle · land #'+activeIds[0]+' + underwater #'+activeIds[1]+' highlighted in cyan · '+activeLabel+'. Other locations are dimmed and unavailable this cycle; Today’s two hides reference pins. Check gameplay if a location differs.'):
   'No current dated chest selection available. All 19 possible locations are shown in yellow; none is falsely marked active. Check the live source or enter your own two.';
  todayBtn.disabled=!current;todayBtn.title=current?'Show only the two current selections':'Current daily selection unavailable; all 19 remain visible';
- const list=chestData.spawns; // retain every numbered legend/reference entry
+ const list=chestReferences(); // retain every numbered legend/reference entry
  const chestLegend=legendRows.querySelector('[data-cat="chest"] .j180-legend-copy small');
  if(chestLegend)chestLegend.textContent=current?'2 active (cyan) · 17 unavailable today':'19 possible · current pair unconfirmed';
  for(const s of list){
