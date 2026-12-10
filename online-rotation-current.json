@@ -109,27 +109,27 @@
     },
     "junk-skydives": {
       "activeIds": [
-        "junk-skydives-lsia",
-        "junk-skydives-land-act-dam",
-        "junk-skydives-mount-josiah",
-        "junk-skydives-alta",
-        "junk-skydives-pillbox-hill",
-        "junk-skydives-cassidy-creek",
-        "junk-skydives-mount-chiliad",
-        "junk-skydives-grand-senora-desert",
+        "junk-skydives-alamo-sea",
+        "junk-skydives-vespucci-canals",
+        "junk-skydives-palmer-taylor",
+        "junk-skydives-zancudo-river",
+        "junk-skydives-paleto-bay",
+        "junk-skydives-del-perro-pier",
         "junk-skydives-rockford-hills",
+        "junk-skydives-fib-headquarters",
+        "junk-skydives-baytree-canyon",
         "junk-skydives-gtadb-18"
       ],
-      "checkedAtUtc": "2026-12-09T06:00:00.000Z",
-      "validUntilUtc": "2026-12-10T06:00:00.000Z",
+      "checkedAtUtc": "2026-12-10T06:00:00.000Z",
+      "validUntilUtc": "2026-12-11T06:00:00.000Z",
       "source": "https://www.gtaboss.gg/gta-5-online/dailies",
       "confidence": "calculated_unconfirmed_in_game",
-      "sourceObservation": "GTA Boss Today list; permanent coordinate catalog matched by location and historical numbering. Provider date inferred from other daily selections, not independently timestamped; approximate candidate, not gameplay verified."
+      "sourceObservation": "84-day deterministic table day 16; resolved historical crosswalk; not gameplay verified."
     }
   },
   "checkedAtUtc": "2026-12-10T07:00:00.000Z",
   "status": "partial-current-groups-calculated-not-gameplay-verified",
-  "notes": "December 10: vendor selections current; remaining groups retained as expired history.",
+  "notes": "December 10: vendor and calculated skydive selections current; remaining groups retained as expired history.",
   "supportedGroups": [
     "cayo-chests",
     "gun-van",
