@@ -808,6 +808,16 @@ function imageFor(style,z,x,y){return tileImage(style,z,x,y,game)}
 function scale(){return 2**camera.z/32}
 function toScreen(x,y){const s=scale();return{x:width/2+(x-camera.x)*s,y:height/2+(camera.y-y)*s}}
 function fromScreen(x,y){const s=scale();return{x:camera.x+(x-width/2)/s,y:camera.y-(y-height/2)/s}}
+ // Cursor readout uses the same world transform as marker selection, not geographic latitude.
+ const coordinateReadout=document.createElement('output');
+ coordinateReadout.id='jura-map-world-coordinates';
+ coordinateReadout.setAttribute('aria-label','Map world coordinates');
+ coordinateReadout.style.cssText='position:absolute;bottom:8px;right:8px;z-index:5;pointer-events:none;background:#171522e8;color:#f7e4bd;padding:5px 9px;border-radius:6px;font:12px system-ui;white-space:nowrap';
+ coordinateReadout.hidden=true;
+ if(canvas?.parentElement){const host=canvas.parentElement;if(getComputedStyle(host).position==='static')host.style.position='relative';host.append(coordinateReadout);
+ canvas.addEventListener('pointermove',e=>{if(e.pointerType==='touch'||!width||!height)return;const rect=canvas.getBoundingClientRect();const p=fromScreen(e.clientX-rect.left,e.clientY-rect.top);coordinateReadout.textContent=(game==='6'?'Provisional · ':'')+'X '+Math.round(p.x)+' · Y '+Math.round(p.y);coordinateReadout.hidden=false;});
+ canvas.addEventListener('pointerleave',()=>{coordinateReadout.hidden=true;});}
+
 function fitGame(){const area=game==='5'?[-4550,-4750,4800,8150]:[-12800,-10400,7200,8500];const [x0,y0,x1,y1]=area;camera.x=(x0+x1)/2;camera.y=(y0+y1)/2;
  const s=Math.max(.04,Math.min((Math.max(width,350)-90)/(x1-x0),(Math.max(height,420)-140)/(y1-y0)));camera.z=clamp(Math.log2(s*32),0,5);schedulePaint()}
 function zoomBy(delta,x=width/2,y=height/2){const before=fromScreen(x,y);camera.z=clamp(camera.z+delta,MIN_Z,MAX_Z);const after=fromScreen(x,y);camera.x+=before.x-after.x;camera.y+=before.y-after.y;schedulePaint()}
