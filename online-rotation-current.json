@@ -49,14 +49,14 @@
     },
     "cayo-chests": {
       "activeIds": [
-        "cayo-chest-3",
-        "cayo-chest-14"
+        "cayo-chest-9",
+        "cayo-chest-15"
       ],
-      "checkedAtUtc": "2026-12-09T06:00:00.000Z",
-      "validUntilUtc": "2026-12-10T06:00:00.000Z",
+      "checkedAtUtc": "2026-12-10T06:00:00.000Z",
+      "validUntilUtc": "2026-12-11T06:00:00.000Z",
       "source": "https://gtamap.io/gta-online/daily/treasure-chests/",
       "confidence": "calculated_unconfirmed_in_game",
-      "sourceObservation": "December 9 dated GTAMap.io daily listing (06:00 UTC); both active IDs and XYZ coordinates match the catalog. Not independently gameplay verified."
+      "sourceObservation": "Private calculator day 16; historical script coordinate crosswalk; not gameplay verified."
     },
     "hidden-caches": {
       "activeIds": [
@@ -129,7 +129,7 @@
   },
   "checkedAtUtc": "2026-12-10T07:00:00.000Z",
   "status": "partial-current-groups-calculated-not-gameplay-verified",
-  "notes": "5/9 current groups, 17/44 selected; calculated, not gameplay verified.",
+  "notes": "6/9 current groups, 19/44 selected; calculated, not gameplay verified.",
   "supportedGroups": [
     "cayo-chests",
     "gun-van",
