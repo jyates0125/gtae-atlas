@@ -81,22 +81,22 @@
     },
     "smoke-products": {
       "activeIds": [
-        "smoke-products-gtamap-2",
         "smoke-products-procopio-truck-stop",
-        "smoke-products-gtamap-5",
-        "smoke-products-gtamap-6",
+        "smoke-products-gtamap-4",
         "smoke-products-kortz-center",
-        "smoke-products-gtamap-13",
+        "smoke-products-gtamap-8",
         "smoke-products-gtamap-19",
         "smoke-products-gtamap-22",
-        "smoke-products-elysian-security-booth",
-        "smoke-products-sandy-shores-senora"
+        "smoke-products-rockford-tennis",
+        "smoke-products-gtamap-24",
+        "smoke-products-fudge-lane",
+        "smoke-products-gtamap-29"
       ],
-      "checkedAtUtc": "2026-12-09T06:00:00.000Z",
-      "validUntilUtc": "2026-12-10T06:00:00.000Z",
+      "checkedAtUtc": "2026-12-10T06:00:00.000Z",
+      "validUntilUtc": "2026-12-11T06:00:00.000Z",
       "source": "https://www.gtaboss.gg/gta-5-online/dailies",
       "confidence": "calculated_unconfirmed_in_game",
-      "sourceObservation": "GTA Boss Today list; permanent coordinate catalog matched by location and historical numbering. Provider date inferred from other daily selections, not independently timestamped; approximate candidate, not gameplay verified."
+      "sourceObservation": "GTA Boss Today list IDs 03,04,07,08,19,22,23,24,28,29; date inferred from matching Cayo stash and skydive selections; GTAMap.io and GTADB daily pages stale. Permanent catalog crosswalk, not gameplay verified."
     },
     "cayo-stashes": {
       "activeIds": [
@@ -130,8 +130,8 @@
     }
   },
   "checkedAtUtc": "2026-12-10T07:00:00.000Z",
-  "status": "partial-current-groups-calculated-not-gameplay-verified",
-  "notes": "8/9 current groups, 34/44 selected; calculated, not gameplay verified.",
+  "status": "current-groups-calculated-not-gameplay-verified",
+  "notes": "9/9 current groups, 44/44 selected; calculated, not gameplay verified.",
   "supportedGroups": [
     "cayo-chests",
     "gun-van",
