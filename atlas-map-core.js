@@ -1,0 +1,13 @@
+/* Shared map presentation core. No network, storage or game-specific coordinates. */
+(function(root,factory){const api=factory();if(typeof module==='object'&&module.exports)module.exports=api;else root.JuraMapCore=api;})(typeof globalThis==='object'?globalThis:this,function(){
+'use strict';
+const WORLDS=new Set(['story','online','vi']);
+const STATES=new Set(['permanent','active','inactive','seasonal','unconfirmed']);
+function identity(world,id){if(!WORLDS.has(world)||typeof id!=='string'||!id.trim())throw new TypeError('Invalid map identity');return world+':'+id;}
+function catalog(world,rows){if(!WORLDS.has(world)||!Array.isArray(rows))throw new TypeError('Invalid catalog');const seen=new Set();return rows.map(row=>{if(!row||typeof row.category!=='string'||!row.category.trim()||!Number.isFinite(row.x)||!Number.isFinite(row.y))throw new TypeError('Invalid location');const key=identity(world,row.id);if(seen.has(key))throw new Error('Duplicate location '+key);seen.add(key);return Object.freeze({...row,world,key});});}
+function availability(row,selection,now){if(row.schedule==='permanent')return 'permanent';if(!selection||!Number.isFinite(now)||!Number.isFinite(selection.start)||!Number.isFinite(selection.end)||selection.start>=selection.end||now<selection.start||now>=selection.end||selection.complete!==true||!Array.isArray(selection.ids))return 'unconfirmed';return selection.ids.includes(row.id)?'active':'inactive';}
+function visible(state,mode){if(!STATES.has(state))throw new TypeError('Invalid availability');if(mode==='today')return state==='active';if(mode==='available')return state==='active'||state==='permanent';if(mode==='all')return true;throw new TypeError('Invalid filter');}
+function legend(rows,stateOf,enabled){const groups=new Map();for(const row of rows){const state=stateOf(row);if(!STATES.has(state))throw new TypeError('Invalid availability');const g=groups.get(row.category)||{category:row.category,total:0,active:0,inactive:0,permanent:0,seasonal:0,unconfirmed:0,enabled:enabled.has(row.category)};g.total++;g[state]++;groups.set(row.category,g);}return [...groups.values()];}
+function affine(a,b,c,d,e,f){if(![a,b,c,d,e,f].every(Number.isFinite))throw new TypeError('Invalid transform');const det=a*d-b*c;if(!Number.isFinite(det)||Math.abs(det)<1e-12)throw new RangeError('Singular transform');return Object.freeze({forward(x,y){if(![x,y].every(Number.isFinite))throw new TypeError('Invalid coordinate');return [a*x+b*y+e,c*x+d*y+f];},inverse(u,v){if(![u,v].every(Number.isFinite))throw new TypeError('Invalid coordinate');return [(d*(u-e)-b*(v-f))/det,(-c*(u-e)+a*(v-f))/det];}});}
+return Object.freeze({identity,catalog,availability,visible,legend,affine});
+});
