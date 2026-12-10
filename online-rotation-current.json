@@ -13,13 +13,13 @@
     },
     "shipwreck": {
       "activeIds": [
-        "shipwreck-el-burro-1818-2718"
+        "shipwreck-north-chumash-cassidy-creek"
       ],
-      "checkedAtUtc": "2026-12-09T06:00:00.000Z",
-      "validUntilUtc": "2026-12-10T06:00:00.000Z",
+      "checkedAtUtc": "2026-12-10T06:00:00.000Z",
+      "validUntilUtc": "2026-12-11T06:00:00.000Z",
       "source": "https://gtamap.io/gta-online/daily/shipwreck/",
       "confidence": "calculated_unconfirmed_in_game",
-      "sourceObservation": "Dec 9 dated provider coordinates; matched existing catalog within 2 units or added individual approximate point; not gameplay verified."
+      "sourceObservation": "Private 84-day calculator day 16; resolved historical crosswalk; not gameplay verified."
     },
     "street-dealers": {
       "activeIds": [
@@ -98,14 +98,14 @@
     },
     "cayo-stashes": {
       "activeIds": [
-        "cayo-stash-3",
-        "cayo-stash-20"
+        "cayo-stash-4",
+        "cayo-stash-13"
       ],
-      "checkedAtUtc": "2026-12-09T06:00:00.000Z",
-      "validUntilUtc": "2026-12-10T06:00:00.000Z",
+      "checkedAtUtc": "2026-12-10T06:00:00.000Z",
+      "validUntilUtc": "2026-12-11T06:00:00.000Z",
       "source": "https://gtamap.io/gta-online/daily/buried-stashes/",
       "confidence": "calculated_unconfirmed_in_game",
-      "sourceObservation": "December 9 dated GTAMap.io daily listing (06:00 UTC); both active IDs and XYZ coordinates match the catalog. Not independently gameplay verified."
+      "sourceObservation": "Private 84-day calculator day 16; resolved historical crosswalk; not gameplay verified."
     },
     "junk-skydives": {
       "activeIds": [
@@ -129,7 +129,7 @@
   },
   "checkedAtUtc": "2026-12-10T07:00:00.000Z",
   "status": "partial-current-groups-calculated-not-gameplay-verified",
-  "notes": "December 10: vendor and calculated skydive selections current; remaining groups retained as expired history.",
+  "notes": "5/9 current groups, 17/44 selected; calculated, not gameplay verified.",
   "supportedGroups": [
     "cayo-chests",
     "gun-van",
