@@ -3,13 +3,13 @@
   "rotations": {
     "gun-van": {
       "activeIds": [
-        "gun-van-downtown-vinewood-276-67"
+        "gun-van-gtamap-permanent-9"
       ],
-      "checkedAtUtc": "2026-12-09T06:00:00.000Z",
-      "validUntilUtc": "2026-12-10T06:00:00.000Z",
+      "checkedAtUtc": "2026-12-10T06:00:00.000Z",
+      "validUntilUtc": "2026-12-11T06:00:00.000Z",
       "source": "https://gtamap.io/gta-online/daily/gun-van/",
       "confidence": "calculated_unconfirmed_in_game",
-      "sourceObservation": "Dec 9 dated provider coordinates; matched existing catalog within 2 units or added individual approximate point; not gameplay verified."
+      "sourceObservation": "December 10 provider coordinates matched GTAMap.net and existing catalog; not gameplay verified."
     },
     "shipwreck": {
       "activeIds": [
@@ -23,15 +23,15 @@
     },
     "street-dealers": {
       "activeIds": [
-        "street-dealers-dec9-1",
-        "street-dealers-dec9-2",
-        "street-dealers-gtamap-27"
+        "street-dealers-gtamap-permanent-23",
+        "street-dealers-dec5-cypress-flats-slaughterhouse",
+        "street-dealers-gtamap-permanent-42"
       ],
-      "checkedAtUtc": "2026-12-09T07:00:00.000Z",
-      "validUntilUtc": "2026-12-10T07:00:00.000Z",
+      "checkedAtUtc": "2026-12-10T07:00:00.000Z",
+      "validUntilUtc": "2026-12-11T07:00:00.000Z",
       "source": "https://gtamap.io/gta-online/daily/street-dealers/",
       "confidence": "calculated_unconfirmed_in_game",
-      "sourceObservation": "Dec 9 dated provider coordinates; matched existing catalog within 2 units or added individual approximate point; not gameplay verified."
+      "sourceObservation": "December 10 provider coordinates matched GTAMap.net and existing catalog; not gameplay verified."
     },
     "ls-tags": {
       "activeIds": [
@@ -127,9 +127,9 @@
       "sourceObservation": "GTA Boss Today list; permanent coordinate catalog matched by location and historical numbering. Provider date inferred from other daily selections, not independently timestamped; approximate candidate, not gameplay verified."
     }
   },
-  "checkedAtUtc": "2026-12-09T07:00:00.000Z",
+  "checkedAtUtc": "2026-12-10T07:00:00.000Z",
   "status": "partial-current-groups-calculated-not-gameplay-verified",
-  "notes": "Dec 9: 9/9 groups, 44/44 candidates; Smoke and Skydives use GTA Boss Today list with inferred date and historical coordinate mapping; not gameplay verified.",
+  "notes": "December 10: vendor selections current; remaining groups retained as expired history.",
   "supportedGroups": [
     "cayo-chests",
     "gun-van",
