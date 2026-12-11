@@ -3,81 +3,79 @@
   "rotations": {
     "gun-van": {
       "activeIds": [
-        "gun-van-gtamap-permanent-9"
+        "gun-van-paleto-forest-790-5401"
       ],
-      "checkedAtUtc": "2026-12-10T06:00:00.000Z",
-      "validUntilUtc": "2026-12-11T06:00:00.000Z",
+      "checkedAtUtc": "2026-12-11T06:00:00.000Z",
+      "validUntilUtc": "2026-12-12T06:00:00.000Z",
       "source": "https://gtamap.io/gta-online/daily/gun-van/",
       "confidence": "calculated_unconfirmed_in_game",
-      "sourceObservation": "December 10 provider coordinates matched GTAMap.net and existing catalog; not gameplay verified."
+      "sourceObservation": "Date-seeded calculator index 6, Paleto Forest Lumber Yard; historical zone match. Not gameplay verified."
     },
     "shipwreck": {
       "activeIds": [
-        "shipwreck-north-chumash-cassidy-creek"
+        "shipwreck-great-chaparral-181-3082"
       ],
-      "checkedAtUtc": "2026-12-10T06:00:00.000Z",
-      "validUntilUtc": "2026-12-11T06:00:00.000Z",
+      "checkedAtUtc": "2026-12-11T06:00:00.000Z",
+      "validUntilUtc": "2026-12-12T06:00:00.000Z",
       "source": "https://gtamap.io/gta-online/daily/shipwreck/",
       "confidence": "calculated_unconfirmed_in_game",
-      "sourceObservation": "Private 84-day calculator day 16; resolved historical crosswalk; not gameplay verified."
+      "sourceObservation": "84-day table day 17, source index 10; historical crosswalk agrees with Dec 10 next-day forecast. Not gameplay verified."
     },
     "street-dealers": {
       "activeIds": [
-        "street-dealers-gtamap-permanent-23",
-        "street-dealers-dec5-cypress-flats-slaughterhouse",
-        "street-dealers-gtamap-permanent-42"
+        "street-dealers-gtamap-27",
+        "street-dealers-gtamap-31",
+        "street-dealers-gtamap-6"
       ],
-      "checkedAtUtc": "2026-12-10T07:00:00.000Z",
-      "validUntilUtc": "2026-12-11T07:00:00.000Z",
+      "checkedAtUtc": "2026-12-11T07:00:00.000Z",
+      "validUntilUtc": "2026-12-12T07:00:00.000Z",
       "source": "https://gtamap.io/gta-online/daily/street-dealers/",
       "confidence": "calculated_unconfirmed_in_game",
-      "sourceObservation": "December 10 provider coordinates matched GTAMap.net and existing catalog; not gameplay verified."
+      "sourceObservation": "Date-seeded shuffle indices 37,35,22; Dec 10 next-day forecast matched permanent landmarks Tataviam Truckstop, RON Wind Farm and Procopio Truck Stop. Not gameplay verified."
     },
     "ls-tags": {
       "activeIds": [
-        "ls-tags-gtamap-3",
-        "ls-tags-gtamap-5",
-        "ls-tags-gtamap-15",
-        "ls-tags-gtamap-permanent-18",
-        "ls-tags-strawberry-gabrielas-market"
+        "ls-tags-gtamap-4",
+        "ls-tags-gtamap-8",
+        "ls-tags-gtamap-26",
+        "ls-tags-gtamap-28",
+        "ls-tags-gtamap-30"
       ],
-      "checkedAtUtc": "2026-12-10T06:00:00.000Z",
-      "validUntilUtc": "2026-12-11T06:00:00.000Z",
+      "checkedAtUtc": "2026-12-11T06:00:00.000Z",
+      "validUntilUtc": "2026-12-12T06:00:00.000Z",
       "source": "https://gtamap.io/gta-online/daily/ls-tags/",
       "confidence": "calculated_unconfirmed_in_game",
-      "sourceObservation": "GTAMap.io Dec 10 06 UTC coordinates; internal table day 16.",
-      "comparisonSource": "https://gtamap.net/gta-online/daily/ls-tags"
+      "sourceObservation": "December 11 dated GTAMap.io five-location set matched by coordinates and landmarks; internal table day 17 zone aliases differ. Not gameplay verified."
     },
     "cayo-chests": {
       "activeIds": [
-        "cayo-chest-9",
-        "cayo-chest-15"
+        "cayo-chest-1",
+        "cayo-chest-16"
       ],
-      "checkedAtUtc": "2026-12-10T06:00:00.000Z",
-      "validUntilUtc": "2026-12-11T06:00:00.000Z",
+      "checkedAtUtc": "2026-12-11T06:00:00.000Z",
+      "validUntilUtc": "2026-12-12T06:00:00.000Z",
       "source": "https://gtamap.io/gta-online/daily/treasure-chests/",
       "confidence": "calculated_unconfirmed_in_game",
-      "sourceObservation": "Private calculator day 16; historical script coordinate crosswalk; not gameplay verified."
+      "sourceObservation": "84-day table day 17 and private coordinate crosswalk; Dec 11 provider report agrees at both XYZ coordinates. Not gameplay verified."
     },
     "hidden-caches": {
       "activeIds": [
-        "hidden-caches-gtamap-permanent-3",
-        "hidden-caches-dec8-elysian",
-        "hidden-caches-raton-canyon-south",
-        "hidden-caches-paleto-forest",
-        "hidden-caches-paleto-bay",
-        "hidden-caches-gtamap-73",
+        "hidden-caches-gtamap-20",
+        "hidden-caches-gtamap-permanent-21",
+        "hidden-caches-gtamap-25",
+        "hidden-caches-north-chumash",
+        "hidden-caches-paleto-cove",
         "hidden-caches-gtamap-46",
-        "hidden-caches-gtamap-50",
-        "hidden-caches-gtamap-42",
-        "hidden-caches-gtamap-38"
+        "hidden-caches-paleto-bay",
+        "hidden-caches-gtamap-78",
+        "hidden-caches-gtamap-88",
+        "hidden-caches-gtamap-93"
       ],
-      "checkedAtUtc": "2026-12-10T06:00:00.000Z",
-      "validUntilUtc": "2026-12-11T06:00:00.000Z",
+      "checkedAtUtc": "2026-12-11T06:00:00.000Z",
+      "validUntilUtc": "2026-12-12T06:00:00.000Z",
       "source": "https://gtamap.io/gta-online/daily/hidden-caches/",
       "confidence": "calculated_unconfirmed_in_game",
-      "sourceObservation": "GTAMap.net objective day 16 coordinates; GTAMap.io Dec 9 tomorrow forecast.",
-      "comparisonSource": "https://gtamap.net/gta-online/daily/hidden-caches"
+      "sourceObservation": "Dec 10 next-day forecast explicitly lists ten Dec 11 provider markers; matched to existing catalog by coordinates. Day 17 table calculated; unresolved individual index crosswalk not asserted. Not gameplay verified."
     },
     "smoke-products": {
       "activeIds": [
@@ -100,38 +98,38 @@
     },
     "cayo-stashes": {
       "activeIds": [
-        "cayo-stash-4",
-        "cayo-stash-13"
+        "cayo-stash-10",
+        "cayo-stash-8"
       ],
-      "checkedAtUtc": "2026-12-10T06:00:00.000Z",
-      "validUntilUtc": "2026-12-11T06:00:00.000Z",
+      "checkedAtUtc": "2026-12-11T06:00:00.000Z",
+      "validUntilUtc": "2026-12-12T06:00:00.000Z",
       "source": "https://gtamap.io/gta-online/daily/buried-stashes/",
       "confidence": "calculated_unconfirmed_in_game",
-      "sourceObservation": "Private 84-day calculator day 16; resolved historical crosswalk; not gameplay verified."
+      "sourceObservation": "84-day table day 17 and private coordinate crosswalk; Dec 11 provider report agrees at both XYZ coordinates. Not gameplay verified."
     },
     "junk-skydives": {
       "activeIds": [
+        "junk-skydives-mckenzie-field",
+        "junk-skydives-grand-senora-desert",
         "junk-skydives-alamo-sea",
-        "junk-skydives-vespucci-canals",
-        "junk-skydives-palmer-taylor",
         "junk-skydives-zancudo-river",
-        "junk-skydives-paleto-bay",
-        "junk-skydives-del-perro-pier",
+        "junk-skydives-vespucci-canals",
         "junk-skydives-rockford-hills",
-        "junk-skydives-fib-headquarters",
-        "junk-skydives-baytree-canyon",
-        "junk-skydives-gtadb-18"
+        "junk-skydives-paleto-bay",
+        "junk-skydives-alta",
+        "junk-skydives-pillbox-hill",
+        "junk-skydives-land-act-dam"
       ],
-      "checkedAtUtc": "2026-12-10T06:00:00.000Z",
-      "validUntilUtc": "2026-12-11T06:00:00.000Z",
+      "checkedAtUtc": "2026-12-11T06:00:00.000Z",
+      "validUntilUtc": "2026-12-12T06:00:00.000Z",
       "source": "https://www.gtaboss.gg/gta-5-online/dailies",
       "confidence": "calculated_unconfirmed_in_game",
-      "sourceObservation": "84-day deterministic table day 16; resolved historical crosswalk; not gameplay verified."
+      "sourceObservation": "84-day table day 17; historical membership crosswalk yields eight singleton IDs and a complete two-ID equal-membership bucket (15,24), both selected. Not gameplay verified."
     }
   },
-  "checkedAtUtc": "2026-12-10T07:00:00.000Z",
+  "checkedAtUtc": "2026-12-11T07:00:00.000Z",
   "status": "current-groups-calculated-not-gameplay-verified",
-  "notes": "9/9 current groups, 44/44 selected; calculated, not gameplay verified.",
+  "notes": "8/9 current groups, 34/44 selected; Smoke on the Water expired pending dated evidence. Calculated, not gameplay verified.",
   "supportedGroups": [
     "cayo-chests",
     "gun-van",
