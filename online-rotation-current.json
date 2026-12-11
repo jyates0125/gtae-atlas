@@ -79,22 +79,23 @@
     },
     "smoke-products": {
       "activeIds": [
+        "smoke-products-gtamap-2",
         "smoke-products-procopio-truck-stop",
         "smoke-products-gtamap-4",
+        "smoke-products-gtamap-5",
         "smoke-products-kortz-center",
-        "smoke-products-gtamap-8",
-        "smoke-products-gtamap-19",
-        "smoke-products-gtamap-22",
-        "smoke-products-rockford-tennis",
-        "smoke-products-gtamap-24",
-        "smoke-products-fudge-lane",
+        "smoke-products-gtamap-12",
+        "smoke-products-gtamap-15",
+        "smoke-products-west-mirror-drive",
+        "smoke-products-elysian-security-booth",
         "smoke-products-gtamap-29"
       ],
-      "checkedAtUtc": "2026-12-10T06:00:00.000Z",
-      "validUntilUtc": "2026-12-11T06:00:00.000Z",
+      "checkedAtUtc": "2026-12-11T06:00:00.000Z",
+      "validUntilUtc": "2026-12-12T06:00:00.000Z",
       "source": "https://www.gtaboss.gg/gta-5-online/dailies",
       "confidence": "calculated_unconfirmed_in_game",
-      "sourceObservation": "GTA Boss Today list IDs 03,04,07,08,19,22,23,24,28,29; date inferred from matching Cayo stash and skydive selections; GTAMap.io and GTADB daily pages stale. Permanent catalog crosswalk, not gameplay verified."
+      "sourceObservation": "GTA Boss Today 02,03,04,05,07,12,15,18,27,29; active date corroborated by exact day-17 cache, skydive and stash selections; permanent catalog matched by landmarks and existing crosswalk. GTADB Dec 11 09:17 UTC reports 10 active. Not gameplay verified.",
+      "comparisonSource": "https://gtamap.io/gta-online/daily/smoke-on-the-water/"
     },
     "cayo-stashes": {
       "activeIds": [
@@ -129,7 +130,7 @@
   },
   "checkedAtUtc": "2026-12-11T07:00:00.000Z",
   "status": "current-groups-calculated-not-gameplay-verified",
-  "notes": "8/9 current groups, 34/44 selected; Smoke on the Water expired pending dated evidence. Calculated, not gameplay verified.",
+  "notes": "9/9 current groups, 44/44 selected; calculated and dated-source-assisted, not gameplay verified.",
   "supportedGroups": [
     "cayo-chests",
     "gun-van",
