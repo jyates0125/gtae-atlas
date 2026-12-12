@@ -61,6 +61,8 @@ try:
             assert page.evaluate("localStorage.getItem('jura55-source-visible')")==before
             page.locator("#j4731-filters-map").click()
             expect(page.locator("#allOff")).to_be_visible()
+            page.locator("#j4730-legend-search").fill("Submarine pieces")
+            expect(page.locator('[data-legend-key="submarine-pieces"]')).to_have_count(0)
             page.locator("#j4730-legend-search").fill("Gun Van")
             expect(page.locator('.j4730-quick-row[data-legend-key="gun-van"] .legend-choice')).to_have_attribute("aria-pressed","true")
             page.locator("#allOff").click()
@@ -232,6 +234,22 @@ try:
             expect(planner.get_by_role("option",name=__import__('re').compile("Vice Regal"))).to_be_visible(timeout=15000)
             assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+2")
             print(f"PASS {engine} {width}px VI searchable categories, collapsed defaults, matching color and VI-only route search",flush=True)
+            ctx.close()
+        # Confirm that the packaged provisional source reaches the real Story legend.
+        for width,height in [(390,844),(1440,900)]:
+            ctx=browser.new_context(viewport={"width":width,"height":height})
+            ctx.route("https://**/*",lambda r:r.abort())
+            page=ctx.new_page()
+            page.goto(base+"atlas.html",wait_until="domcontentloaded")
+            page.locator("#j4731-filters-map").click()
+            search=page.locator("#j4730-legend-search")
+            search.fill("Submarine pieces")
+            row=page.locator('#legend [data-legend-key="submarine-pieces"]')
+            expect(row).to_contain_text("30 provisional refs",timeout=30000)
+            expect(row.locator("svg path")).to_have_attribute("fill-rule","evenodd")
+            search.fill("Movie props")
+            expect(page.locator('#legend [data-legend-key="movie-props"]')).to_have_count(0)
+            print(f"PASS {engine} {width}px provisional Story source and scoped legend",flush=True)
             ctx.close()
         browser.close()
 finally:

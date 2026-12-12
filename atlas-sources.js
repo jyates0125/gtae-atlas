@@ -4,6 +4,7 @@
  */
 (function(root){'use strict';
 const SOURCES={
+ 'story-extra':{label:'GTA V Story · additional provisional collectible references',game:'5',scope:'story',url:'https://github.com/rootBrz/collectibles-on-map-gta-5/blob/f56097d2230ea67de43dd26ae868c5a9792d7f43/src/collectibles/coords.h',license:'LGPL-2.1',credit:'rootBrz/collectibles-on-map-gta-5 · LGPL-2.1',count:118,kind:'collectibles',local:'./data/story-extra-candidate.json'},
  story:{label:'GTA V Story · collectibles/challenges',game:'5',scope:'story',url:'https://raw.githubusercontent.com/danharper/GTAV/master/locations.json',license:'WTFPL',credit:'danharper/GTAV · WTFPL',count:275,kind:'collectibles',local:'./data/atlas-story-source-snapshot.json'},
  vi:{label:'GTA VI · trailer research (provisional)',game:'6',scope:'story',url:'https://mapheist.com/data/mapheist-points.json',license:'CC BY 4.0',credit:'Mapheist.com · CC BY 4.0',count:77,kind:'research'},
  atms:{label:"World objects · ATMs",game:'5',scope:'both',url:"https://fivem-minimaps.com/data/atms.json",license:'Publisher permits reuse',credit:'MiniMaps for FiveM · derived from DurtyFree GTA V dumps',count:121,kind:'objects',category:'shop',slug:'atms',name:"ATM"},
@@ -54,6 +55,18 @@ function storyRows(data){if(!Array.isArray(data))throw Error('Story source forma
  const type=cleanText(v.type,60),setSlot=(byType[type]=(byType[type]||0)+1),isVehicle=/Vehicle Spawn|Epsilon Car/i.test(type),isActivity=/Stunt Jump|Knife Flight|Under the Bridge/i.test(type);
  out.push({id:'jura-story-'+v.id,game:'5',scope:'story',name:cleanText(v.title),x:p.x,y:p.y,collectionType:type,collectionSlot:setSlot,category:isVehicle?'vehicle':isActivity?'activity':'collectible',tags:[type],source:SOURCES.story.credit,sourceUrl:'https://github.com/danharper/GTAV/blob/master/locations.json',uncertain:true,confidence:'community mapped · calibrated',evidence:'Legacy map position fitted to GTA V world coordinates',detail:'Community research. Check access and numbering against a current guide.',sourceId:'story'});
  }if(out.length<260)throw Error('Story source has too few usable locations');return out;}
+const STORY_EXTRA_SETS=Object.freeze({'submarine-pieces':['Submarine piece',30],'hidden-packages':['Hidden underwater package',11],'monkey-mosaics':['Monkey mosaic',50],'peyote':['Story peyote plant',27]});
+function storyExtraRows(pack){
+ if(pack?.schema!==1||pack.game!=='5'||pack.scope!=='story'||pack.sourceRevision!=='f56097d2230ea67de43dd26ae868c5a9792d7f43'||pack.sourceBlob!=='2e5e35db512ad098a29224f449e0b73f8de50b43'||pack.license!=='LGPL-2.1'||pack.count!==118||!Array.isArray(pack.records)||pack.records.length!==118)throw Error('Invalid pinned Story extra source');
+ const seen=new Set(),out=[],counts={};
+ for(const r of pack.records){const def=r&&Object.hasOwn(STORY_EXTRA_SETS,r.collectionType)?STORY_EXTRA_SETS[r.collectionType]:null;const order=r?.sourceOrder,id=r?.id;
+  if(!def||r.game!=='5'||r.scope!=='story'||r.status!=='community-reported'||!Number.isInteger(order)||order<1||order>def[1]||id!=='rootbrz-story-'+r.collectionType+'-'+order||seen.has(id)||!valid(r)||!Number.isFinite(r.z)||Math.abs(r.z)>16384)throw Error('Invalid Story extra point');
+  seen.add(id);counts[r.collectionType]=(counts[r.collectionType]||0)+1;
+  out.push({id,game:'5',scope:'story',name:def[0]+' · source '+order,x:r.x,y:r.y,z:r.z,collectionType:r.collectionType,category:'collectible',tags:[def[0]],source:SOURCES['story-extra'].credit,sourceUrl:SOURCES['story-extra'].url,uncertain:true,confidence:'community-reported · native coordinate',evidence:'Static LGPL-2.1 source coordinate, not gameplay verified',detail:'Source order only; not canonical checklist numbering. Coordinate must be checked in-game.',sourceId:'story-extra'});
+ }
+ for(const [key,def] of Object.entries(STORY_EXTRA_SETS))if(counts[key]!==def[1])throw Error('Incomplete Story extra set');
+ return out;
+}
 function viRows(data){if(!data||!Array.isArray(data.points))throw Error('Leonida source format changed');const out=[];for(const v of data.points){if(!v||typeof v.id!=='string')continue;const p=leonidaFromPixels(v.leonida_x,v.leonida_y);if(!valid(p))continue;
  const title=cleanText(v.game_name_en||v.title_en||v.id),kind=cleanText(v.kind,35),conf=cleanText(v.confidence,25),region=cleanText(v.region,35);
  out.push({id:'jura-vi-'+v.id.replace(/[^a-zA-Z0-9_-]/g,'').slice(0,65),game:'6',scope:'story',name:title,x:p.x,y:p.y,category:'landmark',tags:[kind,region].filter(Boolean),source:SOURCES.vi.credit,sourceUrl:/^https:\/\/mapheist\.com\//.test(v.case_url_en||'')?v.case_url_en:SOURCES.vi.url,uncertain:true,confidence:'provisional · '+(conf||'community'),evidence:'Mapheist trailer research / YANIS v16 pixel position',detail:cleanText(v.real_place_en,200),sourceId:'vi'});
@@ -63,8 +76,9 @@ function objectRows(data,id){if(!data||!Array.isArray(data.rows))throw Error(id+
  const name=(cfg.name||cfg.label)+(district?' · '+district:'')+' #'+(i+1);
  out.push({id:'jura-'+id+'-'+i,game:'5',scope:'both',name,x:v.x,y:v.y,district,category:cfg.category,tags:[model,district].filter(Boolean),source:cfg.credit,sourceUrl:'https://fivem-minimaps.com/locations/'+cfg.slug,uncertain:false,confidence:'base-game prop position (not collectible)',evidence:'Base-game prop coordinates; Online world and gameplay interaction may differ',detail:'Model '+model+(Number.isFinite(v.z)?' · Z '+v.z:'')+(Number.isFinite(v.heading)?' · heading '+v.heading+'°':''),sourceId:id});}
  if(out.length<Math.floor(cfg.count*0.75))throw Error(id+' source has too few usable rows');return out;}
-function parse(id,data){if(id==='story')return storyRows(data);if(id==='vi')return viRows(data);if(SOURCES[id]?.kind==='objects')return objectRows(data,id);throw Error('Unknown data source');}
+function parse(id,data){if(id==='story-extra')return storyExtraRows(data);if(id==='story')return storyRows(data);if(id==='vi')return viRows(data);if(SOURCES[id]?.kind==='objects')return objectRows(data,id);throw Error('Unknown data source');}
 async function getJSON(id,refresh=false){const src=SOURCES[id];if(!src)throw Error('Unknown data source');
+ if(id==='story-extra'){const response=await fetch(src.local,{cache:refresh?'reload':'default'});if(!response.ok)throw Error('Local Story extra source HTTP '+response.status);const data=await response.json();parse(id,data);return{data,cache:false,bundled:true};}
  // Ship the already licensed Story data locally: first visit works even when external hosts fail.
  if(id==='story'&&src.local){
   try{

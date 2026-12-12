@@ -145,3 +145,7 @@ assert(map.includes("['Gameplay & collectibles',VI_GAMEPLAY_CATEGORIES]"));const
 
 // Keep the broader nine-category renderer and route regression in the existing CI gate.
 require('./test_rotation_category_glyphs.cjs');
+
+// Keep the source integrity and cross-mode category contract in the existing gate.
+require('./test_story_extra_sources.cjs');
+require('./test_gta_v_icon_parity.cjs');
