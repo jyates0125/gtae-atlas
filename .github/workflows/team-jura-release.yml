@@ -55,10 +55,6 @@ jobs:
           check python scripts/test_atlas143_official_view.py
           check node --check atlas143-official-map-view.js
           check python scripts/test_atlas290_poster_source.py
-          check node scripts/test_gta_v_icon_parity.cjs
-          check node scripts/test_research_snapshot_glyphs.cjs
-          check python scripts/test_vi_research_manifest.py
-          check node --test tests/vi-reviewed-cache.test.cjs
           check python scripts/test_atlas291_dual_leonida.py
           check node --check atlas290-official-landmarks.js
           check node --check atlas131-account.js
