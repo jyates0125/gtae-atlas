@@ -217,6 +217,28 @@ function selectRotationSnapshot(personal,reviewed,now=Date.now()){
  const islandCatalog=safeCayoStashCatalog(reviewed?.islandCatalog);
  return {schema:1,rotations,...(islandCatalog.length?{islandCatalog}:{})};
 }
+// Reviewed windows only. Add one row per activity with id, startUtc, endUtc
+// (ISO UTC seconds), and source (official Newswire URL). End is exclusive.
+// No calendar guesses or local-storage overrides. A window never bypasses player checks.
+const REVIEWED_SEASONS = [
+];
+function seasonTime(value){
+ if(typeof value!=='string'||!/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$/.test(value))return NaN;
+ const ms=Date.parse(value);
+ return Number.isFinite(ms)&&new Date(ms).toISOString()===value.slice(0,-1)+'.000Z'?ms:NaN;
+}
+function seasonPhase(id,now){
+ let next=Infinity,ended=false;
+ for(const row of REVIEWED_SEASONS){
+  if(row?.id!==id||typeof row.source!=='string'||!/^https:\/\/(?:www\.)?rockstargames\.com\/newswire\/article\/[a-zA-Z0-9_-]+(?:\/|$)/.test(row.source))continue;
+  const start=seasonTime(row.startUtc),end=seasonTime(row.endUtc);
+  if(!(start<end))continue;
+  if(now>=end)ended=true;
+  else if(now>=start)return 'open';
+  else next=Math.min(next,start);
+ }
+ return Number.isFinite(next)?'upcoming':ended?'ended':'pending';
+}
 function evaluate(id,ctx={}){
  const r=BY_ID[id];if(!r)return{status:'unknown',reason:'Rule not recognized'};if(ctx.mode&&ctx.mode!==r.mode)return{status:'excluded',reason:'This activity belongs to '+r.mode+', not '+ctx.mode};
  const state=ctx.state||{},completed=state.completed||{},seen=state.seen||{},flags=state.flags||{},events=state.events||{},now=Number.isFinite(ctx.now)?ctx.now:Date.now();
@@ -224,9 +246,13 @@ function evaluate(id,ctx={}){
  // The 2026 Halloween event ended November 4 UTC. Preserve access to archived rules
  // and previous completion records, but never highlight closed spawns as live.
  const halloween2026=r.event==='halloween'&&now>=Date.parse('2026-11-05T00:00:00Z');
- if(halloween2026)return{status:'closed',seasonEnded:true,reason:'Halloween 2026 ended November 4. Archived locations and your progress remain accessible; not active now.'};
+ const guarded=halloween2026||(id==='snowmen'&&now>=Date.UTC(2026,11,12));
+ const phase=guarded?seasonPhase(id,now):'open';
+ if(phase==='ended')return {status:'closed',seasonEnded:true,reason:'The reviewed event window ended. Saved progress is preserved.'};
+ if(phase==='upcoming')return {status:'closed',seasonUpcoming:true,reason:'The next reviewed event window has not started.'};
+ if(halloween2026&&phase!=='open')return{status:'closed',seasonEnded:true,reason:'Halloween 2026 ended November 4. Archived locations and your progress remain accessible; not active now.'};
  // A saved holiday preference cannot establish a new Snowmen season.
- if(r.id==='snowmen'&&!completed[id]&&events.holiday!==false&&now>=Date.UTC(2026,11,12))return {status:'unknown',awaitingSeason:true,reason:'Snowmen are hidden pending a confirmed winter event window. Saved progress is preserved.'};
+ if(r.id==='snowmen'&&phase!=='open'&&!completed[id]&&events.holiday!==false)return {status:'unknown',awaitingSeason:true,reason:'Snowmen are hidden pending a confirmed winter event window. Saved progress is preserved.'};
  if(completed[id])return{status:'complete',reason:'Marked collected / completed on this device'};
  if(r.event&&events[r.event]!==true){return events[r.event]===false?{status:'closed',reason:'Event set to off on this device'}:{status:'unknown',reason:'Event availability not confirmed'};}
  const needs=r.requires||[];for(const f of needs){if(f==='ghosts-nine'){if(!GH.slice(0,9).every(row=>completed[row[0]]))return{status:'locked',reason:'Photograph ghosts #1–9 first'};continue;}
@@ -287,7 +313,7 @@ function activityGuidance(id,ctx={}){
  const r=BY_ID[id];if(!r)return [];
  const state=ctx.state||{},flags=state.flags||{},completed=state.completed||{};
  const steps=(r.requires||[]).map(key=>({label:key==='ghosts-nine'?'Photograph ghosts #1–9 first':(PREREQS.find(p=>p[0]===key)?.[1]||key),met:key==='ghosts-nine'?GH.slice(0,9).every(row=>completed[row[0]]):!!flags[key]}));
- if(r.event){const season=evaluate(id,ctx);steps.unshift({label:season.awaitingSeason?'Winter event dates pending':season.seasonEnded?'Season ended':'Event enabled in GTA Online',met:!season.awaitingSeason&&!season.seasonEnded&&state.events?.[r.event]===true});}
+ if(r.event){const season=evaluate(id,ctx);steps.unshift({label:season.seasonUpcoming?'Event upcoming':season.awaitingSeason?'Winter event dates pending':season.seasonEnded?'Season ended':'Event enabled in GTA Online',met:!season.seasonUpcoming&&!season.awaitingSeason&&!season.seasonEnded&&state.events?.[r.event]===true});}
  if(r.kind==='clock')steps.push({label:'In-game time '+String(r.hour).padStart(2,'0')+':00–'+String((r.hour+1)%24).padStart(2,'0')+':00',met:ctx.hour===r.hour});
  if(r.id==='slashers'){
   steps.push({label:'In-game time 01:00–06:00',met:Number.isInteger(ctx.hour)&&ctx.hour>=1&&ctx.hour<6});
