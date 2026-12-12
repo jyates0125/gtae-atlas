@@ -29,7 +29,16 @@ with Server(('127.0.0.1',0),partial(Quiet,directory=str(ROOT/'public'))) as serv
                 p.goto(f'http://127.0.0.1:{server.server_port}/atlas-forge-collections.html')
                 featured=p.locator('#forge-featured-banshee')
                 expect(featured).to_be_visible()
-                expect(featured.locator('a')).to_have_count(4)
+                expect(featured.locator('a')).to_have_count(5)
+                featured.scroll_into_view_if_needed()
+                expect(p.locator('#fc-full')).to_have_attribute('href', __import__('re').compile('model=banshee.*vehicle-showroom'))
+                expect(p.locator('#fc-state')).to_have_text(__import__('re').compile('shared fan model|3D preview unavailable'),timeout=60000)
+                if 'shared fan model' in p.locator('#fc-state').inner_text():
+                    expect(p.frame_locator('#fc-scene iframe').locator('#stage canvas')).to_be_visible()
+                else:
+                    expect(p.locator('#fc-retry')).to_be_visible()
+                expect(p.locator('#fc-export')).to_be_disabled()
+                assert p.evaluate("localStorage.getItem('elario-forge-detailed-builds-v1')") is None
                 expect(featured.get_by_role('link',name='Try GTA VI Banshee in FORGE')).to_have_attribute('href','./atlas-vehicle-configurator.html?world=vi&model=vi_banshee#vehicle-showroom')
                 assert featured.bounding_box()['y']<p.locator('#fc-journey-title').bounding_box()['y']
                 rows=p.locator('#forgeCollectionRows .fc-entry')
