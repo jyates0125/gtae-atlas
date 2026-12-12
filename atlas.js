@@ -619,6 +619,47 @@ function seasonalLegendDetail(id,count,eligible,status){
  const state=status.seasonUpcoming?'Upcoming':status.seasonEnded?'Season ended':status.awaitingSeason?'Winter dates pending':status.status==='closed'?'Off on this device':status.status==='complete'?'Completed':status.status==='possible'?'Season selected · '+eligible+' eligible':'Season unconfirmed';
  return count+' mapped refs · '+slots+' checklist slots · '+state;
 }
+function frameMapRows(points){
+ if(!points.length)return;
+ const xs=points.map(r=>r.x),ys=points.map(r=>r.y),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
+ camera.x=(x0+x1)/2;camera.y=(y0+y1)/2;
+ const fit=Math.min(Math.max(80,width-138)/Math.max(1,x1-x0),Math.max(80,height-264)/Math.max(1,y1-y0));
+ camera.z=clamp(points.length===1?Math.max(3.4,camera.z):Math.log2(32*fit),MIN_Z,MAX_Z);
+ selected=points.length===1?points[0]:null;
+}
+function returnToAtlasMap(){
+ requestAnimationFrame(()=>document.querySelector('.map-wrap')?.scrollIntoView({block:'center',behavior:'smooth'}));
+}
+function focusMappedPlaces(rows,label){
+ const cache=activityCache(),visible=rows.filter(r=>activityPinVisible(r,cache)&&passesRecordFilters(r));
+ if(!visible.length){toast('No visible pins. Check unverified, favorites and found filters.');return}
+ dropEventFocus();eventFocusIds=new Set(visible.map(r=>r.id));eventFocusName=label;showPins=true;page=0;
+ frameMapRows(visible);showTab('Find');render();returnToAtlasMap();
+}
+const LEONIDA_PLACES=[
+ ['airfields','Airfields & airports','transport',/\b(?:airfield|airport|airstrip)\b/i],
+ ['marinas','Marinas & boatyards','marina',/\b(?:marina|boat ?yard)\b/i],
+ ['medical','Hospitals & medical centers','government',/\b(?:hospital|medical cent(?:er|re))\b/i],
+ ['stations','Police & sheriff stations','government',/\b(?:police (?:station|department)|sheriff)\b/i],
+ ['racing','Raceways & speedways','leisure',/\b(?:raceway|racetrack|speedway)\b/i],
+ ['nightlife','Nightclubs','food',/\bnight ?club\b/i]
+];
+function leonidaMatches(rows,pattern){
+ return rows.filter(r=>r.game==='6'&&r.id?.startsWith('gtadb-6-')&&pattern.test(r.name.split(',')[0])&&Number.isFinite(r.x)&&Number.isFinite(r.y));
+}
+function renderLeonidaPlaces(root,rows,query){
+ const group=document.createElement('details');group.dataset.group='Leonida places';group.className='legend-group j4730-gameplay-group';
+ group.open=!!query||(legendOpenStates.get(legendDisclosureKey(group.dataset.group))??true);
+ const title=document.createElement('summary');title.textContent='Leonida places · provisional';group.append(title);
+ for(const [id,label,glyph,pattern] of LEONIDA_PLACES){
+  const found=leonidaMatches(rows,pattern);
+  if(!found.length||query&&!(label+' '+id).toLowerCase().includes(query)&&!found.some(r=>r.name.toLowerCase().includes(query)))continue;
+  const on=eventFocusName===label,focus=()=>focusMappedPlaces(found,label);
+  const row=quickLegendRow(glyph,label,found.length+' mapped · use unconfirmed',on,()=>{if(on){dropEventFocus();selected=null;page=0;render()}else focus()},focus,CATEGORIES[glyph][1]);
+  row.dataset.legendKey='vi-'+id;group.append(row);
+ }
+ if(group.childElementCount>1)root.append(group);
+}
 function renderGameplayLegend(root,rows,query){
  const C=window.JuraConditions;if(!C)return;
  const groups=[['Businesses',GAMEPLAY_BUSINESSES],['Daily activities',GAMEPLAY_EVENTS.slice(0,9)],['Seasonal events',GAMEPLAY_EVENTS.slice(9)]];
@@ -632,7 +673,7 @@ function renderGameplayLegend(root,rows,query){
     const layer=NAMED_LAYERS.find(l=>l[0]===id);if(!layer)continue;
     const label=layer[1].replace(/^\S+\s+/,'');if(!matchesQuery(label,id))continue;
     const found=rows.filter(layer[2]);const on=isOnlineCleanView()?onlineSelectedLayers.has('named:'+id):found.length>0&&!namedHidden().has(id)&&found.some(r=>enabled().has(r.category));
-    const focus=found.length?()=>{dropEventFocus();eventFocusIds=new Set(found.map(r=>r.id));eventFocusName=label;showPins=true;page=0;showTab('Find');render()}:null;
+    const focus=found.length?()=>focusMappedPlaces(found,label):null;
     group.append(quickLegendRow(id,label,found.length?found.length+' mapped references':'No mapped references',on,()=>{if(found.length)updateNamedLayerVisibility([id],!on);else toast('No mapped references yet.')},focus,gameplayGlyphColor(id)));continue;
    }
    const rule=C.BY_ID[id];if(!rule||!matchesQuery(rule.name,id))continue;
@@ -641,7 +682,7 @@ function renderGameplayLegend(root,rows,query){
    const approximate=eligible.filter(isApproximateRotationReference).length;
    const detail=id==='slashers'?(status.seasonUpcoming?'Upcoming':status.seasonEnded?'Season ended':eligibleSlasherZones(cache).length+' eligible search areas · approximate'):(id==='pumpkins'||id==='snowmen')?seasonalLegendDetail(id,found.length,eligible.length,status):feed?(island?feed.active.size+' dated · Cayo island map':eligible.length+'/'+rule.today+' mapped · calculated'+(approximate?' · '+approximate+' approximate':'')):status.status==='closed'?'Inactive':rule.kind==='rotation'?'Unconfirmed · '+rule.today+' expected':found.length?'Not confirmed active':'No current mapped evidence';
    const on=isOnlineCleanView()?(onlineSelectedLayers.has('event:'+id)||(automaticDailyLayers&&found.some(r=>defaultDailyRecord(r,cache)))):!eventHidden.has(id)&&(id==='slashers'||found.some(r=>enabled().has(r.category)));
-   const focus=island?()=>{location.href=id==='cayo-chests'?'./heist-cayo-perico.html#j4740-chests':'./heist-cayo-perico.html#j4740-stashes'}:()=>{eventHidden.delete(id);showPins=true;const result=bridge?.focus(rule,{center:true});if(!result?.available)toast(id==='slashers'?'Check Halloween, game time and session conditions.':'No current eligible map pins. See activity details for evidence.');};
+   const focus=island?()=>{location.href=id==='cayo-chests'?'./heist-cayo-perico.html#j4740-chests':'./heist-cayo-perico.html#j4740-stashes'}:()=>{eventHidden.delete(id);showPins=true;const result=bridge?.focus(rule,{center:true});if(result?.available)returnToAtlasMap();else toast(id==='slashers'?'Check Halloween, game time and session conditions.':'No current eligible map pins. See activity details for evidence.');};
    group.append(quickLegendRow(id,id==='hidden-caches'?'Hidden Caches · Los Santos underwater':rule.name,detail,on,()=>{if(island){focus();return}if(onlineCleanView){setOnlineLayers(['event:'+id],!on);return}dropEventFocus();if(on)eventHidden.add(id);else{eventHidden.delete(id);showPins=true;const cats=active[filterScope()];if(cats)for(const r of found)cats.add(r.category);const hidden=namedHidden();for(const r of found)for(const [key,,pred] of NAMED_LAYERS)if(pred(r))hidden.delete(key);hiddenNamed[namedScope()]=[...hidden];store('jura62-named-layers',hiddenNamed)}page=0;render()},focus,gameplayGlyphColor(id)));
   }
   if(group.childElementCount>1)root.append(group);
@@ -685,6 +726,7 @@ function renderLegend(){
  if(isOnlineCleanView())counts.collectible=rows.filter(r=>r.category==='collectible'&&!r.activityId&&!gameplayCollectionKey(r)).length;
  const root=$('legend');rememberLegendDisclosure();root.replaceChildren();const chosen=enabled();
  const query=($('j4730-legend-search')?.value||'').trim().toLowerCase(),online=game==='5'&&mode==='online';root.dataset.scope=filterScope();root.dataset.searching=String(!!query);
+ if(game==='6')renderLeonidaPlaces(root,rows,query);
  if(online){renderTodayFocusControl(root,rows);renderGameplayLegend(root,rows,query);}
  if(game==='5'){
  const group=document.createElement('details');group.className='legend-group j4730-gameplay-group';group.dataset.group='Collectible types';group.open=!!query||(legendOpenStates.get(legendDisclosureKey('Collectible types'))??false);const summary=document.createElement('summary');summary.textContent='Collectible types';group.append(summary);
@@ -1383,10 +1425,10 @@ window.JuraAtlasEventLocations=Object.freeze({
   if(!found.length){dropEventFocus();page=0;render();return {count:0}}
   eventFocusIds=new Set(found.map(r=>r.id));eventFocusName=String(rule.name||rule.id).slice(0,120);
   if(selected&&!eventFocusIds.has(selected.id))selected=null;
-  const cache=activityCache(),available=found.filter(r=>activityPinVisible(r,cache));
+  const cache=activityCache(),available=found.filter(r=>activityPinVisible(r,cache)&&passesRecordFilters(r));
   // An explicit search may center the sole currently eligible location, but
   // never select an expired reference or collapse the mobile event legend.
-  if(center&&available.length===1){const place=available[0];selected=place;camera.x=place.x;camera.y=place.y;camera.z=clamp(Math.max(3.4,camera.z),MIN_Z,MAX_Z);}
+  if(center&&available.length)frameMapRows(available);
   page=0;showTab('Find');render();
   return {count:found.length,available:available.length};
  },
@@ -1469,7 +1511,7 @@ function init(){
   const drawer=$('atlasFilterDrawer');
   $('sidebar').classList.remove('mobile-collapsed');
   if(drawer)drawer.open=true;
-  const target=game==='6'?'Gameplay & collectibles':'Collectible types';
+  const target=game==='6'?'Leonida places':'Collectible types';
   const group=[...$('legend').querySelectorAll('details[data-group]')].find(d=>d.dataset.group===target);
   if(group)group.open=true;
   requestAnimationFrame(()=>{const dest=group||drawer;if(dest){dest.style.scrollMarginTop='88px';dest.scrollIntoView({block:'start',behavior:'smooth'})}});
