@@ -543,9 +543,9 @@ function renderGameplayLegend(root,rows,query){
    const island=id==='cayo-chests'||id==='cayo-stashes',feed=C.rotationFeed(cache?.feed,id,cache?.now),found=rows.filter(r=>matchesEventResearch(rule,r));
    const eligible=found.filter(r=>!conditionForRecord(r,cache)?.hide),status=C.evaluate(id,{mode:'online',state:cache?.save||{},snapshot:cache?.feed,now:cache?.now});
    const approximate=eligible.filter(isApproximateRotationReference).length;
-   const detail=feed?(island?feed.active.size+' dated · Cayo island map':eligible.length+'/'+rule.today+' mapped · calculated'+(approximate?' · '+approximate+' approximate':'')):status.status==='closed'?'Inactive':rule.kind==='rotation'?'Unconfirmed · '+rule.today+' expected':found.length?'Not confirmed active':'No current mapped evidence';
-   const on=isOnlineCleanView()?(onlineSelectedLayers.has('event:'+id)||(automaticDailyLayers&&found.some(r=>defaultDailyRecord(r,cache)))):!eventHidden.has(id)&&found.some(r=>enabled().has(r.category));
-   const focus=island?()=>{location.href=id==='cayo-chests'?'./heist-cayo-perico.html#j4740-chests':'./heist-cayo-perico.html#j4740-stashes'}:()=>{eventHidden.delete(id);showPins=true;const result=bridge?.focus(rule,{center:true});if(!result?.available)toast('No current eligible map pins. See activity details for evidence.');};
+   const detail=id==='slashers'?(eligibleSlasherZones(cache).length+' eligible search areas · approximate'):id==='pumpkins'?(found.length+'/'+rule.pool+' references · '+eligible.length+' eligible'):feed?(island?feed.active.size+' dated · Cayo island map':eligible.length+'/'+rule.today+' mapped · calculated'+(approximate?' · '+approximate+' approximate':'')):status.status==='closed'?'Inactive':rule.kind==='rotation'?'Unconfirmed · '+rule.today+' expected':found.length?'Not confirmed active':'No current mapped evidence';
+   const on=isOnlineCleanView()?(onlineSelectedLayers.has('event:'+id)||(automaticDailyLayers&&found.some(r=>defaultDailyRecord(r,cache)))):!eventHidden.has(id)&&(id==='slashers'||found.some(r=>enabled().has(r.category)));
+   const focus=island?()=>{location.href=id==='cayo-chests'?'./heist-cayo-perico.html#j4740-chests':'./heist-cayo-perico.html#j4740-stashes'}:()=>{eventHidden.delete(id);showPins=true;const result=bridge?.focus(rule,{center:true});if(!result?.available)toast(id==='slashers'?'Check Halloween, game time and session conditions.':'No current eligible map pins. See activity details for evidence.');};
    group.append(quickLegendRow(id,id==='hidden-caches'?'Hidden Caches · Los Santos underwater':rule.name,detail,on,()=>{if(island){focus();return}if(onlineCleanView){setOnlineLayers(['event:'+id],!on);return}dropEventFocus();if(on)eventHidden.add(id);else{eventHidden.delete(id);showPins=true;const cats=active[filterScope()];if(cats)for(const r of found)cats.add(r.category);const hidden=namedHidden();for(const r of found)for(const [key,,pred] of NAMED_LAYERS)if(pred(r))hidden.delete(key);hiddenNamed[namedScope()]=[...hidden];store('jura62-named-layers',hiddenNamed)}page=0;render()},focus,gameplayGlyphColor(id)));
   }
   if(group.childElementCount>1)root.append(group);
@@ -948,7 +948,11 @@ function activityCache(){const engine=window.JuraConditions;return engine?{save:
 function slasherZones(){
  const C=window.JuraConditions;if(game!=='5'||mode!=='online'||!pinsVisible()||eventHidden.has('slashers')||!C?.SLASHER_ZONES)return [];
  if(eventFocusIds&&eventFocusName!==C.BY_ID.slashers.name)return [];
- const cache=activityCache();if(!cache)return [];
+ if(isOnlineCleanView()&&!onlineSelectedLayers.has('event:slashers'))return [];
+ return eligibleSlasherZones(activityCache());
+}
+function eligibleSlasherZones(cache){
+ const C=window.JuraConditions;if(!cache||!C?.SLASHER_ZONES)return [];
  const hour=cache.hour===null||cache.hour===''?NaN:Number(cache.hour);
  const state=C.markerAvailability('slashers',{mode:'online',state:cache.save,hour,now:cache.now,slasherSession:window.JuraSlasherSession});
  return state.status==='active'&&!state.hide?C.SLASHER_ZONES:[];
@@ -957,7 +961,8 @@ function drawActivityZones(){
  for(const z of slasherZones()){
   const p=toScreen(z.x,z.y),radius=z.radius*scale();
   if(p.x+radius<0||p.y+radius<0||p.x-radius>width||p.y-radius>height)continue;
-  ctx.save();ctx.beginPath();ctx.arc(p.x,p.y,radius,0,Math.PI*2);ctx.fillStyle='rgba(216,43,60,.18)';ctx.fill();ctx.strokeStyle='#ff5366';ctx.lineWidth=2;ctx.setLineDash([7,5]);ctx.stroke();ctx.setLineDash([]);ctx.fillStyle='#ffe1e4';ctx.font='bold 12px system-ui';ctx.textAlign='center';ctx.shadowColor='#19080e';ctx.shadowBlur=4;ctx.fillText(z.name+' · approx.',p.x,p.y);ctx.restore();
+  ctx.save();ctx.beginPath();ctx.arc(p.x,p.y,radius,0,Math.PI*2);ctx.fillStyle='rgba(216,43,60,.18)';ctx.fill();ctx.strokeStyle='#ff5366';ctx.lineWidth=2;ctx.setLineDash([7,5]);ctx.stroke();ctx.setLineDash([]);ctx.fillStyle='#ffe1e4';ctx.font='bold 12px system-ui';ctx.textAlign='center';ctx.shadowColor='#19080e';ctx.shadowBlur=4;ctx.fillText(z.name+' · approx.',p.x,p.y+26);ctx.restore();
+  drawGameplayGlyph({id:'area-slashers',activityId:'slashers',scope:'online',game:'5',category:'activity'},p.x,p.y,activityCache());
  }
 }
 function activityPinVisible(r,cache){
@@ -1248,12 +1253,17 @@ function matchesEventResearch(rule,r){
 window.JuraAtlasEventLocations=Object.freeze({
  count:rule=>game==='5'&&mode==='online'?records().filter(r=>matchesEventResearch(rule,r)).length:0,
  zones:()=>slasherZones().map(z=>({...z})),
- enabled:id=>!eventHidden.has(id),
- setEnabled:(id,on)=>{if(game!=='5'||mode!=='online'||!window.JuraConditions?.BY_ID[id])return false;dropEventFocus();if(on){eventHidden.delete(id);showPins=true;}else eventHidden.add(id);page=0;render();return true;},
+ enabled:id=>id==='slashers'&&isOnlineCleanView()?onlineSelectedLayers.has('event:slashers'):!eventHidden.has(id),
+ setEnabled:(id,on)=>{if(game!=='5'||mode!=='online'||!window.JuraConditions?.BY_ID[id])return false;if(id==='slashers'&&onlineCleanView){setOnlineLayers(['event:slashers'],on);return true}dropEventFocus();if(on){eventHidden.delete(id);showPins=true;}else eventHidden.add(id);page=0;render();return true;},
  availableCount:rule=>{if(game!=='5'||mode!=='online')return 0;const cache=activityCache();return records().filter(r=>matchesEventResearch(rule,r)&&activityPinVisible(r,cache)).length;},
  focus:(rule,{center=false}={})=>{
   if(game!=='5'||mode!=='online')return {count:0};
   eventHidden.delete(rule.id);showPins=true;
+  if(rule.id==='slashers'){
+   setOnlineLayers(['event:slashers'],true);
+   const zones=slasherZones();
+   return {count:window.JuraConditions.SLASHER_ZONES.length,available:zones.length};
+  }
   const found=records().filter(r=>matchesEventResearch(rule,r));
   if(!found.length){dropEventFocus();page=0;render();return {count:0}}
   eventFocusIds=new Set(found.map(r=>r.id));eventFocusName=String(rule.name||rule.id).slice(0,120);

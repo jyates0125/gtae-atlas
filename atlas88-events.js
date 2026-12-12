@@ -48,7 +48,7 @@ function install(){const home=$('sidebar')||document.querySelector('.j87-daily-m
  const clear=mk('button','','Clear event focus');clear.type='button';clear.hidden=true;clear.onclick=()=>{window.JuraAtlasEventLocations?.clear();focused.textContent='Event map filter cleared.';clear.hidden=true};panel.insertBefore(clear,results);
  let openGuideId=null;
  function locate(r){
-  if(r.id==='slashers'&&mapPage){slasher.open=true;const zones=window.JuraAtlasEventLocations?.zones()||[];focused.textContent=zones.length?zones.length+' approximate red search areas visible; encounter is random.':'No eligible search areas now. Check event, time and session conditions.';return}
+  if(r.id==='slashers'&&mapPage){slasher.open=true;window.JuraAtlasEventLocations?.focus?.(r);const zones=window.JuraAtlasEventLocations?.zones()||[];focused.textContent=zones.length?zones.length+' approximate red search areas visible; encounter is random.':'No eligible search areas now. Check event, time and session conditions.';return}
   if(r.id==='cayo-chests'){window.location.href='./heist-cayo-perico.html#j4740-chests';return}
   if(r.id==='cayo-stashes'){window.location.href='./heist-cayo-perico.html#j4740-stashes';return}
   if(r.kind==='weekly'){focused.textContent='Weekly inventory and discounts are separate from the daily Gun Van location. No weekly map pin is implied.';return}

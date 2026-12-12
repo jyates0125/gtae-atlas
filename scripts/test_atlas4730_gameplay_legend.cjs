@@ -149,3 +149,24 @@ require('./test_rotation_category_glyphs.cjs');
 // Keep the source integrity and cross-mode category contract in the existing gate.
 require('./test_story_extra_sources.cjs');
 require('./test_gta_v_icon_parity.cjs');
+
+// Area overlays must follow layer selection as well as the real seasonal clock.
+{
+ const C=require('../atlas-conditions.js');
+ const session={freeroam:true,elapsed:true,vehicle:true,cooldown:true};
+ const cache={save:{events:{halloween:true}},hour:2,now:Date.parse('2026-10-30T10:00:00Z')};
+ const env={window:{JuraConditions:C,JuraSlasherSession:session},game:'5',mode:'online',pinsVisible:()=>true,eventHidden:new Set(),eventFocusIds:null,isOnlineCleanView:()=>true,onlineSelectedLayers:new Set(),activityCache:()=>cache};
+ const zones=vm.runInNewContext(get(map,'function slasherZones()','function drawActivityZones()')+';slasherZones',env);
+ assert.equal(zones().length,0);
+ env.onlineSelectedLayers.add('event:slashers');
+ assert(zones().length>0);assert.equal(zones().length,C.SLASHER_ZONES.length);
+ for(const hour of [null,'',0,6,23]){cache.hour=hour;assert.equal(zones().length,0)}
+ cache.hour=5;
+ for(const key of Object.keys(session)){session[key]=false;assert.equal(zones().length,0);session[key]=true}
+ env.mode='story';assert.equal(zones().length,0);env.mode='online';
+ cache.save.events.halloween=false;assert.equal(zones().length,0);
+ cache.save.events.halloween=true;assert(zones().length>0);
+ env.onlineSelectedLayers.clear();assert.equal(zones().length,0);
+ assert(map.includes("drawGameplayGlyph({id:'area-slashers'"));
+ console.log('PASS Slasher layer visibility, session, time, mode, and event boundaries');
+}
