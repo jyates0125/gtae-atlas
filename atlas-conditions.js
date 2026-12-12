@@ -223,8 +223,10 @@ function evaluate(id,ctx={}){
  // Seasonal availability must never be inferred from a player's manual checkbox.
  // The 2026 Halloween event ended November 4 UTC. Preserve access to archived rules
  // and previous completion records, but never highlight closed spawns as live.
- const halloween2026=r.event==='halloween'&&now>=Date.parse('2026-11-05T00:00:00Z')&&now<Date.parse('2027-01-01T00:00:00Z');
- if(halloween2026)return{status:'closed',reason:'Halloween 2026 ended November 4. Archived locations and your progress remain accessible; not active now.'};
+ const halloween2026=r.event==='halloween'&&now>=Date.parse('2026-11-05T00:00:00Z');
+ if(halloween2026)return{status:'closed',seasonEnded:true,reason:'Halloween 2026 ended November 4. Archived locations and your progress remain accessible; not active now.'};
+ // A saved holiday preference cannot establish a new Snowmen season.
+ if(r.id==='snowmen'&&!completed[id]&&events.holiday!==false&&now>=Date.UTC(2026,11,12))return {status:'unknown',awaitingSeason:true,reason:'Snowmen are hidden pending a confirmed winter event window. Saved progress is preserved.'};
  if(completed[id])return{status:'complete',reason:'Marked collected / completed on this device'};
  if(r.event&&events[r.event]!==true){return events[r.event]===false?{status:'closed',reason:'Event set to off on this device'}:{status:'unknown',reason:'Event availability not confirmed'};}
  const needs=r.requires||[];for(const f of needs){if(f==='ghosts-nine'){if(!GH.slice(0,9).every(row=>completed[row[0]]))return{status:'locked',reason:'Photograph ghosts #1–9 first'};continue;}
@@ -285,7 +287,7 @@ function activityGuidance(id,ctx={}){
  const r=BY_ID[id];if(!r)return [];
  const state=ctx.state||{},flags=state.flags||{},completed=state.completed||{};
  const steps=(r.requires||[]).map(key=>({label:key==='ghosts-nine'?'Photograph ghosts #1–9 first':(PREREQS.find(p=>p[0]===key)?.[1]||key),met:key==='ghosts-nine'?GH.slice(0,9).every(row=>completed[row[0]]):!!flags[key]}));
- if(r.event)steps.unshift({label:'Event enabled in GTA Online',met:state.events?.[r.event]===true});
+ if(r.event){const season=evaluate(id,ctx);steps.unshift({label:season.awaitingSeason?'Winter event dates pending':season.seasonEnded?'Season ended':'Event enabled in GTA Online',met:!season.awaitingSeason&&!season.seasonEnded&&state.events?.[r.event]===true});}
  if(r.kind==='clock')steps.push({label:'In-game time '+String(r.hour).padStart(2,'0')+':00–'+String((r.hour+1)%24).padStart(2,'0')+':00',met:ctx.hour===r.hour});
  if(r.id==='slashers'){
   steps.push({label:'In-game time 01:00–06:00',met:Number.isInteger(ctx.hour)&&ctx.hour>=1&&ctx.hour<6});
