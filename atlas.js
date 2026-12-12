@@ -198,12 +198,56 @@ function uniqueSourceIds(rows){
  }
  return out;
 }
+let seasonalPoints=[],seasonalLoad='loading';
+function parseSeasonalPoints(pack){
+ if(pack?.schema!==1||pack.license!=='GPL-3.0'||pack.sourceBlob!=='8d8a39a7ec3d04a83f4683cefaf0c5c6ca8c44e4')throw Error('Seasonal source mismatch');
+ const seen=new Set(),out=[];
+ for(const [activityId,total,title] of [['snowmen',25,'Snowman'],['pumpkins',200,'Jack O’Lantern']]){
+  const entries=pack.groups?.[activityId];
+  if(!Array.isArray(entries)||entries.length!==total)throw Error('Seasonal count mismatch');
+  entries.forEach((xyz,i)=>{
+   if(!Array.isArray(xyz)||xyz.length!==3||!xyz.every(Number.isFinite))throw Error('Invalid XYZ');
+   const [x,y,z]=xyz,key=x+','+y;
+   if(seen.has(key)||Math.abs(x)>9000||Math.abs(y)>9000||Math.abs(z)>2000)throw Error('Invalid position');
+   seen.add(key);
+   const coords=xyz.map(n=>n.toFixed(2)).join(', ');
+   out.push({id:'atlas-season-'+activityId+'-'+(i+1),game:'5',scope:'online',category:'collectible',activityId,x,y,z,uncertain:true,name:title+' · '+(i+1),address:'XYZ '+coords,detail:'XYZ '+coords+' · Community reference. Source order only. Check seasonal availability.',source:'UltimateMenu contributors · GPL-3.0',sourceUrl:'./data/atlas-seasonal-points.json',tags:[activityId,'seasonal']});
+  });
+ }
+ return out;
+}
+async function loadSeasonalPoints(){
+ seasonalLoad='loading';
+ try{
+  const response=await fetch('./data/atlas-seasonal-points.json');
+  if(!response.ok)throw Error('Locations unavailable');
+  seasonalPoints=parseSeasonalPoints(await response.json());
+  seasonalLoad='loaded';
+ }catch{seasonalLoad='failed'}
+ if(game==='5'&&mode==='online')render();
+}
+function seasonalPreview(r){
+ return game==='5'&&mode==='online'&&r.id?.startsWith('atlas-season-')&&eventFocusIds?.has(r.id)&&eventFocusName.startsWith('Seasonal references · ');
+}
+function seasonalControls(root){
+ const panel=document.createElement('details');panel.className='legend-group';
+ const summary=document.createElement('summary');summary.textContent='Seasonal locations · '+(seasonalLoad==='loaded'?seasonalPoints.length:seasonalLoad);panel.append(summary);
+ const note=document.createElement('p');note.textContent='View community coordinates even when events are inactive. These pins do not confirm a live spawn. Enable unverified references to see them.';panel.append(note);
+ if(seasonalLoad==='failed')panel.append(btn('Retry locations',()=>{loadSeasonalPoints();renderLegend()}));
+ if(seasonalLoad==='loaded')for(const [key,label] of [['snowmen','Snowmen'],['pumpkins','Jack O’Lanterns']]){
+  const points=seasonalPoints.filter(r=>r.activityId===key);
+  panel.append(btn(label+' · '+points.length,()=>{
+   dropEventFocus();selected=null;eventFocusIds=new Set(points.map(r=>r.id));eventFocusName='Seasonal references · '+label+' · check event status';showPins=true;page=0;showTab('Find');render();
+  }));
+ }
+ const link=document.createElement('a');link.href='./data/atlas-seasonal-points.json';link.textContent='UltimateMenu · XYZ data and GPL-3.0 license';panel.append(link);root.append(panel);
+}
 function records(){
  const custom=personal.filter(p=>p.game===game&&(game==='6'||(p.scope||'story')===mode));
  const packed=packRecords.filter(p=>p.game===game&&(game==='6'||p.scope==='both'||p.scope===mode));
  const permitted=Object.entries(sourceRecords).filter(([id])=>sourceEnabled[id]&&window.JuraSources?.SOURCES[id]?.game===game&&(game==='6'||mode==='story'||window.JuraSources.SOURCES[id].scope==='both')).flatMap(([,rows])=>rows);
  const rotationReferences=game==='5'&&mode==='online'?(window.JuraConditions?.mainlandRotationReferences?.(mode,reviewedRotationSnapshot)||[]):[];
- const combined=[...(researchOn()?datasets[game]:[]),...rotationReferences,...permitted,...packed,...custom];
+ const combined=[...(researchOn()?datasets[game]:[]),...rotationReferences,...(game==='5'&&mode==='online'?seasonalPoints:[]),...permitted,...packed,...custom];
  const scoped=game==='5'&&mode==='story'?combined.filter(storyPermitted):
   game==='5'&&mode==='online'?combined.filter(r=>r.scope!=='story'):
   combined.filter(r=>r.scope!=='online'&&(!r.activityId||!window.JuraConditions?.BY_ID?.[r.activityId]||window.JuraConditions.BY_ID[r.activityId].mode==='vi'));
@@ -601,7 +645,7 @@ function renderLegend(){
  const rows=records(),counts={};for(const r of rows)counts[r.category]=(counts[r.category]||0)+1;
  const root=$('legend');rememberLegendDisclosure();root.replaceChildren();const chosen=enabled();
  const query=($('j4730-legend-search')?.value||'').trim().toLowerCase(),online=game==='5'&&mode==='online';root.dataset.scope=filterScope();root.dataset.searching=String(!!query);
- if(online){renderTodayFocusControl(root,rows);renderGameplayLegend(root,rows,query);}
+ if(online){seasonalControls(root);renderTodayFocusControl(root,rows);renderGameplayLegend(root,rows,query);}
  if(game==='5'){
  const group=document.createElement('details');group.className='legend-group j4730-gameplay-group';group.dataset.group='Collectible types';group.open=!!query||(legendOpenStates.get(legendDisclosureKey('Collectible types'))??false);const summary=document.createElement('summary');summary.textContent='Collectible types';group.append(summary);
  for(const [key,title] of GAMEPLAY_COLLECTIONS){if(!collectionApplies(key,mode)||query&&!(title+' '+key).toLowerCase().includes(query))continue;const found=rows.filter(r=>gameplayCollectionKey(r)===key);if(!found.length){const extra=mode==='story'&&!sourceEnabled['story-extra']&&(sourceRecords['story-extra']||[]).filter(r=>gameplayCollectionKey(r)===key);if(extra?.length){const enable=()=>{sourceEnabled['story-extra']=true;store('jura55-source-visible',sourceEnabled);revealSourceCategories(sourceRecords['story-extra']);renderSources();render()};group.append(quickLegendRow(key,title,extra.length+' provisional refs · layer off',false,enable,null,gameplayGlyphColor(key)))}else{const row=quickLegendRow(key,title,collectionCoverage(key,0),false,()=>{},null,gameplayGlyphColor(key));row.querySelector('button').disabled=true;group.append(row)}continue}const on=isOnlineCleanView()?onlineSelectedLayers.has('collection-type:'+key):eventFocusName===title,focus=()=>{if(game==='5'&&mode==='online'&&onlineCleanView){setOnlineLayers(['collection-type:'+key],!on);return}if(on){dropEventFocus();page=0;render();return}dropEventFocus();eventFocusIds=new Set(found.map(r=>r.id));eventFocusName=title;showPins=true;page=0;showTab('Find');render()};group.append(quickLegendRow(key,title,key==='hidden-packages'&&mode==='story'?found.length+' references · may overlap':found.every(r=>r.sourceId==='story-extra')?found.length+' provisional refs':collectionCoverage(key,found.length),on,focus,focus,gameplayGlyphColor(key)));}
@@ -1000,7 +1044,7 @@ function drawMarkers(){hitRegions=[];if(!pinsVisible()&&!selected)return;
  // Draw dated activities last, reserving room for them before the dense-layer cap.
  const priority=game==='5'&&mode==='online'?visible.filter(r=>datedMainlandMarker(r,conditionCache)):[];
  const priorityIds=new Set(priority.map(r=>r.id));const ordered=priority.length?[...visible.filter(r=>!priorityIds.has(r.id)).slice(0,Math.max(0,20000-priority.length)),...priority]:visible;
- for(const r of ordered){if(!activityPinVisible(r,conditionCache))continue;const p=toScreen(r.x,r.y);if(p.x<-20||p.x>width+20||p.y<-20||p.y>height+20)continue;
+ for(const r of ordered){if(!activityPinVisible(r,conditionCache)&&!seasonalPreview(r))continue;const p=toScreen(r.x,r.y);if(p.x<-20||p.x>width+20||p.y<-20||p.y>height+20)continue;
   if(drawn>=20000)break;drawn++;
   // Keep original colored pins intact; tone down ONLY the default gold landmarks.
   // Explicit source marker colors and event/collectible colors take precedence.
@@ -1394,7 +1438,7 @@ function init(){
  if(!params.has('place')&&params.has('x')&&params.has('y')){const x=Number(params.get('x')),y=Number(params.get('y')),z=Number(params.get('zoom'));if(Number.isFinite(x)&&Number.isFinite(y)&&Math.abs(x)<=16384&&Math.abs(y)<=16384){$('coordinateX').value=String(x);$('coordinateY').value=String(y);goToCoordinates();if(Number.isFinite(z)&&z>=MIN_Z&&z<=MAX_Z){camera.z=z;schedulePaint()}}}
  if(q)$('search').value=q.slice(0,100);
  if(cat&&CATEGORIES[cat]){active[filterScope()]=new Set([cat]);showTab('Services')}
- if(q||cat)render();readPacks();renderSources();loadDataset('5');loadDataset('6');loadSources();
+ if(q||cat)render();void loadSeasonalPoints();readPacks();renderSources();loadDataset('5');loadDataset('6');loadSources();
  if(document.body.dataset.startWorld==='online'&&window.JuraConditions){
   let rotationPending=false;
   const pullRotation=async()=>{if(rotationPending)return;rotationPending=true;
