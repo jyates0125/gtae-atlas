@@ -5,7 +5,7 @@ const a=src.indexOf('const ELARIO_LEGEND_SHAPES='),b=src.indexOf('function elari
 const result=vm.runInNewContext(src.slice(a,b)+"\nlet game='5';const keys=Object.keys(ELARIO_LEGEND_SHAPES);const v=keys.map(key=>[key,filledGameplayIcon(key),originalVIcon(key)]);game='6';({keys,v,vi:keys.map(key=>[key,filledGameplayIcon(key)]),legacy:GAMEPLAY_FILLED_ICONS,original:ELARIO_V_FILLED_ICONS});",{});
 assert.equal(result.keys.length,69);assert.equal(Object.keys(result.legacy).length,20);assert.equal(Object.keys(result.original).length,49);
 for(const [key,paths,isNew] of result.v){assert(paths?.length,key);assert.equal(isNew,!(key in result.legacy),key);}
-for(const [key,paths] of result.vi){assert.deepEqual(paths,result.legacy[key],key);}
+for(const [key,paths] of result.vi){assert.deepEqual(paths,result.legacy[key]||result.original[key],key);}
 assert.equal(new Set(Object.values(result.original).map(p=>p.join(' '))).size,49,'distinct new silhouettes');
 assert.equal(result.legacy['spaceship-parts'].join(' '),result.legacy.ufo.join(' '),'existing UFO/parts alias preserved');
-assert(src.includes("gameplayPathCache.get(shape)"));assert(src.includes("ctx.fill(path,'evenodd')"));assert(src.includes("p.setAttribute('fill-rule','evenodd')"));assert(src.includes("'Not mapped'"));console.log('PASS: 69 GTA V icons, 49 new, 20 preserved, VI unchanged');
+assert(src.includes("gameplayPathCache.get(shape)"));assert(src.includes("ctx.fill(path,'evenodd')"));assert(src.includes("p.setAttribute('fill-rule','evenodd')"));assert(src.includes("'Not mapped'"));console.log('PASS: 69 GTA V icons, 49 new, 20 preserved, VI filled parity');

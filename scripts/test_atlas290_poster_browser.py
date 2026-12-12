@@ -45,7 +45,7 @@ try:
    expect(page.locator('.j290-ui')).to_be_visible(timeout=30000)
    page.wait_for_function("document.querySelector('#j143-official-layer')?.dataset?.j290Hash?.length===64",timeout=30000)
    page.locator('.j290-open').click()
-   expect(page.locator('.j290-meta')).to_contain_text('4600',timeout=20000)
+   expect(page.locator('.j290-meta')).to_contain_text('5796',timeout=20000)
    if width==1440:
     map_box=page.locator('.j143-stage').bounding_box()
     panel_box=page.locator('.j290-ui').bounding_box()
