@@ -13,7 +13,7 @@ const CATEGORY_SYMBOLS={collectible:'◆',vehicle:'▰',property:'⌂',weapon:'�
 const CATEGORIES={
  collectible:['Collectibles','#e0f08c'],vehicle:['Vehicle spawns','#85ccff'],property:['Properties','#d5baff'],weapon:['Weapons & equipment','#ffc58a'],activity:['Activities & events','#89e3b4'],
  gunstore:['Gun shops · candidate','#ffc06d'],modshop:['Mod shops · candidate','#8ed6ee'],dealer:['Vehicle dealers · candidate','#a9cbff'],fuel:['Fuel pumps / gas sites','#c7f3a4'],safehouse:['Safehouses · candidate','#d4b8f1'],marina:['Marinas','#80dbe4'],garage_site:['Garage buildings · candidate','#a8e3c1'],business_site:['Business sites · candidate','#ecd096'],
- landmark:['Landmarks','#f6c97f'],transport:['Transport','#71ddeb'],shop:['Shops','#f28c75'],food:['Food & drinks','#ffbc78'],hotel:['Hotels & homes','#eaa5ca'],nature:['Nature','#8fdfa8'],leisure:['Activities','#b9a8f5'],government:['Government','#88aefa'],office:['Offices','#81c7c1'],industry:['Industry','#d4a18a'],utility:['Utilities','#e1d17a'],other:['Other research','#bdc5d3'],user:['My pins','#ffd4a0']
+ landmark:['Landmarks','#f6c97f'],transport:['Transport','#71ddeb'],shop:['Shops','#f28c75'],food:['Food & drinks','#ffbc78'],hotel:['Hotels & homes','#eaa5ca'],nature:['Nature','#8fdfa8'],leisure:['Activities','#b9a8f5'],government:['Government','#88aefa'],office:['Office buildings · landmarks','#81c7c1'],industry:['Industry','#d4a18a'],utility:['Utilities','#e1d17a'],other:['Other research','#bdc5d3'],user:['My pins','#ffd4a0']
 };
 // GTADB's mapping reference: maps/maps.js, tileSetRanges and zeroX/zeroY = 16384.
 // Maps are 32768 game coordinate units wide; z0 displays them at 1/32 scale.
@@ -100,9 +100,9 @@ const pinsVisible=()=>!!eventFocusIds||showPins;
 // never fabricated item spawns. Restore every returning visitor's own choice,
 // including an intentionally empty [] or the explicit 'all' preference.
 const FIRST_VISIT_CATEGORIES=Object.freeze({
- '5-story':['landmark','transport','nature','collectible'],
+ '5-story':['vehicle'],
  '5-online':['landmark','transport','activity','collectible','shop'],
- '6':['landmark','transport','food']
+ '6':['office']
 });
 const PIN_PREF_KEY='jura101-visible-map-categories-v1';
 const pinPrefs=loadStore(PIN_PREF_KEY,{});
@@ -313,8 +313,42 @@ const LEGEND_EMOJIS={landmark:'📍',nature:'🌴',transport:'🚗',government:'
 // object is a verified GTA Online vehicle spawn. Missing categories stay hidden.
 const layerText=r=>[r.name,r.collectionType||'',...(r.tags||[])].filter(Boolean).join(' ');
 const hasText=(r,regex)=>regex.test(layerText(r));
+// Stable GTADB building references, not garage entrances or other bank branches.
+const executiveSites=Object.freeze({L157:'Maze Bank West',L377:'Lombank West',L353:'Maze Bank Tower',L429:'Arcadius Business Center'});
+function executiveOffice(r){
+ return r.game==='5'&&r.scope!=='story'&&r.id==='gtadb-5-'+r.landmarkId&&Object.hasOwn(executiveSites,r.landmarkId)?executiveSites[r.landmarkId]:null;
+}
+const storyHints={
+ 'monkey-mosaics':['Monkey Mosaic · 50','Look for a small pixel-art monkey face on a wall. On enhanced editions, watch for Lamar’s text to Franklin. Use Snapmatic and frame the whole face without obstructions. Check for the progress counter. If offered a normal gallery save, move closer and retry.','https://www.gtaboom.com/monkey-mosaic-artwork-all-50-locations-guide-cc50/'],
+ 'submarine-pieces':['Submarine pieces · 30','Buy the Sonar Collections Dock and meet Abigail there as Michael to begin Death at Sea. Use the dinghy to search for submerged wreckage.','https://thegta.wiki/wiki/death-at-sea/'],
+ 'peyote':['Story peyote · 27','On enhanced editions, listen for animal calls near the plant. Approach until the interaction prompt appears.','https://vandal.elespanol.com/en/grand-theft-auto-v/peyote-in-gta-5-to-play-as-animals.html'],
+ 'spaceship-parts':['Spaceship parts · 50','Meet Omega as Franklin in Far Out before searching for the parts.','https://www.playnesta.com/games/gta5/guides/gta5-spaceship-parts'],
+ 'nuclear-waste':['Nuclear waste · 30','After The Merryweather Heist, buy the Sonar Collections Dock. Use the submersible to search for barrels underwater.','https://thegta.wiki/wiki/sonar-collections-dock/'],
+ 'hidden-packages':['Hidden packages','Look for an underwater briefcase near wreckage. The four Altruist Camp cases are separate and depend on the camp event.','https://www.gtaboss.gg/gta-5/collectibles/hidden-packages']
+};
+function pinHint(r,scope){
+ if(r.game!=='5')return null;
+ if(scope==='online'){
+  const office=executiveOffice(r);
+  return office?[office+' · Executive Office','Find this building on Dynasty 8 Executive. Buy an office to register as a CEO. This pin marks the building, not the exact garage entrance.','https://www.rockstargames.com/gta-online/guides/995k?section=a7a9']:null;
+ }
+ if(r.scope!=='story'||!['story','story-extra'].includes(r.sourceId))return null;
+ if(r.id==='jura-story-207')return ['Altruist Camp · area only','Trevor must trigger the camp event. Search the camp for four cases. This marker is approximate.','https://www.gtaboss.gg/gta-5/collectibles/hidden-packages'];
+ return storyHints[gameplayCollectionKey(r)]||null;
+}
+function showPinHint(r){
+ const anchor=$('selectedInfo'),hint=pinHint(r,mode);
+ let el=$('atlasPinHint');
+ if(!hint){el?.remove();return}
+ if(el&&el.dataset.key===r.id)return;
+ if(!el){el=document.createElement('details');el.id='atlasPinHint';anchor.before(el)}
+ el.replaceChildren();el.dataset.key=r.id;el.open=true;
+ const title=document.createElement('summary'),body=document.createElement('p'),link=document.createElement('a');
+ title.textContent=hint[0];body.textContent=hint[1];link.href=hint[2];link.target='_blank';link.rel='noopener noreferrer';link.textContent=r.collectionType==='monkey-mosaics'?'See in-game photos ↗':'Open guide ↗';
+ el.append(title,body,link);
+}
 const NAMED_LAYERS=[
- ['ceo-offices','🏢 CEO Offices',r=>hasText(r,/\b(?:ceo office|executive office|maze bank tower|arcadius business center|lom bank west|maze bank west)\b/i)],
+ ['ceo-offices','🏢 CEO Offices',r=>mode==='online'&&!!executiveOffice(r)],
  ['clubhouses-business','🏍️ MC Clubhouses',r=>hasText(r,/\b(?:mc clubhouse|motorcycle club clubhouse|clubhouse)\b/i)],
  ['hangars-business','✈️ Hangars',r=>hasText(r,/\bhangars?\b/i)],
  ['facilities-business','🏢 Facilities',r=>hasText(r,/\b(?:doomsday facility|underground facility|facility property)\b/i)],
@@ -709,6 +743,7 @@ function updateSelected(){const card=$('selectedCard');if(!selected||selected.ga
 
  $('selectedSource').classList.toggle('hidden',!selected.sourceUrl);if(selected.sourceUrl)$('selectedSource').href=selected.sourceUrl;
  if($('selectedAddress')){$('selectedAddress').textContent=selected.address&&selected.address!=='?'?'Real-world reference: '+selected.address:'Real-world reference: not provided by source';}
+ showPinHint(selected);
  $('selectedInfo').textContent=(CATEGORIES[selected.category]?.[0]||'Location')+' · X '+selected.x.toFixed(0)+' · Y '+selected.y.toFixed(0)+(selected.confidence?' · '+selected.confidence.toUpperCase():(selected.uncertain?' · UNVERIFIED':''))+(selected.evidence?' · Evidence: '+selected.evidence:'')+(selected.detail?' · '+selected.detail:'')+' · '+(selected.source||'My pin');
  const availability=conditionForRecord(selected);let guide=$('j395-selected-guide');
  if(!guide){guide=document.createElement('p');guide.id='j395-selected-guide';guide.className='hint';guide.setAttribute('role','status');$('selectedInfo').after(guide)}
@@ -783,7 +818,7 @@ function toggleFound(r){
 function card(r){const d=document.createElement('article');d.className='result'+(selected?.id===r.id?' selected':'');
  const head=document.createElement('div');head.className='result-head';
  const status=conditionForRecord(r);const marker=document.createElement('span');marker.className='atlas-list-marker';marker.style.background=conditionPinColor(r);marker.setAttribute('aria-hidden','true');if(game==='5'||game==='6'){marker.classList.add('j4730-list-glyph');marker.style.background='transparent';marker.style.color=displayGlyphColor(r);marker.append(displayGlyph(r));}
- const title=btn((progress[doneKey(r)]?'✓ ':'')+r.name,()=>{choosePlace(r);renderFind()},'atlas-list-title');title.title='Find '+r.name+' on the map';
+ const title=btn((progress[doneKey(r)]?'✓ ':'')+(mode==='online'&&executiveOffice(r)||r.name),()=>{choosePlace(r);renderFind()},'atlas-list-title');title.title='Find '+r.name+' on the map';
  const f=btn(favorites[r.id]?'★':'☆',()=>{favorites[r.id]=!favorites[r.id];persist();render()},'fav');f.title='Favorite';f.setAttribute('aria-label','Favorite '+r.name);head.append(marker,title,f);
  const desc=document.createElement('small');desc.textContent=(r.address&&r.address!=='?'?r.address+' · ':'')+(CATEGORIES[r.category]?.[0]||'Other')+' · '+(r.uncertain?'Provisional':'Mapped source');
  const actions=document.createElement('div');actions.className='result-actions';actions.append(btn('📍 Map',()=>{choosePlace(r);renderFind()},'primary'),btn(progress[doneKey(r)]?'✓ Visited':'Visited',()=>toggleFound(r)),btn(routeIds().includes(r.id)?'− Route':'+ Route',()=>toggleRoute(r)),btn('↗ Nav',()=>window.teamJuraNav?.setRoutePoint(r)));d.append(head,desc);if(status){const availability=document.createElement('small');availability.className='j393-record-status';availability.textContent=isApproximateRotationReference(r)&&!status.hide?'Approximate reference · calculated, not gameplay verified':window.JuraConditions.statusText(status.status)+' · '+status.reason;if(status.hide){d.classList.add('j393-unavailable');availability.textContent=(status.availability==='inactive'?'Not active now · ':'Not currently confirmed · ')+status.reason;}d.append(availability)}d.append(actions);return d;
@@ -1429,6 +1464,16 @@ function init(){
  $('layer').onchange=()=>{styles[game]=$('layer').value;document.dispatchEvent(new Event('jura:legend-updated'));tilesErrors=0;tilesLoaded=0;tileHealth();schedulePaint();window.teamJuraNav?.terrain()?.refreshTexture();announce('Loading GTA '+game+' '+$('layer').selectedOptions[0].textContent+' map view…')};$('resetView').onclick=()=>{fitGame();const t=window.teamJuraNav?.terrain();if(t?.isActive())t.fit();announce('Showing the whole GTA '+game+' map.')};$('zoomIn').onclick=()=>{const t=window.teamJuraNav?.terrain();if(t?.isActive())t.zoom(.8);else zoomBy(.5)};$('zoomOut').onclick=()=>{const t=window.teamJuraNav?.terrain();if(t?.isActive())t.zoom(1.25);else zoomBy(-.5)};if($('j371-compass'))$('j371-compass').onclick=()=>window.teamJuraNav?.terrain()?.resetNorth();
  $('togglePins').onclick=()=>{const wasVisible=pinsVisible();dropEventFocus();showPins=!wasVisible;$('togglePins').textContent=showPins?'📍 Pins on':'📍 Pins off';$('togglePins').setAttribute('aria-pressed',String(showPins));schedulePaint()};if($('j4731-today-map'))$('j4731-today-map').onclick=()=>{if(game!=='5'||mode!=='online')return;if(eventFocusName===TODAY_FOCUS_NAME){dropEventFocus();selected=null;page=0;render();return}dropEventFocus();eventFocusName=TODAY_FOCUS_NAME;eventFocusIds=new Set(todayFocusRows(records(),activityCache()).map(r=>r.id));showPins=true;selected=null;page=0;render();};
  if($('j4731-filters-map'))$('j4731-filters-map').onclick=()=>{const side=$('sidebar'),drawer=$('atlasFilterDrawer');side.classList.remove('mobile-collapsed');if(drawer)drawer.open=true;requestAnimationFrame(()=>$('atlasFilterDrawer').scrollIntoView({block:'start',behavior:'smooth'}));};
+ const pinPicker=$('atlasPinPicker');
+ if(pinPicker)pinPicker.onclick=()=>{
+  const drawer=$('atlasFilterDrawer');
+  $('sidebar').classList.remove('mobile-collapsed');
+  if(drawer)drawer.open=true;
+  const target=game==='6'?'Gameplay & collectibles':'Collectible types';
+  const group=[...$('legend').querySelectorAll('details[data-group]')].find(d=>d.dataset.group===target);
+  if(group)group.open=true;
+  requestAnimationFrame(()=>{const dest=group||drawer;if(dest){dest.style.scrollMarginTop='88px';dest.scrollIntoView({block:'start',behavior:'smooth'})}});
+ };
  if($('j4732-back-map'))$('j4732-back-map').onclick=()=>{if(innerWidth<=820)$('sidebar').classList.add('mobile-collapsed');document.querySelector('.map-wrap').scrollIntoView({block:'start',behavior:'smooth'});};
  $('mobileTools').onclick=()=>{$('sidebar').classList.toggle('mobile-collapsed');if(!$('sidebar').classList.contains('mobile-collapsed'))$('sidebar').scrollIntoView({behavior:'smooth',block:'start'})};$('original').onclick=()=>window.open('https://map.gtadb.org/','_blank','noopener,noreferrer');
  $('selectedStart').onclick=()=>{if(selected){setRouteStart(selected);window.teamJuraNav?.setStart(selected);showTab('Route')}};if($('selectedNavigate'))$('selectedNavigate').onclick=()=>{if(selected)window.teamJuraNav?.setRoutePoint(selected)};$('closeSelected').onclick=()=>{selected=null;updateSelected();schedulePaint()};$('selectedFound').onclick=()=>{if(selected)toggleFound(selected)};$('selectedRoute').onclick=()=>{if(selected)toggleRoute(selected)};$('shareSelected').onclick=async()=>{

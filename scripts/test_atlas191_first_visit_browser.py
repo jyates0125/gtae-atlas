@@ -14,9 +14,9 @@ class Quiet(SimpleHTTPRequestHandler):
 server=ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=str(PUBLIC)))
 threading.Thread(target=server.serve_forever,daemon=True).start()
 base='http://127.0.0.1:%s/'%server.server_port
-options={'atlas.html':('5-story',['landmark','transport','nature','collectible']),
+options={'atlas.html':('5-story',['vehicle']),
  'atlas-online.html':('5-online',[]),
- 'atlas-vi.html':('6',['landmark','transport','food'])}
+ 'atlas-vi.html':('6',['office'])}
 engine=os.environ.get('ATLAS_BROWSER','chromium')
 try:
  with sync_playwright() as pw:

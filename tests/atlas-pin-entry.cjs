@@ -1,0 +1,13 @@
+const fs=require('fs'),vm=require('vm'),assert=require('assert/strict')
+const src=fs.readFileSync('atlas.js','utf8')
+const defaults=src.slice(src.indexOf('const FIRST_VISIT_CATEGORIES='),src.indexOf('function savedCategoryMode'))
+function restore(key,prefs){return vm.runInNewContext(defaults+'\nrestoredCategories(key)',{key,loadStore:()=>prefs,CATEGORIES:{vehicle:1,collectible:1,transport:1}})}
+assert.deepEqual([...restore('5-story',{})],['vehicle'])
+assert.deepEqual([...restore('6',{})],['office'])
+assert.deepEqual([...restore('5-story',{'5-story':[]})],[])
+assert.equal(restore('6',{'6':'all'}),null)
+assert.deepEqual([...restore('5-story',{'5-story':['collectible']})],['collectible'])
+require(process.cwd()+'/atlas-sources.js')
+assert.equal(JuraSources.parse('story',require(process.cwd()+'/data/atlas-story-source-snapshot.json').records).filter(r=>r.category==='vehicle').length,8)
+for(const page of ['atlas.html','atlas-online.html','atlas-vi.html'])assert.equal(fs.readFileSync(page,'utf8').split('id="atlasPinPicker"').length,2)
+console.log('PASS first visit, saved preferences, 8 Story vehicles and 3 map entry controls')
