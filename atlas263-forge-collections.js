@@ -138,7 +138,7 @@ function featuredPreview(w,d,refresh){
   el('export').disabled=!builds.length;
  }
  function preview(){
-  started=true;watch?.disconnect();w.clearTimeout(timer);
+  started=true;el('retry').textContent='Reload 3D';watch?.disconnect();w.clearTimeout(timer);
   const b=builds.find(x=>x.id===select.value);
   const identity=b||{world:'v-online',model:'banshee',variant:'standard'};
   el('full').href=w.ElarioDetailedViewerRoutes.routeFor(identity);
@@ -194,7 +194,8 @@ function featuredPreview(w,d,refresh){
   list();refresh();
  };
  list();w.addEventListener('pageshow',list);
- if(w.IntersectionObserver){const observer=new w.IntersectionObserver(entries=>{if(entries.some(x=>x.isIntersecting)){observer.disconnect();if(!started)preview()}});observer.observe(root)}else preview();
+ status.textContent='Select a saved build or choose Load 3D to start the interactive preview.';
+ el('retry').textContent='Load 3D';
 }
 
 function start(w){const d=w.document;async function init(){
