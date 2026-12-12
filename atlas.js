@@ -531,6 +531,11 @@ function quickLegendRow(key,title,detail,on,toggle,focus,color){
  if(detail){const small=document.createElement('small');small.className='j4730-legend-state';small.textContent=detail;b.append(small)}
  row.append(b);if(focus)row.append(btn('Map',focus,'legend-only'));return row;
 }
+function seasonalLegendDetail(id,count,eligible,status){
+ const slots=id==='snowmen'?25:200;
+ const state=status.seasonEnded?'Season ended':status.awaitingSeason?'Winter dates pending':status.status==='closed'?'Off on this device':status.status==='complete'?'Completed':status.status==='possible'?'Season selected · '+eligible+' eligible':'Season unconfirmed';
+ return count+' mapped refs · '+slots+' checklist slots · '+state;
+}
 function renderGameplayLegend(root,rows,query){
  const C=window.JuraConditions;if(!C)return;
  const groups=[['Businesses',GAMEPLAY_BUSINESSES],['Daily activities',GAMEPLAY_EVENTS.slice(0,9)],['Seasonal events',GAMEPLAY_EVENTS.slice(9)]];
@@ -551,7 +556,7 @@ function renderGameplayLegend(root,rows,query){
    const island=id==='cayo-chests'||id==='cayo-stashes',feed=C.rotationFeed(cache?.feed,id,cache?.now),found=rows.filter(r=>matchesEventResearch(rule,r));
    const eligible=found.filter(r=>!conditionForRecord(r,cache)?.hide),status=C.evaluate(id,{mode:'online',state:cache?.save||{},snapshot:cache?.feed,now:cache?.now});
    const approximate=eligible.filter(isApproximateRotationReference).length;
-   const detail=id==='slashers'?(eligibleSlasherZones(cache).length+' eligible search areas · approximate'):id==='pumpkins'?(found.length+'/'+rule.pool+' references · '+eligible.length+' eligible'):feed?(island?feed.active.size+' dated · Cayo island map':eligible.length+'/'+rule.today+' mapped · calculated'+(approximate?' · '+approximate+' approximate':'')):status.status==='closed'?'Inactive':rule.kind==='rotation'?'Unconfirmed · '+rule.today+' expected':found.length?'Not confirmed active':'No current mapped evidence';
+   const detail=id==='slashers'?(status.seasonEnded?'Season ended':eligibleSlasherZones(cache).length+' eligible search areas · approximate'):(id==='pumpkins'||id==='snowmen')?seasonalLegendDetail(id,found.length,eligible.length,status):feed?(island?feed.active.size+' dated · Cayo island map':eligible.length+'/'+rule.today+' mapped · calculated'+(approximate?' · '+approximate+' approximate':'')):status.status==='closed'?'Inactive':rule.kind==='rotation'?'Unconfirmed · '+rule.today+' expected':found.length?'Not confirmed active':'No current mapped evidence';
    const on=isOnlineCleanView()?(onlineSelectedLayers.has('event:'+id)||(automaticDailyLayers&&found.some(r=>defaultDailyRecord(r,cache)))):!eventHidden.has(id)&&(id==='slashers'||found.some(r=>enabled().has(r.category)));
    const focus=island?()=>{location.href=id==='cayo-chests'?'./heist-cayo-perico.html#j4740-chests':'./heist-cayo-perico.html#j4740-stashes'}:()=>{eventHidden.delete(id);showPins=true;const result=bridge?.focus(rule,{center:true});if(!result?.available)toast(id==='slashers'?'Check Halloween, game time and session conditions.':'No current eligible map pins. See activity details for evidence.');};
    group.append(quickLegendRow(id,id==='hidden-caches'?'Hidden Caches · Los Santos underwater':rule.name,detail,on,()=>{if(island){focus();return}if(onlineCleanView){setOnlineLayers(['event:'+id],!on);return}dropEventFocus();if(on)eventHidden.add(id);else{eventHidden.delete(id);showPins=true;const cats=active[filterScope()];if(cats)for(const r of found)cats.add(r.category);const hidden=namedHidden();for(const r of found)for(const [key,,pred] of NAMED_LAYERS)if(pred(r))hidden.delete(key);hiddenNamed[namedScope()]=[...hidden];store('jura62-named-layers',hiddenNamed)}page=0;render()},focus,gameplayGlyphColor(id)));
