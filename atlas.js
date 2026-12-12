@@ -100,9 +100,9 @@ const pinsVisible=()=>!!eventFocusIds||showPins;
 // never fabricated item spawns. Restore every returning visitor's own choice,
 // including an intentionally empty [] or the explicit 'all' preference.
 const FIRST_VISIT_CATEGORIES=Object.freeze({
- '5-story':['landmark','transport','nature','collectible'],
+ '5-story':['vehicle'],
  '5-online':['landmark','transport','activity','collectible','shop'],
- '6':['landmark','transport','food']
+ '6':['office']
 });
 const PIN_PREF_KEY='jura101-visible-map-categories-v1';
 const pinPrefs=loadStore(PIN_PREF_KEY,{});
@@ -1429,6 +1429,16 @@ function init(){
  $('layer').onchange=()=>{styles[game]=$('layer').value;document.dispatchEvent(new Event('jura:legend-updated'));tilesErrors=0;tilesLoaded=0;tileHealth();schedulePaint();window.teamJuraNav?.terrain()?.refreshTexture();announce('Loading GTA '+game+' '+$('layer').selectedOptions[0].textContent+' map view…')};$('resetView').onclick=()=>{fitGame();const t=window.teamJuraNav?.terrain();if(t?.isActive())t.fit();announce('Showing the whole GTA '+game+' map.')};$('zoomIn').onclick=()=>{const t=window.teamJuraNav?.terrain();if(t?.isActive())t.zoom(.8);else zoomBy(.5)};$('zoomOut').onclick=()=>{const t=window.teamJuraNav?.terrain();if(t?.isActive())t.zoom(1.25);else zoomBy(-.5)};if($('j371-compass'))$('j371-compass').onclick=()=>window.teamJuraNav?.terrain()?.resetNorth();
  $('togglePins').onclick=()=>{const wasVisible=pinsVisible();dropEventFocus();showPins=!wasVisible;$('togglePins').textContent=showPins?'📍 Pins on':'📍 Pins off';$('togglePins').setAttribute('aria-pressed',String(showPins));schedulePaint()};if($('j4731-today-map'))$('j4731-today-map').onclick=()=>{if(game!=='5'||mode!=='online')return;if(eventFocusName===TODAY_FOCUS_NAME){dropEventFocus();selected=null;page=0;render();return}dropEventFocus();eventFocusName=TODAY_FOCUS_NAME;eventFocusIds=new Set(todayFocusRows(records(),activityCache()).map(r=>r.id));showPins=true;selected=null;page=0;render();};
  if($('j4731-filters-map'))$('j4731-filters-map').onclick=()=>{const side=$('sidebar'),drawer=$('atlasFilterDrawer');side.classList.remove('mobile-collapsed');if(drawer)drawer.open=true;requestAnimationFrame(()=>$('atlasFilterDrawer').scrollIntoView({block:'start',behavior:'smooth'}));};
+ const pinPicker=$('atlasPinPicker');
+ if(pinPicker)pinPicker.onclick=()=>{
+  const drawer=$('atlasFilterDrawer');
+  $('sidebar').classList.remove('mobile-collapsed');
+  if(drawer)drawer.open=true;
+  const target=game==='6'?'Gameplay & collectibles':'Collectible types';
+  const group=[...$('legend').querySelectorAll('details[data-group]')].find(d=>d.dataset.group===target);
+  if(group)group.open=true;
+  requestAnimationFrame(()=>{const dest=group||drawer;if(dest){dest.style.scrollMarginTop='88px';dest.scrollIntoView({block:'start',behavior:'smooth'})}});
+ };
  if($('j4732-back-map'))$('j4732-back-map').onclick=()=>{if(innerWidth<=820)$('sidebar').classList.add('mobile-collapsed');document.querySelector('.map-wrap').scrollIntoView({block:'start',behavior:'smooth'});};
  $('mobileTools').onclick=()=>{$('sidebar').classList.toggle('mobile-collapsed');if(!$('sidebar').classList.contains('mobile-collapsed'))$('sidebar').scrollIntoView({behavior:'smooth',block:'start'})};$('original').onclick=()=>window.open('https://map.gtadb.org/','_blank','noopener,noreferrer');
  $('selectedStart').onclick=()=>{if(selected){setRouteStart(selected);window.teamJuraNav?.setStart(selected);showTab('Route')}};if($('selectedNavigate'))$('selectedNavigate').onclick=()=>{if(selected)window.teamJuraNav?.setRoutePoint(selected)};$('closeSelected').onclick=()=>{selected=null;updateSelected();schedulePaint()};$('selectedFound').onclick=()=>{if(selected)toggleFound(selected)};$('selectedRoute').onclick=()=>{if(selected)toggleRoute(selected)};$('shareSelected').onclick=async()=>{
