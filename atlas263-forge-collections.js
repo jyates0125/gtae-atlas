@@ -123,6 +123,81 @@ function collect(stores,weaponNames={}){
  }
  return rows;
 }
+function featuredPreview(w,d,refresh){
+ const el=id=>d.getElementById('fc-'+id),root=el('preview');
+ if(!root||!detailed)return;
+ const select=el('build'),stage=el('scene'),status=el('state'),note=el('transfer');
+ let builds=[],started=false,timer,watch;
+ function list(){
+  const id=select.value;
+  try{builds=detailed.read(w.localStorage).builds}
+  catch{note.textContent='Browser storage unavailable or unreadable. Your saved data was left alone.';return}
+  select.options.length=1;
+  for(const b of builds)select.add(new w.Option(b.name+' · '+detailed.labelFor(b.world,b.model,b.variant),b.id));
+  if(builds.some(b=>b.id===id))select.value=id;
+  el('export').disabled=!builds.length;
+ }
+ function preview(){
+  started=true;el('retry').textContent='Reload 3D';watch?.disconnect();w.clearTimeout(timer);
+  const b=builds.find(x=>x.id===select.value);
+  const identity=b||{world:'v-online',model:'banshee',variant:'standard'};
+  el('full').href=w.ElarioDetailedViewerRoutes.routeFor(identity);
+  const frame=d.createElement('iframe');
+  frame.title='Banshee interactive preview';
+  frame.style.cssText='display:block;width:100%;height:clamp(480px,76vh,750px);border:0;border-radius:12px';
+  status.textContent='Loading 3D preview…';
+  function fail(){
+   if(!frame.isConnected)return;
+   watch?.disconnect();w.clearTimeout(timer);frame.remove();
+   status.textContent='3D preview unavailable. Reload or use the full workshop links below.';
+  }
+  frame.addEventListener('error',fail);
+  frame.addEventListener('load',()=>{
+   if(!frame.isConnected)return;
+   try{
+    const doc=frame.contentDocument,scene=doc.getElementById('stage');
+    if(!scene)return fail();
+    function check(){
+     if(!frame.isConnected||scene.dataset.ready==='error')return fail();
+     if(scene.dataset.ready!=='true')return;
+     watch.disconnect();w.clearTimeout(timer);
+     try{
+      if(b)detailed.restore(doc,b.settings);
+      scene.querySelector('canvas')?.addEventListener('webglcontextlost',fail,{once:true});
+      status.textContent=(b?b.name:'Banshee')+' · shared fan model';
+     }catch{fail()}
+    }
+    watch=new w.MutationObserver(check);watch.observe(scene,{attributes:true,attributeFilter:['data-ready']});check();
+   }catch{fail()}
+  });
+  frame.src='./assets/forge/banshee-dec02/index.html?variant='+encodeURIComponent(identity.variant);
+  stage.replaceChildren(frame);
+  timer=w.setTimeout(()=>{if(frame.isConnected)status.textContent='Still loading. You can retry or open the full workshop.'},35000);
+ }
+ select.onchange=preview;el('retry').onclick=preview;
+ el('full').onclick=()=>{const b=builds.find(x=>x.id===select.value);if(b)try{const {id,world,model,variant}=b;w.sessionStorage.setItem('elario-detailed-build-handoff-v1',JSON.stringify({id,world,model,variant}))}catch{note.textContent='Open your saved design in the workshop.'}};
+ el('export').onclick=()=>{
+  try{const data=detailed.read(w.localStorage);if(!data.builds.length)return;
+   const a=d.createElement('a'),url=w.URL.createObjectURL(new w.Blob([JSON.stringify(data)],{type:'application/json'}));
+   a.href=url;a.download='FORGE-Banshee-builds.json';root.append(a);a.click();a.remove();w.setTimeout(()=>w.URL.revokeObjectURL(url),60000);
+  }catch{note.textContent='Could not export builds. Existing saves were left alone.'}
+ };
+ el('import').onchange=async e=>{
+  const file=e.target.files[0];if(!file)return;e.target.value='';
+  try{
+   if(file.size>4000000)throw Error();
+   const payload=detailed.decode(await file.text());if(!payload.builds.length)throw Error();
+   const before=detailed.read(w.localStorage).builds.length;
+   const added=detailed.importBackup(w.localStorage,payload).builds.length-before;
+   note.textContent=added+' added · '+(payload.builds.length-added)+' duplicates skipped.';
+  }catch{note.textContent='Import failed. Check the file and available browser storage.';return}
+  list();refresh();
+ };
+ list();w.addEventListener('pageshow',list);
+ status.textContent='Select a saved build or choose Load 3D to start the interactive preview.';
+ el('retry').textContent='Load 3D';
+}
+
 function start(w){const d=w.document;async function init(){
  const root=d.getElementById('forgeCollectionRows');if(!root)return;
  const make=(tag,txt,cls)=>{const n=d.createElement(tag);if(txt!==undefined)n.textContent=txt;if(cls)n.className=cls;return n};
@@ -268,7 +343,7 @@ function start(w){const d=w.document;async function init(){
  function refresh(){unavailable=false;const stores={};for(const [name,key] of Object.entries(keys))stores[name]=read(key);hiddenArmory=object(stores.viArmory)&&stores.viArmory.schema===1&&Array.isArray(stores.viArmory.items)?[...new Set(stores.viArmory.items)].slice(0,8).filter(id=>safeId(id)&&!Object.hasOwn(names,id)).length:0;if(stores.detailed&&detailed)try{detailed.decode(stores.detailed)}catch{unavailable=true}rows=collect(stores,names);render()}
  compareClear.addEventListener('click',()=>{selected=[];render();compareStatus.textContent='Comparison cleared. Your stored designs were not changed.'});
  for(const link of d.querySelectorAll('[data-fc-view]'))link.addEventListener('click',()=>{world.value='all';kind.value=link.dataset.fcView;search.value='';render();kind.focus({preventScroll:true})});
- search.addEventListener('input',render);world.addEventListener('change',render);kind.addEventListener('change',render);refreshButton.addEventListener('click',loadReferences);clear.addEventListener('click',()=>{search.value='';world.value='all';kind.value='all';render();search.focus()});w.addEventListener('storage',e=>{if(!e.key||Object.values(keys).includes(e.key))refresh()});w.addEventListener('pageshow',refresh);await loadReferences();
+ search.addEventListener('input',render);world.addEventListener('change',render);kind.addEventListener('change',render);refreshButton.addEventListener('click',loadReferences);clear.addEventListener('click',()=>{search.value='';world.value='all';kind.value='all';render();search.focus()});w.addEventListener('storage',e=>{if(!e.key||Object.values(keys).includes(e.key))refresh()});w.addEventListener('pageshow',refresh);featuredPreview(w,d,refresh);await loadReferences();
  }if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',init,{once:true});else init()}
 return Object.freeze({collect,compareFields,vehicleLink,keys,start});
 });
