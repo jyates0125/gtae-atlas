@@ -2,7 +2,7 @@
  * Reuses existing Team Jura rules/state. Does not invent active spawns.
  */
 (()=>{'use strict';
-const path=(location.pathname.split('/').pop()||'').toLowerCase();
+const path=(location.pathname.split('/').pop()||'').toLowerCase().replace(/^(atlas-online|atlas87-daily)$/,'$1.html');
 if(path!=='atlas-online.html'&&path!=='atlas87-daily.html')return;
 const C=window.JuraConditions;if(!C)return;
 const $=id=>document.getElementById(id),mapPage=path==='atlas-online.html';
@@ -48,7 +48,7 @@ function install(){const home=$('sidebar')||document.querySelector('.j87-daily-m
  const clear=mk('button','','Clear event focus');clear.type='button';clear.hidden=true;clear.onclick=()=>{window.JuraAtlasEventLocations?.clear();focused.textContent='Event map filter cleared.';clear.hidden=true};panel.insertBefore(clear,results);
  let openGuideId=null;
  function locate(r){
-  if(r.id==='slashers'&&mapPage){slasher.open=true;const zones=window.JuraAtlasEventLocations?.zones()||[];focused.textContent=zones.length?zones.length+' approximate red search areas visible; encounter is random.':'No eligible search areas now. Check event, time and session conditions.';return}
+  if(r.id==='slashers'&&mapPage){slasher.open=true;window.JuraAtlasEventLocations?.focus?.(r);const zones=window.JuraAtlasEventLocations?.zones()||[];focused.textContent=zones.length?zones.length+' approximate red search areas visible; encounter is random.':'No eligible search areas now. Check event, time and session conditions.';return}
   if(r.id==='cayo-chests'){window.location.href='./heist-cayo-perico.html#j4740-chests';return}
   if(r.id==='cayo-stashes'){window.location.href='./heist-cayo-perico.html#j4740-stashes';return}
   if(r.kind==='weekly'){focused.textContent='Weekly inventory and discounts are separate from the daily Gun Van location. No weekly map pin is implied.';return}
@@ -70,10 +70,10 @@ function install(){const home=$('sidebar')||document.querySelector('.j87-daily-m
   const details=mk('details','j395-guide');details.open=openGuideId===r.id;details.append(mk('summary','','How to play / requirements'),mk('p','',r.detail));
   const h=read('jura68-online-hour',null),steps=C.activityGuidance?.(r.id,{state:C.safeState(read('jura68-conditions-online',{})),hour:h===null||h===''?NaN:Number(h),slasherSession:window.JuraSlasherSession})||[];
   if(steps.length){const list=mk('ul','');for(const step of steps)list.append(mk('li','',(step.met?'✓ ':'○ ')+step.label));details.append(list)}
-  details.addEventListener('toggle',()=>{if(details.open)openGuideId=r.id;else if(openGuideId===r.id)openGuideId=null});card.append(details);const actions=mk('div','j88-actions'),map=mk('button','','Find on map'),source=mk('a','','Source ↗');map.type='button';map.textContent=['cayo-chests','cayo-stashes'].includes(r.id)?'Open Cayo island map':r.kind==='weekly'?'View requirements & status':st.status==='closed'?'View reference info':'Find on map';map.onclick=()=>{details.open=true;openGuideId=r.id;locate(r)};source.href=r.source||'./atlas-credits.html';if(/^https?:/.test(source.href)){source.target='_blank';source.rel='noopener noreferrer'}if(mapPage&&!['cayo-chests','cayo-stashes','gun-van-stock'].includes(r.id)){const toggle=mk('button','j393-event-switch');toggle.type='button';const sync=()=>{const on=window.JuraAtlasEventLocations?.enabled(r.id)!==false;toggle.setAttribute('aria-pressed',String(on));toggle.textContent=on?'Pins on':'Pins off';toggle.setAttribute('aria-label',(on?'Hide ':'Show ')+r.name+' pins')};sync();toggle.onclick=()=>{const bridge=window.JuraAtlasEventLocations;bridge?.setEnabled(r.id,!bridge.enabled(r.id));sync()};actions.append(toggle)}actions.append(map);card.append(actions);results.append(card);num++;
+  details.addEventListener('toggle',()=>{if(details.open)openGuideId=r.id;else if(openGuideId===r.id)openGuideId=null});card.append(details);const actions=mk('div','j88-actions'),map=mk('button','','Find on map'),source=mk('a','','Source ↗');map.type='button';map.textContent=['cayo-chests','cayo-stashes'].includes(r.id)?'Open Cayo island map':r.kind==='weekly'?'View requirements & status':st.status==='closed'?'View reference info':'Find on map';map.onclick=()=>{details.open=true;openGuideId=r.id;locate(r)};source.href=r.source||'./atlas-credits.html';if(/^https?:/.test(source.href)){source.target='_blank';source.rel='noopener noreferrer'}if(mapPage&&!['cayo-chests','cayo-stashes','gun-van-stock'].includes(r.id)){const toggle=mk('button','j393-event-switch');toggle.type='button';const sync=()=>{const on=window.JuraAtlasEventLocations?.enabled(r.id)!==false;toggle.setAttribute('aria-pressed',String(on));toggle.textContent=on?'Pins on':'Pins off';toggle.setAttribute('aria-label',(on?'Hide ':'Show ')+r.name+' pins')};if(r.id==='slashers')toggle.syncSlasher=sync;sync();toggle.onclick=()=>{const bridge=window.JuraAtlasEventLocations;bridge?.setEnabled(r.id,!bridge.enabled(r.id));sync()};actions.append(toggle)}actions.append(map);card.append(actions);results.append(card);num++;
  }if(!num)results.append(mk('p','j88-note','No matching event rules.'));}
  const redrawMap=()=>{if(mapPage)window.JuraAtlasEventLocations?.refresh()};
- const syncWorld=()=>{if(mapPage){const scope=window.JuraDualLegendAPI?.state();panel.hidden=!!scope&&(scope.game!=='5'||scope.mode!=='online')}};document.addEventListener('jura:legend-updated',syncWorld);syncWorld();
+ const syncWorld=()=>{if(mapPage){for(const el of panel.querySelectorAll('.j393-event-switch'))el.syncSlasher?.();const scope=window.JuraDualLegendAPI?.state();panel.hidden=!!scope&&(scope.game!=='5'||scope.mode!=='online')}};document.addEventListener('jura:legend-updated',syncWorld);syncWorld();
  document.addEventListener('jura:event-focus-cleared',()=>{clear.hidden=true;focused.textContent='Returned to your usual map filters.'});
  search.oninput=render;refresh.onclick=()=>{render();redrawMap();void loadReviewed(true)};hour.onchange=()=>{try{localStorage.setItem('jura68-online-hour',JSON.stringify(hour.value))}catch{}render();redrawMap()};checkbox.onchange=()=>{if(checkbox.disabled)return;let state=C.safeState(read('jura68-conditions-online',{}));state.events.halloween=checkbox.checked;try{localStorage.setItem('jura68-conditions-online',JSON.stringify(state))}catch{}render();redrawMap()};
  window.addEventListener('storage',e=>{if(['jura68-conditions-online','jura68-online-hour','jura68-rotation-feed'].includes(e.key)){render();redrawMap()}});
@@ -92,11 +92,15 @@ function install(){const home=$('sidebar')||document.querySelector('.j87-daily-m
  if(requestedRule){const drawer=$('atlasFilterDrawer');if(drawer)drawer.open=true;const extra=$('j393-online-activity-slot')?.closest('details.j4730-advanced-events');if(extra)extra.open=true;category='all';search.value=requestedRule.name;openGuideId=requestedRule.id;let attempts=0;
   const guideOnly=requestedRule.kind==='weekly'||['cayo-stashes','cayo-chests','slashers'].includes(requestedRule.id);
   const tryFocus=()=>{
-   if(search.value!==requestedRule.name||category!=='all'||document.hidden)return;
+   if(search.value!==requestedRule.name||category!=='all')return;
+   if(document.hidden){
+    document.addEventListener('visibilitychange',tryFocus,{once:true});
+    return;
+   }
    const bridge=window.JuraAtlasEventLocations;
-   const dated=statusFor(requestedRule).status==='available-feed';
+   const dated=requestedRule.kind==='rotation';
    const ready=bridge&&bridge.count(requestedRule)>0&&(!dated||bridge.availableCount(requestedRule)>0);
-   if(guideOnly||(++attempts>=40)||(reviewedReady&&ready)){locate(requestedRule);if(extra){extra.open=true;$('sidebar')?.classList.remove('mobile-collapsed')}return}
+   if(guideOnly||(++attempts>=80)||(reviewedReady&&ready)){locate(requestedRule);if(extra){extra.open=true;$('sidebar')?.classList.remove('mobile-collapsed')}return}
    setTimeout(tryFocus,500);
   };setTimeout(tryFocus,100);
  }

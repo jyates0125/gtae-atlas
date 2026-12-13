@@ -15,10 +15,10 @@ assert pack['schema']==2 and pack['game']=='6' and pack['status']=='community-pr
 assert pack['count']==len(pack['records'])==manifest['count']
 assert pack['mappedCount']+pack['searchOnlyCount']==pack['count']
 assert manifest['sourceHash']==pack['sourceHash']
-assert manifest['upstreamRevision']=='8aa82a1001ad137a524586a41bac85d0b791dc2f'
+assert manifest['upstreamRevision']=='d24c2e687b8b605ca5f11693baca96fdba3554d9'
 assert manifest['upstreamRevision']==pack['upstreamRevision']
-assert manifest['upstreamBlob']==pack['upstreamBlob']=='e9b46e8f5248adfcad76714494cae9c635aae9ec'
-assert len(pack['heldForReviewIds'])==12
+assert manifest['upstreamBlob']==pack['upstreamBlob']=='96470741e8b79dc077a9a8773ba359507fa86d77'
+assert len(pack['heldForReviewIds'])==27
 assert all(pack['records'][k][1]==[] for k in pack['heldForReviewIds'])
 assert all(re.fullmatch(r'L[1-9][0-9]*',key) for key in pack['records'])
 assert len(pack['records'])==len(set(pack['records']))

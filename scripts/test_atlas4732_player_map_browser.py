@@ -11,7 +11,9 @@ from playwright.sync_api import sync_playwright, expect
 ROOT=Path(__file__).resolve().parents[1]
 class Quiet(SimpleHTTPRequestHandler):
     def log_message(self,*args): pass
-server=ThreadingHTTPServer(("127.0.0.1",0),partial(Quiet,directory=str(ROOT/"public")))
+class MapTestServer(ThreadingHTTPServer):
+    request_queue_size=128
+server=MapTestServer(("127.0.0.1",0),partial(Quiet,directory=str(ROOT/"public")))
 Thread(target=server.serve_forever,daemon=True).start()
 base=f"http://127.0.0.1:{server.server_port}/"
 fixture={"schema":1,"rotations":{"gun-van":{"activeIds":["gun-van-procopio-beach"],"checkedAtUtc":"2026-11-26T15:53:49Z","validUntilUtc":"2026-11-27T06:00:00Z","source":"Synthetic regression fixture"}}}
@@ -61,6 +63,8 @@ try:
             assert page.evaluate("localStorage.getItem('jura55-source-visible')")==before
             page.locator("#j4731-filters-map").click()
             expect(page.locator("#allOff")).to_be_visible()
+            page.locator("#j4730-legend-search").fill("Submarine pieces")
+            expect(page.locator('[data-legend-key="submarine-pieces"]')).to_have_count(0)
             page.locator("#j4730-legend-search").fill("Gun Van")
             expect(page.locator('.j4730-quick-row[data-legend-key="gun-van"] .legend-choice')).to_have_attribute("aria-pressed","true")
             page.locator("#allOff").click()
@@ -115,6 +119,9 @@ try:
                 approx_ctx.route("https://**/*",lambda r:r.abort())
                 approx_ctx.route("**/online-rotation-current.json*",lambda r:r.fulfill(status=200,content_type="application/json",body=json.dumps(approx_fixture)))
                 ap=approx_ctx.new_page()
+                ap.on("pageerror",lambda error:print("Map error",error,flush=True))
+                ap.on("requestfailed",lambda req:print("Failed local request",req.url,req.failure,flush=True) if req.url.startswith(base) else None)
+                ap.bring_to_front()
                 ap.add_init_script("""(() => {
                   window.__approxDashStrokes=0;
                   const original=CanvasRenderingContext2D.prototype.stroke;
@@ -125,7 +132,11 @@ try:
                 })()""")
                 ap.clock.set_fixed_time(datetime(2026,11,26,18,0,tzinfo=timezone.utc))
                 ap.goto(base+"atlas-online.html?event=gun-van#j393-online-activity-slot",wait_until="domcontentloaded")
-                expect(ap.locator("#selectedName")).to_contain_text("QA Approximate Gun Van",timeout=25000)
+                try:
+                    expect(ap.locator("#selectedName")).to_contain_text("QA Approximate Gun Van",timeout=25000)
+                except AssertionError:
+                    print(ap.evaluate("""()=>({url:location.href,visible:!document.hidden,clock:new Date().toISOString(),state:window.JuraDualLegendAPI?.state(),available:window.JuraAtlasEventLocations?.availableCount(window.JuraConditions?.BY_ID['gun-van']),focused:window.JuraAtlasEventLocations?.focused(),event:document.querySelector('#j88-events')?.innerText.slice(0,300)})"""),flush=True)
+                    raise
                 approximate_glyph=ap.locator("#selectedName .j4730-selected-glyph")
                 expect(approximate_glyph.locator("path")).to_have_attribute("d",van_glyph)
                 expect(approximate_glyph.locator("path")).to_have_css("fill",van_color)
@@ -136,6 +147,7 @@ try:
                 print(f"PASS {engine} {width}px approximate activity glyph, category paint, no enclosing circle and uncertainty detail",flush=True)
             finally:
                 approx_ctx.close()
+                page.bring_to_front()
             # Fresh visitor with an expired feed: no stale or unrelated default pins.
             page.evaluate("localStorage.removeItem('jura4731-online-selected-layers')")
             page.clock.set_fixed_time(datetime(2026,11,27,8,0,tzinfo=timezone.utc))
@@ -211,7 +223,8 @@ try:
             row=legend.locator('[data-legend-key="hotel"]')
             expect(row).to_be_visible()
             expect(legend.locator(".legend-row")).to_have_count(1)
-            expect(row.locator("svg path")).to_have_css("stroke","rgb(234, 165, 202)")
+            expect(row.locator("svg path")).to_have_css("fill","rgb(234, 165, 202)")
+            expect(row.locator("svg path")).to_have_attribute("fill-rule","evenodd")
             search.fill("Gun Van")
             expect(legend.locator(".legend-row")).to_have_count(0)
             search.fill("")
@@ -231,6 +244,22 @@ try:
             expect(planner.get_by_role("option",name=__import__('re').compile("Vice Regal"))).to_be_visible(timeout=15000)
             assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+2")
             print(f"PASS {engine} {width}px VI searchable categories, collapsed defaults, matching color and VI-only route search",flush=True)
+            ctx.close()
+        # Confirm that the packaged provisional source reaches the real Story legend.
+        for width,height in [(390,844),(1440,900)]:
+            ctx=browser.new_context(viewport={"width":width,"height":height})
+            ctx.route("https://**/*",lambda r:r.abort())
+            page=ctx.new_page()
+            page.goto(base+"atlas.html",wait_until="domcontentloaded")
+            page.locator("#j4731-filters-map").click()
+            search=page.locator("#j4730-legend-search")
+            search.fill("Submarine pieces")
+            row=page.locator('#legend [data-legend-key="submarine-pieces"]')
+            expect(row).to_contain_text("30 provisional refs",timeout=30000)
+            expect(row.locator("svg path")).to_have_attribute("fill-rule","evenodd")
+            search.fill("Movie props")
+            expect(page.locator('#legend [data-legend-key="movie-props"]')).to_have_count(0)
+            print(f"PASS {engine} {width}px provisional Story source and scoped legend",flush=True)
             ctx.close()
         browser.close()
 finally:

@@ -20,6 +20,8 @@ try:
             context=browser.new_context(viewport={"width":width,"height":height})
             context.route("https://**/*",lambda route:route.abort())
             page=context.new_page()
+            # Isolate historical fixtures from the bundled live rotation feed.
+            page.route("**/data/online-rotation-current.json*",lambda route:route.fulfill(json={"schema":1,"rotations":{}}))
             page.set_default_timeout(15000)
             page.clock.set_fixed_time(datetime(2026,10,25,12,tzinfo=timezone.utc))
             page.goto(url,wait_until="domcontentloaded",timeout=50000)
@@ -36,7 +38,7 @@ try:
             card=panel.locator(".j88-event-card").filter(has_text="Halloween free-roam Slashers")
             expect(card).to_have_count(1)
             switch=card.locator(".j393-event-switch")
-            expect(switch).to_have_attribute("aria-pressed","true")
+            expect(switch).to_have_attribute("aria-pressed","false")
             zones=lambda:page.evaluate("window.JuraAtlasEventLocations.zones().length")
             assert zones()==0
             # Real partial catalog stays online-only and unconfirmed without a dated feed.
@@ -51,7 +53,11 @@ try:
             panel.locator(".j393-slasher summary").click()
             assert zones()==0
             for box in panel.locator(".j393-slasher input[type=checkbox]").all(): box.check()
+            assert zones()==0
+            switch.click()
+            expect(switch).to_have_attribute("aria-pressed","true")
             page.wait_for_function("window.JuraAtlasEventLocations.zones().length===7")
+            expect(page.locator('#legend [data-legend-key="slashers"] .legend-choice')).to_have_attribute("aria-pressed","true")
             switch.click()
             assert zones()==0
             switch.click()
