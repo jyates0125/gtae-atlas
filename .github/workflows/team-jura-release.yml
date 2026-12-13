@@ -12,7 +12,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   chromium-and-static:
-   if: github.event_name == 'workflow_dispatch' || startsWith(github.head_ref, 'release/')
+   if: github.event_name == 'workflow_dispatch' || github.base_ref == 'main'
    runs-on: ubuntu-24.04 
    timeout-minutes: 30
    steps:
@@ -225,7 +225,7 @@ jobs:
           if-no-files-found: warn
           retention-days: 14
   microsoft-edge:
-    if: github.event_name == 'workflow_dispatch' || startsWith(github.head_ref, 'release/')
+    if: github.event_name == 'workflow_dispatch' || github.base_ref == 'main'
     runs-on: windows-latest
     timeout-minutes: 30
     steps:
@@ -293,7 +293,7 @@ jobs:
   # Fast, isolated Atlas 22.0 gate. Finds phone popup regressions before the
   # broader 80-page Chromium/Edge smoke and heist suites complete.
   atlas22-focus-chromium:
-    if: github.event_name == 'workflow_dispatch' || startsWith(github.head_ref, 'release/')
+    if: github.event_name == 'workflow_dispatch' || github.base_ref == 'main'
     runs-on: ubuntu-24.04
     timeout-minutes: 12
     steps:
@@ -352,7 +352,7 @@ jobs:
           if-no-files-found: warn
           retention-days: 14
   atlas22-focus-edge:
-    if: github.event_name == 'workflow_dispatch' || startsWith(github.head_ref, 'release/')
+    if: github.event_name == 'workflow_dispatch' || github.base_ref == 'main'
     runs-on: windows-latest
     timeout-minutes: 16
     steps:
@@ -413,7 +413,7 @@ jobs:
   # Validate recent player journeys on the combined release tree, not only
   # the earlier feature PRs. This is a required dependency of packaging.
   player-workspaces:
-    if: github.event_name == 'workflow_dispatch' || startsWith(github.head_ref, 'release/')
+    if: github.event_name == 'workflow_dispatch' || github.base_ref == 'main'
     strategy:
       fail-fast: false
       matrix:
@@ -464,7 +464,7 @@ jobs:
       - name: Verify Garage ownership, Workshop designs and Showroom navigation
         run: python scripts/test_forge_garage_entry_browser.py
   validated-zip:
-    if: github.event_name == 'workflow_dispatch' || startsWith(github.head_ref, 'release/')
+    if: github.event_name == 'workflow_dispatch' || github.base_ref == 'main'
     needs: [chromium-and-static, microsoft-edge, atlas22-focus-chromium, atlas22-focus-edge, player-workspaces]
     runs-on: ubuntu-latest
     permissions:
