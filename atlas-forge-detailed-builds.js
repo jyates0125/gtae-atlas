@@ -122,7 +122,7 @@ function mountWorkshop({document,host,store,world,model,variant,properties=[],pl
  refreshProperties(null);refreshNames();
  const latest=list(store,world,model,variant).slice().sort((a,b)=>b.updatedAt.localeCompare(a.updatedAt))[0];
  const appearanceKey='elario-forge-appearance-v1:'+world+':'+model+':'+variant;
- const defaults={banshee:'#2062bd',banshee2:'#ffae21',banshee3:'#e32239',vi_banshee:'#2062bd'};
+ const defaults={banshee:'#2062bd',banshee2:'#ffae21',banshee3:'#e32239',vi_banshee:'#6231a8'};
  let restoring=false;
  function remember(){
   if(restoring)return;
@@ -140,7 +140,7 @@ function mountWorkshop({document,host,store,world,model,variant,properties=[],pl
    applyAppearance(appearance);
   }
   else if(latest)load(latest.id);
-  else applyAppearance({...capture(document),primary:defaults[model]});
+  else applyAppearance({...capture(document),primary:defaults[model],...(model==='vi_banshee'?{secondary:'#d4af37',pattern:'twin'}:{})});
  }catch(err){status.textContent='Appearance recovery: '+String(err.message||err)}
  if(initialId)remember();
  // Capture after viewer handlers, including visible color-studio proxy controls.
