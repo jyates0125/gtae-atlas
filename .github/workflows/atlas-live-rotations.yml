@@ -50,7 +50,7 @@ jobs:
         env:
           CF_PAGES_COMMIT_SHA: ${{ github.event.pull_request.head.sha }}
         run: node scripts/build-cloudflare.cjs
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
       - run: python scripts/test_rotation_identity_probe.py

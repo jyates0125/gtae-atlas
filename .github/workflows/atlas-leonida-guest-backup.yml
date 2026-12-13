@@ -31,7 +31,7 @@ jobs:
         with:
           node-version: '22'
       - run: node --check atlas131-account.js && node --test tests/atlas-vi-backup-plan.test.cjs tests/atlas450-vi-progress.test.cjs
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
       - run: node scripts/build-cloudflare.cjs
