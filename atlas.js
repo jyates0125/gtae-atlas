@@ -642,7 +642,13 @@ const LEONIDA_PLACES=[
  ['medical','Hospitals & medical centers','government',/\b(?:hospital|medical cent(?:er|re))\b/i],
  ['stations','Police & sheriff stations','government',/\b(?:police (?:station|department)|sheriff)\b/i],
  ['racing','Raceways & speedways','leisure',/\b(?:raceway|racetrack|speedway)\b/i],
- ['nightlife','Nightclubs','food',/\bnight ?club\b/i]
+ ['nightlife','Nightclubs','food',/\bnight ?club\b/i],
+ ['lighthouses','Lighthouses','marina',/\blighthouse$/i],
+ ['piers','Piers','marina',/\bpier$/i],
+ ['stadiums','Stadiums & arenas','leisure',/\b(?:stadium|arena)$/i],
+ ['theaters','Theaters & amphitheaters','leisure',/\b(?:amphi)?theat(?:er|re)$/i],
+ ['museums','Museums','landmark',/\bmuseum(?: of art)?$/i],
+ ['fire-stations','Fire stations','government',/\bfire station$/i]
 ];
 function leonidaMatches(rows,pattern){
  return rows.filter(r=>r.game==='6'&&r.id?.startsWith('gtadb-6-')&&pattern.test(r.name.split(',')[0])&&Number.isFinite(r.x)&&Number.isFinite(r.y));
@@ -655,7 +661,7 @@ function renderLeonidaPlaces(root,rows,query){
   const found=leonidaMatches(rows,pattern);
   if(!found.length||query&&!(label+' '+id).toLowerCase().includes(query)&&!found.some(r=>r.name.toLowerCase().includes(query)))continue;
   const on=eventFocusName===label,focus=()=>focusMappedPlaces(found,label);
-  const row=quickLegendRow(glyph,label,found.length+' mapped · use unconfirmed',on,()=>{if(on){dropEventFocus();selected=null;page=0;render()}else focus()},focus,CATEGORIES[glyph][1]);
+  const row=quickLegendRow(glyph,label,found.length+' mapped · gameplay unconfirmed',on,()=>{if(on){dropEventFocus();selected=null;page=0;render()}else focus()},focus,CATEGORIES[glyph][1]);
   row.dataset.legendKey='vi-'+id;group.append(row);
  }
  if(group.childElementCount>1)root.append(group);
@@ -731,7 +737,7 @@ function renderLegend(){
  if(game==='5'){
  const group=document.createElement('details');group.className='legend-group j4730-gameplay-group';group.dataset.group='Collectible types';group.open=!!query||(legendOpenStates.get(legendDisclosureKey('Collectible types'))??false);const summary=document.createElement('summary');summary.textContent='Collectible types';group.append(summary);
  if(online)seasonalControls(group,query);
- for(const [key,title] of GAMEPLAY_COLLECTIONS){if(!collectionApplies(key,mode)||query&&!(title+' '+key).toLowerCase().includes(query))continue;const found=rows.filter(r=>gameplayCollectionKey(r)===key);if(!found.length){const extra=mode==='story'&&!sourceEnabled['story-extra']&&(sourceRecords['story-extra']||[]).filter(r=>gameplayCollectionKey(r)===key);if(extra?.length){const enable=()=>{sourceEnabled['story-extra']=true;store('jura55-source-visible',sourceEnabled);revealSourceCategories(sourceRecords['story-extra']);renderSources();render()};group.append(quickLegendRow(key,title,extra.length+' provisional refs · layer off',false,enable,null,gameplayGlyphColor(key)))}else{const row=quickLegendRow(key,title,collectionCoverage(key,0),false,()=>{},null,gameplayGlyphColor(key));row.querySelector('button').disabled=true;group.append(row)}continue}const on=isOnlineCleanView()?onlineSelectedLayers.has('collection-type:'+key):eventFocusName===title,focus=()=>{if(game==='5'&&mode==='online'&&onlineCleanView){setOnlineLayers(['collection-type:'+key],!on);return}if(on){dropEventFocus();page=0;render();return}dropEventFocus();eventFocusIds=new Set(found.map(r=>r.id));eventFocusName=title;showPins=true;page=0;showTab('Find');render()};group.append(quickLegendRow(key,title,key==='hidden-packages'&&mode==='story'?found.length+' references · may overlap':found.every(r=>r.sourceId==='story-extra')?found.length+' provisional refs':collectionCoverage(key,found.length),on,focus,focus,gameplayGlyphColor(key)));}
+ for(const [key,title] of GAMEPLAY_COLLECTIONS){if(!collectionApplies(key,mode)||query&&!(title+' '+key).toLowerCase().includes(query))continue;const found=rows.filter(r=>gameplayCollectionKey(r)===key);if(!found.length){const extra=mode==='story'&&!sourceEnabled['story-extra']&&(sourceRecords['story-extra']||[]).filter(r=>gameplayCollectionKey(r)===key);if(extra?.length){const enable=()=>{sourceEnabled['story-extra']=true;store('jura55-source-visible',sourceEnabled);revealSourceCategories(sourceRecords['story-extra']);renderSources();render()};group.append(quickLegendRow(key,title,extra.length+' provisional refs · layer off',false,enable,null,gameplayGlyphColor(key)))}else{const row=quickLegendRow(key,title,collectionCoverage(key,0),false,()=>{},null,gameplayGlyphColor(key));row.querySelector('button').disabled=true;group.append(row)}continue}const on=isOnlineCleanView()?onlineSelectedLayers.has('collection-type:'+key):eventFocusName===title,focus=()=>{if(game==='5'&&mode==='online'&&onlineCleanView){setOnlineLayers(['collection-type:'+key],!on);return}if(on){dropEventFocus();page=0;render();return}dropEventFocus();eventFocusIds=new Set(found.map(r=>r.id));eventFocusName=title;showPins=true;page=0;showTab('Find');render()};group.append(quickLegendRow(key,title,key==='hidden-packages'&&mode==='story'?found.length+' references · may overlap':found.every(r=>r.sourceId==='story-extra')?found.length+' provisional refs':collectionCoverage(key,found.length),on,focus,()=>focusMappedPlaces(found,title),gameplayGlyphColor(key)));}
  if(group.childElementCount>1)root.append(group);
  }
  const ordered=game==='5'?[LEGEND_GROUPS[1],LEGEND_GROUPS[3],LEGEND_GROUPS[2],LEGEND_GROUPS[0]]:[['Gameplay & collectibles',VI_GAMEPLAY_CATEGORIES],['Shops & services · verify use',['gunstore','modshop','dealer','fuel','safehouse','marina','garage_site','business_site','shop','food','hotel','leisure']],['Explore world · reference locations',['landmark','nature','transport','government','industry','utility','office','other']]];
@@ -888,7 +894,7 @@ function renderSpecial(which){
  const data=specialized(which.toLowerCase());const openGroups=new Set([...root.querySelectorAll('details[open][data-collection]')].map(el=>el.dataset.collection));root.replaceChildren();
  const count=$(which==='Collections'?'collectionCount':'vehicleCount');count.textContent=data.length?`${data.length.toLocaleString()} saved / licensed coordinate records`:'No mapped records for this category';
  if(!data.length){const note=document.createElement('p');note.className='hint';note.textContent=which==='Collections'?'GTADB landmarks do not include complete collectible sets. Add your own pin or import a permitted coordinate pack. Do not mistake landmarks for collectibles.':'GTADB landmarks are not verified vehicle spawn positions. Add a personal spawn or import a properly licensed source dataset.';root.append(note);return}
- if(which==='Collections'&&game==='5'&&mode==='online'){
+ if(which==='Collections'&&game==='5'){
   const buckets=new Map();
   for(const r of data){
    const key=gameplayCollectionKey(r)||r.activityId||'other';
@@ -898,8 +904,14 @@ function renderSpecial(which){
   for(const [key,items] of buckets){
    const section=document.createElement('details'),heading=document.createElement('summary');
    const title=GAMEPLAY_COLLECTIONS.find(v=>v[0]===key)?.[1]||window.JuraConditions?.BY_ID?.[key]?.name||'Other collectibles';
-   section.dataset.collection=key;heading.textContent=title+' · '+items.length;section.append(heading);
-   section.addEventListener('toggle',()=>{if(section.open&&section.childElementCount===1)for(const r of items)section.append(card(r))});
+   const found=items.filter(r=>progress[doneKey(r)]).length;
+   section.dataset.collection=key;heading.textContent=title+' · '+found+'/'+items.length+' found';section.append(heading);
+   section.addEventListener('toggle',()=>{if(section.open&&section.childElementCount===1){
+    const mapSet=btn('Map this set',()=>focusMappedPlaces(items,title),'primary');
+    mapSet.setAttribute('aria-label','Map '+title);
+    section.append(mapSet);
+    for(const r of items)section.append(card(r));
+   }});
    root.append(section);section.open=openGroups.has(key);
   }
   return;
