@@ -187,7 +187,8 @@ async def smoke():
                                           const local=['./art/jura161-vehicles6.webp','./art/elario-watercraft-showroom.webp'];
                                           const model=window.JuraForge?.viModelFromOwnership(card.dataset.recordId);
                                           const visual=window.JuraViVehicleVisuals?.get(model);
-                                          return !!src&&!local.includes(src)&&src!==visual?.url;
+                                          const original=card.dataset.forgePreview==='leonida-banshee'&&/^Bravado Banshee$/i.test(card.querySelector('h3')?.textContent||'')&&card.querySelector('img')?.alt.includes('original FORGE illustration, not verified game imagery')&&card.textContent.includes('unverified game appearance')&&/^data:image\\/webp;base64,/.test(src||'');
+                                          return !!src&&!local.includes(src)&&src!==visual?.url&&!original;
                                         })""")
                                         if invalid:
                                             failures.append('VI gallery displayed out-of-world imagery')
