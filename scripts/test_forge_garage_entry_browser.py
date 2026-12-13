@@ -31,7 +31,10 @@ with Server(('127.0.0.1',0),partial(Quiet,directory=str(ROOT/'public'))) as serv
                 expect(featured).to_be_visible()
                 expect(featured.locator('a')).to_have_count(4)
                 expect(featured.get_by_role('link',name='Try GTA VI Banshee in FORGE')).to_have_attribute('href','./atlas-vehicle-configurator.html?world=vi&model=vi_banshee#vehicle-showroom')
-                assert featured.bounding_box()['y']<p.locator('#fc-journey-title').bounding_box()['y']
+                expect(p.locator('#fc-journey-title')).to_be_hidden()
+                collection=p.locator('#collection')
+                expect(collection).to_be_visible()
+                assert collection.bounding_box()['y']<featured.bounding_box()['y'], 'Collection must precede featured workshop'
                 rows=p.locator('#forgeCollectionRows .fc-entry')
                 expect(rows).to_have_count(5,timeout=20000)
                 before=p.evaluate('()=>JSON.stringify(Object.fromEntries(Object.keys(localStorage).sort().map(k=>[k,localStorage.getItem(k)])))')
