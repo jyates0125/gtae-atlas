@@ -56,9 +56,9 @@ const prefs=vm.runInNewContext(get(map,'function safeOnlineLayerPrefs(value)','c
 const shapeCode=get(map,'const ELARIO_LEGEND_SHAPES=','function gameplayGlyphColor');
 const drawCode=get(map,'function gameplayGlyphColor','function quickLegendRow');
 function fakeElement(){return {attrs:{},children:[],setAttribute(k,v){this.attrs[k]=v},append(n){this.children.push(n)}}}
-let paths=[];const glyphContext={game:'5',mode:'story',window:{},document:{createElementNS:()=>fakeElement()},Path2D:class{constructor(d){this.d=d;paths.push(d)}},ctx:new Proxy({},{get:(o,k)=>o[k]||(()=>{})}),conditionForRecord:()=>null,progress:{},doneKey:r=>r.id,camera:{z:3},CATEGORIES:{}};
+let drawnPaths=[];const capturePaths=()=>new Proxy({},{get:(o,k)=>k==='stroke'||k==='fill'?(p)=>{if(p?.d)drawnPaths.push(p.d)}:o[k]||(()=>{})});const glyphContext={game:'5',mode:'story',window:{},document:{createElementNS:()=>fakeElement()},Path2D:class{constructor(d){this.d=d}},ctx:capturePaths(),conditionForRecord:()=>null,progress:{},doneKey:r=>r.id,camera:{z:3},CATEGORIES:{}};
 const glyph=vm.runInNewContext(approxCode+shapeCode+drawCode+';({legend:elarioLegendGlyph,draw:drawGameplayGlyph})',glyphContext);
-for(const key of ['gun-van','street-dealers','shipwreck','ls-tags','hidden-caches','smoke-products','junk-skydives','ufo','ghosts-exposed','spaceship-parts','agencies-business','mc-business','nightclubs-business','letter-scraps']){const d=glyph.legend(key).children.map(p=>p.attrs.d).join(' ');assert(glyph.draw({id:key,category:key},20,20,null),key);assert.equal(paths.at(-1),d,key)}
+for(const key of ['gun-van','street-dealers','shipwreck','ls-tags','hidden-caches','smoke-products','junk-skydives','ufo','ghosts-exposed','spaceship-parts','agencies-business','mc-business','nightclubs-business','letter-scraps']){const d=glyph.legend(key).children.map(p=>p.attrs.d).join(' ');drawnPaths.length=0;assert(glyph.draw({id:key,category:key},20,20,null),key);assert.equal(drawnPaths.at(-1),d,key)}
 const daily=['gun-van','street-dealers','shipwreck','ls-tags','hidden-caches','smoke-products','junk-skydives'].map(k=>glyph.legend(k).children.map(p=>p.attrs.d).join(' '));assert.equal(new Set(daily).size,daily.length,'Mainland daily icons must be distinguishable');
 console.log('Shared SVG / actual canvas geometry and distinct mainland rotation glyphs passed');
 
@@ -118,8 +118,8 @@ assert(map.includes('marker.style.color=displayGlyphColor(r)'));
 console.log('Seven distinct activity colors persist across active canvas, legend, list and selection');
 
 // GTA VI shares the same normal marker geometry while compact landmarks retain their explicit look.
-glyphContext.game='6';glyphContext.conditionForRecord=()=>null;
-for(const key of ['vehicle','weapon','fuel','shop','food','marina','property','transport','modshop']){const d=glyph.legend(key).children.map(p=>p.attrs.d).join(' ');assert(glyph.draw({id:key,category:key},20,20,null),key);assert.equal(paths.at(-1),d,key)}
+glyphContext.game='6';glyphContext.conditionForRecord=()=>null;glyphContext.ctx=capturePaths();
+for(const key of ['vehicle','weapon','fuel','shop','food','marina','property','transport','modshop']){const d=glyph.legend(key).children.map(p=>p.attrs.d).join(' ');drawnPaths.length=0;assert(glyph.draw({id:key,category:key},20,20,null),key);assert.equal(drawnPaths.at(-1),d,key)}
 assert(map.includes("(game==='5'||game==='6')&&drawGameplayGlyph"));assert(map.includes('glyph:displayGlyph,glyphColor:displayGlyphColor'));assert(read('atlas-3d.js').includes('b.replaceChildren(bridge.glyph(r))'));
 console.log('V and VI shared glyph geometry, category color and 3D bridge contracts passed');
 
@@ -145,3 +145,28 @@ assert(map.includes("['Gameplay & collectibles',VI_GAMEPLAY_CATEGORIES]"));const
 
 // Keep the broader nine-category renderer and route regression in the existing CI gate.
 require('./test_rotation_category_glyphs.cjs');
+
+// Keep the source integrity and cross-mode category contract in the existing gate.
+require('./test_story_extra_sources.cjs');
+require('./test_gta_v_icon_parity.cjs');
+
+// Area overlays must follow layer selection as well as the real seasonal clock.
+{
+ const C=require('../atlas-conditions.js');
+ const session={freeroam:true,elapsed:true,vehicle:true,cooldown:true};
+ const cache={save:{events:{halloween:true}},hour:2,now:Date.parse('2026-10-30T10:00:00Z')};
+ const env={window:{JuraConditions:C,JuraSlasherSession:session},game:'5',mode:'online',pinsVisible:()=>true,eventHidden:new Set(),eventFocusIds:null,isOnlineCleanView:()=>true,onlineSelectedLayers:new Set(),activityCache:()=>cache};
+ const zones=vm.runInNewContext(get(map,'function slasherZones()','function drawActivityZones()')+';slasherZones',env);
+ assert.equal(zones().length,0);
+ env.onlineSelectedLayers.add('event:slashers');
+ assert(zones().length>0);assert.equal(zones().length,C.SLASHER_ZONES.length);
+ for(const hour of [null,'',0,6,23]){cache.hour=hour;assert.equal(zones().length,0)}
+ cache.hour=5;
+ for(const key of Object.keys(session)){session[key]=false;assert.equal(zones().length,0);session[key]=true}
+ env.mode='story';assert.equal(zones().length,0);env.mode='online';
+ cache.save.events.halloween=false;assert.equal(zones().length,0);
+ cache.save.events.halloween=true;assert(zones().length>0);
+ env.onlineSelectedLayers.clear();assert.equal(zones().length,0);
+ assert(map.includes("drawGameplayGlyph({id:'area-slashers'"));
+ console.log('PASS Slasher layer visibility, session, time, mode, and event boundaries');
+}
