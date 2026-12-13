@@ -91,6 +91,12 @@ def main():
     )
     assert expected.count(upload + art_gate) == 1
     expected = expected.replace(upload + art_gate, art_gate + upload)
+    # Reviewed trigger correction: every main promotion runs all six jobs.
+    old_gate = "if: github.event_name == 'workflow_dispatch' || startsWith(github.head_ref, 'release/')"
+    new_gate = "if: github.event_name == 'workflow_dispatch' || github.base_ref == 'main'"
+    assert expected.count(old_gate) == 6
+    expected = expected.replace(old_gate, new_gate)
+    assert after.count(new_gate) == 6
     assert after == expected, "Unexpected workflow changes; review required"
     assert old_counts == Counter({(j, s): 1 for j in BROAD | FOCUS for s in SCRIPTS}), old_counts
     assert new_counts == Counter({(j, s): 1 for j in FOCUS for s in SCRIPTS}), new_counts
