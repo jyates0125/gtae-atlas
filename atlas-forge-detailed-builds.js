@@ -121,8 +121,38 @@ function mountWorkshop({document,host,store,world,model,variant,properties=[],pl
  host.replaceChildren(make('h3','My Garage · '+labelFor(world,model,variant)),labeled('Build name',name),labeled('Garage property',garage),make('small',world==='vi'?'Choose an owned or planned garage. Assignment is local and does not mark a property owned.':'Choose a garage to park this local build.'),labeled('Saved builds',names),save,open,update,status);
  refreshProperties(null);refreshNames();
  const latest=list(store,world,model,variant).slice().sort((a,b)=>b.updatedAt.localeCompare(a.updatedAt))[0];
- const reopen=initialId||latest?.id;
- if(reopen)try{load(reopen)}catch(err){status.textContent=String(err.message||err)}
+ const appearanceKey='elario-forge-appearance-v1:'+world+':'+model+':'+variant;
+ const defaults={banshee:'#2062bd',banshee2:'#ffae21',banshee3:'#e32239',vi_banshee:'#6231a8'};
+ let restoring=false;
+ function remember(){
+  if(restoring)return;
+  try{store.setItem(appearanceKey,JSON.stringify({settings:capture(document),buildId:active?.id||null}))}
+  catch(err){status.textContent='Appearance not remembered: '+String(err.message||err)}
+ }
+ function applyAppearance(value){restoring=true;try{restore(document,value)}finally{restoring=false}}
+ try{
+  const previous=store.getItem(appearanceKey);
+  if(initialId)load(initialId);
+  else if(previous!==null){
+   const saved=JSON.parse(previous), appearance=settings(saved.settings||saved);
+   const selected=saved.settings?list(store,world,model,variant).find(x=>x.id===saved.buildId):latest;
+   if(selected)load(selected.id);
+   applyAppearance(appearance);
+  }
+  else if(latest)load(latest.id);
+  else applyAppearance({...capture(document),primary:defaults[model],...(model==='vi_banshee'?{secondary:'#d4af37',pattern:'twin'}:{})});
+ }catch(err){status.textContent='Appearance recovery: '+String(err.message||err)}
+ if(initialId)remember();
+ // Capture after viewer handlers, including visible color-studio proxy controls.
+ const deferRemember=()=>queueMicrotask(remember);
+ if(typeof document.addEventListener==='function'){
+  document.addEventListener('input',deferRemember);
+  document.addEventListener('change',deferRemember);
+  document.getElementById('reset')?.addEventListener('click',deferRemember);
+  open.addEventListener('click',deferRemember);
+  save.addEventListener('click',deferRemember);
+  update.addEventListener('click',deferRemember);
+ }
  return Object.freeze({load});
 }
 // Property names are resolved from existing guest property stores; no ownership is inferred.

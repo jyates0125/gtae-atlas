@@ -80,6 +80,8 @@ try:
    expect(page.locator('#paintColor')).to_have_value('#13a9ce',timeout=20000)
    expect(page.locator('#builderStatus')).to_contain_text('saved Garage build')
    # The separately saved Studio preset is still accessible without changing Garage storage.
+   if not page.locator('#loadBuild').is_visible():
+       page.locator('#build-controls').get_by_text('My builds',exact=True).click()
    page.locator('#loadBuild').click()
    expect(page.locator('#paintColor')).to_have_value('#aa3344')
    expect(page.locator('#buildName')).to_have_value('Separate Studio idea')
@@ -88,16 +90,26 @@ try:
    expect(stage.locator('canvas')).to_have_count(0)
    expect(stage.locator('.j256-rights')).to_be_visible()
    expect(page.locator('#bodyStyle')).to_be_disabled()
+   if not page.locator('#loadGarageBuild').is_visible():
+       page.locator('#build-controls').get_by_text('My builds',exact=True).click()
    page.locator('#loadGarageBuild').click()
    expect(page.locator('#paintColor')).to_have_value('#13a9ce')
    expect(page.locator('#builderStatus')).to_contain_text('saved Studio idea and Garage record are unchanged')
+   if not page.locator('#loadBuild').is_visible():
+       page.locator('#build-controls').get_by_text('My builds',exact=True).click()
    page.locator('#loadBuild').click()
    expect(page.locator('#paintColor')).to_have_value('#aa3344')
    expect(page.locator('#buildName')).to_have_value('Separate Studio idea')
+   if not page.locator('#paintColor').is_visible():
+       page.locator('#build-controls').get_by_text('Paint & finish',exact=True).click()
    page.locator('#paintColor').fill('#10abcf')
+   if not page.locator('#saveBuild').is_visible():
+       page.locator('#build-controls').get_by_text('My builds',exact=True).click()
    page.locator('#saveBuild').click()
    page.reload(wait_until='domcontentloaded')
    expect(page.locator('#paintColor')).to_have_value('#13a9ce',timeout=20000)
+   if not page.locator('#loadBuild').is_visible():
+       page.locator('#build-controls').get_by_text('My builds',exact=True).click()
    page.locator('#loadBuild').click()
    expect(page.locator('#paintColor')).to_have_value('#10abcf')
    expect(page.locator('#modelSelect')).to_have_value('squalo')
@@ -148,8 +160,14 @@ try:
      time.sleep(0.3*(attempt+1))
    page.goto(base+'atlas-vehicle-configurator.html?model=jetmax',wait_until='domcontentloaded')
    expect(page.locator('#concept3d')).to_have_attribute('data-forge-fidelity','reference-only',timeout=20000)
+   if not page.locator('#buildName').is_visible():
+       page.locator('#build-controls').get_by_text('My builds',exact=True).click()
    page.locator('#buildName').fill('QA Marina Edition')
+   if not page.locator('#buildNote').is_visible():
+       page.locator('#build-controls').get_by_text('My builds',exact=True).click()
    page.locator('#buildNote').fill('Private marina display idea')
+   if not page.locator('#saveVariant').is_visible():
+       page.locator('#build-controls').get_by_text('My builds',exact=True).click()
    page.locator('#saveVariant').click()
    expect(page.locator('#builderStatus')).to_contain_text('Named build saved')
    page.goto(base+'atlas-forge-collections.html',wait_until='domcontentloaded')
@@ -172,7 +190,11 @@ try:
    # still saved and can be re-opened explicitly from the local selector.
    page.reload(wait_until='domcontentloaded')
    expect(page.locator('#forgeVariant option[value="QA Marina Edition"]')).to_have_count(1,timeout=20000)
+   if not page.locator('#forgeVariant').is_visible():
+       page.locator('#build-controls').get_by_text('My builds',exact=True).click()
    page.locator('#forgeVariant').select_option('QA Marina Edition')
+   if not page.locator('#loadVariant').is_visible():
+       page.locator('#build-controls').get_by_text('My builds',exact=True).click()
    page.locator('#loadVariant').click()
    expect(page.locator('#buildName')).to_have_value('QA Marina Edition',timeout=20000)
    expect(page.locator('#buildNote')).to_have_value('Private marina display idea')

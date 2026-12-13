@@ -254,6 +254,10 @@ try:
         expect(page.locator('#buildNote')).to_have_value('Dock A')
         assert page.evaluate("([g,f]) => [localStorage.getItem(g),localStorage.getItem(f)]", [garage_key, forge_key]) == before, 'Opening working copy mutated saved data'
         expect(page.locator('#builderStatus')).to_contain_text('saved Garage build')
+        if not page.locator('#saveBuild').is_visible():
+            page.locator('#build-controls details.c-workshop-fold:not([open])').filter(has=page.locator('#saveBuild')).first.locator(':scope > summary').click()
+            if not page.locator('#saveBuild').is_visible():
+                page.locator('#build-controls details.c-workshop-fold:not([open])').filter(has=page.locator('#saveBuild')).first.locator(':scope > summary').click()
         page.locator('#saveBuild').click()
         after = page.evaluate("([g,f]) => [localStorage.getItem(g),JSON.parse(localStorage.getItem(f))]", [garage_key, forge_key])
         assert after[0] == before[0], 'Saving Forge should not modify Garage'
@@ -267,6 +271,10 @@ try:
             assert garage_link.is_visible(),f'Garage return link hidden at {width}px'
         page.set_viewport_size({'width':390,'height':844})
         # The mobile visitor must be able to reach the bottom controls without a trapped scroll.
+        if not page.locator('#saveToGarage').is_visible():
+            page.locator('#build-controls details.c-workshop-fold:not([open])').filter(has=page.locator('#saveToGarage')).first.locator(':scope > summary').click()
+            if not page.locator('#saveToGarage').is_visible():
+                page.locator('#build-controls details.c-workshop-fold:not([open])').filter(has=page.locator('#saveToGarage')).first.locator(':scope > summary').click()
         page.locator('#saveToGarage').scroll_into_view_if_needed()
         assert page.locator('#saveToGarage').is_visible()
         assert page.locator('#saveToGarage').evaluate("""el => {
@@ -274,8 +282,20 @@ try:
           return r.top>=0&&r.bottom<=innerHeight&&r.left>=0&&r.right<=innerWidth+2;
         }"""), 'Forge save control is clipped or unreachable on phone'
         # Reverse journey: editing in Forge must update only this model's Garage concept.
+        if not page.locator('#buildName').is_visible():
+            page.locator('#build-controls details.c-workshop-fold:not([open])').filter(has=page.locator('#buildName')).first.locator(':scope > summary').click()
+            if not page.locator('#buildName').is_visible():
+                page.locator('#build-controls details.c-workshop-fold:not([open])').filter(has=page.locator('#buildName')).first.locator(':scope > summary').click()
         page.locator('#buildName').fill('Marina Refit')
+        if not page.locator('#buildNote').is_visible():
+            page.locator('#build-controls details.c-workshop-fold:not([open])').filter(has=page.locator('#buildNote')).first.locator(':scope > summary').click()
+            if not page.locator('#buildNote').is_visible():
+                page.locator('#build-controls details.c-workshop-fold:not([open])').filter(has=page.locator('#buildNote')).first.locator(':scope > summary').click()
         page.locator('#buildNote').fill('New dock')
+        if not page.locator('#saveToGarage').is_visible():
+            page.locator('#build-controls details.c-workshop-fold:not([open])').filter(has=page.locator('#saveToGarage')).first.locator(':scope > summary').click()
+            if not page.locator('#saveToGarage').is_visible():
+                page.locator('#build-controls details.c-workshop-fold:not([open])').filter(has=page.locator('#saveToGarage')).first.locator(':scope > summary').click()
         page.locator('#saveToGarage').click()
         expect(page.locator('#builderStatus')).to_contain_text('Saved Jetmax concept to My Garage')
         snapshot=page.evaluate("([g,f]) => [JSON.parse(localStorage.getItem(g)),JSON.parse(localStorage.getItem(f))]", [garage_key,forge_key])
@@ -289,7 +309,15 @@ try:
           obj.vehicles.sultan={favorite:true,paint:'Graphite'};
           localStorage.setItem(g,JSON.stringify(obj));
         }""",garage_key)
+        if not page.locator('#buildName').is_visible():
+            page.locator('#build-controls details.c-workshop-fold:not([open])').filter(has=page.locator('#buildName')).first.locator(':scope > summary').click()
+            if not page.locator('#buildName').is_visible():
+                page.locator('#build-controls details.c-workshop-fold:not([open])').filter(has=page.locator('#buildName')).first.locator(':scope > summary').click()
         page.locator('#buildName').fill('Refit Two')
+        if not page.locator('#saveToGarage').is_visible():
+            page.locator('#build-controls details.c-workshop-fold:not([open])').filter(has=page.locator('#saveToGarage')).first.locator(':scope > summary').click()
+            if not page.locator('#saveToGarage').is_visible():
+                page.locator('#build-controls details.c-workshop-fold:not([open])').filter(has=page.locator('#saveToGarage')).first.locator(':scope > summary').click()
         page.locator('#saveToGarage').click()
         preserved=page.evaluate("g => JSON.parse(localStorage.getItem(g)).vehicles",garage_key)
         assert preserved['jetmax']['favorite'] is True
@@ -302,12 +330,28 @@ try:
         expect(second.locator('#modelSelect')).to_have_value('jetmax',timeout=30000)
         expect(second.locator('#buildName')).to_have_value('Refit Two')
         expect(second.locator('#paintColor')).to_have_value('#12ab34')
+        if not second.locator('#buildNote').is_visible():
+            second.locator('#build-controls details.c-workshop-fold:not([open])').filter(has=second.locator('#buildNote')).first.locator(':scope > summary').click()
+            if not second.locator('#buildNote').is_visible():
+                second.locator('#build-controls details.c-workshop-fold:not([open])').filter(has=second.locator('#buildNote')).first.locator(':scope > summary').click()
         second.locator('#buildNote').fill('From second tab')
+        if not second.locator('#saveToGarage').is_visible():
+            second.locator('#build-controls details.c-workshop-fold:not([open])').filter(has=second.locator('#saveToGarage')).first.locator(':scope > summary').click()
+            if not second.locator('#saveToGarage').is_visible():
+                second.locator('#build-controls details.c-workshop-fold:not([open])').filter(has=second.locator('#saveToGarage')).first.locator(':scope > summary').click()
         second.locator('#saveToGarage').click()
         expect(second.locator('#builderStatus')).to_contain_text('Saved Jetmax concept to My Garage')
         assert page.evaluate("g => JSON.parse(localStorage.getItem(g)).vehicles.jetmax.note",garage_key)=='From second tab'
         # First tab must preserve changes made by the second tab when it saves again.
+        if not page.locator('#buildName').is_visible():
+            page.locator('#build-controls details.c-workshop-fold:not([open])').filter(has=page.locator('#buildName')).first.locator(':scope > summary').click()
+            if not page.locator('#buildName').is_visible():
+                page.locator('#build-controls details.c-workshop-fold:not([open])').filter(has=page.locator('#buildName')).first.locator(':scope > summary').click()
         page.locator('#buildName').fill('Refit Three')
+        if not page.locator('#saveToGarage').is_visible():
+            page.locator('#build-controls details.c-workshop-fold:not([open])').filter(has=page.locator('#saveToGarage')).first.locator(':scope > summary').click()
+            if not page.locator('#saveToGarage').is_visible():
+                page.locator('#build-controls details.c-workshop-fold:not([open])').filter(has=page.locator('#saveToGarage')).first.locator(':scope > summary').click()
         page.locator('#saveToGarage').click()
         assert page.evaluate("g => JSON.parse(localStorage.getItem(g)).vehicles.jetmax.studioName",garage_key)=='Refit Three'
         assert page.evaluate("g => JSON.parse(localStorage.getItem(g)).vehicles.sultan.favorite",garage_key) is True
@@ -316,6 +360,10 @@ try:
         # New vehicle records must not automatically mark a vehicle owned or wished for.
         page.evaluate("g => {const x=JSON.parse(localStorage.getItem(g));delete x.vehicles.jetmax;localStorage.setItem(g,JSON.stringify(x))}",garage_key)
         registry_before=page.evaluate("() => localStorage.getItem('team-jura-atlas90-collection-v1')")
+        if not page.locator('#saveToGarage').is_visible():
+            page.locator('#build-controls details.c-workshop-fold:not([open])').filter(has=page.locator('#saveToGarage')).first.locator(':scope > summary').click()
+            if not page.locator('#saveToGarage').is_visible():
+                page.locator('#build-controls details.c-workshop-fold:not([open])').filter(has=page.locator('#saveToGarage')).first.locator(':scope > summary').click()
         page.locator('#saveToGarage').click()
         fresh=page.evaluate("g => JSON.parse(localStorage.getItem(g)).vehicles",garage_key)
         assert fresh['jetmax']['studioName']=='Refit Three'
@@ -346,6 +394,10 @@ try:
         garage_page.close()
         # Corrupt Garage JSON must be preserved byte-for-byte; a save must fail safely.
         page.evaluate("g => localStorage.setItem(g, '{broken-json')",garage_key)
+        if not page.locator('#saveToGarage').is_visible():
+            page.locator('#build-controls details.c-workshop-fold:not([open])').filter(has=page.locator('#saveToGarage')).first.locator(':scope > summary').click()
+            if not page.locator('#saveToGarage').is_visible():
+                page.locator('#build-controls details.c-workshop-fold:not([open])').filter(has=page.locator('#saveToGarage')).first.locator(':scope > summary').click()
         page.locator('#saveToGarage').click()
         expect(page.locator('#builderStatus')).to_contain_text('Garage was not changed')
         assert page.evaluate("g => localStorage.getItem(g)",garage_key)=='{broken-json'
@@ -354,6 +406,10 @@ try:
           schema:1,vehicles:{jetmax:'invalid',sultan:{favorite:true}}
         }))""",garage_key)
         invalid_before=page.evaluate("g => localStorage.getItem(g)",garage_key)
+        if not page.locator('#saveToGarage').is_visible():
+            page.locator('#build-controls details.c-workshop-fold:not([open])').filter(has=page.locator('#saveToGarage')).first.locator(':scope > summary').click()
+            if not page.locator('#saveToGarage').is_visible():
+                page.locator('#build-controls details.c-workshop-fold:not([open])').filter(has=page.locator('#saveToGarage')).first.locator(':scope > summary').click()
         page.locator('#saveToGarage').click()
         expect(page.locator('#builderStatus')).to_contain_text('Existing vehicle record is invalid')
         assert page.evaluate("g => localStorage.getItem(g)",garage_key)==invalid_before
