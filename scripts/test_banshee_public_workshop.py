@@ -130,7 +130,8 @@ try:
             page.reload(wait_until="domcontentloaded")
             f=page.frame_locator("#bansheeDetailedViewer")
             f.locator("#stage[data-ready=true]").wait_for(timeout=120000)
-            f.get_by_role("button",name="Save new build",exact=True).wait_for(state="attached")
+            f.locator("#workshopCategory").select_option("saved")
+            f.get_by_role("button",name="Save new build",exact=True).wait_for()
             assert f.locator("#primary").input_value()=="#aa2244"
             page.locator(".banshee-reference summary").click()
             page.wait_for_function("document.getElementById('referenceImage').src.startsWith('data:image/png')")
