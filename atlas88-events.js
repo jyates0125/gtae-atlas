@@ -2,7 +2,7 @@
  * Reuses existing Team Jura rules/state. Does not invent active spawns.
  */
 (()=>{'use strict';
-const path=(location.pathname.split('/').pop()||'').toLowerCase();
+const path=(location.pathname.split('/').pop()||'').toLowerCase().replace(/^(atlas-online|atlas87-daily)$/,'$1.html');
 if(path!=='atlas-online.html'&&path!=='atlas87-daily.html')return;
 const C=window.JuraConditions;if(!C)return;
 const $=id=>document.getElementById(id),mapPage=path==='atlas-online.html';
@@ -92,7 +92,11 @@ function install(){const home=$('sidebar')||document.querySelector('.j87-daily-m
  if(requestedRule){const drawer=$('atlasFilterDrawer');if(drawer)drawer.open=true;const extra=$('j393-online-activity-slot')?.closest('details.j4730-advanced-events');if(extra)extra.open=true;category='all';search.value=requestedRule.name;openGuideId=requestedRule.id;let attempts=0;
   const guideOnly=requestedRule.kind==='weekly'||['cayo-stashes','cayo-chests','slashers'].includes(requestedRule.id);
   const tryFocus=()=>{
-   if(search.value!==requestedRule.name||category!=='all'||document.hidden)return;
+   if(search.value!==requestedRule.name||category!=='all')return;
+   if(document.hidden){
+    document.addEventListener('visibilitychange',tryFocus,{once:true});
+    return;
+   }
    const bridge=window.JuraAtlasEventLocations;
    const dated=requestedRule.kind==='rotation';
    const ready=bridge&&bridge.count(requestedRule)>0&&(!dated||bridge.availableCount(requestedRule)>0);

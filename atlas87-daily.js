@@ -3,7 +3,7 @@
  * Daily feed is user-imported and trusted only for its declared validity window.
  */
 (()=>{'use strict';const C=window.JuraConditions;if(!C)return;
-const $=id=>document.getElementById(id),path=(location.pathname.split('/').pop()||'').toLowerCase();
+const $=id=>document.getElementById(id),path=(location.pathname.split('/').pop()||'').toLowerCase().replace(/^(atlas-online|atlas87-daily)$/,'$1.html');
 const selected=C.rulesForMode('online').filter(r=>r.kind==='rotation');
 const read=(k,d)=>{try{return JSON.parse(localStorage.getItem(k)||'null')||d}catch{return d}};
 let reviewed={schema:1,rotations:{}};

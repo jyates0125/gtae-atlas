@@ -1024,10 +1024,12 @@ async def smoke():
                                             search=pg.locator('#j4730-legend-search')
                                             await search.wait_for(state='visible',timeout=6500)
                                             await search.fill('Landmarks')
-                                            layer=pg.locator('#legend .legend-row:not(.j4730-quick-row) button.legend-choice').filter(has_text='Landmarks')
+                                            layer=pg.locator('#legend [data-legend-key="landmark"] button.legend-choice').filter(has_text='Landmarks')
                                             await layer.wait_for(state='visible',timeout=6500)
                                             if await layer.count()!=1:failures.append('Search must expose exactly one Landmarks category')
-                                            initial='false' if path=='atlas-online.html' else 'true'
+                                            initial='false'
+                                            if path=='atlas.html' and not await pg.evaluate("window.JuraDualLegendAPI.categories().some(c=>c.id==='vehicle'&&c.enabled)"):
+                                                failures.append('Story first-visit vehicle preference missing')
                                             if await layer.get_attribute('aria-pressed')!=initial:
                                                 failures.append('Incorrect clean Online / Story default Landmarks state')
                                             if path=='atlas-online.html' and not await pg.evaluate("window.JuraDualLegendAPI.categories().every(c=>!c.enabled)"):
@@ -1052,12 +1054,12 @@ async def smoke():
                                             # Gameplay groups now precede world references. Test the actual
                                             # first-visit default, not the first DOM row in the legend.
                                             search=pg.locator('#j4730-legend-search')
-                                            await search.fill('Landmarks')
-                                            first=pg.locator('#legend [data-legend-key="landmark"] button.legend-choice')
+                                            await search.fill('Office')
+                                            first=pg.locator('#legend [data-legend-key="office"] button.legend-choice')
                                             await first.wait_for(state='visible',timeout=6500)
                                             await first.scroll_into_view_if_needed(timeout=6500)
-                                            if not await pg.evaluate("window.JuraDualLegendAPI.categories().find(c=>c.id==='landmark').enabled"):
-                                                failures.append('VI first-visit landmark preference missing')
+                                            if not await pg.evaluate("window.JuraDualLegendAPI.categories().find(c=>c.id==='office').enabled"):
+                                                failures.append('VI first-visit office preference missing')
                                             initial=await first.get_attribute('aria-pressed')
                                             if initial!='true':
                                                 failures.append('New visitor is missing the default visible map category')
@@ -1070,8 +1072,8 @@ async def smoke():
                                                     failures.append('One-click category on did not restore selected category')
                                                 if await pg.locator('#togglePins').get_attribute('aria-pressed')!='true':
                                                     failures.append('Restored category did not activate map pins')
-                                                if not await pg.evaluate("window.JuraDualLegendAPI.categories().find(c=>c.id==='landmark').enabled"):
-                                                    failures.append('Restored VI landmark control and state disagree')
+                                                if not await pg.evaluate("window.JuraDualLegendAPI.categories().find(c=>c.id==='office').enabled"):
+                                                    failures.append('Restored VI office control and state disagree')
                                             await search.fill('')
                                             if width<=700:
                                                 await pg.locator('#j4732-back-map').click()

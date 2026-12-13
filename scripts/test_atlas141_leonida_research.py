@@ -19,7 +19,11 @@ assert 'href="./atlas-research.html"' in explorer
 assert 'href="https://www.rockstargames.com/VI/media"' in explorer
 assert 'Rockstar official map source' in explorer
 assert 'href="./atlas-vi.html"' in research
-assert "['./data/gtadb-6.json','./gtadb-v6.json']" in research_js
+pack=json.loads((root/'data/gtadb-6.json').read_text(encoding='utf-8'))
+assert pack['upstreamRevision'] and './data/gtadb-6.json?review='+pack['upstreamRevision'] in research_js
+assert 'if(!reviewedResearchSnapshot(val))continue' in research_js
+assert './gtadb-v6.json' not in research_js
+assert len(pack['records'])==manifest['count'] and pack['sourceHash']==manifest['sourceHash']
 assert "let view='day'" in research_js
 assert all("'" + style + "':{" in research_js for style in ('day','yanis,18','dupzor,51'))
 assert "https://raw.githubusercontent.com/rolux/gtadb.org/" in research_js and "/maps/tiles/" in research_js
