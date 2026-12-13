@@ -48,7 +48,8 @@ try:
     selected=page.locator('#forgeVariant')
     expect(selected.locator('option')).to_have_count(3,timeout=20000)
     expect(page.locator('#j311-rename')).to_be_disabled()
-    page.locator('#build-controls').get_by_text('My builds',exact=True).click()
+    if not selected.is_visible():
+        page.locator('#build-controls').get_by_text('My builds',exact=True).click()
     selected.select_option('Night Harbor')
     expect(page.locator('#j311-rename')).to_be_enabled()
     expect(page.locator('#j311-new-name')).to_have_value('Night Harbor')
