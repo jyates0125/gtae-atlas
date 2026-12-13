@@ -91,9 +91,17 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(SimpleHTTPRequestHandler, dir
                     garage.click()
                 expect(page.locator('#forgeCollectionWorld')).to_have_value(collection_world)
                 expect(page.locator('#forgeCollectionKind')).to_have_value(collection_kind)
-                catalog = page.locator('.fc-journey-grid article').first
-                for label, href in [('GTA V Story', './atlas90-vehicles5.html?world=story'), ('GTA Online', './atlas90-vehicles5.html?world=online'), ('Leonida', './atlas90-vehicles6.html')]:
-                    expect(catalog.get_by_role('link', name=f'Browse pictured {label} catalog (A–Z)')).to_have_attribute('href', href)
+                # The legacy journey grid is hidden. Exercise the controls visitors use.
+                catalog = page.locator('.fc-destinations')
+                for label, href in [
+                    ('Browse GTA V Story vehicles', './atlas90-vehicles5.html?world=story'),
+                    ('Browse GTA Online vehicles', './atlas90-vehicles5.html?world=online'),
+                    ('Browse & compare GTA VI vehicles', './atlas90-vehicles6.html'),
+                ]:
+                    link = catalog.get_by_role('link', name=label, exact=True)
+                    expect(link).to_be_visible()
+                    expect(link).to_have_attribute('href', href)
+                    link.click(trial=True)
                 page.go_back(wait_until='domcontentloaded')
                 top_cast = page.locator('.j90-nav').get_by_role('link', name='Characters')
                 assert top_cast.evaluate("a => new URL(a.href).searchParams.get('game')") == scope
