@@ -1,0 +1,16 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm')
+const src=fs.readFileSync('atlas.js','utf8')
+const rows=['a','paused','b','c','elsewhere'].map(id=>({id}))
+const ids=['a','paused','missing','b','c']
+const env={progress:{},routes:{online:ids},routeScope:()=>'online',routeIds:()=>env.routes.online,doneKey:r=>r.id,records:()=>rows,activityCache:()=>({}),conditionForRecord:r=>({hide:r.id==='paused'}),currentRouteStart:()=>null,onlyUnfound:true,selected:rows[0],mode:'online',navPlan:null,navPlanScope:null,window:{JuraRoutePlanner:{plan:(origin,items)=>{assert.equal(items.length,2);return {stops:[items[1]]}}}},syncedChecklist(){},persist(){},render(){},updateSelected(){},toast(){},document:{dispatchEvent(){}},CustomEvent:class{}}
+vm.runInNewContext(src.slice(src.indexOf('function toggleFound('),src.indexOf('function card(r)')),env)
+env.toggleFound(rows[4])
+assert.deepEqual(env.routes.online,ids)
+assert.equal(env.selected.id,'a')
+env.toggleFound(rows[0])
+assert.deepEqual([...env.routes.online],['paused','missing','c','b'])
+assert.equal(env.selected.id,'c')
+env.toggleFound(rows[3]);env.toggleFound(rows[2])
+assert.deepEqual([...env.routes.online],['paused','missing'])
+assert.equal(env.selected,null)
+console.log('PASS unrelated progress, inactive stops, unloaded IDs, partial route plan and next stop')

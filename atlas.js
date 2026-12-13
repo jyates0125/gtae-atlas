@@ -837,19 +837,27 @@ function routeReadyRecords(){const cache=activityCache();return routeRecords().f
 function toggleRoute(r){routes[routeScope()]=routeIds().includes(r.id)?routeIds().filter(id=>id!==r.id):[...routeIds(),r.id];persist();render();updateSelected()}
 function toggleFound(r){
  const done=!progress[doneKey(r)], oldRoute=routeIds().slice();progress[doneKey(r)]=done;
- if(done){
+ if(done&&oldRoute.includes(r.id)){
   const lookup=new Map(records().map(p=>[p.id,p]));
-  const unfinished=oldRoute.filter(id=>id!==r.id).map(id=>lookup.get(id)).filter(p=>p&&!progress[doneKey(p)]);
-  if(unfinished.length>1&&window.JuraRoutePlanner){
-   const origin=currentRouteStart()||r;
-   routes[routeScope()]=window.JuraRoutePlanner.plan(origin,unfinished).stops.map(p=>p.id);
-  }else routes[routeScope()]=unfinished.map(p=>p.id);
+  // Only reroute available stops. Keep paused and unloaded IDs in their slots.
+  const cache=activityCache();
+  const remaining=oldRoute.filter(id=>id!==r.id&&(!lookup.has(id)||!progress[doneKey(lookup.get(id))]));
+  const ready=remaining.filter(id=>lookup.has(id)&&!conditionForRecord(lookup.get(id),cache)?.hide);
+  const activeIds=new Set(ready);
+  let ordered=ready;
+  if(ready.length>1&&window.JuraRoutePlanner){
+   const planned=window.JuraRoutePlanner.plan(currentRouteStart()||r,ready.map(id=>lookup.get(id))).stops.map(p=>p.id);
+   const included=new Set(planned);
+   if(included.size===planned.length&&planned.every(id=>activeIds.has(id)))ordered=planned.concat(ready.filter(id=>!included.has(id)));
+  }
+  let i=0;
+  routes[routeScope()]=remaining.map(id=>activeIds.has(id)?ordered[i++]:id);
   // Invalidate an old road/line overlay: the old plan includes completed stops.
   navPlan=null;navPlanScope=null;
   if(onlyUnfound&&selected?.id===r.id)selected=null;
   // Guide a hunt to the next remaining routed target.
-  if(routeIds().length&&onlyUnfound){selected=lookup.get(routeIds()[0])||null;}
- }
+  if(onlyUnfound)selected=lookup.get(ordered[0])||null;
+ }else if(done&&onlyUnfound&&selected?.id===r.id)selected=null;
  syncedChecklist(r,done);
  // Keep the 8.1 HQ state synchronized for individually mapped Story records.
  if(r.sourceId==='story'&&mode==='story'&&Number.isInteger(r.collectionSlot)){
