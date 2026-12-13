@@ -79,23 +79,22 @@
     },
     "smoke-products": {
       "activeIds": [
+        "smoke-products-gtamap-4",
         "smoke-products-kortz-center",
+        "smoke-products-gtamap-10",
+        "smoke-products-gtamap-11",
+        "smoke-products-gtamap-13",
         "smoke-products-vinewood-bowl",
         "smoke-products-gtamap-15",
-        "smoke-products-gtamap-16",
-        "smoke-products-west-mirror-drive",
-        "smoke-products-rockford-tennis",
-        "smoke-products-gtamap-24",
-        "smoke-products-cockingend-drive",
-        "smoke-products-fudge-lane",
-        "smoke-products-sandy-shores-senora"
+        "smoke-products-gtamap-19",
+        "smoke-products-gtamap-21",
+        "smoke-products-elysian-security-booth"
       ],
-      "checkedAtUtc": "2026-12-12T06:00:00.000Z",
-      "validUntilUtc": "2026-12-13T06:00:00.000Z",
-      "source": "https://gtadb.net/gta-online-map/smoke-on-the-water-products/",
+      "checkedAtUtc": "2026-12-13T06:00:00.000Z",
+      "validUntilUtc": "2026-12-14T06:00:00.000Z",
+      "source": "https://www.gtaboss.gg/gta-5-online/dailies",
       "confidence": "calculated_unconfirmed_in_game",
-      "sourceObservation": "GTADB current Dec 12 day-18 feed and GTA Boss agree on the ten selections. Projected marker coordinates map within 1.01 game units to ten existing permanent references, nearest alternatives over 500 units away. Not gameplay verified.",
-      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/dailies"
+      "sourceObservation": "December 13 daily selection matched to Atlas permanent references by numbered locations and districts. Not gameplay verified."
     },
     "cayo-stashes": {
       "activeIds": [
@@ -129,9 +128,9 @@
       "comparisonSource": "https://gtamap.io/gta-online/daily/junk-energy-skydives/"
     }
   },
-  "checkedAtUtc": "2026-12-13T13:57:09.716Z",
+  "checkedAtUtc": "2026-12-13T13:59:41.818Z",
   "status": "partial",
-  "notes": "7/9 refreshed for December 13. Older groups retain original expiry. Not gameplay verified.",
+  "notes": "8/9 groups, 34/44 current locations. Skydives retain prior expiry. Not gameplay verified.",
   "supportedGroups": [
     "cayo-chests",
     "gun-van",
