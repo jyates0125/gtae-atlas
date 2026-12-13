@@ -41,8 +41,8 @@ function init(){
  panel.append(about,spot,links);
  if(document.body.dataset.gallery==='vehicles5'){
   const settings=make('details','j100-vehicle-options');
-  settings.append(make('summary','','Showroom lighting & related tools'),panel);
-  tools.insertAdjacentElement('afterend',settings);
+  settings.append(make('summary','','Showroom lighting'),about,spot);
+  tools.insertAdjacentElement('afterend',settings);settings.insertAdjacentElement('afterend',panel);
  }else tools.insertAdjacentElement('afterend',panel);
  choose(current);
 }
