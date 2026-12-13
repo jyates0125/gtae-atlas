@@ -3,85 +3,79 @@
   "rotations": {
     "gun-van": {
       "activeIds": [
-        "gun-van-little-seoul-478-742"
+        "gun-van-gtamap-permanent-12"
       ],
-      "checkedAtUtc": "2026-12-12T06:00:00.000Z",
-      "validUntilUtc": "2026-12-13T06:00:00.000Z",
+      "checkedAtUtc": "2026-12-13T06:00:00.000Z",
+      "validUntilUtc": "2026-12-14T06:00:00.000Z",
       "source": "https://gtamap.io/gta-online/daily/gun-van/",
       "confidence": "calculated_unconfirmed_in_game",
-      "sourceObservation": "Private date-seeded calculator index 24; matches December 12 Little Seoul coordinates and source reports. Not gameplay verified.",
-      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/dailies"
+      "sourceObservation": "December 13 dated locations matched to existing Atlas XY references within two game units. Not gameplay verified."
     },
     "shipwreck": {
       "activeIds": [
-        "shipwreck-gtamap-permanent-7"
+        "shipwreck-gtamap-permanent-17"
       ],
-      "checkedAtUtc": "2026-12-12T06:00:00.000Z",
-      "validUntilUtc": "2026-12-13T06:00:00.000Z",
+      "checkedAtUtc": "2026-12-13T06:00:00.000Z",
+      "validUntilUtc": "2026-12-14T06:00:00.000Z",
       "source": "https://gtamap.io/gta-online/daily/shipwreck/",
       "confidence": "calculated_unconfirmed_in_game",
-      "sourceObservation": "Private day-18 table index 6; December 12 Banham Canyon beach coordinates match the existing record. Chumash is the comparison source's nearby label. Not gameplay verified.",
-      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/dailies"
+      "sourceObservation": "December 13 dated locations matched to existing Atlas XY references within two game units. Not gameplay verified."
     },
     "street-dealers": {
       "activeIds": [
-        "street-dealers-gtamap-permanent-45",
-        "street-dealers-gtamap-permanent-2",
-        "street-dealers-gtamap-permanent-21"
+        "street-dealers-gtamap-permanent-23",
+        "street-dealers-gtamap-permanent-9",
+        "street-dealers-cape-catfish-3729-4525"
       ],
-      "checkedAtUtc": "2026-12-12T07:00:00.000Z",
-      "validUntilUtc": "2026-12-13T07:00:00.000Z",
+      "checkedAtUtc": "2026-12-13T07:00:00.000Z",
+      "validUntilUtc": "2026-12-14T07:00:00.000Z",
       "source": "https://gtamap.io/gta-online/daily/street-dealers/",
       "confidence": "calculated_unconfirmed_in_game",
-      "sourceObservation": "Private date-seeded calculator indices 8,44,32; matched December 12 Fudge Lane, Thomson Scrapyard and Park View Diner coordinates. Not gameplay verified.",
-      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/dailies"
+      "sourceObservation": "December 13 dated locations matched to existing Atlas XY references within two game units. Not gameplay verified."
     },
     "ls-tags": {
       "activeIds": [
-        "ls-tags-gtamap-6",
-        "ls-tags-dec6-lago-zancudo-ron",
+        "ls-tags-gtamap-4",
+        "ls-tags-gtamap-11",
+        "ls-tags-legion-square",
         "ls-tags-gtamap-14",
-        "ls-tags-gtamap-17",
-        "ls-tags-dec9-2"
+        "ls-tags-gtamap-29"
       ],
-      "checkedAtUtc": "2026-12-12T06:00:00.000Z",
-      "validUntilUtc": "2026-12-13T06:00:00.000Z",
+      "checkedAtUtc": "2026-12-13T06:00:00.000Z",
+      "validUntilUtc": "2026-12-14T06:00:00.000Z",
       "source": "https://gtamap.io/gta-online/daily/ls-tags/",
       "confidence": "calculated_unconfirmed_in_game",
-      "sourceObservation": "December 12 dated coordinates and provider landmark set resolve all five existing IDs. Private table day 18 contains upstream zones which are not used as exact IDs. Not gameplay verified.",
-      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/dailies"
+      "sourceObservation": "December 13 dated locations matched to existing Atlas XY references within two game units. Not gameplay verified."
     },
     "cayo-chests": {
       "activeIds": [
-        "cayo-chest-8",
-        "cayo-chest-14"
+        "cayo-chest-9",
+        "cayo-chest-12"
       ],
-      "checkedAtUtc": "2026-12-12T06:00:00.000Z",
-      "validUntilUtc": "2026-12-13T06:00:00.000Z",
+      "checkedAtUtc": "2026-12-13T06:00:00.000Z",
+      "validUntilUtc": "2026-12-14T06:00:00.000Z",
       "source": "https://gtamap.io/gta-online/daily/treasure-chests/",
       "confidence": "calculated_unconfirmed_in_game",
-      "sourceObservation": "Private day-18 table indices 6,15 map to canonical IDs 8 and 14; matches both December 12 provider XYZ positions. Not gameplay verified.",
-      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/dailies"
+      "sourceObservation": "December 13 dated locations matched to existing Atlas XY references within two game units. Not gameplay verified."
     },
     "hidden-caches": {
       "activeIds": [
-        "hidden-caches-gtamap-5",
-        "hidden-caches-lago-zancudo-south",
-        "hidden-caches-gtamap-32",
+        "hidden-caches-gtamap-12",
+        "hidden-caches-gtamap-15",
+        "hidden-caches-dec9-5",
         "hidden-caches-raton-canyon-north",
-        "hidden-caches-gtamap-63",
-        "hidden-caches-gtamap-69",
-        "hidden-caches-gtamap-76",
-        "hidden-caches-gtamap-78",
-        "hidden-caches-gtamap-89",
-        "hidden-caches-gtamap-97"
+        "hidden-caches-gtamap-52",
+        "hidden-caches-gtamap-56",
+        "hidden-caches-gtamap-62",
+        "hidden-caches-gtamap-79",
+        "hidden-caches-gtamap-85",
+        "hidden-caches-gtamap-94"
       ],
-      "checkedAtUtc": "2026-12-12T06:00:00.000Z",
-      "validUntilUtc": "2026-12-13T06:00:00.000Z",
+      "checkedAtUtc": "2026-12-13T06:00:00.000Z",
+      "validUntilUtc": "2026-12-14T06:00:00.000Z",
       "source": "https://gtamap.io/gta-online/daily/hidden-caches/",
       "confidence": "calculated_unconfirmed_in_game",
-      "sourceObservation": "December 12 dated source provides ten exact coordinate matches with the existing catalog. Comparison source day-18 indices match the private table; no assumption that provider number equals canonical ID. Not gameplay verified.",
-      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/dailies"
+      "sourceObservation": "December 13 dated locations matched to existing Atlas XY references within two game units. Not gameplay verified."
     },
     "smoke-products": {
       "activeIds": [
@@ -105,15 +99,14 @@
     },
     "cayo-stashes": {
       "activeIds": [
-        "cayo-stash-4",
-        "cayo-stash-12"
+        "cayo-stash-1",
+        "cayo-stash-19"
       ],
-      "checkedAtUtc": "2026-12-12T06:00:00.000Z",
-      "validUntilUtc": "2026-12-13T06:00:00.000Z",
+      "checkedAtUtc": "2026-12-13T06:00:00.000Z",
+      "validUntilUtc": "2026-12-14T06:00:00.000Z",
       "source": "https://gtamap.io/gta-online/daily/buried-stashes/",
       "confidence": "calculated_unconfirmed_in_game",
-      "sourceObservation": "Private day-18 table indices 11,3 map to canonical IDs 12 and 4; matches both December 12 provider XYZ positions. Not gameplay verified.",
-      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/dailies"
+      "sourceObservation": "December 13 dated locations matched to existing Atlas XY references within two game units. Not gameplay verified."
     },
     "junk-skydives": {
       "activeIds": [
@@ -136,9 +129,9 @@
       "comparisonSource": "https://gtamap.io/gta-online/daily/junk-energy-skydives/"
     }
   },
-  "checkedAtUtc": "2026-12-12T07:00:00.000Z",
-  "status": "current-groups-calculated-not-gameplay-verified",
-  "notes": "9/9 current groups, 44/44 selected; calculated and dated-source-assisted, not gameplay verified.",
+  "checkedAtUtc": "2026-12-13T13:57:09.716Z",
+  "status": "partial",
+  "notes": "7/9 refreshed for December 13. Older groups retain original expiry. Not gameplay verified.",
   "supportedGroups": [
     "cayo-chests",
     "gun-van",
