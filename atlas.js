@@ -620,6 +620,12 @@ function drawGameplayGlyph(r,x,y,cache,selected=false){
  if(done){ctx.globalAlpha=1;ctx.beginPath();ctx.moveTo(15,19);ctx.lineTo(18,22);ctx.lineTo(24,15);ctx.lineWidth=4;ctx.strokeStyle='#1b112b';ctx.stroke();ctx.lineWidth=2;ctx.strokeStyle='#91e3b0';ctx.stroke();}
  ctx.restore();return true;
 }
+function quickLegendRow(key,title,detail,on,toggle,focus,color){
+ const row=document.createElement('div');row.className='legend-row j4730-quick-row';row.dataset.legendKey=key;
+ const b=btn(title,toggle,'legend-choice');if(!focus&&/No mapped|Not mapped/.test(detail))b.disabled=true;b.setAttribute('aria-pressed',String(on));const glyph=document.createElement('i');glyph.className='legend-symbol j4730-flat-symbol';glyph.style.color=color;glyph.append(paintGlyph(elarioLegendGlyph(key),color));b.prepend(glyph);
+ if(key==='media-sticks'&&detail)detail='35 possible locations · includes search areas';if(detail){const small=document.createElement('small');small.className='j4730-legend-state';small.textContent=detail;b.append(small)}
+ row.append(b);if(focus)row.append(btn('Map',focus,'legend-only'));return row;
+}
 for(const [key,title] of Object.entries(onlineSetNames)){
  if(!GAMEPLAY_COLLECTIONS.some(row=>row[0]===key))GAMEPLAY_COLLECTIONS.push([key,title,/(?!)/]);
  ONLINE_COLLECTION_KEYS.add(key);
@@ -629,12 +635,6 @@ for(const layer of NAMED_LAYERS){
   const original=layer[2];
   layer[2]=r=>game==='5'&&mode==='online'?(layer[0]==='ceo-offices'?['gtadb-5-L157','gtadb-5-L377','gtadb-5-L353','gtadb-5-L429'].includes(r.id):r.businessKey===layer[0]):original(r);
  }
-}
-function quickLegendRow(key,title,detail,on,toggle,focus,color){
- const row=document.createElement('div');row.className='legend-row j4730-quick-row';row.dataset.legendKey=key;
- const b=btn(title,toggle,'legend-choice');if(!focus&&/No mapped|Not mapped/.test(detail))b.disabled=true;b.setAttribute('aria-pressed',String(on));const glyph=document.createElement('i');glyph.className='legend-symbol j4730-flat-symbol';glyph.style.color=color;glyph.append(paintGlyph(elarioLegendGlyph(key),color));b.prepend(glyph);
- if(key==='media-sticks'&&detail)detail='35 possible locations · includes search areas';if(detail){const small=document.createElement('small');small.className='j4730-legend-state';small.textContent=detail;b.append(small)}
- row.append(b);if(focus)row.append(btn('Map',focus,'legend-only'));return row;
 }
 function seasonalLegendDetail(id,count,eligible,status){
  const slots=id==='snowmen'?25:200;
