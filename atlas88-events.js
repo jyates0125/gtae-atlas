@@ -94,9 +94,9 @@ function install(){const home=$('sidebar')||document.querySelector('.j87-daily-m
   const tryFocus=()=>{
    if(search.value!==requestedRule.name||category!=='all'||document.hidden)return;
    const bridge=window.JuraAtlasEventLocations;
-   const dated=statusFor(requestedRule).status==='available-feed';
+   const dated=requestedRule.kind==='rotation';
    const ready=bridge&&bridge.count(requestedRule)>0&&(!dated||bridge.availableCount(requestedRule)>0);
-   if(guideOnly||(++attempts>=40)||(reviewedReady&&ready)){locate(requestedRule);if(extra){extra.open=true;$('sidebar')?.classList.remove('mobile-collapsed')}return}
+   if(guideOnly||(++attempts>=80)||(reviewedReady&&ready)){locate(requestedRule);if(extra){extra.open=true;$('sidebar')?.classList.remove('mobile-collapsed')}return}
    setTimeout(tryFocus,500);
   };setTimeout(tryFocus,100);
  }
