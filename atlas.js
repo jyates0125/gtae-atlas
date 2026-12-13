@@ -619,6 +619,53 @@ function seasonalLegendDetail(id,count,eligible,status){
  const state=status.seasonUpcoming?'Upcoming':status.seasonEnded?'Season ended':status.awaitingSeason?'Winter dates pending':status.status==='closed'?'Off on this device':status.status==='complete'?'Completed':status.status==='possible'?'Season selected · '+eligible+' eligible':'Season unconfirmed';
  return count+' mapped refs · '+slots+' checklist slots · '+state;
 }
+function frameMapRows(points){
+ if(!points.length)return;
+ const xs=points.map(r=>r.x),ys=points.map(r=>r.y),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
+ camera.x=(x0+x1)/2;camera.y=(y0+y1)/2;
+ const fit=Math.min(Math.max(80,width-138)/Math.max(1,x1-x0),Math.max(80,height-264)/Math.max(1,y1-y0));
+ camera.z=clamp(points.length===1?Math.max(3.4,camera.z):Math.log2(32*fit),MIN_Z,MAX_Z);
+ selected=points.length===1?points[0]:null;
+}
+function returnToAtlasMap(){
+ requestAnimationFrame(()=>document.querySelector('.map-wrap')?.scrollIntoView({block:'center',behavior:'smooth'}));
+}
+function focusMappedPlaces(rows,label){
+ const cache=activityCache(),visible=rows.filter(r=>activityPinVisible(r,cache)&&passesRecordFilters(r));
+ if(!visible.length){toast('No visible pins. Check unverified, favorites and found filters.');return}
+ dropEventFocus();eventFocusIds=new Set(visible.map(r=>r.id));eventFocusName=label;showPins=true;page=0;
+ frameMapRows(visible);showTab('Find');render();returnToAtlasMap();
+}
+const LEONIDA_PLACES=[
+ ['airfields','Airfields & airports','transport',/\b(?:airfield|airport|airstrip)\b/i],
+ ['marinas','Marinas & boatyards','marina',/\b(?:marina|boat ?yard)\b/i],
+ ['medical','Hospitals & medical centers','government',/\b(?:hospital|medical cent(?:er|re))\b/i],
+ ['stations','Police & sheriff stations','government',/\b(?:police (?:station|department)|sheriff)\b/i],
+ ['racing','Raceways & speedways','leisure',/\b(?:raceway|racetrack|speedway)\b/i],
+ ['nightlife','Nightclubs','food',/\bnight ?club\b/i],
+ ['lighthouses','Lighthouses','marina',/\blighthouse$/i],
+ ['piers','Piers','marina',/\bpier$/i],
+ ['stadiums','Stadiums & arenas','leisure',/\b(?:stadium|arena)$/i],
+ ['theaters','Theaters & amphitheaters','leisure',/\b(?:amphi)?theat(?:er|re)$/i],
+ ['museums','Museums','landmark',/\bmuseum(?: of art)?$/i],
+ ['fire-stations','Fire stations','government',/\bfire station$/i]
+];
+function leonidaMatches(rows,pattern){
+ return rows.filter(r=>r.game==='6'&&r.id?.startsWith('gtadb-6-')&&pattern.test(r.name.split(',')[0])&&Number.isFinite(r.x)&&Number.isFinite(r.y));
+}
+function renderLeonidaPlaces(root,rows,query){
+ const group=document.createElement('details');group.dataset.group='Leonida places';group.className='legend-group j4730-gameplay-group';
+ group.open=!!query||(legendOpenStates.get(legendDisclosureKey(group.dataset.group))??true);
+ const title=document.createElement('summary');title.textContent='Leonida places · provisional';group.append(title);
+ for(const [id,label,glyph,pattern] of LEONIDA_PLACES){
+  const found=leonidaMatches(rows,pattern);
+  if(!found.length||query&&!(label+' '+id).toLowerCase().includes(query)&&!found.some(r=>r.name.toLowerCase().includes(query)))continue;
+  const on=eventFocusName===label,focus=()=>focusMappedPlaces(found,label);
+  const row=quickLegendRow(glyph,label,found.length+' mapped · gameplay unconfirmed',on,()=>{if(on){dropEventFocus();selected=null;page=0;render()}else focus()},focus,CATEGORIES[glyph][1]);
+  row.dataset.legendKey='vi-'+id;group.append(row);
+ }
+ if(group.childElementCount>1)root.append(group);
+}
 function renderGameplayLegend(root,rows,query){
  const C=window.JuraConditions;if(!C)return;
  const groups=[['Businesses',GAMEPLAY_BUSINESSES],['Daily activities',GAMEPLAY_EVENTS.slice(0,9)],['Seasonal events',GAMEPLAY_EVENTS.slice(9)]];
@@ -632,7 +679,7 @@ function renderGameplayLegend(root,rows,query){
     const layer=NAMED_LAYERS.find(l=>l[0]===id);if(!layer)continue;
     const label=layer[1].replace(/^\S+\s+/,'');if(!matchesQuery(label,id))continue;
     const found=rows.filter(layer[2]);const on=isOnlineCleanView()?onlineSelectedLayers.has('named:'+id):found.length>0&&!namedHidden().has(id)&&found.some(r=>enabled().has(r.category));
-    const focus=found.length?()=>{dropEventFocus();eventFocusIds=new Set(found.map(r=>r.id));eventFocusName=label;showPins=true;page=0;showTab('Find');render()}:null;
+    const focus=found.length?()=>focusMappedPlaces(found,label):null;
     group.append(quickLegendRow(id,label,found.length?found.length+' mapped references':'No mapped references',on,()=>{if(found.length)updateNamedLayerVisibility([id],!on);else toast('No mapped references yet.')},focus,gameplayGlyphColor(id)));continue;
    }
    const rule=C.BY_ID[id];if(!rule||!matchesQuery(rule.name,id))continue;
@@ -641,7 +688,7 @@ function renderGameplayLegend(root,rows,query){
    const approximate=eligible.filter(isApproximateRotationReference).length;
    const detail=id==='slashers'?(status.seasonUpcoming?'Upcoming':status.seasonEnded?'Season ended':eligibleSlasherZones(cache).length+' eligible search areas · approximate'):(id==='pumpkins'||id==='snowmen')?seasonalLegendDetail(id,found.length,eligible.length,status):feed?(island?feed.active.size+' dated · Cayo island map':eligible.length+'/'+rule.today+' mapped · calculated'+(approximate?' · '+approximate+' approximate':'')):status.status==='closed'?'Inactive':rule.kind==='rotation'?'Unconfirmed · '+rule.today+' expected':found.length?'Not confirmed active':'No current mapped evidence';
    const on=isOnlineCleanView()?(onlineSelectedLayers.has('event:'+id)||(automaticDailyLayers&&found.some(r=>defaultDailyRecord(r,cache)))):!eventHidden.has(id)&&(id==='slashers'||found.some(r=>enabled().has(r.category)));
-   const focus=island?()=>{location.href=id==='cayo-chests'?'./heist-cayo-perico.html#j4740-chests':'./heist-cayo-perico.html#j4740-stashes'}:()=>{eventHidden.delete(id);showPins=true;const result=bridge?.focus(rule,{center:true});if(!result?.available)toast(id==='slashers'?'Check Halloween, game time and session conditions.':'No current eligible map pins. See activity details for evidence.');};
+   const focus=island?()=>{location.href=id==='cayo-chests'?'./heist-cayo-perico.html#j4740-chests':'./heist-cayo-perico.html#j4740-stashes'}:()=>{const result=bridge?.focus(rule,{center:true});if(result?.available)returnToAtlasMap();else if(result?.filtered)toast('No pins match your filters. Check Favorites only, Hide found or unverified locations.');else toast(id==='slashers'?'Check Halloween, game time and session conditions.':'No current eligible map pins. See activity details for evidence.');};
    group.append(quickLegendRow(id,id==='hidden-caches'?'Hidden Caches · Los Santos underwater':rule.name,detail,on,()=>{if(island){focus();return}if(onlineCleanView){setOnlineLayers(['event:'+id],!on);return}dropEventFocus();if(on)eventHidden.add(id);else{eventHidden.delete(id);showPins=true;const cats=active[filterScope()];if(cats)for(const r of found)cats.add(r.category);const hidden=namedHidden();for(const r of found)for(const [key,,pred] of NAMED_LAYERS)if(pred(r))hidden.delete(key);hiddenNamed[namedScope()]=[...hidden];store('jura62-named-layers',hiddenNamed)}page=0;render()},focus,gameplayGlyphColor(id)));
   }
   if(group.childElementCount>1)root.append(group);
@@ -661,7 +708,7 @@ function datedMainlandMarker(r,cache){
 function defaultDailyRecord(r,cache){return datedMainlandMarker(r,cache)&&!conditionForRecord(r,cache)?.hide;}
 function defaultDailyLayerKeys(rows,cache){return [...new Set(rows.filter(r=>defaultDailyRecord(r,cache)).map(r=>'event:'+r.activityId))];}
 function todayFocusRows(rows,cache){
- return rows.filter(r=>datedMainlandMarker(r,cache)&&!conditionForRecord(r,cache)?.hide&&(showUnverified||!r.uncertain)&&(!onlyUnfound||!progress[doneKey(r)]));
+ return rows.filter(r=>datedMainlandMarker(r,cache)&&!conditionForRecord(r,cache)?.hide&&passesRecordFilters(r));
 }
 function renderTodayFocusControl(root,rows){
  const cache=activityCache(),available=todayFocusRows(rows,cache),on=eventFocusName===TODAY_FOCUS_NAME;
@@ -685,18 +732,19 @@ function renderLegend(){
  if(isOnlineCleanView())counts.collectible=rows.filter(r=>r.category==='collectible'&&!r.activityId&&!gameplayCollectionKey(r)).length;
  const root=$('legend');rememberLegendDisclosure();root.replaceChildren();const chosen=enabled();
  const query=($('j4730-legend-search')?.value||'').trim().toLowerCase(),online=game==='5'&&mode==='online';root.dataset.scope=filterScope();root.dataset.searching=String(!!query);
+ if(game==='6')renderLeonidaPlaces(root,rows,query);
  if(online){renderTodayFocusControl(root,rows);renderGameplayLegend(root,rows,query);}
  if(game==='5'){
  const group=document.createElement('details');group.className='legend-group j4730-gameplay-group';group.dataset.group='Collectible types';group.open=!!query||(legendOpenStates.get(legendDisclosureKey('Collectible types'))??false);const summary=document.createElement('summary');summary.textContent='Collectible types';group.append(summary);
  if(online)seasonalControls(group,query);
- for(const [key,title] of GAMEPLAY_COLLECTIONS){if(!collectionApplies(key,mode)||query&&!(title+' '+key).toLowerCase().includes(query))continue;const found=rows.filter(r=>gameplayCollectionKey(r)===key);if(!found.length){const extra=mode==='story'&&!sourceEnabled['story-extra']&&(sourceRecords['story-extra']||[]).filter(r=>gameplayCollectionKey(r)===key);if(extra?.length){const enable=()=>{sourceEnabled['story-extra']=true;store('jura55-source-visible',sourceEnabled);revealSourceCategories(sourceRecords['story-extra']);renderSources();render()};group.append(quickLegendRow(key,title,extra.length+' provisional refs · layer off',false,enable,null,gameplayGlyphColor(key)))}else{const row=quickLegendRow(key,title,collectionCoverage(key,0),false,()=>{},null,gameplayGlyphColor(key));row.querySelector('button').disabled=true;group.append(row)}continue}const on=isOnlineCleanView()?onlineSelectedLayers.has('collection-type:'+key):eventFocusName===title,focus=()=>{if(game==='5'&&mode==='online'&&onlineCleanView){setOnlineLayers(['collection-type:'+key],!on);return}if(on){dropEventFocus();page=0;render();return}dropEventFocus();eventFocusIds=new Set(found.map(r=>r.id));eventFocusName=title;showPins=true;page=0;showTab('Find');render()};group.append(quickLegendRow(key,title,key==='hidden-packages'&&mode==='story'?found.length+' references · may overlap':found.every(r=>r.sourceId==='story-extra')?found.length+' provisional refs':collectionCoverage(key,found.length),on,focus,focus,gameplayGlyphColor(key)));}
+ for(const [key,title] of GAMEPLAY_COLLECTIONS){if(!collectionApplies(key,mode)||query&&!(title+' '+key).toLowerCase().includes(query))continue;const found=rows.filter(r=>gameplayCollectionKey(r)===key);if(!found.length){const extra=mode==='story'&&!sourceEnabled['story-extra']&&(sourceRecords['story-extra']||[]).filter(r=>gameplayCollectionKey(r)===key);if(extra?.length){const enable=()=>{sourceEnabled['story-extra']=true;store('jura55-source-visible',sourceEnabled);revealSourceCategories(sourceRecords['story-extra']);renderSources();render()};group.append(quickLegendRow(key,title,extra.length+' provisional refs · layer off',false,enable,null,gameplayGlyphColor(key)))}else{const row=quickLegendRow(key,title,collectionCoverage(key,0),false,()=>{},null,gameplayGlyphColor(key));row.querySelector('button').disabled=true;group.append(row)}continue}const on=isOnlineCleanView()?onlineSelectedLayers.has('collection-type:'+key):eventFocusName===title,focus=()=>{if(game==='5'&&mode==='online'&&onlineCleanView){setOnlineLayers(['collection-type:'+key],!on);return}if(on){dropEventFocus();page=0;render();return}dropEventFocus();eventFocusIds=new Set(found.map(r=>r.id));eventFocusName=title;showPins=true;page=0;showTab('Find');render()};group.append(quickLegendRow(key,title,key==='hidden-packages'&&mode==='story'?found.length+' references · may overlap':found.every(r=>r.sourceId==='story-extra')?found.length+' provisional refs':collectionCoverage(key,found.length),on,focus,()=>focusMappedPlaces(found,title),gameplayGlyphColor(key)));}
  if(group.childElementCount>1)root.append(group);
  }
  const ordered=game==='5'?[LEGEND_GROUPS[1],LEGEND_GROUPS[3],LEGEND_GROUPS[2],LEGEND_GROUPS[0]]:[['Gameplay & collectibles',VI_GAMEPLAY_CATEGORIES],['Shops & services · verify use',['gunstore','modshop','dealer','fuel','safehouse','marina','garage_site','business_site','shop','food','hotel','leisure']],['Explore world · reference locations',['landmark','nature','transport','government','industry','utility','office','other']]];
  const firstGroup=ordered.find(([,keys])=>keys.some(k=>counts[k]))?.[0];
  if(game==='6'&&!query){const pick=btn('Gameplay pins only',()=>{dropEventFocus();active[filterScope()]=new Set(VI_GAMEPLAY_CATEGORIES);showPins=true;page=0;render();announce('Gameplay categories selected. Only available source-reported or saved locations are shown.');},'j4730-today-focus');pick.id='j4748-vi-gameplay';root.append(pick);const note=document.createElement('small');note.className='j4730-today-note';note.textContent='Gameplay first. Reported activities and personal checklists do not imply verified map coordinates. Open world reference categories when needed.';root.append(note);}
  for(const [name,keys] of ordered){if(!keys.some(k=>counts[k]))continue;
-  const group=document.createElement('details');group.className='legend-group';group.dataset.group=name;group.open=!!query||(legendOpenStates.get(legendDisclosureKey(name))??(!online&&name===firstGroup));
+  const group=document.createElement('details');group.className='legend-group';group.dataset.group=name;group.open=!!query||(legendOpenStates.get(legendDisclosureKey(name))??(game!=='6'&&!online&&name===firstGroup));
   const summary=document.createElement('summary');summary.textContent=name;group.append(summary);
   for(const cat of keys){if(!counts[cat])continue;const [title,color]=CATEGORIES[cat],on=isOnlineCleanView()?onlineSelectedLayers.has('category:'+cat):chosen.has(cat);if(query&&!(title+' '+cat).toLowerCase().includes(query))continue;
    const row=document.createElement('div');row.className='legend-row';row.dataset.legendKey=cat;
@@ -789,19 +837,27 @@ function routeReadyRecords(){const cache=activityCache();return routeRecords().f
 function toggleRoute(r){routes[routeScope()]=routeIds().includes(r.id)?routeIds().filter(id=>id!==r.id):[...routeIds(),r.id];persist();render();updateSelected()}
 function toggleFound(r){
  const done=!progress[doneKey(r)], oldRoute=routeIds().slice();progress[doneKey(r)]=done;
- if(done){
+ if(done&&oldRoute.includes(r.id)){
   const lookup=new Map(records().map(p=>[p.id,p]));
-  const unfinished=oldRoute.filter(id=>id!==r.id).map(id=>lookup.get(id)).filter(p=>p&&!progress[doneKey(p)]);
-  if(unfinished.length>1&&window.JuraRoutePlanner){
-   const origin=currentRouteStart()||r;
-   routes[routeScope()]=window.JuraRoutePlanner.plan(origin,unfinished).stops.map(p=>p.id);
-  }else routes[routeScope()]=unfinished.map(p=>p.id);
+  // Only reroute available stops. Keep paused and unloaded IDs in their slots.
+  const cache=activityCache();
+  const remaining=oldRoute.filter(id=>id!==r.id&&(!lookup.has(id)||!progress[doneKey(lookup.get(id))]));
+  const ready=remaining.filter(id=>lookup.has(id)&&!conditionForRecord(lookup.get(id),cache)?.hide);
+  const activeIds=new Set(ready);
+  let ordered=ready;
+  if(ready.length>1&&window.JuraRoutePlanner){
+   const planned=window.JuraRoutePlanner.plan(currentRouteStart()||r,ready.map(id=>lookup.get(id))).stops.map(p=>p.id);
+   const included=new Set(planned);
+   if(included.size===planned.length&&planned.every(id=>activeIds.has(id)))ordered=planned.concat(ready.filter(id=>!included.has(id)));
+  }
+  let i=0;
+  routes[routeScope()]=remaining.map(id=>activeIds.has(id)?ordered[i++]:id);
   // Invalidate an old road/line overlay: the old plan includes completed stops.
   navPlan=null;navPlanScope=null;
   if(onlyUnfound&&selected?.id===r.id)selected=null;
   // Guide a hunt to the next remaining routed target.
-  if(routeIds().length&&onlyUnfound){selected=lookup.get(routeIds()[0])||null;}
- }
+  if(onlyUnfound)selected=lookup.get(ordered[0])||null;
+ }else if(done&&onlyUnfound&&selected?.id===r.id)selected=null;
  syncedChecklist(r,done);
  // Keep the 8.1 HQ state synchronized for individually mapped Story records.
  if(r.sourceId==='story'&&mode==='story'&&Number.isInteger(r.collectionSlot)){
@@ -846,7 +902,7 @@ function renderSpecial(which){
  const data=specialized(which.toLowerCase());const openGroups=new Set([...root.querySelectorAll('details[open][data-collection]')].map(el=>el.dataset.collection));root.replaceChildren();
  const count=$(which==='Collections'?'collectionCount':'vehicleCount');count.textContent=data.length?`${data.length.toLocaleString()} saved / licensed coordinate records`:'No mapped records for this category';
  if(!data.length){const note=document.createElement('p');note.className='hint';note.textContent=which==='Collections'?'GTADB landmarks do not include complete collectible sets. Add your own pin or import a permitted coordinate pack. Do not mistake landmarks for collectibles.':'GTADB landmarks are not verified vehicle spawn positions. Add a personal spawn or import a properly licensed source dataset.';root.append(note);return}
- if(which==='Collections'&&game==='5'&&mode==='online'){
+ if(which==='Collections'&&game==='5'){
   const buckets=new Map();
   for(const r of data){
    const key=gameplayCollectionKey(r)||r.activityId||'other';
@@ -856,8 +912,14 @@ function renderSpecial(which){
   for(const [key,items] of buckets){
    const section=document.createElement('details'),heading=document.createElement('summary');
    const title=GAMEPLAY_COLLECTIONS.find(v=>v[0]===key)?.[1]||window.JuraConditions?.BY_ID?.[key]?.name||'Other collectibles';
-   section.dataset.collection=key;heading.textContent=title+' · '+items.length;section.append(heading);
-   section.addEventListener('toggle',()=>{if(section.open&&section.childElementCount===1)for(const r of items)section.append(card(r))});
+   const found=items.filter(r=>progress[doneKey(r)]).length;
+   section.dataset.collection=key;heading.textContent=title+' · '+found+'/'+items.length+' found';section.append(heading);
+   section.addEventListener('toggle',()=>{if(section.open&&section.childElementCount===1){
+    const mapSet=btn('Map this set',()=>focusMappedPlaces(items,title),'primary');
+    mapSet.setAttribute('aria-label','Map '+title);
+    section.append(mapSet);
+    for(const r of items)section.append(card(r));
+   }});
    root.append(section);section.open=openGroups.has(key);
   }
   return;
@@ -1117,11 +1179,23 @@ function drawCoordinateTarget(){if(!coordinateTarget||coordinateTarget.game!==ga
 function draw(){if(!width||!height)return;syncCanvasBacking();tileUsed.clear();ctx.setTransform(dpr,0,0,dpr,0,0);ctx.fillStyle='#163441';ctx.fillRect(0,0,width,height);ctx.save();ctx.strokeStyle='#294a56';ctx.lineWidth=1;for(let x=0;x<width;x+=96){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,height);ctx.stroke()}for(let y=0;y<height;y+=96){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(width,y);ctx.stroke()}ctx.restore();drawTiles();drawActivityZones();drawRoute();drawMarkers();drawCoordinateTarget();if(window.teamJuraNav?.getDimension()==="3d")window.teamJuraNav.refresh();trimTileStore()}
 const pointers=new Map();let gesture=null;
 function position(e){const r=canvas.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}}
-canvas.addEventListener('pointerdown',e=>{canvas.setPointerCapture(e.pointerId);pointers.set(e.pointerId,{...position(e),start:position(e)});canvas.classList.add('dragging');if(pointers.size===2){const ps=[...pointers.values()];gesture={distance:Math.hypot(ps[0].x-ps[1].x,ps[0].y-ps[1].y),zoom:camera.z};}else gesture=null});
+// Keep a drag that starts on Leonida's canvas out of native pull-to-refresh.
+if(canvas.closest?.('[data-start-world="6"]')){
+ canvas.addEventListener('touchmove',e=>{if(e.cancelable&&pointers.size)e.preventDefault()},{passive:false});
+}
+canvas.addEventListener('pointerdown',e=>{try{canvas.setPointerCapture(e.pointerId)}catch{}pointers.set(e.pointerId,{...position(e),start:position(e)});canvas.classList.add('dragging');if(pointers.size>1)for(const point of pointers.values())point.multi=true;if(pointers.size===2){const ps=[...pointers.values()];gesture={distance:Math.hypot(ps[0].x-ps[1].x,ps[0].y-ps[1].y),zoom:camera.z};}else gesture=null});
 canvas.addEventListener('pointermove',e=>{if(!pointers.has(e.pointerId))return;const last=pointers.get(e.pointerId),p=position(e),dx=p.x-last.x,dy=p.y-last.y;last.x=p.x;last.y=p.y;last.travel=(last.travel||0)+Math.hypot(dx,dy);
  if(pointers.size===1){camera.x-=dx/scale();camera.y+=dy/scale();schedulePaint()}else if(pointers.size===2&&gesture){const ps=[...pointers.values()],distance=Math.hypot(ps[0].x-ps[1].x,ps[0].y-ps[1].y);if(distance>2&&gesture.distance>2){camera.z=clamp(gesture.zoom+Math.log2(distance/gesture.distance),MIN_Z,MAX_Z);schedulePaint()}}});
-function endPointer(e){const p=pointers.get(e.pointerId);if(!p)return;const wasSingle=pointers.size===1;const spot=position(e);pointers.delete(e.pointerId);if(!pointers.size)canvas.classList.remove('dragging');if(wasSingle&&(p.travel||0)<7)tapMap(spot);if(pointers.size<2)gesture=null}
-canvas.addEventListener('pointerup',endPointer);canvas.addEventListener('pointercancel',e=>{pointers.delete(e.pointerId);if(!pointers.size)canvas.classList.remove('dragging');gesture=null});
+function endPointer(e){const p=pointers.get(e.pointerId);if(!p)return;const wasSingle=pointers.size===1;const spot=position(e);pointers.delete(e.pointerId);if(!pointers.size)canvas.classList.remove('dragging');if(wasSingle&&!p.multi&&(p.travel||0)<7&&Math.hypot(spot.x-p.start.x,spot.y-p.start.y)<7)tapMap(spot);if(pointers.size<2)gesture=null}
+canvas.addEventListener('pointerup',endPointer);
+function clearMapPointer(e){
+ if(!pointers.delete(e.pointerId))return;
+ if(!pointers.size)canvas.classList.remove('dragging');
+ gesture=null;
+}
+canvas.addEventListener('pointercancel',clearMapPointer);
+canvas.addEventListener('lostpointercapture',clearMapPointer);
+window.addEventListener('blur',()=>{pointers.clear();gesture=null;canvas.classList.remove('dragging')});
 canvas.addEventListener('wheel',e=>{e.preventDefault();const p=position(e);zoomBy(e.deltaY<0?.28:-.28,p.x,p.y)},{passive:false});
 canvas.addEventListener('keydown',e=>{if(e.key==='+'||e.key==='='){zoomBy(.45);e.preventDefault()}else if(e.key==='-'){zoomBy(-.45);e.preventDefault()}else if(e.key.startsWith('Arrow')){const step=150/scale();if(e.key==='ArrowLeft')camera.x-=step;if(e.key==='ArrowRight')camera.x+=step;if(e.key==='ArrowUp')camera.y+=step;if(e.key==='ArrowDown')camera.y-=step;schedulePaint();e.preventDefault()}});
 function tapMap(p){if(chooseRouteStartMode){let match=null;for(let i=hitRegions.length-1;i>=0;i--){const h=hitRegions[i];if(h.record&&Math.hypot(h.x-p.x,h.y-p.y)<=h.r){match=h.record;break}}const at=match||fromScreen(p.x,p.y);setRouteStart({x:at.x,y:at.y,name:match?.name||'Selected map position'});showTab('Route');return}if(addPinMode){addPinMode=false;const at=fromScreen(p.x,p.y);let name=prompt('Name this pin:');if(!name||!name.trim()){toast('Pin creation cancelled.');return}name=name.trim().slice(0,120);const r={id:'user-'+game+'-'+Date.now(),game,name,x:at.x,y:at.y,tags:[],category:pendingPinCategory,scope:game==='6'?'vi':mode,source:'My saved location',uncertain:false};personal.push(r);persist();active[filterScope()]=null;choosePlace(r);render();showTab(pendingPinCategory==='collectible'?'Collections':pendingPinCategory==='vehicle'?'Vehicles':'Pins');toast('Saved location placed on the map: '+name);return}
@@ -1373,20 +1447,30 @@ window.JuraAtlasEventLocations=Object.freeze({
  availableCount:rule=>{if(game!=='5'||mode!=='online')return 0;const cache=activityCache();return records().filter(r=>matchesEventResearch(rule,r)&&activityPinVisible(r,cache)).length;},
  focus:(rule,{center=false}={})=>{
   if(game!=='5'||mode!=='online')return {count:0};
-  eventHidden.delete(rule.id);showPins=true;
+  // Preview eligibility before changing a visitor's current focus or camera.
+  const wasHidden=eventHidden.delete(rule.id);
   if(rule.id==='slashers'){
+   const zones=eligibleSlasherZones(activityCache());
+   if(center&&!zones.length){
+    if(wasHidden)eventHidden.add(rule.id);
+    return {count:window.JuraConditions.SLASHER_ZONES.length,available:0};
+   }
    setOnlineLayers(['event:slashers'],true);
-   const zones=slasherZones();
-   return {count:window.JuraConditions.SLASHER_ZONES.length,available:zones.length};
+   return {count:window.JuraConditions.SLASHER_ZONES.length,available:slasherZones().length};
   }
   const found=records().filter(r=>matchesEventResearch(rule,r));
+  const cache=activityCache(),available=found.filter(r=>activityPinVisible(r,cache)&&passesRecordFilters(r));
+  if(center&&!available.length){
+   if(wasHidden)eventHidden.add(rule.id);
+   return {count:found.length,available:0,filtered:found.some(r=>activityPinVisible(r,cache))};
+  }
+  showPins=true;
   if(!found.length){dropEventFocus();page=0;render();return {count:0}}
   eventFocusIds=new Set(found.map(r=>r.id));eventFocusName=String(rule.name||rule.id).slice(0,120);
   if(selected&&!eventFocusIds.has(selected.id))selected=null;
-  const cache=activityCache(),available=found.filter(r=>activityPinVisible(r,cache));
   // An explicit search may center the sole currently eligible location, but
   // never select an expired reference or collapse the mobile event legend.
-  if(center&&available.length===1){const place=available[0];selected=place;camera.x=place.x;camera.y=place.y;camera.z=clamp(Math.max(3.4,camera.z),MIN_Z,MAX_Z);}
+  if(center&&available.length)frameMapRows(available);
   page=0;showTab('Find');render();
   return {count:found.length,available:available.length};
  },
@@ -1469,7 +1553,7 @@ function init(){
   const drawer=$('atlasFilterDrawer');
   $('sidebar').classList.remove('mobile-collapsed');
   if(drawer)drawer.open=true;
-  const target=game==='6'?'Gameplay & collectibles':'Collectible types';
+  const target=game==='6'?'Leonida places':'Collectible types';
   const group=[...$('legend').querySelectorAll('details[data-group]')].find(d=>d.dataset.group===target);
   if(group)group.open=true;
   requestAnimationFrame(()=>{const dest=group||drawer;if(dest){dest.style.scrollMarginTop='88px';dest.scrollIntoView({block:'start',behavior:'smooth'})}});
