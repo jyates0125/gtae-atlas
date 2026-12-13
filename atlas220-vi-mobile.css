@@ -192,16 +192,15 @@ body[data-start-world="6"] .j220-map-back{display:none}
  }
 }
 
-/* A native page-scroll surface outside the canvas pointer capture. */
-.vi-page-grip{display:none}
-@media (pointer:coarse) and (max-width:1024px){
- body[data-start-world="6"] .map-wrap>.vi-page-grip{
-  position:absolute;left:0;top:50%;transform:translateY(-50%);z-index:6;
-  display:flex;align-items:center;justify-content:center;gap:6px;
-  width:40px;height:clamp(88px,22%,120px);border:1px solid #ffda9366;
-  border-left:0;border-radius:0 16px 16px 0;background:#101b30de;color:#ffe2a9;
-  font:700 12px/1 system-ui;letter-spacing:.05em;writing-mode:vertical-rl;
-  touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;
+/* Let drags through blank toolbar space reach the map. Keep interactive targets live. */
+@media (pointer:coarse){
+ body[data-start-world="6"] .map-wrap :is(.maptop,.maptitle,.mapcontrols,.map-actions,.zoom,.jura-nav-bar,.jura-brand-map,.map-status){
+  pointer-events:none!important;
  }
- .vi-page-grip span{writing-mode:horizontal-tb;font-size:20px}
+ body[data-start-world="6"] .map-wrap :is(.maptop,.map-actions,.zoom,.jura-nav-bar) :is(button,a,select,input,label,summary,[role="button"]){
+  pointer-events:auto!important;
+ }
+ body[data-start-world="6"] #atlasCanvas{
+  touch-action:none!important;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;
+ }
 }

@@ -1159,6 +1159,10 @@ function drawCoordinateTarget(){if(!coordinateTarget||coordinateTarget.game!==ga
 function draw(){if(!width||!height)return;syncCanvasBacking();tileUsed.clear();ctx.setTransform(dpr,0,0,dpr,0,0);ctx.fillStyle='#163441';ctx.fillRect(0,0,width,height);ctx.save();ctx.strokeStyle='#294a56';ctx.lineWidth=1;for(let x=0;x<width;x+=96){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,height);ctx.stroke()}for(let y=0;y<height;y+=96){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(width,y);ctx.stroke()}ctx.restore();drawTiles();drawActivityZones();drawRoute();drawMarkers();drawCoordinateTarget();if(window.teamJuraNav?.getDimension()==="3d")window.teamJuraNav.refresh();trimTileStore()}
 const pointers=new Map();let gesture=null;
 function position(e){const r=canvas.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}}
+// Keep a drag that starts on Leonida's canvas out of native pull-to-refresh.
+if(canvas.closest?.('[data-start-world="6"]')){
+ canvas.addEventListener('touchmove',e=>{if(e.cancelable&&pointers.size)e.preventDefault()},{passive:false});
+}
 canvas.addEventListener('pointerdown',e=>{try{canvas.setPointerCapture(e.pointerId)}catch{}pointers.set(e.pointerId,{...position(e),start:position(e)});canvas.classList.add('dragging');if(pointers.size>1)for(const point of pointers.values())point.multi=true;if(pointers.size===2){const ps=[...pointers.values()];gesture={distance:Math.hypot(ps[0].x-ps[1].x,ps[0].y-ps[1].y),zoom:camera.z};}else gesture=null});
 canvas.addEventListener('pointermove',e=>{if(!pointers.has(e.pointerId))return;const last=pointers.get(e.pointerId),p=position(e),dx=p.x-last.x,dy=p.y-last.y;last.x=p.x;last.y=p.y;last.travel=(last.travel||0)+Math.hypot(dx,dy);
  if(pointers.size===1){camera.x-=dx/scale();camera.y+=dy/scale();schedulePaint()}else if(pointers.size===2&&gesture){const ps=[...pointers.values()],distance=Math.hypot(ps[0].x-ps[1].x,ps[0].y-ps[1].y);if(distance>2&&gesture.distance>2){camera.z=clamp(gesture.zoom+Math.log2(distance/gesture.distance),MIN_Z,MAX_Z);schedulePaint()}}});
