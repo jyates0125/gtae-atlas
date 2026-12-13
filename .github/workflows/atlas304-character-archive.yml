@@ -3,6 +3,10 @@ on:
   pull_request:
     branches: [development, feature/atlas294-integrated-staging-20261122]
     paths:
+      - 'atlas-forge-collections.html'
+      - 'atlas-garage-edition.js'
+      - 'atlas-garage-search.css'
+      - 'atlas263-forge-collections.js'
       - 'atlas222-characters.js'
       - 'atlas222-characters.css'
       - 'atlas-characters.html'
@@ -25,7 +29,84 @@ concurrency:
   group: atlas304-characters-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 jobs:
+  scope:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    outputs:
+      catalog_only: ${{ steps.scope.outputs.catalog_only }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Identify catalog-only changes on the tested merge
+        id: scope
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          python - <<'PY'
+          import fnmatch, os, subprocess
+
+          catalog = {
+              b'scripts/test_atlas335_world_catalogs.py',
+              b'atlas-forge-collections.html',
+              b'atlas-garage-edition.js',
+              b'atlas-garage-search.css',
+              b'atlas263-forge-collections.js',
+          }
+          def select_catalog(paths):
+              # Ignore only known independent Cayo inputs. Unknown files retain coverage.
+              independent = (b'atlas1*-cayo-*.js', b'atlas1*-cayo-*.css',
+                             b'data/cayo-*.json', b'scripts/test_atlas1*_cayo_*.py')
+              return bool(paths & catalog) and all(
+                  path in catalog or any(fnmatch.fnmatchcase(path, p) for p in independent)
+                  for path in paths
+              )
+
+          def test_routing():
+              garage = b'atlas-forge-collections.html'
+              cayo = b'data/cayo-route.json'
+              cases = [({path}, True) for path in catalog]
+              cases += [
+                  (catalog, True), ({garage, cayo}, True),
+                  ({garage, b'atlas182-cayo-map.js'}, True),
+                  ({garage, b'atlas222-characters.js'}, False),
+                  ({garage, b'atlas100-showroom.js'}, False),
+                  ({garage, b'scripts/build-cloudflare.cjs'}, False),
+                  ({garage, b'unknown.js'}, False), (set(), False), ({cayo}, False),
+              ]
+              for paths, expected in cases:
+                  if select_catalog(paths) != expected:
+                      raise AssertionError(paths)
+              print(f'{len(cases)} routing checks passed')
+
+          test_routing()
+
+          def git(*args):
+              return subprocess.check_output(['git', *args], timeout=30)
+
+          def catalog_only():
+              if os.environ.get('GITHUB_EVENT_NAME') != 'pull_request':
+                  return False
+              try:
+                  base, head = git('rev-parse', 'HEAD^1', 'HEAD^2').decode().split()
+                  if (base, head) != (os.getenv('BASE_SHA'), os.getenv('HEAD_SHA')):
+                      return False
+                  delta = git('diff', '--no-renames', '--name-only', '-z', base, 'HEAD')
+                  paths = set(delta.rstrip(b'\0').split(b'\0'))
+                  return select_catalog(paths)
+              except (OSError, ValueError, subprocess.SubprocessError):
+                  return False
+
+          narrow = catalog_only()
+          print('Catalog only' if narrow else 'Full archive and catalog coverage')
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as out:
+              print('catalog_only=' + str(narrow).lower(), file=out)
+          PY
   archive-chromium:
+    needs: scope
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
@@ -37,6 +118,7 @@ jobs:
         with:
           python-version: '3.12'
       - name: Check source contracts and history
+        if: needs.scope.outputs.catalog_only != 'true'
         run: |
           python scripts/test_atlas304_character_archive.py
           node tests/atlas292-character-deeplinks.test.cjs
@@ -48,15 +130,17 @@ jobs:
         run: |
           python -m pip install 'playwright==1.58.0'
           python -m playwright install chromium
+      - name: Verify world catalogs and Garage navigation
+        run: python scripts/test_atlas335_world_catalogs.py
       - name: Test archive filters, profiles and mobile
+        if: needs.scope.outputs.catalog_only != 'true'
         run: |
           python scripts/test_atlas304_character_archive_browser.py
           python scripts/test_atlas293_character_portraits_browser.py
           python scripts/test_atlas334_classic_cast.py
-          python scripts/test_atlas335_world_catalogs.py
           python scripts/test_atlas222_vi_browser.py
       - name: Save owner review evidence
-        if: always()
+        if: always() && needs.scope.outputs.catalog_only != 'true'
         uses: actions/upload-artifact@v4
         with:
           name: atlas304-character-archive-phone
@@ -66,6 +150,8 @@ jobs:
           if-no-files-found: warn
           retention-days: 14
   archive-edge:
+    needs: scope
+    if: ${{ !cancelled() && needs.scope.outputs.catalog_only != 'true' }}
     runs-on: windows-latest
     timeout-minutes: 15
     env:
