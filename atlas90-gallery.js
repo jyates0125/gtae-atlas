@@ -89,8 +89,64 @@ function titleCase(s){return s.replace(/_mk(\d+)/g,' Mk $1').replace(/_([a-z])/g
 const weaponNames={advancedrifle:'Advanced Rifle',assaultrifle:'Assault Rifle',assaultrifle_mk2:'Assault Rifle Mk II',assaultshotgun:'Assault Shotgun',assaultsmg:'Assault SMG',autoshotgun:'Auto Shotgun',battlerifle:'Battle Rifle',bullpuprifle:'Bullpup Rifle',bullpuprifle_mk2:'Bullpup Rifle Mk II',bullpupshotgun:'Bullpup Shotgun',carbinerifle:'Carbine Rifle',carbinerifle_mk2:'Carbine Rifle Mk II',combatmg:'Combat MG',combatmg_mk2:'Combat MG Mk II',combatpistol:'Combat Pistol',combatshotgun:'Combat Shotgun',compactlauncher:'Compact Grenade Launcher',compactrifle:'Compact Rifle',heavypistol:'Heavy Pistol',heavyrifle:'Heavy Rifle',heavyshotgun:'Heavy Shotgun',hominglauncher:'Homing Launcher',machinepistol:'Machine Pistol',marksmanpistol:'Marksman Pistol',marksmanrifle:'Marksman Rifle',marksmanrifle_mk2:'Marksman Rifle Mk II',microsmg:'Micro SMG',militaryrifle:'Military Rifle',pumpshotgun:'Pump Shotgun',pumpshotgun_mk2:'Pump Shotgun Mk II',specialcarbine:'Special Carbine',specialcarbine_mk2:'Special Carbine Mk II',sniperrifle:'Sniper Rifle',sawnoffshotgun:'Sawed-Off Shotgun',snspistol:'SNS Pistol',snspistol_mk2:'SNS Pistol Mk II',tecpistol:'Tactical SMG',vintagepistol:'Vintage Pistol',ceramicpistol:'Ceramic Pistol',doubleaction:'Double-Action Revolver',navyrevolver:'Navy Revolver',precisionrifle:'Precision Rifle',stungun:'Stun Gun',widowsmaker:'Widowmaker',unholyhellbringer:'Unholy Hellbringer',nightstick:'Nightstick',firework:'Firework Launcher',flaregun:'Flare Gun',gadgetpistol:'Perico Pistol',combatpdw:'Combat PDW',gusenberg:'Gusenberg Sweeper',dbshotgun:'Double Barrel Shotgun',emplauncher:'Compact EMP Launcher',gadgetpistol:'Perico Pistol',heavysniper:'Heavy Sniper',heavysniper_mk2:'Heavy Sniper Mk II',minigun:'Minigun',rpg:'RPG',sns_pistol:'SNS Pistol',sns_pistol_mk2:'SNS Pistol Mk II',petrolcan:'Jerry Can',battleaxe:'Battle Axe',pistol50:'Pistol .50',gunshot:'Gunshot'};
 function weaponType(k){if(/knife|bat$|battleaxe|bottle|crowbar|dagger|golfclub|hammer|hatchet|knuckle|machete|nightstick|poolcue|switchblade|wrench|flashlight/.test(k))return 'Melee';if(/grenade|molotov|snowball|sticky|proximity|pipebomb|tear|smoke|petrol|hazard|fireextinguisher/.test(k))return 'Throwable';if(/launcher|rpg|railgun|minigun|widowsmaker|unholy|firework|ray/.test(k))return 'Heavy';if(/sniper|marksmanrifle|precisionrifle/.test(k))return 'Sniper';if(/shotgun|musket/.test(k))return 'Shotgun';if(/rifle|carbine/.test(k))return 'Rifle';if(/mg$|smg|pdw|gusenberg|machinepistol/.test(k))return 'Machine Gun / SMG';if(/pistol|revolver|stungun|flaregun/.test(k))return 'Pistol';return 'Other'}
 function carType(k){const bike=window.JuraForge?.bikeDivision?.(vehicleWorld==='story'?'v-story':'v-online',k);if(bike==='bicycles')return 'Bicycles';if(bike==='scooters')return 'Scooters';if(/heli|buzzard|akula|annihilator|seasparrow|maverick|swift/.test(k))return 'Helicopters';if(/lazer|hydra|alkonost|blimp|cuban|avenger|^jet$|dodo|velum|mammatus|nimbus|luxor|shamal/.test(k))return 'Aircraft';if(/squalo|dinghy|tropic|marquis|tug|jetmax|seashark|avisa|speeder/.test(k))return 'Boats';if(/bati|akuma|faggio|bagger|vader|daemon|sovereign|ruffian|hakuchou|chimera|vortex|avarus/.test(k))return 'Motorcycles';if(/police|ambulance|firetruk|rhino|barracks|apc|insurgent|technical/.test(k))return 'Emergency / Military';if(/banshee|coquette|jester|kuruma|elegy|rapidgt|sultan|feltzer|alpha|schlagen/.test(k))return 'Sports';if(/adder|zentorno|emerus|entity|thrax|autarch|tezeract|t20|osiris|infernus|prototipo|deveste/.test(k))return 'Super';if(/dominator|gauntlet|buffalo|ruiner|tampa|phoenix|deviant|sabregt/.test(k))return 'Muscle';if(/bus$|mule|benson|barracks|trailer|boxville|flatbed|burrito|rumpo|speedo/.test(k))return 'Commercial';return 'Other Vehicles'}
+// One short-lived instance of the approved FORGE model supplies all three swatches.
+// Never load or save the player's custom design in the thumbnail viewer.
+const bansheeCards={
+ banshee:{name:'Banshee',paint:'#2062bd',finish:'Cobalt blue'},
+ banshee2:{name:'Banshee 900R',paint:'#ffae21',finish:'Amber gold'},
+ banshee3:{name:'Banshee GTS',paint:'#e32239',finish:'Racing red'},
+ bansheeVi:{name:'Leonida Banshee',paint:'#6231a8',accent:'#d4af37',finish:'Royal violet & gold'}
+};
+let bansheeImages;
+function renderBansheeFamily(){
+ if(bansheeImages)return bansheeImages;
+ bansheeImages=new Promise((resolve,reject)=>{
+  const frame=document.createElement('iframe');
+  frame.title='FORGE paint preview';frame.tabIndex=-1;frame.setAttribute('aria-hidden','true');
+  frame.style.cssText='position:fixed;left:-1600px;top:0;width:1120px;height:790px;border:0;pointer-events:none;opacity:0';
+  let observer;
+  const timer=setTimeout(()=>finish(null),45000);
+  function finish(images){
+   clearTimeout(timer);observer?.disconnect();frame.remove();
+   if(images)resolve(images);else reject(new Error('FORGE preview unavailable'));
+  }
+  frame.onload=()=>{
+   try{
+    const doc=frame.contentDocument,stage=doc.getElementById('stage');
+    if(!stage)return finish(null);
+    function capture(){
+     if(stage.dataset.ready==='error')return finish(null);
+     if(stage.dataset.ready!=='true')return;
+     observer.disconnect();
+     try{
+      const canvas=stage.querySelector('canvas'),paint=doc.getElementById('primary'),images={};
+      if(!canvas?.width||!canvas.height||!paint)return finish(null);
+      const out=document.createElement('canvas');out.width=800;out.height=480;
+      const ctx=out.getContext('2d'),scale=Math.min(out.width/canvas.width,out.height/canvas.height);
+      for(const [id,spec] of Object.entries(bansheeCards)){
+       paint.value=spec.paint;
+       paint.dispatchEvent(new frame.contentWindow.Event('input',{bubbles:true}));
+       if(spec.accent){for(const [key,value] of [['secondary',spec.accent],['pattern','twin']]){const control=doc.getElementById(key);if(!control)return finish(null);control.value=value;control.dispatchEvent(new frame.contentWindow.Event(key==='pattern'?'change':'input',{bubbles:true}));}}
+       ctx.fillStyle='#4a4058';ctx.fillRect(0,0,out.width,out.height);
+       const width=canvas.width*scale,height=canvas.height*scale;
+       ctx.drawImage(canvas,(800-width)/2,(480-height)/2,width,height);
+       images[id]=out.toDataURL('image/webp',.92);
+      }
+      if(new Set(Object.values(images)).size!==Object.keys(bansheeCards).length)return finish(null);
+      finish(images);
+     }catch{finish(null)}
+    }
+    observer=new MutationObserver(capture);
+    observer.observe(stage,{attributes:true,attributeFilter:['data-ready']});capture();
+   }catch{finish(null)}
+  };
+  frame.src='./assets/forge/banshee-dec02/index.html?variant=standard';
+  document.body.append(frame);
+ });
+ return bansheeImages;
+}
 function make(key,kind,name='',group='',archive=key,confidence='GTA V archive',brand=''){
- return {id:(kind==='weapons'&&weaponWorld==='story'?'weapons-story':kind==='vehicles5'&&vehicleWorld==='story'?'vehicles5-story':kind)+':'+key,name:name||titleCase(key),group:group||((kind==='weapons')?weaponType(key):carType(key)),kind,archive,confidence,brand,image:archive?ROOT+(kind==='weapons'?'weapons/weapon_':'vehicles/')+encodeURIComponent(archive)+'.webp':'',source:kind==='weapons'?'https://gtadb.net/weapons/':kind==='vehicles6'?'https://gtadb.net/gta-6/vehicles/':'https://gtadb.net/vehicles/'};
+ return {id:(kind==='weapons'&&weaponWorld==='story'?'weapons-story':kind==='vehicles5'&&vehicleWorld==='story'?'vehicles5-story':kind)+':'+key,name:(kind==='vehicles5'&&Object.hasOwn(bansheeCards,key)?bansheeCards[key].name:name)||titleCase(key),group:group||((kind==='weapons')?weaponType(key):carType(key)),kind,archive,confidence,brand,image:archive?ROOT+(kind==='weapons'?'weapons/weapon_':'vehicles/')+encodeURIComponent(archive)+'.webp':'',source:kind==='weapons'?'https://gtadb.net/weapons/':kind==='vehicles6'?'https://gtadb.net/gta-6/vehicles/':'https://gtadb.net/vehicles/'};
 }
 function key(r){return r.id}
 function unique(rows){const used=new Set();return rows.filter(r=>r&&r.id&&!used.has(r.id)&&used.add(r.id))}
@@ -107,10 +163,10 @@ function card(r){const root=el('article','j90-card'),photo=el('div','j90-photo')
  if(r.kind==='vehicles6'){root.dataset.evidence=r.evidence;if(r.acquisition)root.dataset.acquisition=r.acquisition.kind;}
  flags.append(el('span','',r.kind==='vehicles6'?(window.JuraForge?.viEvidenceLabels?.[r.evidence]||'Community reference'):r.kind==='weapons'?'WEAPON':'VEHICLE'));
  img.loading='lazy';
- const captionText=()=>r.kind==='vehicles6'?r.confidence+(r.benefit?' · '+r.benefit.label:''):r.kind==='weapons'?(weaponWorld==='story'?'GTA V archive reference; availability in Story Mode needs per-item checking. ':'GTA Online archive ID; availability may vary by update and edition. ')+'Model ID '+r.archive:'Archive model ID '+r.archive+' · availability is not confirmed by an image.';
+ const captionText=()=>r.kind==='vehicles6'?'Pre-release vehicle · game specifications unverified'+(r.benefit?' · '+r.benefit.label:''):r.kind==='weapons'?(weaponWorld==='story'?'GTA V archive reference; availability in Story Mode needs per-item checking. ':'GTA Online archive ID; availability may vary by update and edition. ')+'Model ID '+r.archive:'Archive model ID '+r.archive+' · availability is not confirmed by an image.';
  function setPhotoState(state,text){
   root.dataset.imageState=state;photoStatus=text;
-  if(caption)caption.textContent=captionText()+' · '+text;
+  if(caption)caption.textContent=captionText()+(state==='concept'?' · Original FORGE illustration':state==='unavailable'?' · Picture unavailable':'');
  }
  function showConcept(){
   if(r.kind==='vehicles6'){
@@ -128,13 +184,32 @@ function card(r){const root=el('article','j90-card'),photo=el('div','j90-photo')
   img.src=imageFallback(r);
   photo.classList.add('j90-fallback');flags.append(el('span','','Original Elario concept · illustrative'));
  }
- if(r.kind==='vehicles6'&&r.viVisual){
+ const viBanshee=r.kind==='vehicles6'&&/^Bravado Banshee$/i.test(r.name);
+ const previewKey=viBanshee?'bansheeVi':r.archive;
+  if((r.kind==='vehicles5'||viBanshee)&&Object.hasOwn(bansheeCards,previewKey)){
+  const spec=bansheeCards[previewKey];
+  img.alt=spec.finish+' · '+r.name+' · original FORGE illustration, not verified game imagery';
+   if(viBanshee){root.dataset.forgePreview='leonida-banshee';flags.append(el('span','','Original FORGE · Royal violet & gold · unverified game appearance'));}
+  setPhotoState('pending','Preparing FORGE preview…');
+  const fallback=()=>{
+   if(viBanshee){if(!r.viVisual)return showConcept();img.alt=r.viVisual.label+' for '+r.name;img.referrerPolicy='no-referrer';img.onerror=showConcept;img.onload=()=>setPhotoState('vi-reference',r.viVisual.label);img.src=r.viVisual.url;return;}
+   img.onerror=showConcept;img.alt='Archive reference for '+r.name;
+   img.onload=()=>setPhotoState('archive','Archive reference · FORGE preview unavailable');
+   img.src=r.image;
+  };
+  renderBansheeFamily().then(images=>{
+   if(!root.isConnected)return;
+   img.onerror=fallback;
+   img.onload=()=>setPhotoState('concept',spec.finish+' · shared FORGE model');
+   img.src=images[previewKey];
+  },fallback);
+ }else if(r.kind==='vehicles6'&&r.viVisual){
   img.alt=r.viVisual.label+' for '+r.name;img.referrerPolicy='no-referrer';setPhotoState('pending','Checking model-specific picture…');img.onload=()=>setPhotoState('vi-reference',r.viVisual.label);img.onerror=showConcept;img.src=r.viVisual.url;
  }else if(r.image&&r.kind!=='vehicles6'){
   img.alt='Archive reference for '+r.name;setPhotoState('pending','Checking archive image…');img.onload=()=>setPhotoState('archive','Archive reference image');img.onerror=showConcept;img.src=r.image;
  }else {showConcept();}
  if(root.dataset.imageState!=='unavailable')photo.append(img);root.dataset.collected=String(!!STATE.owned[r.id]);flags.append(el('span',STATE.owned[r.id]?'j90-flag-done':'j90-flag-pending',STATE.owned[r.id]?'✓ COLLECTED':'NOT COLLECTED'));photo.append(flags);root.append(photo);
- const body=el('div','j90-card-body');body.append(el('div','j90-micro',r.brand?(r.brand+' · '+r.group):r.group),el('h3','',r.name));caption=el('p','j90-caption',captionText()+' · '+photoStatus);body.append(caption);if(r.acquisition)body.append(el('p','j90-acquisition',r.acquisition.label));const actions=el('div','j90-actions');const own=el('button','j90-collect-toggle',STATE.owned[r.id]?'✓ Collected':'+ Collect');own.type='button';own.setAttribute('aria-pressed',String(!!STATE.owned[r.id]));own.onclick=()=>setFlag(r.id,'owned',!STATE.owned[r.id]);const wish=el('button','',STATE.wishlist[r.id]?'★ Wanted':'☆ Wishlist');wish.type='button';wish.setAttribute('aria-pressed',String(!!STATE.wishlist[r.id]));wish.onclick=()=>setFlag(r.id,'wishlist',!STATE.wishlist[r.id]);const cmp=el('button','',compare.includes(r.id)?'✓ Compare':'+ Compare');cmp.type='button';cmp.setAttribute('aria-pressed',String(compare.includes(r.id)));cmp.disabled=compare.length>=3&&!compare.includes(r.id);cmp.onclick=()=>{compare=compare.includes(r.id)?compare.filter(i=>i!==r.id):compare.length<3?[...compare,r.id]:compare;render()};actions.append(own,wish,cmp);if(r.kind==='vehicles5'&&vehicleWorld==='online'&&/^[a-z0-9_]{1,65}$/.test(r.archive||'')){
+ const body=el('div','j90-card-body');body.append(el('div','j90-micro',r.brand?(r.brand+' · '+r.group):r.group),el('h3','',r.name));caption=el('p','j90-caption',captionText());body.append(caption);if(r.acquisition)body.append(el('p','j90-acquisition',r.acquisition.label));const actions=el('div','j90-actions');const own=el('button','j90-collect-toggle',STATE.owned[r.id]?'✓ Collected':'+ Collect');own.type='button';own.setAttribute('aria-pressed',String(!!STATE.owned[r.id]));own.onclick=()=>setFlag(r.id,'owned',!STATE.owned[r.id]);const wish=el('button','',STATE.wishlist[r.id]?'★ Wanted':'☆ Wishlist');wish.type='button';wish.setAttribute('aria-pressed',String(!!STATE.wishlist[r.id]));wish.onclick=()=>setFlag(r.id,'wishlist',!STATE.wishlist[r.id]);const cmp=el('button','',compare.includes(r.id)?'✓ Compare':'+ Compare');cmp.type='button';cmp.setAttribute('aria-pressed',String(compare.includes(r.id)));cmp.disabled=compare.length>=3&&!compare.includes(r.id);cmp.onclick=()=>{compare=compare.includes(r.id)?compare.filter(i=>i!==r.id):compare.length<3?[...compare,r.id]:compare;render()};actions.append(own,wish,cmp);if(r.kind==='vehicles5'&&vehicleWorld==='online'&&/^[a-z0-9_]{1,65}$/.test(r.archive||'')){
  const park=el('a','j96-park-link','▣ Park in My Garage');
  park.href='./atlas93-garage.html?addModel='+encodeURIComponent(r.archive);
  actions.append(park);
@@ -147,7 +222,7 @@ function card(r){const root=el('article','j90-card'),photo=el('div','j90-photo')
   const model=window.JuraForge?.viModelFromOwnership?.(r.id);
   if(model){const forge=el('a','j96-park-link','◈ Open Leonida Forge');forge.href='./atlas-vehicle-configurator.html?world=vi&model='+encodeURIComponent(model);actions.append(forge)}
  }
- body.append(actions);const links=el('div','j90-card-links');const source=el('a','','Research source ↗');source.href=r.source;source.target='_blank';source.rel='noopener noreferrer';links.append(source);if(r.image&&r.kind!=='vehicles6'){const archive=el('a','','Artwork source ↗');archive.href='https://github.com/Stuyk/gtav-image-archive';archive.target='_blank';archive.rel='noopener noreferrer';links.append(archive)}body.append(links);root.append(body);return root}
+ body.append(actions);const links=el('div','j90-card-links');const source=el('a','','Sources ↗');source.href=r.source;source.target='_blank';source.rel='noopener noreferrer';links.append(source);if(r.image&&r.kind!=='vehicles6'){const archive=el('a','','Artwork source ↗');archive.href='https://github.com/Stuyk/gtav-image-archive';archive.target='_blank';archive.rel='noopener noreferrer';links.append(archive)}body.append(links);root.append(body);return root}
 function renderComparison(){
  const panel=$('j90Compare');panel.replaceChildren();panel.hidden=!compare.length;
  for(const id of compare){
@@ -165,12 +240,13 @@ function renderComparison(){
    if(Number.isFinite(facts.seats))field('Seats',String(facts.seats));
    if(Number.isFinite(facts.topSpeedMph))field('Tested top speed',facts.topSpeedMph+' mph');
    if(facts.drive)field('Drive',facts.drive);
-   if(Number.isFinite(facts.priceUSD))field('Recorded price','GTA$'+facts.priceUSD.toLocaleString('en-US'));
+   if(facts.confidence)field('Evidence',facts.confidence);
+   if(Number.isFinite(facts.priceUSD))field(facts.priceType||'Recorded price','GTA$'+facts.priceUSD.toLocaleString('en-US'));
   }else if(game==='vehicles5'){if(vehicleWorld==='story')field('Story availability','Individual gameplay verification needed');else field('GTA Online specs','No reviewed profile')}
   else if(game==='vehicles6'){field('Evidence',r.confidence);if(r.brand)field('Brand',r.brand);if(r.benefit)field('Edition / membership',r.benefit.label);if(r.acquisition)field('Registration',r.acquisition.label)}
   else{field('World',weaponWorld==='story'?'GTA V Story references':'GTA Online references');field('Model ID',r.archive)}
   card.append(details);
-  if(facts?.sourceUrl?.startsWith('https://gtadb.net/')){
+  if(/^https:\/\/(gtadb\.net|www\.gtabase\.com)\//.test(facts?.sourceUrl||'')){
    const source=el('a','','GTA Online profile · '+facts.checkedAt);
    source.href=facts.sourceUrl;source.target='_blank';source.rel='noopener noreferrer';card.append(source);
   }
@@ -214,6 +290,6 @@ function init(){
   if(!response.ok)throw Error('Vehicle facts unavailable');
   return response.json();
  }).then(pack=>{vehicleFacts=pack.vehicles||{};if(data.length)render()}).catch(()=>{});
- document.title=(game==='weapons'?(weaponWorld==='story'?'GTA V Story Weapon References':'GTA Online Weapon Armory'):game==='vehicles5'?(vehicleWorld==='story'?'GTA V Story Vehicle Archive':'GTA Online Vehicle Archive'):CATEGORY[game])+' · GTAE';$('j90Header').textContent=game==='weapons'?(weaponWorld==='story'?'GTA V Story Armory':'GTA Online Armory'):game==='vehicles5'?(vehicleWorld==='story'?'GTA V STORY MOTORPOOL':'GTA ONLINE MOTORPOOL'):CATEGORY[game];$('j90Intro').textContent=game==='weapons'?(weaponWorld==='story'?'GTA V Story weapon image references with separate local review progress. GTA Online-only equipment is NOT confirmed as a Story weapon without game-specific evidence.':'GTA Online weapon image references, searches, collection and wishlist. GTA V Story progress stays in its own world.') :game==='vehicles5'?'GTA '+(vehicleWorld==='story'?'V Story':'Online')+' image archive. Search by class; this world keeps its own private collected and wishlist flags. Image presence never proves edition availability.':'Explore the Leonida vehicle catalog. Cards show individual evidence and clearly labeled original catalog concept art.';if(game==='weapons'||game==='vehicles5'){const active=game==='weapons'?weaponWorld:vehicleWorld;document.body.dataset.activeWorld=active;document.querySelectorAll('.j192-world-link').forEach(a=>a.setAttribute('aria-current',String(a.dataset.world===active)));}$('j90Search').addEventListener('input',e=>{needle=e.target.value.slice(0,120).trim().toLowerCase();page=0;if(data.length)render()});$('j90Class').addEventListener('change',e=>{klass=e.target.value;page=0;if(data.length)render()});$('j90Ownership').addEventListener('change',e=>{ownership=e.target.value;page=0;if(data.length)render()});$('j90Prev').onclick=()=>{page--;render();window.scrollTo({top:100,behavior:'smooth'})};$('j90Next').onclick=()=>{page++;render();window.scrollTo({top:100,behavior:'smooth'})};$('j90Export').onclick=backup;window.addEventListener('storage',event=>{if(event.key!==STORE)return;try{adopt(readCollection());saveBlocked=false;render();message('Collection progress refreshed from another tab.')}catch{saveBlocked=true;message(storageWarning())}});$('j90Discover').onclick=discover;if(game==='vehicles6'||(game==='vehicles5'&&vehicleWorld==='story'))$('j90Discover').hidden=true;fetch('./atlas90-seed.json').then(r=>{if(!r.ok)throw Error('Seed data unavailable ('+r.status+')');return r.json()}).then(initialize).catch(e=>{message(e.message)});}
+ document.title=(game==='weapons'?(weaponWorld==='story'?'GTA V Story Weapon References':'GTA Online Weapon Armory'):game==='vehicles5'?(vehicleWorld==='story'?'My Garage · GTA V Story':'My Garage · GTA Online'):CATEGORY[game])+' · GTAE';$('j90Header').textContent=game==='weapons'?(weaponWorld==='story'?'GTA V Story Armory':'GTA Online Armory'):game==='vehicles5'?(vehicleWorld==='story'?'MY GARAGE · STORY':'MY GARAGE · ONLINE'):CATEGORY[game];$('j90Intro').textContent=game==='weapons'?(weaponWorld==='story'?'GTA V Story weapon image references with separate local review progress. GTA Online-only equipment is NOT confirmed as a Story weapon without game-specific evidence.':'GTA Online weapon image references, searches, collection and wishlist. GTA V Story progress stays in its own world.') :game==='vehicles5'?(vehicleWorld==='story'?'Collect vehicles for Story Mode or add them to your Story wishlist.':'Track your Online vehicles and wishlist on this device.'):'Explore the Leonida vehicle catalog. Cards show individual evidence and clearly labeled original catalog concept art.';if(game==='weapons'||game==='vehicles5'){const active=game==='weapons'?weaponWorld:vehicleWorld;document.body.dataset.activeWorld=active;document.querySelectorAll('.j192-world-link').forEach(a=>a.setAttribute('aria-current',String(a.dataset.world===active)));}$('j90Search').addEventListener('input',e=>{needle=e.target.value.slice(0,120).trim().toLowerCase();page=0;if(data.length)render()});$('j90Class').addEventListener('change',e=>{klass=e.target.value;page=0;if(data.length)render()});$('j90Ownership').addEventListener('change',e=>{ownership=e.target.value;page=0;if(data.length)render()});$('j90Prev').onclick=()=>{page--;render();window.scrollTo({top:100,behavior:'smooth'})};$('j90Next').onclick=()=>{page++;render();window.scrollTo({top:100,behavior:'smooth'})};$('j90Export').onclick=backup;window.addEventListener('storage',event=>{if(event.key!==STORE)return;try{adopt(readCollection());saveBlocked=false;render();message('Collection progress refreshed from another tab.')}catch{saveBlocked=true;message(storageWarning())}});$('j90Discover').onclick=discover;if(game==='vehicles6'||(game==='vehicles5'&&vehicleWorld==='story'))$('j90Discover').hidden=true;fetch('./atlas90-seed.json').then(r=>{if(!r.ok)throw Error('Seed data unavailable ('+r.status+')');return r.json()}).then(initialize).catch(e=>{message(e.message)});}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();

@@ -38,7 +38,12 @@ function init(){
  ...(document.body.dataset.gallery==='weapons'?[['◈ Open Armory display','#forgeArmory']]:edition==='story'?[]:[['◈ '+(edition==='vi'?'Open Leonida workshop':'Open Online workshop'),edition==='vi'?'atlas-vehicle-configurator.html?world=vi':'atlas-vehicle-configurator.html']])
  ];
  for(const [label,href]of related){const a=make('a','',label);a.href=href.startsWith('#')?href:'./'+href;links.append(a)}
- panel.append(about,spot,links);tools.insertAdjacentElement('afterend',panel);
+ panel.append(about,spot,links);
+ if(document.body.dataset.gallery==='vehicles5'){
+  const settings=make('details','j100-vehicle-options');
+  settings.append(make('summary','','Showroom lighting'),about,spot);
+  tools.insertAdjacentElement('afterend',settings);settings.insertAdjacentElement('afterend',panel);
+ }else tools.insertAdjacentElement('afterend',panel);
  choose(current);
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();

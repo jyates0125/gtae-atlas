@@ -11,7 +11,7 @@ assert.equal(resolve(0),false);assert.equal(state.waypoints[0],null);state.field
 const collection=vm.runInNewContext(get(map,'const GAMEPLAY_COLLECTIONS=','const gameplayPathCache')+';gameplayCollectionKey',{});
 assert.equal(collection({category:'collectible',collectionType:'Spaceship parts'}),'spaceship-parts');assert.equal(collection({category:'collectible',name:'Letter scrap'}),'letter-scraps');assert.equal(collection({category:'shop',name:'Letter scraps'}),null);
 for(const id of ['gun-van','street-dealers','shipwreck','ufo','nightclubs-business','spaceship-parts'])assert(map.includes("'"+id+"'")||map.includes('"'+id+'"'),id);
-assert(map.includes('renderGameplayLegend(root,rows,query)'));assert(map.includes('drawGameplayGlyph(selected'));assert(map.includes('eventHidden.delete(rule.id);showPins=true'));assert(nav.includes('aria-activedescendant'));assert(nav.includes('That activity is no longer eligible'));
+assert(map.includes('renderGameplayLegend(root,rows,query)'));assert(map.includes('drawGameplayGlyph(selected'));require('../tests/atlas-focus-availability.cjs');require('../tests/atlas-route-preservation.cjs');require('../tests/atlas-collection-menu.cjs');assert(nav.includes('aria-activedescendant'));assert(nav.includes('That activity is no longer eligible'));
 for(const f of ['atlas.html','atlas-online.html']){const h=read(f);assert(h.includes('id="j4730-legend-search"'));assert(h.includes('j4730-advanced-sources'));assert(h.includes('atlas-navigation.js?v=47301'))}
 console.log('Gameplay legend / route search focused behavioral tests passed');
 
@@ -33,8 +33,8 @@ assert.equal(dated({...approximateVan,source:'Imported'},snapshot),false);
 assert.equal(dated({...approximateVan,game:'6'},snapshot),false);
 assert.equal(dated({...approximateVan,id:'jura-online-van-old',rotationMarkerId:'van-old'},snapshot),false);
 assert.equal(dated(approximateVan,{feed:{},now:snapshot.now}),false);
-const todayContext={datedMainlandMarker:dated,conditionForRecord:r=>r.hidden?{hide:true}:null,showUnverified:true,onlyUnfound:false,progress:{},doneKey:r=>r.id};
-const today=vm.runInNewContext(get(map,'function todayFocusRows','function renderTodayFocusControl')+';todayFocusRows',todayContext);
+const todayContext={onlyFavorites:false,favorites:{},datedMainlandMarker:dated,conditionForRecord:r=>r.hidden?{hide:true}:null,showUnverified:true,onlyUnfound:false,progress:{},doneKey:r=>r.id};
+const today=vm.runInNewContext(get(map,'function passesRecordFilters','function matches()')+get(map,'function todayFocusRows','function renderTodayFocusControl')+';todayFocusRows',todayContext);
 assert.equal(today([approximateVan],snapshot).length,1);
 todayContext.showUnverified=false;
 assert.equal(today([approximateVan],snapshot).length,0);

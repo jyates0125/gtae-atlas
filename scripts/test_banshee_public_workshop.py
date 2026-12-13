@@ -126,6 +126,18 @@ try:
             assert f.locator("#namedBuildHost input").input_value()=="Jura VI"
             assert f.locator("#namedBuildHost select").first.input_value()=="mitchell"
             assert "Loaded Jura VI" in f.locator("#namedBuildHost [role=status]").inner_text()
+            change(f,"primary","#aa2244")
+            page.reload(wait_until="domcontentloaded")
+            f=page.frame_locator("#bansheeDetailedViewer")
+            f.locator("#stage[data-ready=true]").wait_for(timeout=120000)
+            f.locator("#workshopCategory").select_option("saved")
+            f.get_by_role("button",name="Save new build",exact=True).wait_for()
+            assert f.locator("#primary").input_value()=="#aa2244"
+            page.locator(".banshee-reference > summary").click()
+            page.wait_for_function("document.getElementById('referenceImage').src.startsWith('data:image/png')")
+            assert "current FORGE appearance" in page.locator("#referenceImage").get_attribute("alt")
+            assert f.locator("#namedBuildHost input").input_value()=="Jura VI"
+            assert page.evaluate("JSON.parse(localStorage.getItem('elario-forge-detailed-builds-v1')).builds.find(b=>b.world==='vi').settings.primary")=="#3366cc"
             f=open_workshop(page,"world=story&model=banshee")
             save(f,"Jura Story")
             state=page.evaluate("JSON.parse(localStorage.getItem('elario-forge-detailed-builds-v1'))")

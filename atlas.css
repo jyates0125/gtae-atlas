@@ -297,3 +297,10 @@ body.j128-map-chrome #legend .legend-group>summary{cursor:pointer}
 body.j128-map-chrome #j4730-legend-search{box-sizing:border-box;max-width:100%}
 body.j128-map-chrome .jura-suggestions{overscroll-behavior:contain}
 @media(max-width:700px){body[data-start-world="6"] .jura-nav-panel{box-sizing:border-box;max-width:calc(100% - 16px)}body[data-start-world="6"] #atlasFilterDrawer{min-width:0;max-width:100%;box-sizing:border-box}}
+
+#legend .legend-row:has(>.atlas-pin-help){flex-wrap:wrap}
+#legend .atlas-pin-help{flex:1 0 100%;min-width:0;color:#e7dcec;font-size:13px;line-height:1.45}
+#legend .atlas-pin-help summary{padding:6px 8px 8px 34px;cursor:pointer;color:#ffda91;font-weight:600}
+#legend .atlas-pin-help p,#legend [data-group="Vehicle exports"] p{margin:0 8px 12px;line-height:1.5;overflow-wrap:anywhere}
+#legend [data-group="Vehicle exports"] strong{display:block;color:#ffda91;margin:10px 8px 4px}
+#legend .legend-row:has(>.atlas-pin-help) .j4730-legend-state{font-size:12px;white-space:normal}

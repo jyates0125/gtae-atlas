@@ -37,7 +37,7 @@ with ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=str(PUBLIC))) a
             expect(cards).to_contain_text('Adder')
             cards.locator('img').evaluate("(img)=>img.loading='eager'")
             expect(cards).to_have_attribute('data-image-state','archive',timeout=15000)
-            expect(cards.locator('.j90-caption')).to_contain_text('Archive reference image')
+            expect(cards.locator('.j90-caption')).to_contain_text('Archive model ID adder')
             page.locator('#j90Class').select_option('Super')
             assert query(page)['class']==['Super'] and query(page)['world']==['online']
             expect(cards).to_have_attribute('data-collected','false')
@@ -77,7 +77,7 @@ with ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=str(PUBLIC))) a
             expect(cards).to_have_count(1,timeout=15000)
             cards.locator('img').evaluate("(img)=>img.loading='eager'")
             expect(cards).to_have_attribute('data-image-state','concept',timeout=15000)
-            expect(cards.locator('.j90-caption')).to_contain_text('exact archive image unavailable')
+            expect(cards.locator('.j90-caption')).to_contain_text('Original FORGE illustration')
             expect(cards.locator('img')).to_have_attribute('alt',__import__('re').compile('not an exact game render'))
             assert page.evaluate('(k)=>localStorage.getItem(k)',STORE)==saved
             page.goto(origin+'atlas90-weapons.html?world=story&q=advanced+rifle')
@@ -89,7 +89,7 @@ with ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=str(PUBLIC))) a
             # An aborted image may already have been removed by the error handler.
             cards.locator('img').evaluate_all("imgs=>imgs.forEach(img=>img.loading='eager')")
             expect(cards).to_have_attribute('data-image-state','unavailable',timeout=15000)
-            expect(cards.locator('.j90-caption')).to_contain_text('Matching vehicle picture unavailable')
+            expect(cards.locator('.j90-caption')).to_contain_text('Picture unavailable')
             expect(cards.locator('img')).to_have_count(0)
             expect(cards.locator('.j90-image-warning')).to_contain_text('Picture unavailable')
             expect(cards.locator('.j90-caption')).to_have_count(1)
