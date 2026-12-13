@@ -117,6 +117,7 @@ try:
                 approx_ctx.route("https://**/*",lambda r:r.abort())
                 approx_ctx.route("**/online-rotation-current.json*",lambda r:r.fulfill(status=200,content_type="application/json",body=json.dumps(approx_fixture)))
                 ap=approx_ctx.new_page()
+                ap.bring_to_front()
                 ap.add_init_script("""(() => {
                   window.__approxDashStrokes=0;
                   const original=CanvasRenderingContext2D.prototype.stroke;
@@ -138,6 +139,7 @@ try:
                 print(f"PASS {engine} {width}px approximate activity glyph, category paint, no enclosing circle and uncertainty detail",flush=True)
             finally:
                 approx_ctx.close()
+                page.bring_to_front()
             # Fresh visitor with an expired feed: no stale or unrelated default pins.
             page.evaluate("localStorage.removeItem('jura4731-online-selected-layers')")
             page.clock.set_fixed_time(datetime(2026,11,27,8,0,tzinfo=timezone.utc))
