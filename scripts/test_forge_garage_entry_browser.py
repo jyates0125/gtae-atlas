@@ -63,6 +63,8 @@ with Server(('127.0.0.1',0),partial(Quiet,directory=str(ROOT/'public'))) as serv
                 expect(p.locator('#modelSelect')).to_have_value('cheetah')
                 expect(p.locator('#buildName')).to_have_value('Workshop idea')
                 expect(p.locator('#paintColor')).to_have_value('#aa8844')
+                if not p.locator('#designAccent').is_visible():
+                    p.locator('#build-controls').get_by_text('Paint & finish',exact=True).click()
                 p.locator('#designAccent').evaluate("e=>{e.value='#c49145';e.dispatchEvent(new Event('input'))}")
                 p.locator('#designFinish').select_option('satin')
                 p.locator('#buildNote').fill('Keep this working draft')
@@ -95,6 +97,8 @@ with Server(('127.0.0.1',0),partial(Quiet,directory=str(ROOT/'public'))) as serv
                 expect(filter_box).to_be_visible()
                 expect(p.locator('[data-forge-unlock-guide="vi"]')).to_have_count(1)
                 kits=p.locator('[data-workshop-category="full-kits"]')
+                if not p.locator('#designAccent').is_visible():
+                    p.locator('#build-controls').get_by_text('Paint & finish',exact=True).click()
                 p.locator('#designAccent').evaluate("e=>{e.value='#8549aa';e.dispatchEvent(new Event('input'))}")
                 p.locator('#designFinish').select_option('satin')
                 kits.select_option('full-kits-2')
