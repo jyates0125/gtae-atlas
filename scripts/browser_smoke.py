@@ -576,12 +576,20 @@ async def smoke():
                                         failures.append('Unapproved substitute model or missing reference workshop')
                                     if not await stage.locator('[data-forge-external-reference]').is_visible():
                                         failures.append('Model reference link missing')
+                                    async def open_panel(label):
+                                        summary = pg.locator('#build-controls').get_by_text(label, exact=True)
+                                        if not await summary.evaluate("node => node.closest('details').open"):
+                                            await summary.click()
+                                    await open_panel('Paint & finish')
                                     await pg.locator('#paintColor').fill('#d84443')
+                                    await open_panel('My builds')
                                     await pg.locator('#buildName').fill('Team Jura test concept')
                                     await pg.locator('#saveBuild').click()
                                     saved=await pg.evaluate("JSON.parse(localStorage.getItem('team-jura-atlas101-concept-presets-v1')||'{}')")
                                     if saved.get('builds',{}).get('adder',{}).get('name')!='Team Jura test concept':
                                         failures.append('Concept preset did not save into isolated local storage')
+                                    if saved.get('builds',{}).get('adder',{}).get('paint')!='#d84443':
+                                        failures.append('Saved Adder paint did not match the selected color')
                                     if 'addModel=adder' not in (await pg.locator('#addToGarage').get_attribute('href') or ''):
                                         failures.append('Chosen model does not link to My Garage')
                                     if await pg.locator('#resetCamera').is_visible() or not await pg.locator('#bodyStyle').is_disabled():
