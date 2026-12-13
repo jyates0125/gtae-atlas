@@ -276,6 +276,15 @@ try:
             if not page.locator('#saveToGarage').is_visible():
                 page.locator('#build-controls details.c-workshop-fold:not([open])').filter(has=page.locator('#saveToGarage')).first.locator(':scope > summary').click()
         page.locator('#saveToGarage').scroll_into_view_if_needed()
+        # Smooth scrolling and responsive reflow may finish asynchronously.
+        # Require the actual button to fit and accept pointer input, without forcing a click.
+        page.wait_for_function("""() => {
+          const el=document.querySelector('#saveToGarage');
+          const r=el.getBoundingClientRect();
+          const hit=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);
+          return r.width>0&&r.height>0&&r.top>=0&&r.bottom<=innerHeight&&r.left>=0&&r.right<=innerWidth+2&&el.contains(hit);
+        }""",timeout=5000)
+        page.locator('#saveToGarage').click(trial=True)
         assert page.locator('#saveToGarage').is_visible()
         assert page.locator('#saveToGarage').evaluate("""el => {
           const r=el.getBoundingClientRect();
