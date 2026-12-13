@@ -46,7 +46,42 @@ jobs:
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
         run: |
           python - <<'PY'
-          import os, subprocess
+          import fnmatch, os, subprocess
+
+          catalog = {
+              b'scripts/test_atlas335_world_catalogs.py',
+              b'atlas-forge-collections.html',
+              b'atlas-garage-edition.js',
+              b'atlas-garage-search.css',
+              b'atlas263-forge-collections.js',
+          }
+          def select_catalog(paths):
+              # Ignore only known independent Cayo inputs. Unknown files retain coverage.
+              independent = (b'atlas1*-cayo-*.js', b'atlas1*-cayo-*.css',
+                             b'data/cayo-*.json', b'scripts/test_atlas1*_cayo_*.py')
+              return bool(paths & catalog) and all(
+                  path in catalog or any(fnmatch.fnmatchcase(path, p) for p in independent)
+                  for path in paths
+              )
+
+          def test_routing():
+              garage = b'atlas-forge-collections.html'
+              cayo = b'data/cayo-route.json'
+              cases = [({path}, True) for path in catalog]
+              cases += [
+                  (catalog, True), ({garage, cayo}, True),
+                  ({garage, b'atlas182-cayo-map.js'}, True),
+                  ({garage, b'atlas222-characters.js'}, False),
+                  ({garage, b'atlas100-showroom.js'}, False),
+                  ({garage, b'scripts/build-cloudflare.cjs'}, False),
+                  ({garage, b'unknown.js'}, False), (set(), False), ({cayo}, False),
+              ]
+              for paths, expected in cases:
+                  if select_catalog(paths) != expected:
+                      raise AssertionError(paths)
+              print(f'{len(cases)} routing checks passed')
+
+          test_routing()
 
           def git(*args):
               return subprocess.check_output(['git', *args], timeout=30)
@@ -60,13 +95,7 @@ jobs:
                       return False
                   delta = git('diff', '--no-renames', '--name-only', '-z', base, 'HEAD')
                   paths = set(delta.rstrip(b'\0').split(b'\0'))
-                  return bool(delta) and paths <= {
-                      b'scripts/test_atlas335_world_catalogs.py',
-                      b'atlas-forge-collections.html',
-                      b'atlas-garage-edition.js',
-                      b'atlas-garage-search.css',
-                      b'atlas263-forge-collections.js',
-                  }
+                  return select_catalog(paths)
               except (OSError, ValueError, subprocess.SubprocessError):
                   return False
 
