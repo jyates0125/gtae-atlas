@@ -9,7 +9,7 @@ const nice=id=>forge?.specialtyName?.(id)||id.replace(/_mk(\d+)/g,' Mk $1').repl
 const label=(value,fallback)=>typeof value==='string'&&value.trim()?value.trim().slice(0,72):fallback;
 const color=value=>typeof value==='string'&&/^#[a-f0-9]{6}$/i.test(value)?value:'#b99ad5';
 const HANDOFF='team-jura-forge-private-handoff-v1';
-function vehicleLink(world,id,variant){return './atlas-vehicle-configurator.html?'+(world==='vi'?'world=vi&':'')+'model='+encodeURIComponent(id)+(variant?'&source=collection':'')}
+function vehicleLink(world,id,variant){return './atlas-vehicle-configurator.html?'+(world==='vi'?'world=vi&':'')+'model='+encodeURIComponent(id)+(variant?'&source=collection':'')+'#vehicle-showroom'}
 function modelOK(world,id){return safeId(id)&&(world==='vi'?Object.hasOwn(viNames,id):!id.startsWith('vi_'))}
 /* Atlas 32.0: display-only descriptors. Nothing from the comparison enters URLs
  * or browser storage. The source builds remain owned by their original tools. */
