@@ -235,64 +235,12 @@ function renderComparison(){
    if(Number.isFinite(facts.topSpeedMph))field('Tested top speed',facts.topSpeedMph+' mph');
    if(facts.drive)field('Drive',facts.drive);
    if(facts.confidence)field('Evidence',facts.confidence);
-   if(Number.isFinite(facts.priceUSD))field(facts.priceType||'Recorded price','GTA+facts.priceUSD.toLocaleString('en-US'));
+   if(Number.isFinite(facts.priceUSD))field(facts.priceType||'Recorded price','GTA$'+facts.priceUSD.toLocaleString('en-US'));
   }else if(game==='vehicles5'){if(vehicleWorld==='story')field('Story availability','Individual gameplay verification needed');else field('GTA Online specs','No reviewed profile')}
   else if(game==='vehicles6'){field('Evidence',r.confidence);if(r.brand)field('Brand',r.brand);if(r.benefit)field('Edition / membership',r.benefit.label);if(r.acquisition)field('Registration',r.acquisition.label)}
   else{field('World',weaponWorld==='story'?'GTA V Story references':'GTA Online references');field('Model ID',r.archive)}
   card.append(details);
   if(/^https:\/\/(gtadb\.net|www\.gtabase\.com)\//.test(facts?.sourceUrl||'')){
-   const source=el('a','','GTA Online profile · '+facts.checkedAt);
-   source.href=facts.sourceUrl;source.target='_blank';source.rel='noopener noreferrer';card.append(source);
-  }
-  const remove=el('button','','Remove');remove.type='button';remove.setAttribute('aria-label','Remove '+r.name+' from comparison');
-  remove.onclick=()=>{compare=compare.filter(x=>x!==id);render();
-   const next=panel.querySelector('button')||$('j90Search');next.focus()};
-  card.append(remove);panel.append(card);
- }
-}
-function filtered(){
- const terms=needle.split(/\s+/).filter(Boolean);
- return data.filter(r=>{
-  const facts=game==='vehicles5'&&vehicleWorld==='online'?vehicleFacts[r.archive]:null;
-  const haystack=[r.name,r.group,r.brand,r.archive,r.id,facts?.manufacturer,facts?.displayName,facts?.category,r.benefit?.label,r.confidence].join(' ').toLowerCase();
-  return (acquisition==='all'||r.acquisition?.kind===acquisition)&&(evidence==='all'||r.evidence===evidence)&&(klass==='all'||r.group===klass)&&(ownership==='all'||(ownership==='owned'?STATE.owned[r.id]:STATE.wishlist[r.id]))&&terms.every(term=>haystack.includes(term));
- });
-}
-function render(){const categories=[...new Set(data.map(r=>r.group))].sort();const select=$('j90Class');if(select.dataset.signature!==categories.join('|')){select.replaceChildren(new Option('All classes','all'));categories.forEach(c=>select.add(new Option(c,c)));select.dataset.signature=categories.join('|')}klass=categories.includes(klass)?klass:'all';select.value=klass;const rows=filtered();if(game!=='weapons')rows.sort((a,b)=>a.name.localeCompare(b.name,'en',{numeric:true,sensitivity:'base'})||a.id.localeCompare(b.id,'en'));page=Math.min(page,Math.max(0,Math.ceil(rows.length/PAGE)-1));
- $('j90Total').textContent=data.length.toLocaleString();$('j90Owned').textContent=data.filter(r=>STATE.owned[r.id]).length.toLocaleString();$('j90Wish').textContent=data.filter(r=>STATE.wishlist[r.id]).length.toLocaleString();$('j90Results').textContent=rows.length.toLocaleString()+' visible · '+(page+1)+' / '+Math.max(1,Math.ceil(rows.length/PAGE))+' pages';const root=$('j90Cards');root.replaceChildren();rows.slice(page*PAGE,(page+1)*PAGE).forEach(r=>root.append(card(r)));if(!rows.length)root.append(el('p','j90-empty','No records match. Try clearing a filter.'));$('j90Prev').disabled=page===0;$('j90Next').disabled=(page+1)*PAGE>=rows.length;renderComparison();syncLocation();
-}
-function initialize(seed){if(game==='weapons')data=seed.weapons.map(k=>make(k,'weapons',weaponNames[k]||''));else if(game==='vehicles5')data=seed.vehicles.filter(k=>vehicleWorld!=='story'||!(seed.onlineWorkshopVehicles||[]).includes(k)).map(k=>make(k,'vehicles5',vehicleWorld==='story'?'':window.JuraForge?.specialtyName?.(k)||''));else data=seed.vi.map(x=>{
-  const id=x.name.toLowerCase().replace(/[^a-z0-9]+/g,'-');
-  const vehicle=make(id,'vehicles6',x.displayName||x.name,x.type,x.archive,x.confidence,x.brand);
-  if(typeof x.sourceUrl==='string'&&(x.sourceUrl==='https://fullsweepmap.com/wiki/gta6-vehicle-list/'||x.sourceUrl==='https://gtascoop.com/wiki/vehicles/'||(/^(https:\/\/www\.rockstargames\.com\/VI\/|https:\/\/gtadb\.net\/gta-6\/vehicles\/|https:\/\/gta6motors\.com\/(?:guides\/car-customization\/|vehicles\/)|https:\/\/www\.gtabase\.com\/gta-6\/vehicles\/|https:\/\/gta6wiki\.eu\/vehicles\/|https:\/\/www\.gta6map\.net\/wiki\/gta-6\/vehicles\/)/).test(x.sourceUrl)))vehicle.source=x.sourceUrl;
-  vehicle.viVisual=window.JuraViVehicleVisuals?.get(x.forgeId)||null;
-  vehicle.benefit=window.JuraForge?.viBenefit?.('vi',x.forgeId)||null;
-  vehicle.acquisition=window.JuraForge?.viAcquisition?.('vi',x.forgeId)||null;
-  vehicle.evidence=window.JuraForge?.viEvidence?.('vi',x.forgeId)||'community';
-  return vehicle;
- });data=unique(data);render();if(saveBlocked){message(storageWarning());return}message(game==='vehicles6'?'Research catalog with original Leonida concept art. The known GTA VI roster is incomplete.':game==='weapons'?'GTA '+(weaponWorld==='story'?'V Story':'Online')+' image reference catalog loaded. Weapons are scoped by world for your saved progress; per-item availability still needs verification.':'GTA '+(vehicleWorld==='story'?'V Story':'Online')+' reference gallery loaded. Personal vehicle flags are separate by world; existing shared flags remain in Online.');}
-async function discover(){if(game==='vehicles5'&&vehicleWorld==='story'){message('Story vehicle additions require individual evidence; the shared image archive cannot establish Story availability.');return}if(game==='vehicles6'){message('GTA VI records require individual evidence; the GTA V image archive cannot prove GTA VI inclusion.');return}const btn=$('j90Discover');btn.disabled=true;message('Checking source archive for additional images and model IDs…');try{const c=new AbortController(),timer=setTimeout(()=>c.abort(),14000);let r=await fetch(ARCHIVE,{signal:c.signal});clearTimeout(timer);if(!r.ok)throw Error('Archive request HTTP '+r.status);let j=await r.json();if(!Array.isArray(j.tree))throw Error('Archive format changed');const folder=game==='weapons'?'weapons/':'vehicles/',re=game==='weapons'?/^weapons\/weapon_([a-z0-9_]+)\.webp$/:/^vehicles\/([a-z0-9_]+)\.webp$/;const imported=[];for(const f of j.tree){const m=f.path?.match(re);if(m)imported.push(make(m[1],game,game==='weapons'?(weaponNames[m[1]]||''):''))}data=unique([...data,...imported]);sourcesReady=true;page=0;render();message('Source archive indexed: '+imported.length+' picture files. These are image IDs, not a verified complete official vehicle/weapon roster.');}catch(err){message('Archive discovery unavailable ('+err.message+'). Curated starting catalog remains usable.')}finally{btn.disabled=false}}
-function init(){
- applyLocation();
- $('j90Search').maxLength=120;
- resetFilters=el('button','','Clear filters');resetFilters.type='button';resetFilters.id='j408ClearFilters';resetFilters.hidden=true;resetFilters.onclick=clearFilters;
- $('j90Export').before(resetFilters);
- if($('j90Evidence'))$('j90Evidence').addEventListener('change',event=>{evidence=Object.hasOwn(window.JuraForge?.viEvidenceLabels||{},event.target.value)?event.target.value:'all';page=0;if(data.length)render()});
- if($('j90Acquisition'))$('j90Acquisition').addEventListener('change',event=>{acquisition=Object.hasOwn(window.JuraForge?.viAcquisitionLabels||{},event.target.value)?event.target.value:'all';page=0;if(data.length)render()});
- window.addEventListener('popstate',()=>{applyLocation();if(data.length)render()});
- if(game==='vehicles5')fetch('./data/atlas-vehicle-intel.json').then(response=>{
-  if(!response.ok)throw Error('Vehicle facts unavailable');
-  return response.json();
- }).then(pack=>{vehicleFacts=pack.vehicles||{};if(data.length)render()}).catch(()=>{});
- document.title=(game==='weapons'?(weaponWorld==='story'?'GTA V Story Weapon References':'GTA Online Weapon Armory'):game==='vehicles5'?(vehicleWorld==='story'?'My Garage · GTA V Story':'My Garage · GTA Online'):CATEGORY[game])+' · GTAE';$('j90Header').textContent=game==='weapons'?(weaponWorld==='story'?'GTA V Story Armory':'GTA Online Armory'):game==='vehicles5'?(vehicleWorld==='story'?'MY GARAGE · STORY':'MY GARAGE · ONLINE'):CATEGORY[game];$('j90Intro').textContent=game==='weapons'?(weaponWorld==='story'?'GTA V Story weapon image references with separate local review progress. GTA Online-only equipment is NOT confirmed as a Story weapon without game-specific evidence.':'GTA Online weapon image references, searches, collection and wishlist. GTA V Story progress stays in its own world.') :game==='vehicles5'?(vehicleWorld==='story'?'Collect vehicles for Story Mode or add them to your Story wishlist.':'Track your Online vehicles and wishlist on this device.'):'Explore the Leonida vehicle catalog. Cards show individual evidence and clearly labeled original catalog concept art.';if(game==='weapons'||game==='vehicles5'){const active=game==='weapons'?weaponWorld:vehicleWorld;document.body.dataset.activeWorld=active;document.querySelectorAll('.j192-world-link').forEach(a=>a.setAttribute('aria-current',String(a.dataset.world===active)));}$('j90Search').addEventListener('input',e=>{needle=e.target.value.slice(0,120).trim().toLowerCase();page=0;if(data.length)render()});$('j90Class').addEventListener('change',e=>{klass=e.target.value;page=0;if(data.length)render()});$('j90Ownership').addEventListener('change',e=>{ownership=e.target.value;page=0;if(data.length)render()});$('j90Prev').onclick=()=>{page--;render();window.scrollTo({top:100,behavior:'smooth'})};$('j90Next').onclick=()=>{page++;render();window.scrollTo({top:100,behavior:'smooth'})};$('j90Export').onclick=backup;window.addEventListener('storage',event=>{if(event.key!==STORE)return;try{adopt(readCollection());saveBlocked=false;render();message('Collection progress refreshed from another tab.')}catch{saveBlocked=true;message(storageWarning())}});$('j90Discover').onclick=discover;if(game==='vehicles6'||(game==='vehicles5'&&vehicleWorld==='story'))$('j90Discover').hidden=true;fetch('./atlas90-seed.json').then(r=>{if(!r.ok)throw Error('Seed data unavailable ('+r.status+')');return r.json()}).then(initialize).catch(e=>{message(e.message)});}
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
-})();
-+facts.priceUSD.toLocaleString('en-US'));
-  }else if(game==='vehicles5'){if(vehicleWorld==='story')field('Story availability','Individual gameplay verification needed');else field('GTA Online specs','No reviewed profile')}
-  else if(game==='vehicles6'){field('Evidence',r.confidence);if(r.brand)field('Brand',r.brand);if(r.benefit)field('Edition / membership',r.benefit.label);if(r.acquisition)field('Registration',r.acquisition.label)}
-  else{field('World',weaponWorld==='story'?'GTA V Story references':'GTA Online references');field('Model ID',r.archive)}
-  card.append(details);
-  if(facts?.sourceUrl?.startsWith('https://gtadb.net/')){
    const source=el('a','','GTA Online profile · '+facts.checkedAt);
    source.href=facts.sourceUrl;source.target='_blank';source.rel='noopener noreferrer';card.append(source);
   }
