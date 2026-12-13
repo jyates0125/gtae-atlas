@@ -12,7 +12,7 @@ function section(start, end) {
   return source.slice(a, b);
 }
 const glyphSource = section('const ELARIO_LEGEND_SHAPES=', 'function quickLegendRow(');
-const predicates = section('function isApproximateRotationReference(', 'function renderTodayFocusControl(');
+const predicates = section('function passesRecordFilters(', 'function matches()') + section('function isApproximateRotationReference(', 'function renderTodayFocusControl(');
 const routeSource = section('function autoRouteVisible(', 'function addDailyRoute(');
 const colors = section('function conditionPinColor(', 'function drawViLandmark(');
 const markerSource = section('function drawMarkers()', '\n}') + '\n}';
@@ -20,7 +20,7 @@ assert(source.includes('Activity details identify approximate references, not ga
 assert(!/fillText\(['"]\?['"]/.test(glyphSource));
 assert(source.includes("active:!isApproximateRotationReference(r)&&conditionForRecord(r)?.status==='active'"));
 const testBody = `
-let game='5',mode='online',camera={x:0,y:0,z:1},progress={},onlyUnfound=false,showUnverified=true;
+let game='5',mode='online',camera={x:0,y:0,z:1},progress={},onlyUnfound=false,onlyFavorites=false,favorites={},showUnverified=true;
 let width=340,height=180,selected=null,hitRegions=[],rows=[],eventHidden=new Set();
 const CATEGORIES={},NAMED_LAYERS=[],routes={},routeStarts={};
 const doneKey=r=>r.id,conditionForRecord=r=>({status:r.status||'active',hide:false});
