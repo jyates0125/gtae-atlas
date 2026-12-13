@@ -122,7 +122,31 @@ function mountWorkshop({document,host,store,world,model,variant,properties=[],pl
  refreshProperties(null);refreshNames();
  const latest=list(store,world,model,variant).slice().sort((a,b)=>b.updatedAt.localeCompare(a.updatedAt))[0];
  const reopen=initialId||latest?.id;
- if(reopen)try{load(reopen)}catch(err){status.textContent=String(err.message||err)}
+ const appearanceKey='elario-forge-appearance-v1:'+world+':'+model+':'+variant;
+ const defaults={banshee:'#2062bd',banshee2:'#ffae21',banshee3:'#e32239',vi_banshee:'#2062bd'};
+ let restoring=false;
+ function remember(){
+  if(restoring)return;
+  try{store.setItem(appearanceKey,JSON.stringify(capture(document)))}
+  catch(err){status.textContent='Appearance not remembered: '+String(err.message||err)}
+ }
+ function applyAppearance(value){restoring=true;try{restore(document,value)}finally{restoring=false}}
+ try{
+  const previous=store.getItem(appearanceKey);
+  if(initialId)load(initialId);
+  else if(previous!==null)applyAppearance(settings(JSON.parse(previous)));
+  else if(latest)load(latest.id);
+  else applyAppearance({...capture(document),primary:defaults[model]});
+ }catch(err){status.textContent='Appearance recovery: '+String(err.message||err)}
+ if(initialId)remember();
+ // Capture after viewer handlers, including visible color-studio proxy controls.
+ const deferRemember=()=>queueMicrotask(remember);
+ if(typeof document.addEventListener==='function'){
+  document.addEventListener('input',deferRemember);
+  document.addEventListener('change',deferRemember);
+  document.getElementById('reset')?.addEventListener('click',deferRemember);
+  open.addEventListener('click',deferRemember);
+ }
  return Object.freeze({load});
 }
 // Property names are resolved from existing guest property stores; no ownership is inferred.
