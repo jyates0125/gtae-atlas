@@ -109,28 +109,28 @@
     },
     "junk-skydives": {
       "activeIds": [
-        "junk-skydives-gtadb-18",
-        "junk-skydives-banham-canyon",
-        "junk-skydives-land-act-dam",
-        "junk-skydives-vespucci-canals",
-        "junk-skydives-paleto-bay",
+        "junk-skydives-lsia",
+        "junk-skydives-grand-senora-desert",
         "junk-skydives-mckenzie-field",
-        "junk-skydives-alta",
-        "junk-skydives-baytree-canyon",
-        "junk-skydives-rockford-hills",
-        "junk-skydives-mount-josiah"
+        "junk-skydives-vespucci-canals",
+        "junk-skydives-sandy-shores-airfield",
+        "junk-skydives-procopio-beach",
+        "junk-skydives-del-perro-pier",
+        "junk-skydives-zancudo-river",
+        "junk-skydives-cassidy-creek",
+        "junk-skydives-rockford-hills"
       ],
-      "checkedAtUtc": "2026-12-12T06:00:00.000Z",
-      "validUntilUtc": "2026-12-13T06:00:00.000Z",
+      "checkedAtUtc": "2026-12-13T06:00:00.000Z",
+      "validUntilUtc": "2026-12-14T06:00:00.000Z",
       "source": "https://www.gtaboss.gg/gta-5-online/dailies",
       "confidence": "calculated_unconfirmed_in_game",
-      "sourceObservation": "Private day-18 calculator and December 12 selection match by activation landmarks. Coordinates resolved against GTAMap.io named permanent locations, including Land Act Dam (Tataviam) and Baytree Canyon (Galileo Park). Not gameplay verified.",
+      "sourceObservation": "December 13 GTA Boss active marker positions matched to ten distinct nearest Atlas activation sites. Approximate, not gameplay verified.",
       "comparisonSource": "https://gtamap.io/gta-online/daily/junk-energy-skydives/"
     }
   },
-  "checkedAtUtc": "2026-12-13T13:59:41.818Z",
-  "status": "partial",
-  "notes": "8/9 groups, 34/44 current locations. Skydives retain prior expiry. Not gameplay verified.",
+  "checkedAtUtc": "2026-12-13T14:03:11.720Z",
+  "status": "current-groups-calculated-not-gameplay-verified",
+  "notes": "9/9 current groups, 44/44 selected. Calculated and source assisted, not gameplay verified.",
   "supportedGroups": [
     "cayo-chests",
     "gun-van",
