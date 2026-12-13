@@ -682,7 +682,7 @@ function renderGameplayLegend(root,rows,query){
    const approximate=eligible.filter(isApproximateRotationReference).length;
    const detail=id==='slashers'?(status.seasonUpcoming?'Upcoming':status.seasonEnded?'Season ended':eligibleSlasherZones(cache).length+' eligible search areas · approximate'):(id==='pumpkins'||id==='snowmen')?seasonalLegendDetail(id,found.length,eligible.length,status):feed?(island?feed.active.size+' dated · Cayo island map':eligible.length+'/'+rule.today+' mapped · calculated'+(approximate?' · '+approximate+' approximate':'')):status.status==='closed'?'Inactive':rule.kind==='rotation'?'Unconfirmed · '+rule.today+' expected':found.length?'Not confirmed active':'No current mapped evidence';
    const on=isOnlineCleanView()?(onlineSelectedLayers.has('event:'+id)||(automaticDailyLayers&&found.some(r=>defaultDailyRecord(r,cache)))):!eventHidden.has(id)&&(id==='slashers'||found.some(r=>enabled().has(r.category)));
-   const focus=island?()=>{location.href=id==='cayo-chests'?'./heist-cayo-perico.html#j4740-chests':'./heist-cayo-perico.html#j4740-stashes'}:()=>{eventHidden.delete(id);showPins=true;const result=bridge?.focus(rule,{center:true});if(result?.available)returnToAtlasMap();else toast(id==='slashers'?'Check Halloween, game time and session conditions.':'No current eligible map pins. See activity details for evidence.');};
+   const focus=island?()=>{location.href=id==='cayo-chests'?'./heist-cayo-perico.html#j4740-chests':'./heist-cayo-perico.html#j4740-stashes'}:()=>{const result=bridge?.focus(rule,{center:true});if(result?.available)returnToAtlasMap();else if(result?.filtered)toast('No pins match your filters. Check Favorites only, Hide found or unverified locations.');else toast(id==='slashers'?'Check Halloween, game time and session conditions.':'No current eligible map pins. See activity details for evidence.');};
    group.append(quickLegendRow(id,id==='hidden-caches'?'Hidden Caches · Los Santos underwater':rule.name,detail,on,()=>{if(island){focus();return}if(onlineCleanView){setOnlineLayers(['event:'+id],!on);return}dropEventFocus();if(on)eventHidden.add(id);else{eventHidden.delete(id);showPins=true;const cats=active[filterScope()];if(cats)for(const r of found)cats.add(r.category);const hidden=namedHidden();for(const r of found)for(const [key,,pred] of NAMED_LAYERS)if(pred(r))hidden.delete(key);hiddenNamed[namedScope()]=[...hidden];store('jura62-named-layers',hiddenNamed)}page=0;render()},focus,gameplayGlyphColor(id)));
   }
   if(group.childElementCount>1)root.append(group);
@@ -702,7 +702,7 @@ function datedMainlandMarker(r,cache){
 function defaultDailyRecord(r,cache){return datedMainlandMarker(r,cache)&&!conditionForRecord(r,cache)?.hide;}
 function defaultDailyLayerKeys(rows,cache){return [...new Set(rows.filter(r=>defaultDailyRecord(r,cache)).map(r=>'event:'+r.activityId))];}
 function todayFocusRows(rows,cache){
- return rows.filter(r=>datedMainlandMarker(r,cache)&&!conditionForRecord(r,cache)?.hide&&(showUnverified||!r.uncertain)&&(!onlyUnfound||!progress[doneKey(r)]));
+ return rows.filter(r=>datedMainlandMarker(r,cache)&&!conditionForRecord(r,cache)?.hide&&passesRecordFilters(r));
 }
 function renderTodayFocusControl(root,rows){
  const cache=activityCache(),available=todayFocusRows(rows,cache),on=eventFocusName===TODAY_FOCUS_NAME;
@@ -1427,17 +1427,27 @@ window.JuraAtlasEventLocations=Object.freeze({
  availableCount:rule=>{if(game!=='5'||mode!=='online')return 0;const cache=activityCache();return records().filter(r=>matchesEventResearch(rule,r)&&activityPinVisible(r,cache)).length;},
  focus:(rule,{center=false}={})=>{
   if(game!=='5'||mode!=='online')return {count:0};
-  eventHidden.delete(rule.id);showPins=true;
+  // Preview eligibility before changing a visitor's current focus or camera.
+  const wasHidden=eventHidden.delete(rule.id);
   if(rule.id==='slashers'){
+   const zones=eligibleSlasherZones(activityCache());
+   if(center&&!zones.length){
+    if(wasHidden)eventHidden.add(rule.id);
+    return {count:window.JuraConditions.SLASHER_ZONES.length,available:0};
+   }
    setOnlineLayers(['event:slashers'],true);
-   const zones=slasherZones();
-   return {count:window.JuraConditions.SLASHER_ZONES.length,available:zones.length};
+   return {count:window.JuraConditions.SLASHER_ZONES.length,available:slasherZones().length};
   }
   const found=records().filter(r=>matchesEventResearch(rule,r));
+  const cache=activityCache(),available=found.filter(r=>activityPinVisible(r,cache)&&passesRecordFilters(r));
+  if(center&&!available.length){
+   if(wasHidden)eventHidden.add(rule.id);
+   return {count:found.length,available:0,filtered:found.some(r=>activityPinVisible(r,cache))};
+  }
+  showPins=true;
   if(!found.length){dropEventFocus();page=0;render();return {count:0}}
   eventFocusIds=new Set(found.map(r=>r.id));eventFocusName=String(rule.name||rule.id).slice(0,120);
   if(selected&&!eventFocusIds.has(selected.id))selected=null;
-  const cache=activityCache(),available=found.filter(r=>activityPinVisible(r,cache)&&passesRecordFilters(r));
   // An explicit search may center the sole currently eligible location, but
   // never select an expired reference or collapse the mobile event legend.
   if(center&&available.length)frameMapRows(available);
