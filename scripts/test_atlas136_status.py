@@ -6,7 +6,12 @@ R=Path(__file__).resolve().parents[1]
 daily=(R/'atlas87-daily.js').read_text(encoding='utf8')
 events=(R/'atlas88-events.js').read_text(encoding='utf8')
 engine=(R/'atlas-conditions.js').read_text(encoding='utf8')
-assert "C.rotationFeed(getFeed(),r.id,Date.now())" in daily
+# Use the same selected snapshot for presence, expiry and the displayed count.
+assert "function status(r,feed=getFeed())" in daily
+assert "const raw=feed.rotations[r.id]" in daily
+assert "C.rotationFeed(feed,r.id,Date.now())" in daily
+assert "count:valid.active.size" in daily
+assert "const st=status(r,feed)" in daily
 assert "dated selection(s) · not verified live" in daily
 assert "ELIGIBLE · NOT LIVE VERIFIED" in events
 assert "Not gameplay-verified." in events, "Legend must distinguish dated selections from verified spawns"

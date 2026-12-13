@@ -8,21 +8,21 @@ const selected=C.rulesForMode('online').filter(r=>r.kind==='rotation');
 const read=(k,d)=>{try{return JSON.parse(localStorage.getItem(k)||'null')||d}catch{return d}};
 let reviewed={schema:1,rotations:{}};
 const getFeed=()=>{let personal;try{personal=C.safeSnapshot(read('jura68-rotation-feed',{schema:1,rotations:{}}))}catch{}return C.selectRotationSnapshot(personal,reviewed)};
-let pending=false;
+let pending=false,loaded=false;
 async function autoFeed(){
  if(pending)return;pending=true;
  try{reviewed=await C.refreshPublishedRotations(fetch,reviewed)}catch(_){}finally{pending=false}
- dashboard();
- if($('#j87-daily-panel')){$('#j87-daily-panel').remove();panel()}
+ loaded=true;
+ refreshStatus();
 }
-function status(r){
- const raw=getFeed().rotations[r.id];
- if(!raw)return{type:'missing',msg:'Unconfirmed today',detail:'All possible sites ≠ verified active locations'};
+function status(r,feed=getFeed()){
+ const raw=feed.rotations[r.id];
+ if(!raw)return{type:'missing',msg:loaded?'Awaiting update':'Checking…',detail:'No current selection yet. Known locations remain available.'};
  // Use the SAME validity rules as the map/activity evaluator: check timestamp,
  // <=48 hour freshness, reset expiry and per-activity maximum selection count.
- const valid=C.rotationFeed(getFeed(),r.id,Date.now());
- if(!valid)return{type:'stale',msg:'Not currently verified',detail:'Saved selection is stale, future-dated or invalid; do not use its markers as current'};
- return{type:'dated',msg:`${valid.active.size} dated selection(s) · not verified live`,detail:`Selection expires ${new Date(valid.validUntilUtc).toLocaleString()} · A timestamp alone does not confirm game availability`};
+ const valid=C.rotationFeed(feed,r.id,Date.now());
+ if(!valid)return{type:'stale',msg:'Awaiting update',detail:'Saved selection is stale, future-dated or invalid; do not use its markers as current'};
+ return{type:'dated',count:valid.active.size,msg:`${valid.active.size} dated selection(s) · not verified live`,detail:`Selection expires ${new Date(valid.validUntilUtc).toLocaleString()} · A timestamp alone does not confirm game availability`};
 }
 function card(r){const a=document.createElement('article');a.className='j87-daily-card';a.id=r.id;a.dataset.status=status(r).type;a.style.scrollMarginTop='90px';let h=document.createElement('div');h.className='j87-daily-title';const title=document.createElement('strong');title.textContent=r.name;const reset=document.createElement('span');reset.textContent=`Every 24h · reset ${String(r.reset??6).padStart(2,'0')}:00 UTC`;h.append(title,reset);a.append(h);
 let p=document.createElement('p');p.textContent=status(r).msg;a.append(p);let note=document.createElement('small');note.textContent=status(r).detail;a.append(note);
@@ -51,10 +51,21 @@ function renderMemberOffers(){
 }
 
 function dashboard(){renderMemberOffers();const root=$('j87-daily-list');if(!root)return;root.replaceChildren();for(const r of selected)root.append(card(r));let total=$('j87-daily-summary');if(total)total.textContent=`${selected.length} daily categories monitored · independent data channel + bundled fallback · personal imports optional · no Rockstar account link`;}
-function panel(){if(path!=='atlas-online.html')return;const side=$('sidebar');if(!side||$('#j87-daily-panel'))return;const section=document.createElement('section');section.id='j87-daily-panel';section.innerHTML='<div class="j87-daily-top"><span>◷ DAILY INTELLIGENCE</span><a href="./atlas87-daily.html">Open full dashboard ↗</a></div><p>Today’s map positions require a dated source. Potential locations are never shown as confirmed.</p><div id="j87-daily-panel-grid"></div>';
+function panel(){if(path!=='atlas-online.html')return;const side=$('sidebar');if(!side||$('j87-daily-panel'))return;const section=document.createElement('section');section.id='j87-daily-panel';section.innerHTML='<div class="j87-daily-top"><span>◷ DAILY INTELLIGENCE</span><a href="./atlas87-daily.html">Open full dashboard ↗</a></div><p>Today’s counts use current rotation data. Locations may be calculated or approximate.</p><div id="j87-daily-panel-grid"></div>';
 const anchor=$('jura83-panel');if(anchor)anchor.insertAdjacentElement('afterend',section);else side.prepend(section);
-const grid=$('j87-daily-panel-grid');const simeonLink=document.createElement('a');simeonLink.className='j87-daily-mini';simeonLink.href='./atlas87-daily.html#j87-simeon';simeonLink.textContent='Simeon requested vehicles · personal SMS lists ↗';grid.append(simeonLink);const offers=document.createElement('a');offers.className='j87-daily-mini';offers.href='./atlas87-daily.html#vehicle-offers';offers.textContent='Vehicle offers / GTA+ ↗';grid.append(offers);for(const r of selected.slice(0,7)){let row=document.createElement('a');row.href='./atlas87-daily.html#'+r.id;const st=status(r);row.className='j87-daily-mini';row.append(document.createTextNode(r.name));const badge=document.createElement('span');badge.textContent=st.type==='dated'?'DATED':'UNCONFIRMED';row.append(badge);grid.append(row)} }
-function refreshStatus(){dashboard();if($('#j87-daily-panel')){$('#j87-daily-panel').remove();panel()}}
+const grid=$('j87-daily-panel-grid');const simeonLink=document.createElement('a');simeonLink.className='j87-daily-mini';simeonLink.href='./atlas87-daily.html#j87-simeon';simeonLink.textContent='Simeon requested vehicles · personal SMS lists ↗';grid.append(simeonLink);const offers=document.createElement('a');offers.className='j87-daily-mini';offers.href='./atlas87-daily.html#vehicle-offers';offers.textContent='Vehicle offers / GTA+ ↗';grid.append(offers);for(const r of selected){let row=document.createElement('a');row.href='./atlas87-daily.html#'+r.id;row.className='j87-daily-mini';row.append(document.createTextNode(r.name));const badge=document.createElement('span');badge.id='j87-status-'+r.id;row.append(badge);grid.append(row)} updateBadges();}
+function updateBadges(){
+ if(!$('j87-daily-panel'))return;
+ const feed=getFeed();
+ for(const r of selected){
+  const badge=$('j87-status-'+r.id);
+  if(!badge)continue;
+  const st=status(r,feed);
+  badge.textContent=st.type==='dated'?'Today · '+st.count:st.msg;
+  badge.title=st.detail;
+ }
+}
+function refreshStatus(){dashboard();updateBadges()}
 const simeonLists=[["Schafter","Bullet","F620","Carbonizzare","Comet"],["Banshee","Coquette","Sentinel","Dubsta","Infernus"],["Feltzer","Jackal","F620","Super Diamond","Rocoto"],["Infernus","Coquette","Banshee","Dubsta","Sentinel"],["Felon GT","Serrano","Bullet","Infernus","Coquette"],["Zion","Banshee","Comet","Surano","Exemplar"],["Sentinel","Schwartzer","Super Diamond","Jackal","Feltzer"],["Rocoto","Felon GT","Schafter","Carbonizzare","Exemplar"]];
 const simeonPayouts=Object.freeze({"Bullet":20000,"Carbonizzare":20000,"Comet":15000,"F620":12000,"Schafter":9750,"Banshee":15750,"Coquette":19800,"Dubsta":10500,"Infernus":20000,"Sentinel":14250,"Feltzer":20000,"Jackal":9000,"Rocoto":12750,"Super Diamond":20000,"Felon GT":14250,"Serrano":9000,"Exemplar":20000,"Surano":16500,"Zion":9000,"Schwartzer":12000});
 const simeonAreas=Object.freeze({"Schafter":"Rockford Hills / Vinewood Hills","F620":"Del Perro Pier parking lot","Comet":"Burton workshop vicinity","Banshee":"Burton / Rockford Hills","Sentinel":"Freeway traffic","Dubsta":"Los Santos traffic","Infernus":"Rockford Hills","Jackal":"Paleto Bay / Pacific Bluffs","Super Diamond":"Rockford Hills","Felon GT":"Rockford Hills / Vespucci Beach","Serrano":"Rockford Hills","Surano":"Vinewood Hills / East Vinewood / Burton","Exemplar":"Marlowe Drive, Vinewood Hills","Zion":"Occasional road traffic"});
