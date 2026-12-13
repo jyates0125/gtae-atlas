@@ -53,6 +53,8 @@ try:
    expect(page.locator('#garageDetails label').filter(has_text='NOT an in-game customization')).to_have_count(1)
    owned=page.locator('#garageDetails input[type="checkbox"]').first
    assert not owned.is_checked(),'Gallery preview silently marked boat owned'
+   if not page.locator('#garageDetails .garage-legacy-build').evaluate('(el)=>el.open'):
+    page.locator('#garageDetails .garage-legacy-build > summary').click()
    page.locator('#garageDetails textarea').fill('Squalo berth / personal QA notes')
    page.locator('#garageDetails button.save').click()
    page.reload(wait_until='domcontentloaded')
@@ -65,6 +67,8 @@ try:
    evidence.mkdir(parents=True,exist_ok=True)
    page.locator('#garageDetails').screenshot(path=str(evidence/('atlas201-squalo-'+str(width)+'.png')),animations='disabled')
    # Use exact RGB, retain the Studio preset, and import a conflicting older Garage backup.
+   if not page.locator('#garageDetails .garage-legacy-build').evaluate('(el)=>el.open'):
+    page.locator('#garageDetails .garage-legacy-build > summary').click()
    page.locator('#j255-rgb').fill('#13a9ce')
    page.locator('#garageDetails button.save').click()
    expect(page.locator('#j255-primary')).to_have_value('#13a9ce')
@@ -130,6 +134,8 @@ try:
    expect(page.locator('#garageDetails h2')).to_have_text('Squalo',timeout=20000)
    assert attempts['seed']>=2,'Garage did not recover from injected catalog failure'
    page.unroute('**/atlas90-seed.json',transient_seed)
+   if not page.locator('#garageDetails .garage-legacy-build').evaluate('(el)=>el.open'):
+    page.locator('#garageDetails .garage-legacy-build > summary').click()
    page.get_by_role('button',name='Use studio concept in build editor').click()
    expect(page.locator('#j255-primary')).to_have_value('#10abcf')
    page.locator('#garageDetails button.save').click()
