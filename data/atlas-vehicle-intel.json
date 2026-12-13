@@ -2,7 +2,7 @@
   "schema": 1,
   "checkedAt": "2026-11-17",
   "copyright": "Vehicle naming/game intellectual property belongs to Rockstar / Take-Two. Statistical facts are attributed to GTADB and tested community data. No GTADB images, models, descriptions, or complete database dumps redistributed.",
-  "limitations": "20 hand-selected source-checked GTA Online records only. For all other models specs are unknown until independently verified, never inferred from real-world cars.",
+  "limitations": "25 selected source-checked GTA Online records; other models remain unknown. 900R price is conversion only; HSW figures are separate.",
   "vehicles": {
     "ellie": {
       "model": "ellie",
@@ -353,6 +353,64 @@
       "delivery": "Pegasus Concierge",
       "secondarySourceUrl": "https://www.gtabase.com/grand-theft-auto-v/vehicles/shitzu-jetmax",
       "additionalSourceUrl": "https://gtacars.net/gta5/jetmax"
+    },
+    "banshee": {
+      "model": "banshee",
+      "displayName": "Bravado Banshee",
+      "manufacturer": "Bravado",
+      "category": "Sports",
+      "seats": 2,
+      "drive": "RWD",
+      "priceUSD": 105000,
+      "topSpeedMph": 118.5,
+      "visualInspiration": "Dodge Viper",
+      "sourceUrl": "https://www.gtabase.com/grand-theft-auto-v/vehicles/bravado-banshee",
+      "source": "GTABase vehicle profile; Broughy1322 upgraded-vehicle speed testing",
+      "checkedAt": "2026-12-13",
+      "game": "GTA Online",
+      "confidence": "Community source-checked; fully upgraded tested speed; prices may change",
+      "customizable": true,
+      "storyPriceUSD": 90000,
+      "hswPriceUSD": 1840000,
+      "hswTopSpeedMph": 152.75
+    },
+    "banshee2": {
+      "model": "banshee2",
+      "displayName": "Bravado Banshee 900R",
+      "manufacturer": "Bravado",
+      "category": "Super",
+      "seats": 2,
+      "drive": "RWD",
+      "priceUSD": 565000,
+      "topSpeedMph": 130.25,
+      "visualInspiration": "Hennessey Viper Venom 1000; Dodge Viper",
+      "sourceUrl": "https://www.gtabase.com/grand-theft-auto-v/vehicles/bravado-banshee-900r",
+      "source": "GTABase vehicle profile; Broughy1322 upgraded-vehicle speed testing",
+      "checkedAt": "2026-12-13",
+      "game": "GTA Online",
+      "confidence": "Community source-checked; fully upgraded tested speed; prices may change",
+      "customizable": true,
+      "priceType": "Benny's conversion only",
+      "baseVehiclePriceUSD": 105000
+    },
+    "banshee3": {
+      "model": "banshee3",
+      "displayName": "Bravado Banshee GTS",
+      "manufacturer": "Bravado",
+      "category": "Sports",
+      "seats": 2,
+      "drive": "RWD",
+      "priceUSD": 1989500,
+      "topSpeedMph": 138,
+      "visualInspiration": "Dodge Viper GTS (VX)",
+      "sourceUrl": "https://www.gtabase.com/vehicles/grand-theft-auto-v/banshee-gts",
+      "source": "GTABase vehicle profile; Broughy1322 upgraded-vehicle speed testing",
+      "checkedAt": "2026-12-13",
+      "game": "GTA Online",
+      "confidence": "Community source-checked; fully upgraded tested speed; prices may change",
+      "customizable": true,
+      "hswPriceUSD": 1900000,
+      "hswTopSpeedMph": 172.5
     }
   }
 }
