@@ -41,6 +41,11 @@ def parse_patterns(source: str) -> list[str]:
 def relevant(changed: list[str], patterns: list[str]) -> bool:
     # We use a conservative extra common-dependency rule for a reused script.
     # Each workflow still includes its own tracked workflow file as a trigger.
+    # CI infrastructure changes must never be classified as unrelated.
+    if any(path.startswith(".github/") or path == "scripts/atlas300-ci-delta.py"
+           or path in {"scripts/build-cloudflare.cjs", "scripts/audit_published.py"}
+           for path in changed):
+        return True
     return any(fnmatch.fnmatchcase(path,pattern) for path in changed for pattern in patterns)
 
 def should_run(event: str, action: str, changed: list[str] | None, patterns: list[str]) -> bool:

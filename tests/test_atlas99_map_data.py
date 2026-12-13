@@ -61,8 +61,11 @@ class MapDataContracts(unittest.TestCase):
 
     def test_integrated_research_and_existing_map_routing(self):
         directory = (ROOT / 'maps.html').read_text(encoding='utf-8')
-        for game in '456':
+        for game in '45':
             self.assertIn(f'atlas98-landmarks.html?game={game}', directory)
+        self.assertIn('href="./atlas-vi.html">GTA VI interactive map', directory)
+        self.assertIn('href="./atlas-vi.html#j290-vi-ledger"', directory)
+        self.assertIn('id="j290-vi-ledger"', (ROOT / 'atlas-vi.html').read_text(encoding='utf-8'))
         self.assertIn('MANY CREWS', directory)
         library = (ROOT / 'atlas98-landmarks.js').read_text(encoding='utf-8')
         self.assertIn('landmark-map-link', library)

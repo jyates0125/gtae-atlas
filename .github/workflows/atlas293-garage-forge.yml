@@ -37,24 +37,67 @@ jobs:
         env:
           ATLAS_PR_ACTION: ${{ github.event.action }}
         run: python3 scripts/atlas300-ci-delta.py .github/workflows/atlas293-garage-forge.yml
+      - name: Separate Garage and portrait dependencies
+        id: routes
+        if: steps.scope.outputs.run == 'true'
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          python - <<'PY'
+          import os, subprocess
+
+          garage = {b'atlas263-forge-collections.js', b'atlas93-garage.js',
+                    b'atlas101-configurator.js', b'atlas-vehicle-configurator.html',
+                    b'scripts/test_atlas293_garage_forge_handoff.py',
+                    b'scripts/test_atlas293_garage_forge_browser.py'}
+          portraits = {b'atlas222-characters.js', b'scripts/test_atlas293_lamar_appearances.py',
+                       b'scripts/test_atlas293_character_portraits_browser.py'}
+
+          def route(paths):
+              if not paths or paths - garage - portraits:
+                  return True, True
+              return bool(paths & garage), bool(paths & portraits)
+
+          for path in garage:
+              assert route({path}) == (True, False)
+          for path in portraits:
+              assert route({path}) == (False, True)
+          assert route(garage | portraits) == route(set()) == route({b'unknown'}) == (True, True)
+
+          paths = set()
+          base = os.getenv('BASE_SHA')
+          if os.getenv('GITHUB_EVENT_NAME') == 'pull_request' and base:
+              try:
+                  subprocess.run(['git','fetch','--no-tags','--depth=1','origin',base],check=True,timeout=45)
+                  files = subprocess.check_output(['git','diff','--no-renames','--name-only','-z',base,'HEAD'],timeout=30)
+                  paths = set(files.split(b'\0')) - {b''}
+              except (OSError, subprocess.SubprocessError):
+                  print('Base unavailable, keeping both suites')
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as out:
+              for name, selected in zip(('garage','portraits'), route(paths)):
+                  print(name, selected)
+                  print(name + '=' + str(selected).lower(), file=out)
+          PY
       - run: python scripts/test_atlas293_garage_forge_handoff.py
-        if: steps.scope.outputs.run == 'true'
+        if: steps.scope.outputs.run == 'true' && steps.routes.outputs.garage != 'false'
       - run: python scripts/test_atlas293_lamar_appearances.py
-        if: steps.scope.outputs.run == 'true'
+        if: steps.scope.outputs.run == 'true' && steps.routes.outputs.portraits != 'false'
       - run: python scripts/test_atlas2150_product_contracts.py
         if: steps.scope.outputs.run == 'true'
       - run: node --check atlas93-garage.js
-        if: steps.scope.outputs.run == 'true'
+        if: steps.scope.outputs.run == 'true' && steps.routes.outputs.garage != 'false'
       - run: node --check atlas101-configurator.js
-        if: steps.scope.outputs.run == 'true'
+        if: steps.scope.outputs.run == 'true' && steps.routes.outputs.garage != 'false'
       - run: node scripts/build-cloudflare.cjs
         if: steps.scope.outputs.run == 'true'
       - run: python scripts/audit_published.py
         if: steps.scope.outputs.run == 'true'
-      - name: Focused real Chromium Garage-to-Forge journey
+      - name: Install Chromium for selected journeys
         if: steps.scope.outputs.run == 'true'
         run: |
           python -m pip install playwright
           python -m playwright install --with-deps chromium
-          python scripts/test_atlas293_garage_forge_browser.py
-          python scripts/test_atlas293_character_portraits_browser.py
+      - run: python scripts/test_atlas293_garage_forge_browser.py
+        if: steps.scope.outputs.run == 'true' && steps.routes.outputs.garage != 'false'
+      - run: python scripts/test_atlas293_character_portraits_browser.py
+        if: steps.scope.outputs.run == 'true' && steps.routes.outputs.portraits != 'false'

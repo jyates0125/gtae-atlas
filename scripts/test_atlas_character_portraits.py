@@ -258,12 +258,21 @@ with AtlasTestServer(("127.0.0.1", 0), partial(QuietHandler, directory=root)) as
                 "adder":{"model":"adder","paint":"#ff0000","body":"sports","name":"Do not overwrite","note":""},
                 "zentorno":{"model":"zentorno","paint":"#aabbcc","body":"sports","name":"Restored Zentorno","note":"Saved offline"},
                 "invalid_unknown":{"model":"invalid_unknown","paint":"#ffffff","body":"auto","name":"Ignore","note":""}}}
+            # Exercise the same workshop disclosures as a visitor.
+            def open_workshop_panel(label):
+                summary = page.locator('#build-controls').get_by_text(label, exact=True)
+                if not summary.evaluate("node => node.closest('details').open"):
+                    summary.click()
+            open_workshop_panel("Backup & restore")
             page.locator("#importBuilds").set_input_files({"name":"concepts.json","mimeType":"application/json","buffer":json.dumps(preset_backup).encode()})
             expect(page.locator("#builderStatus")).to_contain_text("1 new preset(s), 0 named build(s) imported; 1 existing kept; 1 invalid or unknown skipped")
+            open_workshop_panel("My builds")
+            expect(page.locator("#loadBuild")).to_be_visible()
             page.locator("#loadBuild").click()
             expect(page.locator("#buildName")).to_have_value("Keep my Adder")
             page.locator("#modelSelect").select_option("zentorno")
             expect(page.locator("#buildName")).to_have_value("Restored Zentorno")
+            open_workshop_panel("Paint & finish")
             expect(page.locator("#paintColor")).to_have_value("#aabbcc")
             page.locator("#modelSelect").select_option("alkonost")
             expect(page.locator("#bodyStyle")).to_be_disabled()
