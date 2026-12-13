@@ -11,7 +11,9 @@ from playwright.sync_api import sync_playwright, expect
 ROOT=Path(__file__).resolve().parents[1]
 class Quiet(SimpleHTTPRequestHandler):
     def log_message(self,*args): pass
-server=ThreadingHTTPServer(("127.0.0.1",0),partial(Quiet,directory=str(ROOT/"public")))
+class MapTestServer(ThreadingHTTPServer):
+    request_queue_size=128
+server=MapTestServer(("127.0.0.1",0),partial(Quiet,directory=str(ROOT/"public")))
 Thread(target=server.serve_forever,daemon=True).start()
 base=f"http://127.0.0.1:{server.server_port}/"
 fixture={"schema":1,"rotations":{"gun-van":{"activeIds":["gun-van-procopio-beach"],"checkedAtUtc":"2026-11-26T15:53:49Z","validUntilUtc":"2026-11-27T06:00:00Z","source":"Synthetic regression fixture"}}}
@@ -117,6 +119,8 @@ try:
                 approx_ctx.route("https://**/*",lambda r:r.abort())
                 approx_ctx.route("**/online-rotation-current.json*",lambda r:r.fulfill(status=200,content_type="application/json",body=json.dumps(approx_fixture)))
                 ap=approx_ctx.new_page()
+                ap.on("pageerror",lambda error:print("Map error",error,flush=True))
+                ap.on("requestfailed",lambda req:print("Failed local request",req.url,req.failure,flush=True) if req.url.startswith(base) else None)
                 ap.bring_to_front()
                 ap.add_init_script("""(() => {
                   window.__approxDashStrokes=0;
@@ -128,7 +132,11 @@ try:
                 })()""")
                 ap.clock.set_fixed_time(datetime(2026,11,26,18,0,tzinfo=timezone.utc))
                 ap.goto(base+"atlas-online.html?event=gun-van#j393-online-activity-slot",wait_until="domcontentloaded")
-                expect(ap.locator("#selectedName")).to_contain_text("QA Approximate Gun Van",timeout=25000)
+                try:
+                    expect(ap.locator("#selectedName")).to_contain_text("QA Approximate Gun Van",timeout=25000)
+                except AssertionError:
+                    print(ap.evaluate("""()=>({url:location.href,visible:!document.hidden,clock:new Date().toISOString(),state:window.JuraDualLegendAPI?.state(),available:window.JuraAtlasEventLocations?.availableCount(window.JuraConditions?.BY_ID['gun-van']),focused:window.JuraAtlasEventLocations?.focused(),event:document.querySelector('#j88-events')?.innerText.slice(0,300)})"""),flush=True)
+                    raise
                 approximate_glyph=ap.locator("#selectedName .j4730-selected-glyph")
                 expect(approximate_glyph.locator("path")).to_have_attribute("d",van_glyph)
                 expect(approximate_glyph.locator("path")).to_have_css("fill",van_color)

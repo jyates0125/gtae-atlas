@@ -2,7 +2,7 @@
  * Reuses existing Team Jura rules/state. Does not invent active spawns.
  */
 (()=>{'use strict';
-const path=(location.pathname.split('/').pop()||'').toLowerCase();
+const path=(location.pathname.split('/').pop()||'').toLowerCase().replace(/^(atlas-online|atlas87-daily)$/,'$1.html');
 if(path!=='atlas-online.html'&&path!=='atlas87-daily.html')return;
 const C=window.JuraConditions;if(!C)return;
 const $=id=>document.getElementById(id),mapPage=path==='atlas-online.html';
