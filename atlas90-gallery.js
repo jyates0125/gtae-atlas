@@ -94,7 +94,8 @@ function carType(k){const bike=window.JuraForge?.bikeDivision?.(vehicleWorld==='
 const bansheeCards={
  banshee:{name:'Banshee',paint:'#2062bd',finish:'Cobalt blue'},
  banshee2:{name:'Banshee 900R',paint:'#ffae21',finish:'Amber gold'},
- banshee3:{name:'Banshee GTS',paint:'#e32239',finish:'Racing red'}
+ banshee3:{name:'Banshee GTS',paint:'#e32239',finish:'Racing red'},
+ bansheeVi:{name:'Leonida Banshee',paint:'#6231a8',accent:'#d4af37',finish:'Royal violet & gold'}
 };
 let bansheeImages;
 function renderBansheeFamily(){
@@ -125,12 +126,13 @@ function renderBansheeFamily(){
       for(const [id,spec] of Object.entries(bansheeCards)){
        paint.value=spec.paint;
        paint.dispatchEvent(new frame.contentWindow.Event('input',{bubbles:true}));
+       if(spec.accent){for(const [key,value] of [['secondary',spec.accent],['pattern','twin']]){const control=doc.getElementById(key);if(!control)return finish(null);control.value=value;control.dispatchEvent(new frame.contentWindow.Event(key==='pattern'?'change':'input',{bubbles:true}));}}
        ctx.fillStyle='#4a4058';ctx.fillRect(0,0,out.width,out.height);
        const width=canvas.width*scale,height=canvas.height*scale;
        ctx.drawImage(canvas,(800-width)/2,(480-height)/2,width,height);
        images[id]=out.toDataURL('image/webp',.92);
       }
-      if(new Set(Object.values(images)).size!==3)return finish(null);
+      if(new Set(Object.values(images)).size!==Object.keys(bansheeCards).length)return finish(null);
       finish(images);
      }catch{finish(null)}
     }
@@ -182,12 +184,15 @@ function card(r){const root=el('article','j90-card'),photo=el('div','j90-photo')
   img.src=imageFallback(r);
   photo.classList.add('j90-fallback');flags.append(el('span','','Original Elario concept · illustrative'));
  }
- const previewKey=r.archive;
-  if(r.kind==='vehicles5'&&Object.hasOwn(bansheeCards,previewKey)){
+ const viBanshee=r.kind==='vehicles6'&&/^Bravado Banshee$/i.test(r.name);
+ const previewKey=viBanshee?'bansheeVi':r.archive;
+  if((r.kind==='vehicles5'||viBanshee)&&Object.hasOwn(bansheeCards,previewKey)){
   const spec=bansheeCards[previewKey];
-  img.alt=spec.finish+' · '+r.name+' · shared FORGE model';
+  img.alt=spec.finish+' · '+r.name+' · original FORGE illustration, not verified game imagery';
+   if(viBanshee){root.dataset.forgePreview='leonida-banshee';flags.append(el('span','','Original FORGE · Royal violet & gold · unverified game appearance'));}
   setPhotoState('pending','Preparing FORGE preview…');
   const fallback=()=>{
+   if(viBanshee){if(!r.viVisual)return showConcept();img.alt=r.viVisual.label+' for '+r.name;img.referrerPolicy='no-referrer';img.onerror=showConcept;img.onload=()=>setPhotoState('vi-reference',r.viVisual.label);img.src=r.viVisual.url;return;}
    img.onerror=showConcept;img.alt='Archive reference for '+r.name;
    img.onload=()=>setPhotoState('archive','Archive reference · FORGE preview unavailable');
    img.src=r.image;
