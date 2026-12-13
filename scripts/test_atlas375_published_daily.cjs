@@ -69,3 +69,43 @@ const fetcher=(a,b)=>async(url,options)=>{assert.equal(options.credentials,'omit
  const art=fs.readFileSync('atlas155-art-review.html','utf8');assert.match(art,/GTAE <em>GTA EXPLORER<\/em>/);assert.equal((art.match(/<article class="r155-card">/g)||[]).length,32); // 4 flagship + 4 section + 9 classic + 15 heists
  console.log('Independent daily channel, expiry, fallback and artwork masthead checks passed');
 })().catch(e=>{console.error(e);process.exitCode=1});
+
+;(()=>{
+// Exercise asynchronous feed arrival and both reset windows against the real panel.
+const assert=require('node:assert/strict'),vm=require('node:vm'),fs=require('node:fs')
+const C=require('../atlas-conditions.js')
+let now=Date.parse('2026-12-13T14:00:00Z'), tick
+const data={schema:1,rotations:{}}
+for(const [id,ids] of [['gun-van',['a']],['street-dealers',['b','c','d']]]){
+ data.rotations[id]={activeIds:ids,checkedAtUtc:new Date(now).toISOString(),validUntilUtc:new Date(C.nextReset(now,C.BY_ID[id].reset)).toISOString(),source:'test fixture'}
+}
+const nodes=new Map()
+function element(){
+ return {set id(value){nodes.set(value,this)},append(){},prepend(){nodes.set('j87-daily-panel-grid',element())}}
+}
+nodes.set('sidebar',element())
+const document={readyState:'complete',getElementById:id=>nodes.get(id),createElement:element,createTextNode:String,addEventListener(){}}
+const window={addEventListener(){},JuraConditions:{...C,refreshPublishedRotations:async()=>data}}
+class Clock extends Date {static now(){return now}}
+vm.runInNewContext(fs.readFileSync('atlas87-daily.js','utf8'),{window,document,location:{pathname:'/atlas-online'},fetch(){},Date:Clock,setInterval(fn){tick=fn}})
+const badge=id=>nodes.get('j87-status-'+id)
+const first=badge('gun-van')
+assert.equal(first.textContent,'Checking…')
+setImmediate(()=>{
+ const rules=C.rulesForMode('online').filter(r=>r.kind==='rotation')
+ assert.equal(rules.length,9)
+ for(const rule of rules){
+  const expected=data.rotations[rule.id]?'Today · '+rule.today:'Awaiting update'
+  assert.equal(badge(rule.id).textContent,expected,rule.id)
+ }
+ now=Date.parse(data.rotations['gun-van'].validUntilUtc)
+ tick()
+ assert.equal(badge('gun-van'),first)
+ assert.equal(first.textContent,'Awaiting update')
+ assert.equal(badge('street-dealers').textContent,'Today · 3')
+ now=Date.parse(data.rotations['street-dealers'].validUntilUtc)
+ tick()
+ for(const rule of rules)assert.equal(badge(rule.id).textContent,'Awaiting update')
+ console.log('PASS: 9 groups, partial data, in-place refresh and independent reset expiry')
+})
+})();
