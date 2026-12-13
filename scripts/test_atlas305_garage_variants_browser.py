@@ -42,6 +42,7 @@ try:
    before=page.evaluate("([g,f,o,vi])=>[localStorage.getItem(g),localStorage.getItem(f),localStorage.getItem(o),localStorage.getItem(vi)]",[G,F,O,VI])
    page.goto(base+'/atlas93-garage.html?addModel=jetmax',wait_until='domcontentloaded')
    expect(page.locator('#garageDetails h2').filter(has_text='Jetmax')).to_be_visible(timeout=30000)
+   page.locator('.garage-legacy-build > summary').click()
    select=page.locator('#j305-variant-choice')
    expect(select.locator('option')).to_have_count(2)
    assert 'Wrong game' not in select.inner_text()
@@ -69,6 +70,8 @@ try:
    assert page.evaluate("o=>localStorage.getItem(o)",O)==owner_before
    # A malformed Forge record must not change Garage editor or overwrite bytes.
    page.evaluate("f=>localStorage.setItem(f,'{bad-json')",F)
+   if not page.locator('#j305-load-variant').is_visible():
+    page.locator('.garage-legacy-build > summary').click()
    page.locator('#j305-load-variant').click()
    expect(page.locator('.j305-variant-status')).to_contain_text('unreadable')
    assert page.evaluate("f=>localStorage.getItem(f)",F)=='{bad-json'

@@ -47,7 +47,7 @@ try:
         assert page.evaluate("([g,f]) => [localStorage.getItem(g),localStorage.getItem(f)]", [garage_key, forge_key]) == before, 'Opening My Garage hub modified saved data'
         page.set_viewport_size({'width':390,'height':844})
         page.locator('.fc-destinations a[href="./atlas93-garage.html"]').click()
-        expect(page.locator('h1')).to_have_text('GARAGE MANAGEMENT.')
+        expect(page.locator('h1')).to_have_text('MY GARAGE · VEHICLES.')
         expect(page.locator('.heroactions a[href="./atlas-forge-collections.html"]')).to_be_visible()
         assert page.evaluate("([g,f]) => [localStorage.getItem(g),localStorage.getItem(f)]", [garage_key, forge_key]) == before, 'Opening ownership management modified saved data'
         # The garage front door opens real world-specific divisions, not mock cards.
@@ -276,6 +276,15 @@ try:
             if not page.locator('#saveToGarage').is_visible():
                 page.locator('#build-controls details.c-workshop-fold:not([open])').filter(has=page.locator('#saveToGarage')).first.locator(':scope > summary').click()
         page.locator('#saveToGarage').scroll_into_view_if_needed()
+        # Smooth scrolling and responsive reflow may finish asynchronously.
+        # Require the actual button to fit and accept pointer input, without forcing a click.
+        page.wait_for_function("""() => {
+          const el=document.querySelector('#saveToGarage');
+          const r=el.getBoundingClientRect();
+          const hit=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);
+          return r.width>0&&r.height>0&&r.top>=0&&r.bottom<=innerHeight&&r.left>=0&&r.right<=innerWidth+2&&el.contains(hit);
+        }""",timeout=5000)
+        page.locator('#saveToGarage').click(trial=True)
         assert page.locator('#saveToGarage').is_visible()
         assert page.locator('#saveToGarage').evaluate("""el => {
           const r=el.getBoundingClientRect();
@@ -376,19 +385,20 @@ try:
         garage_page=context.new_page()
         garage_page.goto(base+'/atlas93-garage.html?addModel=jetmax',wait_until='domcontentloaded')
         expect(garage_page.locator('#garageDetails h2').filter(has_text='Jetmax')).to_be_visible(timeout=30000)
-        expect(garage_page.locator('[data-forge-handoff="true"]')).to_have_attribute('href','./atlas-vehicle-configurator.html?model=jetmax&source=garage')
+        expect(garage_page.locator('[data-forge-handoff="true"]')).to_have_attribute('href','./atlas-vehicle-configurator.html?model=jetmax&source=garage#vehicle-showroom')
         assert garage_page.evaluate("g => JSON.parse(localStorage.getItem(g)).vehicles.jetmax.studioName",garage_key)=='Refit Three'
         assert garage_page.evaluate("g => JSON.parse(localStorage.getItem(g)).vehicles.sultan.favorite",garage_key) is True
         # Concurrent Forge edits to another model must survive a stale Garage tab save.
         page.evaluate("""g => {const x=JSON.parse(localStorage.getItem(g));x.vehicles.adder={paint:'#fa3311',note:'Saved in another tab'};localStorage.setItem(g,JSON.stringify(x))}""",garage_key)
         registry_snapshot=garage_page.evaluate("() => localStorage.getItem('team-jura-atlas90-collection-v1')")
+        garage_page.locator('.garage-legacy-build > summary').click()
         garage_page.locator('#garageDetails textarea').fill('Garage tab edited after Forge')
         garage_page.locator('#garageDetails button.save').click()
         assert garage_page.evaluate("g => JSON.parse(localStorage.getItem(g)).vehicles.adder.note",garage_key)=='Saved in another tab'
         assert garage_page.evaluate("g => JSON.parse(localStorage.getItem(g)).vehicles.jetmax.note",garage_key)=='Garage tab edited after Forge'
         assert garage_page.evaluate("() => localStorage.getItem('team-jura-atlas90-collection-v1')")==registry_snapshot
         garage_page.locator('[data-forge-handoff="true"]').click()
-        expect(garage_page).to_have_url(base+'/atlas-vehicle-configurator.html?model=jetmax&source=garage')
+        expect(garage_page).to_have_url(base+'/atlas-vehicle-configurator.html?model=jetmax&source=garage#vehicle-showroom')
         expect(garage_page.locator('#buildName')).to_have_value('Refit Three',timeout=30000)
         assert garage_page.evaluate("g => JSON.parse(localStorage.getItem(g)).vehicles.sultan.favorite",garage_key) is True
         garage_page.close()
