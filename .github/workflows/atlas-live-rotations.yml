@@ -70,7 +70,7 @@ jobs:
           fi
           python scripts/verify_live_rotations.py | tee live-rotation-evidence.jsonl
       - if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: live-rotation-evidence-${{ matrix.path }}-${{ matrix.width }}
           path: live-rotation-evidence.jsonl
