@@ -139,7 +139,138 @@ const copy=document.createElement('button');copy.type='button';copy.className='j
 const bg=part('div','preview');bg.style.setProperty('--paint',paintColor(v.paint));bg.append(getPhoto(r));part('span','pill','GTA ONLINE · '+r.type.toUpperCase()+' · REFERENCE');part('h2','',r.name);part('small','', 'Model ID: '+r.id+' · Archive image if available, otherwise Elario original concept art (not this exact vehicle). Display colors are personal themes and cannot change the in-game craft.');
  const data=r.spec;const craft=window.JuraForge?.craftCustomization?.('v-online',r.id);const panel=part('section','j104-intelligence');const heading=document.createElement('div');heading.className='j104-intel-heading';heading.innerHTML='<span class="j104-beacon" aria-hidden="true">◈</span><div><small>ATLAS VEHICLE INTELLIGENCE / SOURCE-CHECKED FIELDS</small><h3>Vehicle technical profile</h3></div>';panel.append(heading);
  const grid=document.createElement('dl');grid.className='j104-facts';const fact=(label,value)=>{const cell=document.createElement('div');const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=label;dd.textContent=value===null||value===undefined||value===''?'Not independently verified':String(value);cell.append(dt,dd);grid.append(cell)};
- fact('Vehicle / craft type',r.type);fact('Manufacturer',data?.manufacturer);fact('Passenger seats',data?.seats);fact('Purchase price in GTA currency',Number.isFinite(data?.priceUSD)?'GTA$'+data.priceUSD.toLocaleString('en-US'):null);
+ fact('Vehicle / craft type',r.type);fact('Manufacturer',data?.manufacturer);fact('Passenger seats',data?.seats);fact(data?.priceType||'Purchase price in GTA currency',Number.isFinite(data?.priceUSD)?'GTA$'+data.priceUSD.toLocaleString('en-US'):null);
+ if(Number.isFinite(data?.baseVehiclePriceUSD))fact('Base vehicle price','GTA?.vehicleDealers?.('v-online',r.id)||[];
+ if(data?.purchaseSite||dealers.length)fact('Purchase website',data?.purchaseSite||dealers.map(x=>x.label).join(' / ')+' · availability may vary');
+ if(data?.storage)fact('Ownership / storage',data.storage);
+ if(data?.delivery)fact('Delivery service',data.delivery);
+ fact('Tested top speed',Number.isFinite(data?.topSpeedMph)?data.topSpeedMph+' mph':null);
+ fact('Drive / propulsion',data?.drive||(['Boats & Watercraft','Helicopters','Planes & Aircraft'].includes(r.type)?'Craft-specific · not a road drivetrain':null));
+ fact('Design inspiration, not real-world specs',data?.visualInspiration);
+ fact('Customizable in GTA Online',craft&&craft.mode!=='unknown'?craft.label:typeof data?.customizable==='boolean'?(data.customizable?'Yes — individual options require verification':'No'):null);
+ if(craft?.location)fact('Craft workshop / service location',craft.location);
+ fact('Model ID',r.id);panel.append(grid);
+ if(craft&&craft.mode!=='unknown'){const hint=document.createElement('p');hint.className='j104-context';hint.textContent=craft.mode==='collection'?'Ownership, storage, favorites and private notes remain available. Any saved personal color concept is not an in-game modification.':'Only documented model-specific game options apply. Existing design notes remain private.';const ref=document.createElement('a');ref.href='./atlas-credits.html#forge-craft-customization';ref.textContent=' Craft customization sources';hint.append(ref);panel.append(hint)}
+ const detail=document.createElement('p');detail.className='j104-context';detail.textContent=data?data.description+' · These are GTA Online game statistics, not real-world performance, and prices may change with game updates.':'No independent purchase price, speed, maker or seating specs verified yet. Nothing is inferred from an archive image.';panel.append(detail);
+ const source=document.createElement('p');source.className='j104-provenance';if(/^https:\/\/(gtadb\.net|www\.gtabase\.com)\//.test(data?.sourceUrl||'')){const a=document.createElement('a');a.href=data.sourceUrl;a.target='_blank';a.rel='noopener noreferrer';a.textContent=data.sourceUrl.includes('gtadb.net')?'View individual GTADB vehicle facts & methodology ↗':'View GTABase vehicle facts ↗';source.append(a,document.createTextNode(' · reviewed '+data.checkedAt))}else source.textContent='Source photo is not proof of game specs or an exact 3D mesh';panel.append(source);
+const preset=safeParse('team-jura-atlas101-concept-presets-v1',{builds:{}}).builds?.[r.id];if(preset&&/^#[0-9a-f]{6}$/i.test(preset.paint||'')){const preview=part('section','j104-intelligence');const heading=document.createElement('h3');heading.textContent='Saved studio concept';const desc=document.createElement('p');desc.textContent=(preset.name||'Untitled concept')+' · '+preset.paint+' · '+(preset.note||'No notes');preview.append(heading,desc);}
+window.TeamJuraGarage3D?.dispose();let studioDesign=window.JuraForge?.normalize(v.studioDesign,r.id)||{};
+const previewOpts={name:r.name,model:r.id,type:r.type,paint:paintColor(v.paint),design:studioDesign,onDesign:d=>{studioDesign=d}};
+const showroom=part('section','j99-showroom');window.TeamJuraGarage3D?.mountReference(showroom,previewOpts);
+function labelText(label,node){const wrap=part('label','',label);wrap.append(node);return node}
+const studio=document.createElement('a');studio.href='./atlas-vehicle-configurator.html?model='+encodeURIComponent(r.id)+'&source=garage';studio.textContent='◈ Open this vehicle in Forge Workshop';studio.className='j99-studio-link';studio.dataset.forgeHandoff='true';studio.style.cssText='display:inline-flex;align-items:center;min-height:44px;margin:12px 0;padding:10px 15px;border:1px solid #f5c98c;border-radius:11px;color:#ffe2aa;text-decoration:none;font-weight:750';showroom.after(studio);
+const owned=document.createElement('input');owned.type='checkbox';owned.checked=!!gallery.owned['vehicles5:'+r.id];labelText('Owned / collected',owned);owned.onchange=()=>{if(!saveOwners(r.id,owned.checked))owned.checked=!!gallery.owned['vehicles5:'+r.id];paint()};
+const place=document.createElement('select');place.add(new Option('Unassigned',''));for(const g of meta.garages)place.add(new Option(g,g));place.value=v.garage;labelText('Garage location',place);
+const primary=document.createElement('select');const secondary=document.createElement('select');for(const [n] of PAINTS){primary.add(new Option(n,n));secondary.add(new Option(n,n))}function addCustom(select,value){if(typeof value==='string'&&/^#[0-9a-f]{6}$/i.test(value)&&![...select.options].some(o=>o.value===value))select.add(new Option('Custom concept color · '+value,value))}
+addCustom(primary,v.paint);addCustom(secondary,v.secondary);primary.id='j255-primary';secondary.id='j255-secondary';primary.value=v.paint||'Graphite';secondary.value=v.secondary||'Midnight';
+let studioBody=v.studioBody,studioName=v.studioName;labelText(craft?.mode==='collection'||data?.customizable===false?'Personal display color · NOT an in-game customization':'Primary paint · planned build / concept color',primary);labelText(craft?.mode==='collection'||data?.customizable===false?'Display accent only':'Secondary paint · planned concept',secondary);
+const sw=part('div','swatches');for(const [n,color] of PAINTS){const b=document.createElement('button');b.type='button';b.style.setProperty('--swatch',color);b.title=n;b.setAttribute('aria-label','Use '+n+' as primary paint');b.setAttribute('aria-pressed',String(n===primary.value));b.onclick=()=>{primary.value=n;primary.dispatchEvent(new Event('change'))};sw.append(b)}primary.onchange=()=>{bg.style.setProperty('--paint',paintColor(primary.value));window.TeamJuraGarage3D?.paint(paintColor(primary.value));sw.querySelectorAll('button').forEach((x,i)=>x.setAttribute('aria-pressed',String(PAINTS[i][0]===primary.value)))};
+const exact=document.createElement('input');exact.type='color';exact.id='j255-rgb';exact.value=paintColor(primary.value);labelText('Custom concept RGB · personal preview only',exact);
+exact.oninput=()=>{addCustom(primary,exact.value);primary.value=exact.value;primary.dispatchEvent(new Event('change'))};
+primary.addEventListener('change',()=>{exact.value=paintColor(primary.value)});
+const plate=document.createElement('input');plate.maxLength=20;plate.value=v.plate||'';labelText('License plate / build label (personal notes)',plate);
+const note=document.createElement('textarea');note.maxLength=1200;note.value=v.note||'';note.placeholder=r.type==='Boats & Watercraft'?'Dock, delivery, favorite routes, and crew memories…':'Upgrades, armor, wheels, performance, where you stored this ride…';labelText('Vehicle build notes',note);
+if(preset&&/^#[0-9a-f]{6}$/i.test(preset.paint||'')){const apply=part('button','j226-apply-preset','Use studio concept in build editor');apply.type='button';apply.onclick=()=>{addCustom(primary,preset.paint);primary.value=preset.paint;primary.dispatchEvent(new Event('change'));studioBody=['auto','sports','truck','standard'].includes(preset.body)?preset.body:'auto';studioName=f(preset.name).slice(0,72);studioDesign=window.JuraForge?.normalize(preset.design,r.id)||{};const host=showroom.querySelector('.j256-forge')||(showroom.classList.contains('j256-forge')?showroom:null);if(host){previewOpts.paint=preset.paint;previewOpts.design=studioDesign;window.TeamJuraGarage3D?.mountReference(host,previewOpts)}const add=[preset.name,preset.note,'Studio concept RGB: '+preset.paint].filter(Boolean).join('\n');if(!note.value.includes(add)&&note.value.length+add.length+2<=1200)note.value=[note.value,add].filter(Boolean).join('\n\n');notice('Exact concept RGB loaded. Existing notes preserved; review and press Save custom build. Personal concept color is not a verified GTA paint option.');};}
+
+// Atlas 30.5 — named Forge concepts are private working copies, never writes on load.
+// Recheck the latest Forge store at the moment of selection, so another tab's
+// changes are not silently replaced by a stale named build.
+{
+ const variantsKey='team-jura-atlas101-concept-presets-v1';
+ const source=part('section','j305-variants');
+ const header=document.createElement('h3');header.textContent='Saved Forge versions for this vehicle';
+ const description=document.createElement('p');description.textContent='Load one of up to eight named Forge designs into this working editor. Paint and concept shape preview only; Garage location, ownership, plate, favorites, other builds and Forge presets are not modified until you explicitly save the Garage build.';
+ source.append(header,description);
+ const read=()=>window.JuraGarageVariants?.list(localStorage.getItem(variantsKey),r.id);
+ const available=read();
+ const status=document.createElement('p');status.className='j305-variant-status';status.setAttribute('role','status');
+ if(available===null){status.textContent='Saved Forge data cannot be read safely. Your existing files are untouched; export or recover them in Forge.';source.append(status)}
+ else if(!available?.length){status.textContent='No additional named Forge designs saved for this vehicle yet.';source.append(status)}
+ else {
+  const select=document.createElement('select');select.id='j305-variant-choice';select.setAttribute('aria-label','Saved named Forge design');
+  for(const entry of available)select.add(new Option(entry.name+' · '+entry.paint,entry.name));
+  const action=document.createElement('button');action.type='button';action.id='j305-load-variant';action.textContent='Load named design · working copy';
+  action.onclick=()=>{
+   const fresh=read();
+   if(fresh===null){status.textContent='Forge data is unreadable; the current editor was not changed.';return}
+   const item=fresh?.find(x=>x.name===select.value);
+   if(!item){status.textContent='That named design changed in another tab. Reopen this vehicle to refresh the list.';return}
+   addCustom(primary,item.paint);primary.value=item.paint;primary.dispatchEvent(new Event('change'));
+   studioBody=item.body;studioName=item.name;
+   studioDesign=window.JuraForge?.normalize(item.design,r.id)||{};
+   const host=showroom.querySelector('.j256-forge')||(showroom.classList.contains('j256-forge')?showroom:null);
+   if(host){previewOpts.paint=item.paint;previewOpts.design=studioDesign;window.TeamJuraGarage3D?.mountReference(host,previewOpts)}
+   status.textContent='Working copy loaded: '+item.name+' ('+item.paint+'). Forge originals and saved Garage data are unchanged. Press Save custom build only if you want this version applied in My Garage.';
+  };
+  source.append(select,action,status);
+ }
+ const forgeLink=document.createElement('a');forgeLink.href='./atlas-vehicle-configurator.html?model='+encodeURIComponent(r.id);
+ forgeLink.textContent='Open named Forge collection for this model';
+ source.append(forgeLink);
+}
+const fav=document.createElement('input');fav.type='checkbox';fav.checked=!!v.favorite;labelText('★ Favorite ride',fav);
+const save=part('button','save','Save custom build');save.type='button';save.onclick=()=>{const saved=setVehicle(r.id,{garage:place.value,paint:primary.value,secondary:secondary.value,plate:f(plate.value),note:f(note.value),favorite:fav.checked,studioDesign:window.JuraForge?.normalize(studioDesign,r.id)||{},...(studioBody?{studioBody}:{}),...(studioName?{studioName}:{})});garages();paint();if(saved)notice('Saved '+r.name+' on this device.')};
+const link=part('a','','↗ Research vehicle info at GTADB');link.href=data?.sourceUrl?.startsWith('https://gtadb.net/')?data.sourceUrl:'https://gtadb.net/vehicles/';link.target='_blank';link.rel='noopener noreferrer';part('p','status','Save notes to keep these settings after refreshing.');}
+function download(obj,name){const blob=new Blob([JSON.stringify(obj,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),800)}
+// Retry only same-origin, read-only catalog requests after transient failures.
+// Do not change local saves, source IDs, or ownership on connection failure.
+async function readGarageCatalog(url,validate){
+ let error;
+ for(let attempt=0;attempt<3;attempt++){
+  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),5000);
+  try{
+   const response=await fetch(url,{cache:attempt?'reload':'default',signal:controller.signal});
+   if(!response.ok)throw Error('Catalog HTTP '+response.status);
+   const data=await response.json();
+   if(!validate(data))throw Error('Invalid catalog data');
+   return data;
+  }catch(e){error=e;if(attempt<2)await new Promise(resolve=>setTimeout(resolve,250*(attempt+1)))}
+  finally{clearTimeout(timer)}
+ }
+ throw error;
+}
+function install(){ $('garageSearch').addEventListener('input',()=>{page=0;paint()});for(const id of ['garageFilter','garageLocation','garageClassFilter'])$(id).addEventListener('change',()=>{page=0;paint()});
+$('showAll').onclick=()=>{$('garageFilter').value='all';$('garageLocation').value='';page=0;paint()};$('showOwned').onclick=()=>{$('garageFilter').value='owned';$('garageLocation').value='';page=0;paint()};$('prevPage').onclick=()=>{page--;paint()};$('nextPage').onclick=()=>{page++;paint()};
+$('addGarage').onclick=()=>{const name=f($('newGarage').value).slice(0,56);if(!name){notice('Enter a garage name.');return}if(meta.garages.includes(name)){notice('This garage already exists.');return}if(saveGarageName(name)){$('newGarage').value='';garages();paint()}};
+$('exportGarage').onclick=()=>{
+ try{
+  // A Forge tab may have written a newer design before this Garage tab repaints.
+  const liveMeta=readLiveMeta(),liveGallery=readLiveGallery();
+  download({schema:1,app:'team-jura-atlas93-garage',exported:new Date().toISOString(),garage:liveMeta,collection:{owned:liveGallery.owned,wishlist:liveGallery.wishlist}},'team-jura-my-garage-backup.json');
+ }catch(e){notice('Garage backup not exported: saved data needs recovery before exporting.')}
+};
+$('importGarage').onchange=async e=>{const file=e.target.files?.[0];if(!file)return;try{
+ if(file.size>2000000)throw Error('Backup exceeds 2 MB');
+ if(!records.length)throw Error('Wait for the vehicle catalog before importing');
+ const payload=JSON.parse(await file.text()),allowed=new Set(records.map(r=>r.id));
+ // Re-read both keys to preserve updates made in another tab.
+ const latestMeta=readLiveMeta(),latestGallery=readLiveGallery();
+ const result=window.JuraGarageMerge.merge(payload,latestMeta,latestGallery,allowed);
+ if(!result.added&&!result.addedGarages&&!result.marks){notice('No new Garage data: '+result.kept+' existing builds retained; '+result.skipped+' skipped.');return}
+ const originalMeta=localStorage.getItem(META),originalGallery=localStorage.getItem(S);
+ const stamp=new Date().toISOString();
+ try{localStorage.setItem(META,JSON.stringify({...result.meta,updated:stamp}));localStorage.setItem(S,JSON.stringify({...result.gallery,schema:1,updated:stamp}))}
+ catch(err){try{if(originalMeta===null)localStorage.removeItem(META);else localStorage.setItem(META,originalMeta);if(originalGallery===null)localStorage.removeItem(S);else localStorage.setItem(S,originalGallery)}catch{}throw Error('Storage unavailable; keep your original backup and check saved builds.')}
+ meta=result.meta;gallery=result.gallery;garages();paint();if(selected&&records.some(r=>r.id===selected))choose(selected);
+ notice('Merged '+result.added+' new builds, '+result.addedGarages+' garages and '+result.marks+' collection marks. '+result.kept+' existing builds kept; '+result.skipped+' invalid/unknown skipped. Keep the original file for conflicting builds.');
+ }catch(err){notice('Import rejected: '+err.message)}finally{e.target.value=''}};
+$('discoverArchive').onclick=async()=>{const btn=$('discoverArchive');btn.disabled=true;btn.textContent='Checking archive…';try{const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),12000),r=await fetch(TREE,{signal:controller.signal});clearTimeout(timeout);if(!r.ok)throw Error('Archive HTTP '+r.status);const data=await r.json();const models=(data.tree||[]).map(x=>/^vehicles\/([a-z0-9_]+)\.webp$/.exec(x.path||'')?.[1]).filter(Boolean);if(!models.length)throw Error('No image IDs available');const ids=new Set(records.map(x=>x.id));for(const id of models)if(!ids.has(id))records.push(modelInfo(id));records.sort((a,b)=>a.name.localeCompare(b.name));localStorage.setItem(CACHE,JSON.stringify({ids:[...new Set(models)],checkedAt:new Date().toISOString()}));paint();notice('Indexed '+models.length+' archive model IDs. These prove image availability, not complete verified game-model coverage.')}catch(err){notice('Archive discovery unavailable: '+err.message)}finally{btn.disabled=false;btn.textContent='Discover more pictured model IDs'}};
+Promise.all([readGarageCatalog('./atlas90-seed.json',data=>Array.isArray(data?.vehicles)&&data.vehicles.some(id=>typeof id==='string'&&/^[a-z0-9_]{1,65}$/.test(id))),readGarageCatalog('./data/atlas-vehicle-intel.json',data=>plain(data?.vehicles)).catch(()=>({vehicles:{}}))]).then(([data,sources])=>{intel=sources?.vehicles&&typeof sources.vehicles==='object'?sources.vehicles:{};const ids=[...new Set([...(data.vehicles||[]),...(safeParse(CACHE,{ids:[]}).ids||[])])].filter(x=>/^[a-z0-9_]{1,65}$/.test(x));records=ids.map(modelInfo).sort((a,b)=>a.name.localeCompare(b.name));const classes=[...new Set(records.map(x=>x.type))].sort();const classFilter=$('garageClassFilter');if(classFilter){const current=classFilter.value;classFilter.replaceChildren(new Option('All vehicle classes','all'));for(const cls of classes)classFilter.add(new Option(cls,cls));classFilter.value=classes.includes(current)?current:'all'}garages();paint();
+ // Preview exactly the requested model. Do not alter previously stored ownership or builds.
+ const requested=new URLSearchParams(location.search).get('addModel');
+ if(requested){
+  if(/^[a-z0-9_]{1,65}$/.test(requested)&&records.some(r=>r.id===requested)){
+   $('garageFilter').value='all';$('garageLocation').value='';$('garageClassFilter').value='all';
+   $('garageSearch').value=requested;page=0;paint();choose(requested);
+   notice('Viewing '+nice(requested)+' from the gallery. Ownership and saved builds unchanged.');
+  }else notice('Requested model is not in the indexed catalog. Browse available models instead.');
+ }
+ }).catch(err=>{ $('garageCards').textContent='Catalog unavailable: '+err.message;notice('Vehicle catalog unavailable after retries. Your saved builds are unchanged. Reload this page to retry.');});
+window.addEventListener('storage',e=>{if(e.key===S){gallery=safeParse(S,gallery);paint()}if(e.key===META){meta=safeParse(META,meta);garages();paint()}});
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',install,{once:true});else install();
+})();+data.baseVehiclePriceUSD.toLocaleString('en-US'));
+ if(data?.confidence)fact('Evidence status',data.confidence);
  const dealers=window.JuraForge?.vehicleDealers?.('v-online',r.id)||[];
  if(data?.purchaseSite||dealers.length)fact('Purchase website',data?.purchaseSite||dealers.map(x=>x.label).join(' / ')+' · availability may vary');
  if(data?.storage)fact('Ownership / storage',data.storage);

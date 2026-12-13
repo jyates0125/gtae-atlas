@@ -2,7 +2,7 @@
   "schema": 1,
   "checkedAt": "2026-11-17",
   "copyright": "Vehicle naming/game intellectual property belongs to Rockstar / Take-Two. Statistical facts are attributed to GTADB and tested community data. No GTADB images, models, descriptions, or complete database dumps redistributed.",
-  "limitations": "25 selected source-checked GTA Online records; other models remain unknown. 900R price is conversion only; HSW figures are separate.",
+  "limitations": "22 existing reviewed profiles plus three Banshee community reference records pending independent source review. Other models remain unknown. 900R price is conversion only.",
   "vehicles": {
     "ellie": {
       "model": "ellie",
@@ -368,11 +368,9 @@
       "source": "GTABase vehicle profile; Broughy1322 upgraded-vehicle speed testing",
       "checkedAt": "2026-12-13",
       "game": "GTA Online",
-      "confidence": "Community source-checked; fully upgraded tested speed; prices may change",
+      "confidence": "Community reference; current price and tested speed require independent source review",
       "customizable": true,
-      "storyPriceUSD": 90000,
-      "hswPriceUSD": 1840000,
-      "hswTopSpeedMph": 152.75
+      "description": "Two-seat sports roadster"
     },
     "banshee2": {
       "model": "banshee2",
@@ -388,10 +386,11 @@
       "source": "GTABase vehicle profile; Broughy1322 upgraded-vehicle speed testing",
       "checkedAt": "2026-12-13",
       "game": "GTA Online",
-      "confidence": "Community source-checked; fully upgraded tested speed; prices may change",
+      "confidence": "Community reference; current price and tested speed require independent source review",
       "customizable": true,
       "priceType": "Benny's conversion only",
-      "baseVehiclePriceUSD": 105000
+      "baseVehiclePriceUSD": 105000,
+      "description": "Benny’s widebody conversion of the Banshee"
     },
     "banshee3": {
       "model": "banshee3",
@@ -407,10 +406,9 @@
       "source": "GTABase vehicle profile; Broughy1322 upgraded-vehicle speed testing",
       "checkedAt": "2026-12-13",
       "game": "GTA Online",
-      "confidence": "Community source-checked; fully upgraded tested speed; prices may change",
+      "confidence": "Community reference; current price and tested speed require independent source review",
       "customizable": true,
-      "hswPriceUSD": 1900000,
-      "hswTopSpeedMph": 172.5
+      "description": "Modern Viper-inspired sports coupe"
     }
   }
 }

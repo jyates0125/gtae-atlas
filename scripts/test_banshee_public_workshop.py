@@ -133,7 +133,7 @@ try:
             f.locator("#workshopCategory").select_option("saved")
             f.get_by_role("button",name="Save new build",exact=True).wait_for()
             assert f.locator("#primary").input_value()=="#aa2244"
-            page.locator(".banshee-reference summary").click()
+            page.locator(".banshee-reference > summary").click()
             page.wait_for_function("document.getElementById('referenceImage').src.startsWith('data:image/png')")
             assert "current FORGE appearance" in page.locator("#referenceImage").get_attribute("alt")
             assert f.locator("#namedBuildHost input").input_value()=="Jura VI"
