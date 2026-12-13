@@ -240,6 +240,14 @@ try:
    search_page.locator('#j223-search-input').fill('My Forge')
    search_page.locator('#j223-search-form button[type="submit"]').click()
    expect(search_page).to_have_url(re.compile(r'/atlas-forge-collections\.html$'))
+   for term,event in [('Gun Van','gun-van'),('Gun Van stock','gun-van-stock')]:
+    search_page.goto(base+'atlas-dashboard.html?lite=1',wait_until='domcontentloaded')
+    field=search_page.locator('#j223-search-input')
+    field.fill(term)
+    target='atlas-online.html?event='+event+'#j393-online-activity-slot'
+    expect(search_page.locator('#j223-search-results a').first).to_have_attribute('href','./'+target)
+    field.press('Enter')
+    expect(search_page).to_have_url(base+target)
    search_page.close()
    ctx.close()
   # Explicit recovery path: all essential navigation, search, and progress survive with no cinematic downloads.
