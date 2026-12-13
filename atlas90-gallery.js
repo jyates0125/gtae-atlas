@@ -182,7 +182,7 @@ function card(r){const root=el('article','j90-card'),photo=el('div','j90-photo')
   img.src=imageFallback(r);
   photo.classList.add('j90-fallback');flags.append(el('span','','Original Elario concept · illustrative'));
  }
- if(r.kind==='vehicles5'&&Object.hasOwn(bansheeCards,r.archive)){
+ if(r.kind==='vehicles5'&&Object.hasOwn(bansheeCards,r.archive)&&(/banshee|900r|\bgts\b/i.test(needle)||ownership!=='all')){
   const spec=bansheeCards[r.archive];
   img.alt=spec.finish+' · '+r.name+' · shared FORGE model';
   setPhotoState('pending','Preparing FORGE preview…');
