@@ -34,6 +34,9 @@ for path in required:
  assert not mod.should_run("pull_request","synchronize",["docs/unrelated-brief.md"],pats)
  assert mod.should_run("pull_request","synchronize",[".github/workflows/"+path],pats)
  assert not mod.should_run("pull_request","synchronize",[],pats)
+ for shared in (".github/workflows/another.yml", ".github/actions/shared/action.yml", "scripts/atlas300-ci-delta.py", "scripts/build-cloudflare.cjs", "scripts/audit_published.py"):
+  assert mod.should_run("pull_request","synchronize",[shared],pats),(path,shared)
+
 
 cases={
  "atlas293-garage-forge.yml":(["atlas93-garage.js"],["atlas298-heist-map-kit.css"]),
