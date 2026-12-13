@@ -145,6 +145,12 @@ assert "'docs/ATLAS-2150-COMPLETION-BOARD.md'" not in cross
 cayo=(workflow/"cayo-focused-acceptance.yml").read_text()
 assert "Check latest PR commit relevance" in cayo
 full=(workflow/"team-jura-release.yml").read_text()
-assert "workflow_dispatch:" in full and "  pull_request:" not in full
-print(f"Atlas 30.0 passed: {len(required)} workflow scopes, {total_jobs} jobs, {total_steps} conditional steps; full release remains manual")
+release=yaml.safe_load(full)
+triggers=release.get("on",release.get(True))
+assert triggers["pull_request"]["branches"]==["main"]
+assert "workflow_dispatch" in triggers
+for name,job in release["jobs"].items():
+    assert job.get("if")=="github.event_name == 'workflow_dispatch' || github.base_ref == 'main'",(name,job.get("if"))
+assert "startsWith(github.head_ref" not in full
+print(f"Atlas 30.0 passed: {len(required)} workflow scopes, {total_jobs} jobs, {total_steps} conditional steps; full release runs on main promotions and manual dispatch")
 
