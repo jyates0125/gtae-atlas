@@ -161,10 +161,10 @@ function card(r){const root=el('article','j90-card'),photo=el('div','j90-photo')
  if(r.kind==='vehicles6'){root.dataset.evidence=r.evidence;if(r.acquisition)root.dataset.acquisition=r.acquisition.kind;}
  flags.append(el('span','',r.kind==='vehicles6'?(window.JuraForge?.viEvidenceLabels?.[r.evidence]||'Community reference'):r.kind==='weapons'?'WEAPON':'VEHICLE'));
  img.loading='lazy';
- const captionText=()=>r.kind==='vehicles6'?r.confidence+(r.benefit?' · '+r.benefit.label:''):r.kind==='weapons'?(weaponWorld==='story'?'GTA V archive reference; availability in Story Mode needs per-item checking. ':'GTA Online archive ID; availability may vary by update and edition. ')+'Model ID '+r.archive:'Archive model ID '+r.archive+' · availability is not confirmed by an image.';
+ const captionText=()=>r.kind==='vehicles6'?'Pre-release vehicle · game specifications unverified'+(r.benefit?' · '+r.benefit.label:''):r.kind==='weapons'?(weaponWorld==='story'?'GTA V archive reference; availability in Story Mode needs per-item checking. ':'GTA Online archive ID; availability may vary by update and edition. ')+'Model ID '+r.archive:'Archive model ID '+r.archive+' · availability is not confirmed by an image.';
  function setPhotoState(state,text){
   root.dataset.imageState=state;photoStatus=text;
-  if(caption)caption.textContent=captionText()+' · '+text;
+  if(caption)caption.textContent=captionText()+(state==='concept'?' · Original FORGE illustration':state==='unavailable'?' · Picture unavailable':'');
  }
  function showConcept(){
   if(r.kind==='vehicles6'){
@@ -182,11 +182,14 @@ function card(r){const root=el('article','j90-card'),photo=el('div','j90-photo')
   img.src=imageFallback(r);
   photo.classList.add('j90-fallback');flags.append(el('span','','Original Elario concept · illustrative'));
  }
- if(r.kind==='vehicles5'&&Object.hasOwn(bansheeCards,r.archive)&&(/banshee|900r|\bgts\b/i.test(needle)||ownership!=='all')){
-  const spec=bansheeCards[r.archive];
+ const viBanshee=r.kind==='vehicles6'&&/^Bravado Banshee$/i.test(r.name);
+ const previewKey=viBanshee?'banshee':r.archive;
+ if((r.kind==='vehicles5'||viBanshee)&&Object.hasOwn(bansheeCards,previewKey)){
+  const spec=bansheeCards[previewKey];
   img.alt=spec.finish+' · '+r.name+' · shared FORGE model';
   setPhotoState('pending','Preparing FORGE preview…');
   const fallback=()=>{
+   if(viBanshee){if(!r.viVisual)return showConcept();img.alt=r.viVisual.label+' for '+r.name;img.referrerPolicy='no-referrer';img.onerror=showConcept;img.onload=()=>setPhotoState('vi-reference',r.viVisual.label);img.src=r.viVisual.url;return;}
    img.onerror=showConcept;img.alt='Archive reference for '+r.name;
    img.onload=()=>setPhotoState('archive','Archive reference · FORGE preview unavailable');
    img.src=r.image;
@@ -195,7 +198,7 @@ function card(r){const root=el('article','j90-card'),photo=el('div','j90-photo')
    if(!root.isConnected)return;
    img.onerror=fallback;
    img.onload=()=>setPhotoState('concept',spec.finish+' · shared FORGE model');
-   img.src=images[r.archive];
+   img.src=images[previewKey];
   },fallback);
  }else if(r.kind==='vehicles6'&&r.viVisual){
   img.alt=r.viVisual.label+' for '+r.name;img.referrerPolicy='no-referrer';setPhotoState('pending','Checking model-specific picture…');img.onload=()=>setPhotoState('vi-reference',r.viVisual.label);img.onerror=showConcept;img.src=r.viVisual.url;
@@ -203,7 +206,7 @@ function card(r){const root=el('article','j90-card'),photo=el('div','j90-photo')
   img.alt='Archive reference for '+r.name;setPhotoState('pending','Checking archive image…');img.onload=()=>setPhotoState('archive','Archive reference image');img.onerror=showConcept;img.src=r.image;
  }else {showConcept();}
  if(root.dataset.imageState!=='unavailable')photo.append(img);root.dataset.collected=String(!!STATE.owned[r.id]);flags.append(el('span',STATE.owned[r.id]?'j90-flag-done':'j90-flag-pending',STATE.owned[r.id]?'✓ COLLECTED':'NOT COLLECTED'));photo.append(flags);root.append(photo);
- const body=el('div','j90-card-body');body.append(el('div','j90-micro',r.brand?(r.brand+' · '+r.group):r.group),el('h3','',r.name));caption=el('p','j90-caption',captionText()+' · '+photoStatus);body.append(caption);if(r.acquisition)body.append(el('p','j90-acquisition',r.acquisition.label));const actions=el('div','j90-actions');const own=el('button','j90-collect-toggle',STATE.owned[r.id]?'✓ Collected':'+ Collect');own.type='button';own.setAttribute('aria-pressed',String(!!STATE.owned[r.id]));own.onclick=()=>setFlag(r.id,'owned',!STATE.owned[r.id]);const wish=el('button','',STATE.wishlist[r.id]?'★ Wanted':'☆ Wishlist');wish.type='button';wish.setAttribute('aria-pressed',String(!!STATE.wishlist[r.id]));wish.onclick=()=>setFlag(r.id,'wishlist',!STATE.wishlist[r.id]);const cmp=el('button','',compare.includes(r.id)?'✓ Compare':'+ Compare');cmp.type='button';cmp.setAttribute('aria-pressed',String(compare.includes(r.id)));cmp.disabled=compare.length>=3&&!compare.includes(r.id);cmp.onclick=()=>{compare=compare.includes(r.id)?compare.filter(i=>i!==r.id):compare.length<3?[...compare,r.id]:compare;render()};actions.append(own,wish,cmp);if(r.kind==='vehicles5'&&vehicleWorld==='online'&&/^[a-z0-9_]{1,65}$/.test(r.archive||'')){
+ const body=el('div','j90-card-body');body.append(el('div','j90-micro',r.brand?(r.brand+' · '+r.group):r.group),el('h3','',r.name));caption=el('p','j90-caption',captionText());body.append(caption);if(r.acquisition)body.append(el('p','j90-acquisition',r.acquisition.label));const actions=el('div','j90-actions');const own=el('button','j90-collect-toggle',STATE.owned[r.id]?'✓ Collected':'+ Collect');own.type='button';own.setAttribute('aria-pressed',String(!!STATE.owned[r.id]));own.onclick=()=>setFlag(r.id,'owned',!STATE.owned[r.id]);const wish=el('button','',STATE.wishlist[r.id]?'★ Wanted':'☆ Wishlist');wish.type='button';wish.setAttribute('aria-pressed',String(!!STATE.wishlist[r.id]));wish.onclick=()=>setFlag(r.id,'wishlist',!STATE.wishlist[r.id]);const cmp=el('button','',compare.includes(r.id)?'✓ Compare':'+ Compare');cmp.type='button';cmp.setAttribute('aria-pressed',String(compare.includes(r.id)));cmp.disabled=compare.length>=3&&!compare.includes(r.id);cmp.onclick=()=>{compare=compare.includes(r.id)?compare.filter(i=>i!==r.id):compare.length<3?[...compare,r.id]:compare;render()};actions.append(own,wish,cmp);if(r.kind==='vehicles5'&&vehicleWorld==='online'&&/^[a-z0-9_]{1,65}$/.test(r.archive||'')){
  const park=el('a','j96-park-link','▣ Park in My Garage');
  park.href='./atlas93-garage.html?addModel='+encodeURIComponent(r.archive);
  actions.append(park);
@@ -216,7 +219,7 @@ function card(r){const root=el('article','j90-card'),photo=el('div','j90-photo')
   const model=window.JuraForge?.viModelFromOwnership?.(r.id);
   if(model){const forge=el('a','j96-park-link','◈ Open Leonida Forge');forge.href='./atlas-vehicle-configurator.html?world=vi&model='+encodeURIComponent(model);actions.append(forge)}
  }
- body.append(actions);const links=el('div','j90-card-links');const source=el('a','','Research source ↗');source.href=r.source;source.target='_blank';source.rel='noopener noreferrer';links.append(source);if(r.image&&r.kind!=='vehicles6'){const archive=el('a','','Artwork source ↗');archive.href='https://github.com/Stuyk/gtav-image-archive';archive.target='_blank';archive.rel='noopener noreferrer';links.append(archive)}body.append(links);root.append(body);return root}
+ body.append(actions);const links=el('div','j90-card-links');const source=el('a','','Sources ↗');source.href=r.source;source.target='_blank';source.rel='noopener noreferrer';links.append(source);if(r.image&&r.kind!=='vehicles6'){const archive=el('a','','Artwork source ↗');archive.href='https://github.com/Stuyk/gtav-image-archive';archive.target='_blank';archive.rel='noopener noreferrer';links.append(archive)}body.append(links);root.append(body);return root}
 function renderComparison(){
  const panel=$('j90Compare');panel.replaceChildren();panel.hidden=!compare.length;
  for(const id of compare){
