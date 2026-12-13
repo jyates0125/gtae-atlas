@@ -191,3 +191,16 @@ body[data-start-world="6"] .j220-map-back{display:none}
   outline:3px solid #fff;outline-offset:3px;
  }
 }
+
+/* Let drags through blank toolbar space reach the map. Keep interactive targets live. */
+@media (pointer:coarse){
+ body[data-start-world="6"] .map-wrap :is(.maptop,.maptitle,.mapcontrols,.map-actions,.zoom,.jura-nav-bar,.jura-brand-map,.map-status){
+  pointer-events:none!important;
+ }
+ body[data-start-world="6"] .map-wrap :is(.maptop,.map-actions,.zoom,.jura-nav-bar) :is(button,a,select,input,label,summary,[role="button"]){
+  pointer-events:auto!important;
+ }
+ body[data-start-world="6"] #atlasCanvas{
+  touch-action:none!important;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;
+ }
+}

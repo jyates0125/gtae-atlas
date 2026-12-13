@@ -46,6 +46,16 @@ const CURRENT_ALIASES={title:'CURRENT PLAYER WORKSPACES',prefix:'current-alias',
 const STORY_GUIDES={title:'GTA VI STORY · CHAPTERS & GUIDES',prefix:'vi-guides',items:[["GTA VI Story chapters & guides","guides.html#vi-story-guides","campaign walkthrough missions chapters prologue GTA 6 guides GTA VI walkthrough GTA 6 story missions chapters story chapters GTA 6 chapters GTA VI chapters GTA 6 guides GTA VI guides GTA 6 walkthrough GTA VI walkthrough story missions GTA 6 missions"],["GTA VI Prologue","guides.html#vi-prologue","GTA 6 story walkthrough Prologue Prologue GTA 6 Prologue GTA VI Prologue Prologue Prologue"],["GTA VI Chapter 1","guides.html#vi-chapter-1","GTA 6 story walkthrough Chapter 1 Chapter 1 GTA 6 Chapter 1 GTA VI Chapter 1 Just Like Paradise Gone Fishing"],["GTA VI Chapter 2","guides.html#vi-chapter-2","GTA 6 story walkthrough Chapter 2 Chapter 2 GTA 6 Chapter 2 GTA VI Chapter 2 Paradise Lost What’s in the Bag? Coffee Break"],["GTA VI Chapter 3","guides.html#vi-chapter-3","GTA 6 story walkthrough Chapter 3 Chapter 3 GTA 6 Chapter 3 GTA VI Chapter 3 Tits, Ass, Drug Money Welcome to Vice City The Cartel Heist"],["GTA VI Chapter 4","guides.html#vi-chapter-4","GTA 6 story walkthrough Chapter 4 Chapter 4 GTA 6 Chapter 4 GTA VI Chapter 4 Vice City, Baby Ocean Beach VCIA Takedown"],["GTA VI Chapter 5","guides.html#vi-chapter-5","GTA 6 story walkthrough Chapter 5 Chapter 5 GTA 6 Chapter 5 GTA VI Chapter 5 Top of the World, Ma Bird in the Hand"],["GTA VI mission help","guides.html#vi-mission-help","stuck mission requirements unlocks mission help"],["GTA VI optional missions & completion","guides.html#vi-side-guides","side quests strangers freaks missables 100% checklist GTA 6 side missions GTA 6 100% missables"],["My Crews","my-crew.html","crew profiles rosters private HQ my crew my crews"]]};
 const ALL=new Set(CATEGORIES.flatMap(x=>x.items.map(y=>y[1].split(/[?#]/)[0])));
 const safeHref=x=>/^[a-z0-9-]+\.html$/i.test(x);
+// Preserve literal titles and URLs. Also accept out-of-order words and game numerals.
+function pageSearchMatch(label,url,keywords,q){
+ const raw=label+' '+url+' '+(keywords||'');
+ if(raw.toLocaleLowerCase().includes(q))return true;
+ const normalize=value=>searchText(value).replace(/\bgta ?(vi|6|v|5)\b/g,(_,game)=>'gta '+(game==='vi'?'6':game==='v'?'5':game));
+ const terms=normalize(q);
+ if(!terms)return false;
+ const words=normalize(label+' '+(keywords||'')).split(' ');
+ return terms.split(' ').every(term=>words.some(word=>term.length<=2?word===term:word.startsWith(term)));
+}
 const searchText=value=>String(value??'').normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/['’]/g,'').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
 const identityMatch=(value,s)=>{
  const n=searchText(value);
@@ -91,7 +101,7 @@ function build(){
     if(!q&&group.prefix==='characters')continue; // Search-only results, not an extra 36-item navigation dump.
     const matches=group.items.filter(([label,url,keywords,record])=>{
       if(isLegacy(url))return false;
-      if(group.prefix!=='characters')return (label+' '+url+' '+(keywords||'')).toLocaleLowerCase().includes(q);
+      if(group.prefix!=='characters')return pageSearchMatch(label,url,keywords,q);
       const s=searchText(q);
       if(!s||!record)return false;
       return [record.name,...(record.aliases||[])].some(x=>identityMatch(x,s))||
