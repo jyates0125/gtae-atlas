@@ -2,7 +2,7 @@
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const C=require('../atlas-conditions.js');
-const raw=fs.readFileSync(require('node:path').join(__dirname,'../data/online-rotation-current.json'),'utf8');
+const raw=fs.readFileSync(require('node:path').join(__dirname,'./fixtures/online-rotation-dec09.json'),'utf8');
 const data=JSON.parse(raw);
 const now=Date.parse('2026-12-09T20:00:00Z');
 (async()=>{

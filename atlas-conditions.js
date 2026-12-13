@@ -379,9 +379,9 @@ function safePublishedSnapshot(s){
 async function loadPublishedRotations(fetcher,localURL='./data/online-rotation-current.json?update=1',previous={schema:1,rotations:{}},now=Date.now()){
  async function read(url){
   const controller=typeof AbortController==='function'?new AbortController():null;
-  const timer=controller?setTimeout(()=>controller.abort(),8000):null;
+  const timer=controller?setTimeout(()=>controller.abort(),16000):null;
   try{
-   const r=await fetcher(url,{cache:'no-cache',credentials:'omit',referrerPolicy:'no-referrer',...(controller?{signal:controller.signal}:{})});
+   const r=await fetcher(url,{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',...(controller?{signal:controller.signal}:{})});
    if(!r.ok)throw Error('Daily source unavailable');
    const body=await r.text();if(body.length>262144)throw Error('Daily feed too large');
    return safePublishedSnapshot(JSON.parse(body));
