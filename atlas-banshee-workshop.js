@@ -27,6 +27,7 @@ function mountParts(doc,model){
 }
 function restoreLayout(){
  if(!layout)return;
+ const img=d.getElementById('referenceImage');if(img)img.hidden=false;
  for(const item of layout.moved){item.marker.replaceWith(item.el);}
  for(const item of layout.hidden){item.el.hidden=item.before;}
  layout.reference.remove();layout.legacy.remove();
@@ -49,6 +50,32 @@ function enhanceLayout(host){
  if(world==='v-story'){for(const id of ['forgeOwned','forgeOwnedStatus','addToGarage','loadGarageBuild','saveToGarage','build-controls']){const el=d.getElementById(id);if(el){hidden.push({el,before:el.hidden});el.hidden=true;}}legacy.hidden=true;}
  stage.dataset.bansheeLive='true';layout={stage,reference,legacy,moved,hidden,edit,href,text,save,openLegacy};
 }
+// Reuse the ready renderer, never a second WebGL context or unrelated showroom art.
+function mountReference(doc,state,model,variant){
+ const panel=layout?.reference,img=d.getElementById('referenceImage'),note=d.getElementById('referenceNote');
+ if(!panel||!img||!note)return;
+ const canvas=doc.querySelector('#stage canvas');
+ img.onerror=null;img.removeAttribute('src');img.hidden=true;
+ note.textContent='Current FORGE shared fan-model preview; not an exact game trim reference.';
+ let pending=false;
+ function refresh(){
+  if(pending||!panel.open)return;
+  pending=true;
+  w.requestAnimationFrame(()=>w.requestAnimationFrame(()=>{
+   pending=false;
+   if(active!==state||!canvas?.isConnected||!panel.open)return;
+   try{
+    const out=d.createElement('canvas');out.width=800;out.height=Math.max(1,Math.round(800*canvas.height/canvas.width));
+    out.getContext('2d').drawImage(canvas,0,0,out.width,out.height);
+    img.src=out.toDataURL('image/png');img.alt=api.labelFor(world,model,variant)+' · current FORGE appearance';img.hidden=false;
+   }catch{img.hidden=true;note.textContent='Current preview unavailable; use the interactive model above.'}
+  }));
+ }
+ panel.addEventListener('toggle',refresh);
+ doc.addEventListener('input',refresh);doc.addEventListener('change',refresh);doc.addEventListener('click',refresh);
+ doc.defaultView.addEventListener('pagehide',()=>panel.removeEventListener('toggle',refresh),{once:true});
+ refresh();
+}
 function routeFor(x){if(!api?.modelOK(x.world,x.model,x.variant)||!variants[x.world]?.[x.model]?.includes(x.variant))return null;
  const p=new URLSearchParams({model:x.model,detailVariant:x.variant,source:'collection'});if(x.world==='vi')p.set('world','vi');if(x.world==='v-story')p.set('world','story');
  return './atlas-vehicle-configurator.html?'+p+'#vehicle-showroom';
@@ -66,7 +93,7 @@ function mount(model){
  const frame=d.createElement('iframe');frame.id='bansheeDetailedViewer';frame.title='Interactive Banshee vehicle workshop';frame.style.cssText='display:block;width:100%;height:1100px;border:0;border-radius:12px;';frame.setAttribute('loading','eager');
  host.append(label,note,frame);status('Loading the accepted model…',false);
  enhanceLayout(host);
- function load(){state.ready=false;state.error=null;status('Loading the accepted model…',false);frame.src='./assets/forge/banshee-dec02/index.html?variant='+encodeURIComponent(variant);}
+ function load(){const img=d.getElementById('referenceImage');if(img){img.hidden=true;img.onerror=null;img.removeAttribute('src')}state.ready=false;state.error=null;status('Loading the accepted model…',false);frame.src='./assets/forge/banshee-dec02/index.html?variant='+encodeURIComponent(variant);}
  frame.addEventListener('load',()=>{if(active!==state||!frame.contentDocument)return;
   const doc=frame.contentDocument, stage=doc.getElementById('stage');if(!stage)return;
   const title=doc.getElementById('vehicleTitle');if(title)title.textContent=api.labelFor(world,model,variant);
@@ -79,7 +106,7 @@ function mount(model){
    try{const store=w.localStorage, properties=api.availableProperties(store,world,w.ElarioViGarageProperties?.rows||[]);
     const initialId=api.consumeHandoff(w.sessionStorage,world,model,variant);
     const planningProperties=world==='vi'?(w.ElarioViGarageProperties?.rows||[]).map(row=>({world,id:row[0],name:row[1]})):[];
-    api.mountWorkshop({document:doc,host:doc.getElementById('namedBuildHost'),store,world,model,variant,properties,planningProperties,initialId});mountParts(doc,model);
+    api.mountWorkshop({document:doc,host:doc.getElementById('namedBuildHost'),store,world,model,variant,properties,planningProperties,initialId});mountParts(doc,model);mountReference(doc,state,model,variant);
     state.ready=true;status('Interactive shared Banshee foundation ready. Documented parts are available in the workshop dropdown as plans.',true);resize();
    }catch(err){state.error='Model loaded; named-build storage unavailable: '+err.message;status(state.error,false)}
   }check();

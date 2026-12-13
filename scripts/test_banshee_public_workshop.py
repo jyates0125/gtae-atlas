@@ -132,6 +132,9 @@ try:
             f.locator("#stage[data-ready=true]").wait_for(timeout=120000)
             f.get_by_role("button",name="Save new build",exact=True).wait_for(state="attached")
             assert f.locator("#primary").input_value()=="#aa2244"
+            page.locator(".banshee-reference summary").click()
+            page.wait_for_function("document.getElementById('referenceImage').src.startsWith('data:image/png')")
+            assert "current FORGE appearance" in page.locator("#referenceImage").get_attribute("alt")
             assert f.locator("#namedBuildHost input").input_value()=="Jura VI"
             assert page.evaluate("JSON.parse(localStorage.getItem('elario-forge-detailed-builds-v1')).builds.find(b=>b.world==='vi').settings.primary")=="#3366cc"
             f=open_workshop(page,"world=story&model=banshee")
