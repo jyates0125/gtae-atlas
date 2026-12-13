@@ -48,10 +48,19 @@ try:
     selected=page.locator('#forgeVariant')
     expect(selected.locator('option')).to_have_count(3,timeout=20000)
     expect(page.locator('#j311-rename')).to_be_disabled()
+    page.locator('#build-controls').get_by_text('My builds',exact=True).click()
     selected.select_option('Night Harbor')
     expect(page.locator('#j311-rename')).to_be_enabled()
     expect(page.locator('#j311-new-name')).to_have_value('Night Harbor')
+    if not page.locator('#j311-new-name').is_visible():
+        page.locator('#build-controls details.c-workshop-fold:not([open])').filter(has=page.locator('#j311-new-name')).first.locator(':scope > summary').click()
+        if not page.locator('#j311-new-name').is_visible():
+            page.locator('#build-controls details.c-workshop-fold:not([open])').filter(has=page.locator('#j311-new-name')).first.locator(':scope > summary').click()
     page.locator('#j311-new-name').fill('Harbor Night II')
+    if not page.locator('#j311-rename').is_visible():
+        page.locator('#build-controls details.c-workshop-fold:not([open])').filter(has=page.locator('#j311-rename')).first.locator(':scope > summary').click()
+        if not page.locator('#j311-rename').is_visible():
+            page.locator('#build-controls details.c-workshop-fold:not([open])').filter(has=page.locator('#j311-rename')).first.locator(':scope > summary').click()
     page.locator('#j311-rename').click()
     expect(page.locator('#builderStatus')).to_contain_text('Renamed Night Harbor to Harbor Night II')
     edited=page.evaluate("key=>JSON.parse(localStorage.getItem(key))",forge_key)
@@ -66,18 +75,38 @@ try:
        x.variants[model][0].note='Newer tab has changed this!';
        localStorage.setItem(key,JSON.stringify(x))}""",[forge_key,model])
     newer=page.evaluate("key=>localStorage.getItem(key)",forge_key)
+    if not page.locator('#j311-new-name').is_visible():
+        page.locator('#build-controls details.c-workshop-fold:not([open])').filter(has=page.locator('#j311-new-name')).first.locator(':scope > summary').click()
+        if not page.locator('#j311-new-name').is_visible():
+            page.locator('#build-controls details.c-workshop-fold:not([open])').filter(has=page.locator('#j311-new-name')).first.locator(':scope > summary').click()
     page.locator('#j311-new-name').fill('Should be refused')
+    if not page.locator('#j311-rename').is_visible():
+        page.locator('#build-controls details.c-workshop-fold:not([open])').filter(has=page.locator('#j311-rename')).first.locator(':scope > summary').click()
+        if not page.locator('#j311-rename').is_visible():
+            page.locator('#build-controls details.c-workshop-fold:not([open])').filter(has=page.locator('#j311-rename')).first.locator(':scope > summary').click()
     page.locator('#j311-rename').click()
     expect(page.locator('#builderStatus')).to_contain_text('Another tab changed')
     assert page.evaluate("key=>localStorage.getItem(key)",forge_key)==newer
     page.reload(wait_until='domcontentloaded')
     expect(page.locator('#forgeVariant option')).to_have_count(3,timeout=25000)
+    if not page.locator('#forgeVariant').is_visible():
+        page.locator('#build-controls details.c-workshop-fold:not([open])').filter(has=page.locator('#forgeVariant')).first.locator(':scope > summary').click()
+        if not page.locator('#forgeVariant').is_visible():
+            page.locator('#build-controls details.c-workshop-fold:not([open])').filter(has=page.locator('#forgeVariant')).first.locator(':scope > summary').click()
     page.locator('#forgeVariant').select_option('Morning Run')
     page.once('dialog',lambda dialog:dialog.dismiss())
+    if not page.locator('#j311-delete').is_visible():
+        page.locator('#build-controls details.c-workshop-fold:not([open])').filter(has=page.locator('#j311-delete')).first.locator(':scope > summary').click()
+        if not page.locator('#j311-delete').is_visible():
+            page.locator('#build-controls details.c-workshop-fold:not([open])').filter(has=page.locator('#j311-delete')).first.locator(':scope > summary').click()
     page.locator('#j311-delete').click()
     expect(page.locator('#forgeVariant')).to_have_value('Morning Run')
     before=page.evaluate("key=>localStorage.getItem(key)",forge_key)
     page.once('dialog',lambda dialog:dialog.accept())
+    if not page.locator('#j311-delete').is_visible():
+        page.locator('#build-controls details.c-workshop-fold:not([open])').filter(has=page.locator('#j311-delete')).first.locator(':scope > summary').click()
+        if not page.locator('#j311-delete').is_visible():
+            page.locator('#build-controls details.c-workshop-fold:not([open])').filter(has=page.locator('#j311-delete')).first.locator(':scope > summary').click()
     page.locator('#j311-delete').click()
     expect(page.locator('#builderStatus')).to_contain_text('Deleted only the selected named build')
     result=page.evaluate("key=>JSON.parse(localStorage.getItem(key))",forge_key)
@@ -88,12 +117,24 @@ try:
     if width==390:
      page.screenshot(path=str(out/f'atlas311-forge-{world}-phone.png'),full_page=False)
     # Never replace malformed existing bytes, including primary idea saves.
+    if not page.locator('#forgeVariant').is_visible():
+        page.locator('#build-controls details.c-workshop-fold:not([open])').filter(has=page.locator('#forgeVariant')).first.locator(':scope > summary').click()
+        if not page.locator('#forgeVariant').is_visible():
+            page.locator('#build-controls details.c-workshop-fold:not([open])').filter(has=page.locator('#forgeVariant')).first.locator(':scope > summary').click()
     page.locator('#forgeVariant').select_option('Harbor Night II')
     page.evaluate("key=>localStorage.setItem(key,'{corrupted-json')",forge_key)
     page.once('dialog',lambda dialog:dialog.accept())
+    if not page.locator('#j311-delete').is_visible():
+        page.locator('#build-controls details.c-workshop-fold:not([open])').filter(has=page.locator('#j311-delete')).first.locator(':scope > summary').click()
+        if not page.locator('#j311-delete').is_visible():
+            page.locator('#build-controls details.c-workshop-fold:not([open])').filter(has=page.locator('#j311-delete')).first.locator(':scope > summary').click()
     page.locator('#j311-delete').click()
     # Confirmed deletion still refuses to overwrite corrupt Forge storage.
     expect(page.locator('#builderStatus')).to_contain_text('Named design NOT changed',timeout=10000)
+    if not page.locator('#saveBuild').is_visible():
+        page.locator('#build-controls details.c-workshop-fold:not([open])').filter(has=page.locator('#saveBuild')).first.locator(':scope > summary').click()
+        if not page.locator('#saveBuild').is_visible():
+            page.locator('#build-controls details.c-workshop-fold:not([open])').filter(has=page.locator('#saveBuild')).first.locator(':scope > summary').click()
     page.locator('#saveBuild').click()
     expect(page.locator('#builderStatus')).to_contain_text('Forge storage is unreadable')
     assert page.evaluate("key=>localStorage.getItem(key)",forge_key)=='{corrupted-json'
