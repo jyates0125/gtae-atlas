@@ -3,134 +3,134 @@
   "rotations": {
     "gun-van": {
       "activeIds": [
-        "gun-van-gtamap-permanent-12"
+        "gun-van-palmer-taylor-2667-1469"
       ],
-      "checkedAtUtc": "2026-12-13T06:00:00.000Z",
-      "validUntilUtc": "2026-12-14T06:00:00.000Z",
+      "checkedAtUtc": "2026-12-14T06:00:00.000Z",
+      "validUntilUtc": "2026-12-15T06:00:00.000Z",
       "source": "https://gtamap.io/gta-online/daily/gun-van/",
       "confidence": "calculated_unconfirmed_in_game",
-      "sourceObservation": "December 13 dated locations matched to existing Atlas XY references within two game units. Not gameplay verified."
+      "sourceObservation": "December 14 FORGE rotation table compared with dated GTAMap active coordinates and matched against existing Atlas catalog. Not gameplay verified."
     },
     "shipwreck": {
       "activeIds": [
-        "shipwreck-gtamap-permanent-17"
+        "shipwreck-gtamap-permanent-24"
       ],
-      "checkedAtUtc": "2026-12-13T06:00:00.000Z",
-      "validUntilUtc": "2026-12-14T06:00:00.000Z",
+      "checkedAtUtc": "2026-12-14T06:00:00.000Z",
+      "validUntilUtc": "2026-12-15T06:00:00.000Z",
       "source": "https://gtamap.io/gta-online/daily/shipwreck/",
       "confidence": "calculated_unconfirmed_in_game",
-      "sourceObservation": "December 13 dated locations matched to existing Atlas XY references within two game units. Not gameplay verified."
+      "sourceObservation": "December 14 FORGE rotation table compared with dated GTAMap active coordinates and matched against existing Atlas catalog. Not gameplay verified."
     },
     "street-dealers": {
       "activeIds": [
-        "street-dealers-gtamap-permanent-23",
-        "street-dealers-gtamap-permanent-9",
-        "street-dealers-cape-catfish-3729-4525"
+        "street-dealers-rockford-hills-760-208",
+        "street-dealers-gtamap-permanent-2",
+        "street-dealers-gtamap-permanent-26"
       ],
-      "checkedAtUtc": "2026-12-13T07:00:00.000Z",
-      "validUntilUtc": "2026-12-14T07:00:00.000Z",
+      "checkedAtUtc": "2026-12-14T07:00:00.000Z",
+      "validUntilUtc": "2026-12-15T07:00:00.000Z",
       "source": "https://gtamap.io/gta-online/daily/street-dealers/",
       "confidence": "calculated_unconfirmed_in_game",
-      "sourceObservation": "December 13 dated locations matched to existing Atlas XY references within two game units. Not gameplay verified."
+      "sourceObservation": "December 14 FORGE rotation table compared with dated GTAMap active coordinates and matched against existing Atlas catalog. Not gameplay verified."
     },
     "ls-tags": {
       "activeIds": [
-        "ls-tags-gtamap-4",
-        "ls-tags-gtamap-11",
-        "ls-tags-legion-square",
-        "ls-tags-gtamap-14",
+        "ls-tags-gtamap-7",
+        "ls-tags-dec6-lago-zancudo-ron",
+        "ls-tags-gtamap-permanent-12",
+        "ls-tags-gtamap-16",
         "ls-tags-gtamap-29"
       ],
-      "checkedAtUtc": "2026-12-13T06:00:00.000Z",
-      "validUntilUtc": "2026-12-14T06:00:00.000Z",
+      "checkedAtUtc": "2026-12-14T06:00:00.000Z",
+      "validUntilUtc": "2026-12-15T06:00:00.000Z",
       "source": "https://gtamap.io/gta-online/daily/ls-tags/",
       "confidence": "calculated_unconfirmed_in_game",
-      "sourceObservation": "December 13 dated locations matched to existing Atlas XY references within two game units. Not gameplay verified."
+      "sourceObservation": "December 14 FORGE rotation table compared with dated GTAMap active coordinates and matched against existing Atlas catalog. Not gameplay verified."
     },
     "cayo-chests": {
       "activeIds": [
-        "cayo-chest-9",
-        "cayo-chest-12"
+        "cayo-chest-6",
+        "cayo-chest-18"
       ],
-      "checkedAtUtc": "2026-12-13T06:00:00.000Z",
-      "validUntilUtc": "2026-12-14T06:00:00.000Z",
+      "checkedAtUtc": "2026-12-14T06:00:00.000Z",
+      "validUntilUtc": "2026-12-15T06:00:00.000Z",
       "source": "https://gtamap.io/gta-online/daily/treasure-chests/",
       "confidence": "calculated_unconfirmed_in_game",
-      "sourceObservation": "December 13 dated locations matched to existing Atlas XY references within two game units. Not gameplay verified."
+      "sourceObservation": "December 14 FORGE rotation table compared with dated GTAMap active coordinates and matched against existing Atlas catalog. Not gameplay verified."
     },
     "hidden-caches": {
       "activeIds": [
+        "hidden-caches-gtamap-10",
         "hidden-caches-gtamap-12",
-        "hidden-caches-gtamap-15",
-        "hidden-caches-dec9-5",
-        "hidden-caches-raton-canyon-north",
-        "hidden-caches-gtamap-52",
-        "hidden-caches-gtamap-56",
-        "hidden-caches-gtamap-62",
-        "hidden-caches-gtamap-79",
-        "hidden-caches-gtamap-85",
-        "hidden-caches-gtamap-94"
+        "hidden-caches-gtamap-permanent-24",
+        "hidden-caches-north-chumash",
+        "hidden-caches-raton-canyon-south",
+        "hidden-caches-gtamap-42",
+        "hidden-caches-gtamap-70",
+        "hidden-caches-gtamap-72",
+        "hidden-caches-gtamap-75",
+        "hidden-caches-gtamap-85"
       ],
-      "checkedAtUtc": "2026-12-13T06:00:00.000Z",
-      "validUntilUtc": "2026-12-14T06:00:00.000Z",
+      "checkedAtUtc": "2026-12-14T06:00:00.000Z",
+      "validUntilUtc": "2026-12-15T06:00:00.000Z",
       "source": "https://gtamap.io/gta-online/daily/hidden-caches/",
       "confidence": "calculated_unconfirmed_in_game",
-      "sourceObservation": "December 13 dated locations matched to existing Atlas XY references within two game units. Not gameplay verified."
+      "sourceObservation": "December 14 FORGE calculator selection agreed with GTA Boss numbered list; GTAMap dated active coordinates matched Atlas catalog. Not gameplay verified."
     },
     "smoke-products": {
       "activeIds": [
-        "smoke-products-gtamap-4",
+        "smoke-products-gtamap-1",
+        "smoke-products-gtamap-2",
         "smoke-products-kortz-center",
-        "smoke-products-gtamap-10",
+        "smoke-products-gtamap-9",
         "smoke-products-gtamap-11",
         "smoke-products-gtamap-13",
-        "smoke-products-vinewood-bowl",
-        "smoke-products-gtamap-15",
-        "smoke-products-gtamap-19",
-        "smoke-products-gtamap-21",
-        "smoke-products-elysian-security-booth"
+        "smoke-products-gentry-manor",
+        "smoke-products-cockingend-drive",
+        "smoke-products-fudge-lane",
+        "smoke-products-sandy-shores-senora"
       ],
-      "checkedAtUtc": "2026-12-13T06:00:00.000Z",
-      "validUntilUtc": "2026-12-14T06:00:00.000Z",
+      "checkedAtUtc": "2026-12-14T06:00:00.000Z",
+      "validUntilUtc": "2026-12-15T06:00:00.000Z",
       "source": "https://www.gtaboss.gg/gta-5-online/dailies",
       "confidence": "calculated_unconfirmed_in_game",
-      "sourceObservation": "December 13 daily selection matched to Atlas permanent references by numbered locations and districts. Not gameplay verified."
+      "sourceObservation": "December 14 GTA Boss daily numbered selection matched against existing Atlas catalog using GTAMap static numbered locations and districts. Not gameplay verified."
     },
     "cayo-stashes": {
       "activeIds": [
-        "cayo-stash-1",
-        "cayo-stash-19"
+        "cayo-stash-16",
+        "cayo-stash-18"
       ],
-      "checkedAtUtc": "2026-12-13T06:00:00.000Z",
-      "validUntilUtc": "2026-12-14T06:00:00.000Z",
-      "source": "https://gtamap.io/gta-online/daily/buried-stashes/",
+      "checkedAtUtc": "2026-12-14T06:00:00.000Z",
+      "validUntilUtc": "2026-12-15T06:00:00.000Z",
+      "source": "https://www.gtaboss.gg/gta-5-online/dailies",
       "confidence": "calculated_unconfirmed_in_game",
-      "sourceObservation": "December 13 dated locations matched to existing Atlas XY references within two game units. Not gameplay verified."
+      "sourceObservation": "December 14 FORGE Cayo calculator and GTA Boss daily numbers agree; existing island catalog used. Not gameplay verified."
     },
     "junk-skydives": {
       "activeIds": [
-        "junk-skydives-lsia",
-        "junk-skydives-grand-senora-desert",
-        "junk-skydives-mckenzie-field",
+        "junk-skydives-rockford-hills",
+        "junk-skydives-mount-josiah",
+        "junk-skydives-palmer-taylor",
         "junk-skydives-vespucci-canals",
-        "junk-skydives-sandy-shores-airfield",
-        "junk-skydives-procopio-beach",
+        "junk-skydives-lsia",
+        "junk-skydives-alamo-sea",
+        "junk-skydives-cassidy-creek",
         "junk-skydives-del-perro-pier",
         "junk-skydives-zancudo-river",
-        "junk-skydives-cassidy-creek",
-        "junk-skydives-rockford-hills"
+        "junk-skydives-sandy-shores-airfield"
       ],
-      "checkedAtUtc": "2026-12-13T06:00:00.000Z",
-      "validUntilUtc": "2026-12-14T06:00:00.000Z",
+      "checkedAtUtc": "2026-12-14T06:00:00.000Z",
+      "validUntilUtc": "2026-12-15T06:00:00.000Z",
       "source": "https://www.gtaboss.gg/gta-5-online/dailies",
       "confidence": "calculated_unconfirmed_in_game",
-      "sourceObservation": "December 13 GTA Boss active marker positions matched to ten distinct nearest Atlas activation sites. Approximate, not gameplay verified.",
+      "sourceObservation": "December 14 FORGE 84-day calculator selection agreed with GTA Boss numbered list; existing Atlas crosswalk and GTAMap activation site districts used. Approximate; exact active marker positions not independently checked. Not gameplay verified.",
       "comparisonSource": "https://gtamap.io/gta-online/daily/junk-energy-skydives/"
     }
   },
-  "checkedAtUtc": "2026-12-13T14:03:11.720Z",
+  "checkedAtUtc": "2026-12-14T15:00:00.000Z",
   "status": "current-groups-calculated-not-gameplay-verified",
-  "notes": "9/9 current groups, 44/44 selected. Calculated and source assisted, not gameplay verified.",
+  "notes": "9/9 current groups, 44/44 selected. FORGE calculator and source-assisted catalog crosswalk, not gameplay verified; skydive activation crosswalk approximate.",
   "supportedGroups": [
     "cayo-chests",
     "gun-van",
