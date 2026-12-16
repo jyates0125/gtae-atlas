@@ -44,3 +44,12 @@ for p in spots:
 assert js.count('{') == js.count('}')
 assert css.count('{') == css.count('}')
 print("Atlas 18.1: native generic pins removed; colored map hotspots clickable + legend synced + daily source preserved PASS")
+
+# Source credit belongs on Credits, not on the interactive Cayo viewport.
+focus=(root/'atlas167-heist-focus.js').read_text(encoding='utf8')
+credits=(root/'atlas-credits.html').read_text(encoding='utf8')
+assert "if(id!=='cayo-perico')zone.append(hint);" in focus
+assert 'GTA Online Cayo island base map is © Rockstar Games / Take-Two Interactive, via GTA Wiki' in credits
+assert '3a038f45d60d9b4ebb65f4f0260b3ff7.webp' in credits
+assert 'GTA Wiki in-game island base map' not in js
+assert 'credits=20261216' in loader
