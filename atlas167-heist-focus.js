@@ -103,7 +103,8 @@ zone.addEventListener('pointerup',()=>{drag=null});
 zone.addEventListener('pointercancel',()=>{drag=null});
 const world=el('div','j167-world');const canvas=el('canvas','j167-canvas');canvas.width=1100;canvas.height=660;canvas.setAttribute('aria-hidden','true');
 world.append(canvas);const pinLayer=el('div','j167-pins');world.append(pinLayer);zone.append(world);
-const hint=el('span','j167-map-hint','Original Team Jura site-plan concept · Exact game positions are not asserted');zone.append(hint);
+const hint=el('span','j167-map-hint','Original Team Jura site-plan concept · Exact game positions are not asserted');// Cayo attribution is consolidated on the Sources page, not over interactive pins.
+if(id!=='cayo-perico')zone.append(hint);
 sec.append(zone);
 const detail=el('article','j167-detail');detail.setAttribute('aria-live','polite');
 const list=el('div','j167-list');const listTitle=el('h3','','Mission points of interest');list.append(listTitle);

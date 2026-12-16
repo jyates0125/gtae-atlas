@@ -241,8 +241,8 @@ const updateSourceCaption=()=>{
   modes.forEach(m=>{if(m.dataset.mode==='original'||m.dataset.mode==='enhanced')m.setAttribute('aria-pressed',String(m.dataset.mode===source));});
   const locallyTraced=focus.dataset.mapAsset==='local-trace';
   if(status)status.textContent=source==='original'?
-   (locallyTraced?'Offline Elario Cayo road-map reconstruction based on the owner reference. Symbols clickable, positions approximate; not an in-game map export.':'GTA Wiki in-game island base map with original Team Jura clickable reference markers, approximate positions.'):
-   'Original Elario enhanced concept map · illustrative marker positions and no verified travel routing.';
+   (locallyTraced?'Offline island reconstruction. Symbols clickable; positions approximate, not game-exact.':'Select map symbols to inspect locations. Positions and routes are approximate.'):
+   'Illustrative map · approximate markers; travel routes are not verified.';
  }
 };
 updateSourceCaption();

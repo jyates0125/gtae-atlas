@@ -74,7 +74,7 @@ function syncSource(){
  // Reinsert our source label so it stays visible after every switch.
  if(status && source.parentNode!==status)status.prepend(source);
  const type=focus.dataset.mapSource,asset=focus.dataset.mapAsset;
- if(type==='original'&&asset==='gta-wiki')source.textContent='Game-map source';
+ if(type==='original'&&asset==='gta-wiki')source.textContent='Island map';
  else if(type==='original'&&asset==='local-trace')source.textContent='Local road-map fallback';
  else if(type==='enhanced')source.textContent='Enhanced illustration';
  else source.textContent='Loading map';
