@@ -3,135 +3,142 @@
   "rotations": {
     "gun-van": {
       "activeIds": [
-        "gun-van-thomson-scrapyard-2340-3054"
+        "gun-van-dec6-mirror-park-hearty-taco"
       ],
-      "checkedAtUtc": "2026-12-17T06:00:00.000Z",
-      "validUntilUtc": "2026-12-18T06:00:00.000Z",
+      "checkedAtUtc": "2026-12-18T06:00:00.000Z",
+      "validUntilUtc": "2026-12-19T06:00:00.000Z",
       "source": "https://gtamap.io/gta-online/daily/gun-van/",
+      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/dailies",
       "confidence": "calculated_unconfirmed_in_game",
-      "sourceObservation": "December 17 dated provider selection matched to existing canonical Atlas coordinates; not gameplay verified."
+      "sourceObservation": "December 18: FORGE date-seeded result and both provider locations match Mirror Park. Not gameplay verified."
     },
     "shipwreck": {
       "activeIds": [
-        "shipwreck-north-chumash-cassidy-creek"
+        "shipwreck-paleto-forest-845-6046"
       ],
-      "checkedAtUtc": "2026-12-17T06:00:00.000Z",
-      "validUntilUtc": "2026-12-18T06:00:00.000Z",
+      "checkedAtUtc": "2026-12-18T06:00:00.000Z",
+      "validUntilUtc": "2026-12-19T06:00:00.000Z",
       "source": "https://gtamap.io/gta-online/daily/shipwreck/",
+      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/dailies",
       "confidence": "calculated_unconfirmed_in_game",
-      "sourceObservation": "December 17 dated provider selection matched to existing canonical Atlas coordinates; not gameplay verified."
+      "sourceObservation": "December 18: FORGE day 24 shipwreck index aligns with Paleto Forest/Paleto Bay West; dated coordinate match. Not gameplay verified."
     },
     "street-dealers": {
       "activeIds": [
-        "street-dealers-gtamap-permanent-24",
-        "street-dealers-dec5-cypress-flats-slaughterhouse",
-        "street-dealers-gtamap-permanent-40"
+        "street-dealers-dec9-1",
+        "street-dealers-gtamap-permanent-11",
+        "street-dealers-dec6-lsia-customs"
       ],
-      "checkedAtUtc": "2026-12-17T07:00:00.000Z",
-      "validUntilUtc": "2026-12-18T07:00:00.000Z",
+      "checkedAtUtc": "2026-12-18T07:00:00.000Z",
+      "validUntilUtc": "2026-12-19T07:00:00.000Z",
       "source": "https://gtamap.io/gta-online/daily/street-dealers/",
+      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/dailies",
       "confidence": "calculated_unconfirmed_in_game",
-      "sourceObservation": "December 17 dated provider selection matched to existing canonical Atlas coordinates; not gameplay verified."
+      "sourceObservation": "December 18: FORGE date-seeded draw matches GTA Boss positions; Atlas IDs reconciled to GTAMap dated XY. Not gameplay verified."
     },
     "ls-tags": {
       "activeIds": [
-        "ls-tags-gtamap-permanent-2",
+        "ls-tags-gtamap-3",
+        "ls-tags-gtamap-5",
         "ls-tags-gtamap-6",
-        "ls-tags-gtamap-9",
-        "ls-tags-gtamap-15",
-        "ls-tags-gtamap-16"
+        "ls-tags-rockford-hills-eugenics",
+        "ls-tags-gtamap-28"
       ],
-      "checkedAtUtc": "2026-12-17T06:00:00.000Z",
-      "validUntilUtc": "2026-12-18T06:00:00.000Z",
+      "checkedAtUtc": "2026-12-18T06:00:00.000Z",
+      "validUntilUtc": "2026-12-19T06:00:00.000Z",
       "source": "https://gtamap.io/gta-online/daily/ls-tags/",
+      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/dailies",
       "confidence": "calculated_unconfirmed_in_game",
-      "sourceObservation": "December 17 dated provider selection matched to existing canonical Atlas coordinates; not gameplay verified. GTAMap dated XY selection governs; GTA Boss uses different zone/ordinal labels."
+      "sourceObservation": "December 18: FORGE day 24 indices and GTA Boss selection match the dated GTAMap poster landmarks; differing ordinals crosswalked. Not gameplay verified."
     },
     "cayo-chests": {
       "activeIds": [
-        "cayo-chest-9",
-        "cayo-chest-14"
+        "cayo-chest-10",
+        "cayo-chest-11"
       ],
-      "checkedAtUtc": "2026-12-17T06:00:00.000Z",
-      "validUntilUtc": "2026-12-18T06:00:00.000Z",
+      "checkedAtUtc": "2026-12-18T06:00:00.000Z",
+      "validUntilUtc": "2026-12-19T06:00:00.000Z",
       "source": "https://gtamap.io/gta-online/daily/treasure-chests/",
+      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/dailies",
       "confidence": "calculated_unconfirmed_in_game",
-      "sourceObservation": "December 17 dated provider selection matched to existing canonical Atlas coordinates; not gameplay verified."
+      "sourceObservation": "December 18: FORGE day 24 crosswalk matches dated GTAMap XY and the GTA Boss land/water selection. Not gameplay verified."
     },
     "hidden-caches": {
       "activeIds": [
-        "hidden-caches-gtamap-35",
-        "hidden-caches-gtamap-43",
+        "hidden-caches-gtamap-permanent-13",
+        "hidden-caches-gtamap-15",
+        "hidden-caches-gtamap-permanent-24",
+        "hidden-caches-lago-zancudo-mouth",
+        "hidden-caches-north-chumash",
+        "hidden-caches-gtamap-41",
         "hidden-caches-gtamap-53",
-        "hidden-caches-gtamap-66",
-        "hidden-caches-gtamap-73",
-        "hidden-caches-gtamap-77",
-        "hidden-caches-gtamap-79",
-        "hidden-caches-gtamap-83",
-        "hidden-caches-gtamap-88",
-        "hidden-caches-gtamap-91"
+        "hidden-caches-gtamap-65",
+        "hidden-caches-gtamap-81",
+        "hidden-caches-gtamap-83"
       ],
-      "checkedAtUtc": "2026-12-17T06:00:00.000Z",
-      "validUntilUtc": "2026-12-18T06:00:00.000Z",
+      "checkedAtUtc": "2026-12-18T06:00:00.000Z",
+      "validUntilUtc": "2026-12-19T06:00:00.000Z",
       "source": "https://gtamap.io/gta-online/daily/hidden-caches/",
+      "comparisonSource": "https://gtamap.net/gta-online/daily/hidden-caches",
       "confidence": "calculated_unconfirmed_in_game",
-      "sourceObservation": "December 17 dated provider selection matched to existing canonical Atlas coordinates; not gameplay verified.",
-      "comparisonSource": "https://gtamap.net/gta-online/daily/hidden-caches"
+      "sourceObservation": "December 18: Ten dated GTAMap.io coordinates match GTAMap.net coordinates and the FORGE day 24 source ordinals. Not gameplay verified."
     },
     "smoke-products": {
       "activeIds": [
-        "smoke-products-gtamap-1",
-        "smoke-products-gtamap-2",
+        "smoke-products-procopio-truck-stop",
+        "smoke-products-gtamap-4",
         "smoke-products-gtamap-6",
-        "smoke-products-kortz-center",
-        "smoke-products-gtamap-8",
-        "smoke-products-gtamap-10",
-        "smoke-products-gtamap-13",
-        "smoke-products-gtamap-16",
-        "smoke-products-gentry-manor",
-        "smoke-products-fudge-lane"
+        "smoke-products-gtamap-9",
+        "smoke-products-gtamap-12",
+        "smoke-products-gtamap-15",
+        "smoke-products-gtamap-19",
+        "smoke-products-gtamap-24",
+        "smoke-products-gtamap-25",
+        "smoke-products-cockingend-drive"
       ],
-      "checkedAtUtc": "2026-12-17T06:00:00.000Z",
-      "validUntilUtc": "2026-12-18T06:00:00.000Z",
+      "checkedAtUtc": "2026-12-18T06:00:00.000Z",
+      "validUntilUtc": "2026-12-19T06:00:00.000Z",
       "source": "https://www.gtaboss.gg/gta-5-online/dailies",
+      "comparisonSource": "https://gtadb.net/gta-online-map/api/smoke-products.php",
       "confidence": "calculated_unconfirmed_in_game",
-      "sourceObservation": "December 17 GTA Boss current selection matched to existing static GTAMap coordinates; FORGE Smoke algorithm unsupported. Not gameplay verified."
+      "sourceObservation": "December 18: GTA Boss ten selection numbers match the dated GTADB day 24 selection; published Atlas coordinates mapped via the existing catalog. Not gameplay verified."
     },
     "cayo-stashes": {
       "activeIds": [
-        "cayo-stash-13",
-        "cayo-stash-18"
+        "cayo-stash-8",
+        "cayo-stash-6"
       ],
-      "checkedAtUtc": "2026-12-17T06:00:00.000Z",
-      "validUntilUtc": "2026-12-18T06:00:00.000Z",
+      "checkedAtUtc": "2026-12-18T06:00:00.000Z",
+      "validUntilUtc": "2026-12-19T06:00:00.000Z",
       "source": "https://gtamap.io/gta-online/daily/buried-stashes/",
+      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/dailies",
       "confidence": "calculated_unconfirmed_in_game",
-      "sourceObservation": "December 17 dated provider selection matched to existing canonical Atlas coordinates; not gameplay verified."
+      "sourceObservation": "December 18: FORGE day 24 crosswalk matches dated GTAMap XY and GTA Boss numbered selection. Not gameplay verified."
     },
     "junk-skydives": {
       "activeIds": [
-        "junk-skydives-land-act-dam",
-        "junk-skydives-procopio-beach",
-        "junk-skydives-paleto-bay",
-        "junk-skydives-mount-josiah",
-        "junk-skydives-palmer-taylor",
-        "junk-skydives-la-mesa",
         "junk-skydives-baytree-canyon",
-        "junk-skydives-zancudo-river",
-        "junk-skydives-fib-headquarters",
-        "junk-skydives-mckenzie-field"
+        "junk-skydives-alta",
+        "junk-skydives-mount-josiah",
+        "junk-skydives-gtadb-18",
+        "junk-skydives-land-act-dam",
+        "junk-skydives-little-seoul",
+        "junk-skydives-alamo-sea",
+        "junk-skydives-banham-canyon",
+        "junk-skydives-rockford-hills",
+        "junk-skydives-mount-chiliad"
       ],
-      "checkedAtUtc": "2026-12-17T06:00:00.000Z",
-      "validUntilUtc": "2026-12-18T06:00:00.000Z",
+      "checkedAtUtc": "2026-12-18T06:00:00.000Z",
+      "validUntilUtc": "2026-12-19T06:00:00.000Z",
       "source": "https://www.gtaboss.gg/gta-5-online/dailies",
+      "comparisonSource": "https://gtadb.net/gta-online-map/api/skydives.php",
       "confidence": "calculated_unconfirmed_in_game",
-      "sourceObservation": "December 17 FORGE objective day 23 and GTA Boss numbered selection match historic crosswalk and named GTAMap activation coordinates; approximate crosswalk, not gameplay verified.",
-      "comparisonSource": "https://gtamap.io/gta-online/daily/junk-energy-skydives/"
+      "sourceObservation": "December 18: GTA Boss selection and dated GTADB activation coordinates agree with FORGE day 24 and the ten existing Atlas locations. Not gameplay verified."
     }
   },
-  "checkedAtUtc": "2026-12-17T12:19:30.000Z",
+  "checkedAtUtc": "2026-12-18T15:51:50.943Z",
   "status": "current-groups-calculated-not-gameplay-verified",
-  "notes": "9/9 current groups, 44/44 selected. FORGE objective day 23 and dated provider-assisted coordinate crosswalk; Smoke source-assisted only; skydive activation crosswalk approximate. Not gameplay verified.",
+  "notes": "9/9 current groups, 44/44 selected. FORGE objective day 24 and dated source-assisted crosswalk; Smoke matched two providers. Not gameplay verified.",
   "supportedGroups": [
     "cayo-chests",
     "gun-van",
