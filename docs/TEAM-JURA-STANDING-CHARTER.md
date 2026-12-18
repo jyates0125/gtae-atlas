@@ -2,6 +2,12 @@
 **Effective:** November 18, 2026 · **Authority:** Owner-approved original designed brand, decisions, and tested repository history
 **Project:** Team Jura Atlas · **Parent:** Elario Studios · **Motto:** Many Crews. One Vision.
 
+## December 8 — section-specific research and engineering sprint
+
+Owner command: **TEAM JURA — AURA, RESEARCH AND ENGINEERING SPRINT — CHECK, TEST AND ADVANCE.**
+
+Apply the command within the existing project charter, not as release authorization. Retrieve actual heads, active PRs, handoffs and exact-head checks; resume existing work before opening duplicates. Each section advances its own product capabilities and has independent acceptance evidence: maps and navigation; Online rotations and source accuracy; Leonida research and progress; heists and collectibles; vehicle workshop and Garage; catalog and search; guest/account reliability; responsive accessibility and performance. Compare established methods with alternatives using representative tests, preserve failures and baseline results, and reuse validated inputs only within their demonstrated scope. SPECTRA validation is not GTAE validation. Batch compatible changes, run focused checks and affected dependencies, continue independent work while checks run where possible, and record exact commits, results, limitations and next executable action. Preserve private FORGE research boundaries, game/mode isolation, rights, guest access and all existing release gates. No schedule changes or production authorization implied. Resolve conflicting deployment documentation against actual configuration before release.
+
 ## December 2, 2026 — owner-directed continuity, shared vehicle foundations and source reuse (binding)
 This supersedes older conflicting priorities, including December 1 pauses on all interactive vehicles: Banshee is expressly authorized as the immediate public interactive delivery. Preserve earlier compatible decisions, licenses, safety, and release gates.
 
