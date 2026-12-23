@@ -3,140 +3,140 @@
   "rotations": {
     "gun-van": {
       "activeIds": [
-        "gun-van-gtamap-permanent-9"
+        "gun-van-paleto-forest-790-5401"
       ],
-      "checkedAtUtc": "2026-12-22T06:00:00.000Z",
-      "validUntilUtc": "2026-12-23T06:00:00.000Z",
+      "checkedAtUtc": "2026-12-23T06:00:00.000Z",
+      "validUntilUtc": "2026-12-24T06:00:00.000Z",
       "source": "https://gtamap.io/gta-online/daily/gun-van/",
-      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/dailies?date=2026-12-22",
+      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/dailies",
       "confidence": "calculated_unconfirmed_in_game",
-      "sourceObservation": "December 22 private daily table/RNG and GTA Boss matched numbered selections; dated GTAMap.io coordinates mapped to existing Atlas IDs. Calculated, not gameplay verified."
+      "sourceObservation": "December 23 private rotation table and current GTAMap.io coordinates reconciled with daily source selections. Calculated, not gameplay verified."
     },
     "shipwreck": {
       "activeIds": [
-        "shipwreck-gtamap-permanent-28"
+        "shipwreck-gtamap-permanent-3"
       ],
-      "checkedAtUtc": "2026-12-22T06:00:00.000Z",
-      "validUntilUtc": "2026-12-23T06:00:00.000Z",
+      "checkedAtUtc": "2026-12-23T06:00:00.000Z",
+      "validUntilUtc": "2026-12-24T06:00:00.000Z",
       "source": "https://gtamap.io/gta-online/daily/shipwreck/",
-      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/dailies?date=2026-12-22",
+      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/dailies",
       "confidence": "calculated_unconfirmed_in_game",
-      "sourceObservation": "December 22 private daily table/RNG and GTA Boss matched numbered selections; dated GTAMap.io coordinates mapped to existing Atlas IDs. Calculated, not gameplay verified."
+      "sourceObservation": "December 23 private rotation table and current GTAMap.io coordinates reconciled with daily source selections. Calculated, not gameplay verified."
     },
     "street-dealers": {
       "activeIds": [
-        "street-dealers-gtamap-permanent-40",
-        "street-dealers-dec9-1",
-        "street-dealers-mirror-park-1173-388"
+        "street-dealers-gtamap-permanent-21",
+        "street-dealers-dec5-grapeseed-ltd",
+        "street-dealers-gtamap-27"
       ],
-      "checkedAtUtc": "2026-12-22T07:00:00.000Z",
-      "validUntilUtc": "2026-12-23T07:00:00.000Z",
+      "checkedAtUtc": "2026-12-23T07:00:00.000Z",
+      "validUntilUtc": "2026-12-24T07:00:00.000Z",
       "source": "https://gtamap.io/gta-online/daily/street-dealers/",
-      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/dailies?date=2026-12-22",
+      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/dailies",
       "confidence": "calculated_unconfirmed_in_game",
-      "sourceObservation": "December 22 private daily table/RNG and GTA Boss matched numbered selections; dated GTAMap.io coordinates mapped to existing Atlas IDs. Calculated, not gameplay verified."
+      "sourceObservation": "December 23 private rotation table and current GTAMap.io coordinates reconciled with daily source selections. Calculated, not gameplay verified."
     },
     "ls-tags": {
       "activeIds": [
-        "ls-tags-gtamap-11",
-        "ls-tags-gtamap-permanent-18",
-        "ls-tags-gtamap-30",
-        "ls-tags-gtamap-29",
-        "ls-tags-gtamap-9"
+        "ls-tags-rockford-hills-eugenics",
+        "ls-tags-gtamap-28",
+        "ls-tags-gtamap-permanent-2",
+        "ls-tags-dec9-2",
+        "ls-tags-sandy-shores-ace-liquor"
       ],
-      "checkedAtUtc": "2026-12-22T06:00:00.000Z",
-      "validUntilUtc": "2026-12-23T06:00:00.000Z",
+      "checkedAtUtc": "2026-12-23T06:00:00.000Z",
+      "validUntilUtc": "2026-12-24T06:00:00.000Z",
       "source": "https://gtamap.io/gta-online/daily/ls-tags/",
-      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/dailies?date=2026-12-22",
+      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/dailies",
       "confidence": "calculated_unconfirmed_in_game",
-      "sourceObservation": "December 22 private daily table/RNG and GTA Boss matched numbered selections; dated GTAMap.io coordinates mapped to existing Atlas IDs. Calculated, not gameplay verified."
+      "sourceObservation": "December 23 private rotation table and current GTAMap.io coordinates reconciled with daily source selections. Calculated, not gameplay verified."
     },
     "cayo-chests": {
       "activeIds": [
-        "cayo-chest-8",
-        "cayo-chest-17"
+        "cayo-chest-3",
+        "cayo-chest-18"
       ],
-      "checkedAtUtc": "2026-12-22T06:00:00.000Z",
-      "validUntilUtc": "2026-12-23T06:00:00.000Z",
+      "checkedAtUtc": "2026-12-23T06:00:00.000Z",
+      "validUntilUtc": "2026-12-24T06:00:00.000Z",
       "source": "https://gtamap.io/gta-online/daily/treasure-chests/",
-      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/dailies?date=2026-12-22",
+      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/dailies",
       "confidence": "calculated_unconfirmed_in_game",
-      "sourceObservation": "December 22 private daily table/RNG and GTA Boss matched numbered selections; dated GTAMap.io coordinates mapped to existing Atlas IDs. Calculated, not gameplay verified."
+      "sourceObservation": "December 23 private rotation table and current GTAMap.io coordinates reconciled with daily source selections. Calculated, not gameplay verified."
     },
     "hidden-caches": {
       "activeIds": [
-        "hidden-caches-gtamap-permanent-22",
-        "hidden-caches-dec7-banham-canyon",
-        "hidden-caches-lago-zancudo-mouth",
-        "hidden-caches-raton-canyon-north",
-        "hidden-caches-paleto-forest",
-        "hidden-caches-gtamap-51",
-        "hidden-caches-gtamap-90",
+        "hidden-caches-gtamap-permanent-6",
+        "hidden-caches-dec8-elysian",
+        "hidden-caches-gtamap-permanent-21",
+        "hidden-caches-gtamap-63",
+        "hidden-caches-gtamap-74",
         "hidden-caches-gtamap-43",
-        "hidden-caches-gtamap-68",
-        "hidden-caches-gtamap-79"
+        "hidden-caches-gtamap-67",
+        "hidden-caches-gtamap-5",
+        "hidden-caches-gtamap-69",
+        "hidden-caches-gtamap-47"
       ],
-      "checkedAtUtc": "2026-12-22T06:00:00.000Z",
-      "validUntilUtc": "2026-12-23T06:00:00.000Z",
+      "checkedAtUtc": "2026-12-23T06:00:00.000Z",
+      "validUntilUtc": "2026-12-24T06:00:00.000Z",
       "source": "https://gtamap.io/gta-online/daily/hidden-caches/",
-      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/dailies?date=2026-12-22",
+      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/dailies",
       "confidence": "calculated_unconfirmed_in_game",
-      "sourceObservation": "December 22 private daily table/RNG and GTA Boss matched numbered selections; dated GTAMap.io coordinates mapped to existing Atlas IDs. Calculated, not gameplay verified."
+      "sourceObservation": "December 23 private rotation table and current GTAMap.io coordinates reconciled with daily source selections. Calculated, not gameplay verified."
     },
     "smoke-products": {
       "activeIds": [
-        "smoke-products-gtamap-1",
-        "smoke-products-procopio-truck-stop",
+        "smoke-products-gtamap-4",
+        "smoke-products-gtamap-6",
+        "smoke-products-gtamap-9",
         "smoke-products-gtamap-11",
-        "smoke-products-gtamap-13",
-        "smoke-products-vinewood-bowl",
-        "smoke-products-gtamap-21",
-        "smoke-products-gtamap-22",
+        "smoke-products-gtamap-15",
+        "smoke-products-west-mirror-drive",
         "smoke-products-rockford-tennis",
-        "smoke-products-gtamap-25",
-        "smoke-products-cockingend-drive"
+        "smoke-products-gtamap-24",
+        "smoke-products-cockingend-drive",
+        "smoke-products-fudge-lane"
       ],
-      "checkedAtUtc": "2026-12-22T06:00:00.000Z",
-      "validUntilUtc": "2026-12-23T06:00:00.000Z",
+      "checkedAtUtc": "2026-12-23T06:00:00.000Z",
+      "validUntilUtc": "2026-12-24T06:00:00.000Z",
       "source": "https://gtadb.net/gta-online-map/api/smoke-products.php",
-      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/dailies?date=2026-12-22",
+      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/dailies",
       "confidence": "calculated_unconfirmed_in_game",
-      "sourceObservation": "December 22 GTADB API day 28 and GTA Boss agreed on ten positions; matched GTAMap.io coordinate catalog. Calculated, not gameplay verified."
+      "sourceObservation": "December 23 objective day 29: dated GTADB and GTA Boss agreed on all ten numbered selections; matched existing Atlas coordinate catalog. Calculated, not gameplay verified."
     },
     "cayo-stashes": {
       "activeIds": [
-        "cayo-stash-14",
-        "cayo-stash-17"
+        "cayo-stash-2",
+        "cayo-stash-15"
       ],
-      "checkedAtUtc": "2026-12-22T06:00:00.000Z",
-      "validUntilUtc": "2026-12-23T06:00:00.000Z",
+      "checkedAtUtc": "2026-12-23T06:00:00.000Z",
+      "validUntilUtc": "2026-12-24T06:00:00.000Z",
       "source": "https://gtamap.io/gta-online/daily/buried-stashes/",
-      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/dailies?date=2026-12-22",
+      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/dailies",
       "confidence": "calculated_unconfirmed_in_game",
-      "sourceObservation": "December 22 private daily table/RNG and GTA Boss matched numbered selections; dated GTAMap.io coordinates mapped to existing Atlas IDs. Calculated, not gameplay verified."
+      "sourceObservation": "December 23 private rotation table and current GTAMap.io coordinates reconciled with daily source selections. Calculated, not gameplay verified."
     },
     "junk-skydives": {
       "activeIds": [
-        "junk-skydives-land-act-dam",
+        "junk-skydives-pillbox-hill",
         "junk-skydives-fib-headquarters",
-        "junk-skydives-alta",
-        "junk-skydives-vespucci-canals",
-        "junk-skydives-gtadb-18",
         "junk-skydives-cassidy-creek",
-        "junk-skydives-mckenzie-field",
-        "junk-skydives-lsia",
-        "junk-skydives-alamo-sea",
-        "junk-skydives-banham-canyon"
+        "junk-skydives-palmer-taylor",
+        "junk-skydives-la-puerta",
+        "junk-skydives-little-seoul",
+        "junk-skydives-paleto-bay",
+        "junk-skydives-grand-senora-desert",
+        "junk-skydives-banham-canyon",
+        "junk-skydives-alta"
       ],
-      "checkedAtUtc": "2026-12-22T06:00:00.000Z",
-      "validUntilUtc": "2026-12-23T06:00:00.000Z",
-      "source": "https://gtamap.io/gta-online/daily/junk-energy-skydives/",
-      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/dailies?date=2026-12-22",
+      "checkedAtUtc": "2026-12-23T06:00:00.000Z",
+      "validUntilUtc": "2026-12-24T06:00:00.000Z",
+      "source": "https://gtadb.net/gta-online-map/api/skydives.php",
+      "comparisonSource": "https://www.gtaboss.gg/gta-5-online/dailies",
       "confidence": "calculated_unconfirmed_in_game",
-      "sourceObservation": "December 22 private daily table/RNG and GTA Boss matched numbered selections; dated GTAMap.io coordinates mapped to existing Atlas IDs. Calculated, not gameplay verified."
+      "sourceObservation": "December 23 objective day 29: dated GTADB and GTA Boss agreed on all ten numbered selections; matched existing Atlas coordinate catalog and private FORGE day-29 table. Calculated, not gameplay verified."
     }
   },
-  "checkedAtUtc": "2026-12-22T13:58:19Z",
+  "checkedAtUtc": "2026-12-23T14:01:36.038Z",
   "status": "all-nine-groups-calculated-not-gameplay-verified",
   "notes": "9/9 current groups, 44 selected locations; calculated, not gameplay verified. Expired groups retained as history. Existing catalog coverage may be partial.",
   "supportedGroups": [
