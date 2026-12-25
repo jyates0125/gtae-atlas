@@ -38,18 +38,18 @@
     },
     "ls-tags": {
       "activeIds": [
-        "ls-tags-gtamap-15",
-        "ls-tags-gtamap-5",
+        "ls-tags-gtamap-3",
+        "ls-tags-strawberry-gabrielas-market",
         "ls-tags-gtamap-28",
-        "ls-tags-gtamap-23",
-        "ls-tags-gtamap-19"
+        "ls-tags-richman-glen-ltd",
+        "ls-tags-gtamap-23"
       ],
-      "checkedAtUtc": "2026-12-24T06:00:00.000Z",
-      "validUntilUtc": "2026-12-25T06:00:00.000Z",
+      "checkedAtUtc": "2026-12-25T06:00:00.000Z",
+      "validUntilUtc": "2026-12-26T06:00:00.000Z",
       "source": "https://www.gtaboss.gg/gta-5-online/dailies",
-      "comparisonSource": "https://gtadb.net/gta-online-map/api/ls-tags.php",
+      "comparisonSource": "https://gtamap.io/gta-online/daily/",
       "confidence": "calculated_unconfirmed_in_game",
-      "sourceObservation": "December 24 provider selections 01,10,18,25,29 reconciled to existing Atlas coordinate catalog; GTADB dated current API agrees with GTA Boss; Calculated, not gameplay verified."
+      "sourceObservation": "December 25 GTA Boss daily table; existing Atlas markers reconciled by area and historical catalog; not independently gameplay verified."
     },
     "cayo-chests": {
       "activeIds": [
@@ -85,23 +85,23 @@
     },
     "smoke-products": {
       "activeIds": [
-        "smoke-products-gtamap-2",
-        "smoke-products-gtamap-4",
+        "smoke-products-gtamap-1",
         "smoke-products-gtamap-5",
-        "smoke-products-gtamap-12",
-        "smoke-products-gtamap-19",
-        "smoke-products-gentry-manor",
-        "smoke-products-gtamap-21",
+        "smoke-products-gtamap-16",
+        "smoke-products-cockingend-drive",
+        "smoke-products-west-mirror-drive",
         "smoke-products-gtamap-22",
         "smoke-products-rockford-tennis",
-        "smoke-products-elysian-security-booth"
+        "smoke-products-gtamap-24",
+        "smoke-products-fudge-lane",
+        "smoke-products-sandy-shores-senora"
       ],
-      "checkedAtUtc": "2026-12-24T06:00:00.000Z",
-      "validUntilUtc": "2026-12-25T06:00:00.000Z",
+      "checkedAtUtc": "2026-12-25T06:00:00.000Z",
+      "validUntilUtc": "2026-12-26T06:00:00.000Z",
       "source": "https://www.gtaboss.gg/gta-5-online/dailies",
-      "comparisonSource": "https://gtadb.net/gta-online-map/api/smoke-products.php",
+      "comparisonSource": "https://gtamap.io/gta-online/daily/",
       "confidence": "calculated_unconfirmed_in_game",
-      "sourceObservation": "December 24 provider selections 02,04,05,12,19,20,21,22,23,27 reconciled to existing Atlas coordinate catalog; GTADB dated current API agrees with GTA Boss; Calculated, not gameplay verified."
+      "sourceObservation": "December 25 GTA Boss daily table; existing Atlas markers reconciled by area and historical catalog; not independently gameplay verified."
     },
     "cayo-stashes": {
       "activeIds": [
@@ -136,9 +136,9 @@
       "sourceObservation": "Day 31 private cycle and historical membership mapping; not gameplay verified."
     }
   },
-  "checkedAtUtc": "2026-12-25T12:54:42.911Z",
-  "status": "partial-groups-calculated-not-gameplay-verified",
-  "notes": "December 25: 7/9 groups, 29 calculated selections. LS Tags and Smoke retain expired December 24 records pending reconciliation. Catalog unchanged.",
+  "checkedAtUtc": "2026-12-25T12:57:38.143Z",
+  "status": "all-nine-groups-calculated-not-gameplay-verified",
+  "notes": "December 25: 9/9 current groups, 44 calculated selections. Existing coordinate catalogs preserved. Provider area mappings and forecasts not independently gameplay verified.",
   "supportedGroups": [
     "cayo-chests",
     "gun-van",
