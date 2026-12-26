@@ -3,7 +3,8 @@
  * Daily feed is user-imported and trusted only for its declared validity window.
  */
 (()=>{'use strict';const C=window.JuraConditions;if(!C)return;
-const $=id=>document.getElementById(id),path=(location.pathname.split('/').pop()||'').toLowerCase().replace(/^(atlas-online|atlas87-daily)$/,'$1.html');
+const $=id=>document.getElementById(id),path=(location.pathname.split('/').pop()||'').toLowerCase().replace(/^(atlas|atlas-online|atlas-vi|atlas87-daily)$/,'$1.html');
+const mapPage=['atlas.html','atlas-online.html','atlas-vi.html'].includes(path);
 const selected=C.rulesForMode('online').filter(r=>r.kind==='rotation');
 const read=(k,d)=>{try{return JSON.parse(localStorage.getItem(k)||'null')||d}catch{return d}};
 let reviewed={schema:1,rotations:{}};
@@ -51,9 +52,46 @@ function renderMemberOffers(){
 }
 
 function dashboard(){renderMemberOffers();const root=$('j87-daily-list');if(!root)return;root.replaceChildren();for(const r of selected)root.append(card(r));let total=$('j87-daily-summary');if(total)total.textContent=`${selected.length} daily categories monitored · independent data channel + bundled fallback · personal imports optional · no Rockstar account link`;}
-function panel(){if(path!=='atlas-online.html')return;const side=$('sidebar');if(!side||$('j87-daily-panel'))return;const section=document.createElement('section');section.id='j87-daily-panel';section.innerHTML='<div class="j87-daily-top"><span>◷ DAILY INTELLIGENCE</span><a href="./atlas87-daily.html">Open full dashboard ↗</a></div><p>Today’s counts use current rotation data. Locations may be calculated or approximate.</p><div id="j87-daily-panel-grid"></div>';
-const anchor=$('jura83-panel');if(anchor)anchor.insertAdjacentElement('afterend',section);else side.prepend(section);
+function panel(){if(!mapPage)return;const side=$('sidebar');if(!side||$('j87-daily-panel'))return;const section=document.createElement('section');section.id='j87-daily-panel';section.innerHTML='<div class="j87-daily-top"><span>◷ GTA ONLINE · DAILY INTELLIGENCE</span><a href="./atlas87-daily.html">Open full dashboard ↗</a></div><p>Today’s counts use current rotation data. Locations may be calculated or approximate.</p><div id="j87-daily-panel-grid"></div>';
+section.hidden=true;mountIntelligence(side,section);
 const grid=$('j87-daily-panel-grid');const simeonLink=document.createElement('a');simeonLink.className='j87-daily-mini';simeonLink.href='./atlas87-daily.html#j87-simeon';simeonLink.textContent='Simeon requested vehicles · personal SMS lists ↗';grid.append(simeonLink);const offers=document.createElement('a');offers.className='j87-daily-mini';offers.href='./atlas87-daily.html#vehicle-offers';offers.textContent='Vehicle offers / GTA+ ↗';grid.append(offers);for(const r of selected){let row=document.createElement('a');row.href='./atlas87-daily.html#'+r.id;row.className='j87-daily-mini';row.append(document.createTextNode(r.name));const badge=document.createElement('span');badge.id='j87-status-'+r.id;row.append(badge);grid.append(row)} updateBadges();}
+// All three map entry pages share the same mode-aware intelligence layout.
+function mountIntelligence(side,section){const anchor=side.querySelector('.worlds');if(anchor)anchor.insertAdjacentElement('afterend',section);else side.prepend(section)}
+function referencePanel(id,title,description,rows){
+ const side=$('sidebar');if(!side)return null;let section=$(id);if(section)return section;
+ section=document.createElement('section');section.id=id;section.className='j87-world-intelligence';section.hidden=true;
+ const top=document.createElement('div');top.className='j87-daily-top';const label=document.createElement('span');label.textContent=title;top.append(label);section.append(top);
+ const note=document.createElement('p');note.textContent=description;section.append(note);
+ for(const row of rows){const a=document.createElement('a');a.className='j87-daily-mini';a.href=row[1];a.append(document.createTextNode(row[0]));if(row[2]){const badge=document.createElement('span');badge.id=row[2];badge.textContent='—';a.append(badge)}section.append(a)}
+ mountIntelligence(side,section);return section;
+}
+let viManifest=null,viPending=false,activeIntelligence=null;
+function updateViIntelligence(){
+ if(!viManifest)return;
+ for(const [id,value] of [['j87-vi-records',viManifest.count],['j87-vi-mapped',viManifest.mappedCount],['j87-vi-searchonly',viManifest.searchOnlyCount]]){const badge=$(id);if(badge)badge.textContent=value.toLocaleString('en-US')}
+}
+async function loadViIntelligence(){
+ if(viManifest||viPending)return;viPending=true;
+ try{const response=await fetch('./data/gtadb-6-manifest.json',{cache:'no-cache'});if(!response.ok)throw Error('Manifest unavailable');const data=await response.json();
+  if(data.game!=='6'||data.schema!==2||![data.count,data.mappedCount,data.searchOnlyCount].every(x=>Number.isSafeInteger(x)&&x>=0)||data.mappedCount+data.searchOnlyCount!==data.count||typeof data.sourceHash!=='string'||!/^[a-f0-9]{64}$/.test(data.sourceHash))throw Error('Invalid manifest');
+  viManifest=data;updateViIntelligence();
+ }catch{for(const id of ['j87-vi-records','j87-vi-mapped','j87-vi-searchonly']){const badge=$(id);if(badge)badge.textContent='Unavailable'}}finally{viPending=false}
+}
+function syncIntelligence(){
+ if(!mapPage)return;
+ const state=window.JuraAtlas85?.state();if(!state)return;
+ const key=state.game==='6'?'vi':state.game==='5'&&state.mode==='online'?'online':'story';
+ const changed=key!==activeIntelligence;activeIntelligence=key;
+ const story=referencePanel('j87-story-panel','◷ GTA V · STORY INTELLIGENCE','Story exploration and challenges. Online rotations are separate.',[
+  ['Story activities & progress','./atlas-activities.html?mode=story'],['Collectible checklist','./atlas-checklist.html'],['Story map & landmarks','./atlas.html'],['Sources & credits','./atlas-credits.html#licensed']]);
+ const vi=referencePanel('j87-vi-panel','◷ GTA VI · LEONIDA INTELLIGENCE','Reviewed community research references; not gameplay-verified. No confirmed daily rotation feed.',[
+  ['Searchable source records','./atlas-vi.html#j290-vi-ledger','j87-vi-records'],['Provisional map coordinates','./atlas-vi.html#j290-vi-ledger','j87-vi-mapped'],['Search-only · no map point','./atlas-vi.html#j290-vi-ledger','j87-vi-searchonly'],['Leonida HQ','./leonida-hq.html'],['Gameplay & progress','./atlas-activities.html?mode=vi'],['Sources & credits','./atlas-credits.html#licensed']]);
+ const online=$('j87-daily-panel');if(online)online.hidden=key!=='online';if(story)story.hidden=key!=='story';if(vi)vi.hidden=key!=='vi';
+ const seasonal=$('seasonalAreaGuide');if(seasonal)seasonal.hidden=key!=='online';
+ const root=$('j87-simeon-map');if(root)root.hidden=key!=='online';
+ if(changed&&key==='online'){updateBadges();void autoFeed()}
+ if(changed&&key==='vi'){updateViIntelligence();void loadViIntelligence()}
+}
 function updateBadges(){
  if(!$('j87-daily-panel'))return;
  const feed=getFeed();
@@ -82,12 +120,14 @@ function init(){
   const sync=()=>{if(!root)return;const state=window.JuraAtlas85?.state();root.hidden=!!state&&(state.game!=='5'||state.mode!=='online');};
   sync();document.addEventListener('jura:legend-updated',sync);
  }
- if(path==='atlas87-daily.html')dashboard();panel();autoFeed();
+ if(path==='atlas87-daily.html'){dashboard();void autoFeed()}
+ if(mapPage){panel();syncIntelligence();document.addEventListener('jura:legend-updated',syncIntelligence)}
+ const refreshOnline=()=>{if(path==='atlas87-daily.html'||activeIntelligence==='online'){refreshStatus();void autoFeed()}};
  if(path==='atlas87-daily.html'){const id=location.hash.slice(1);if(selected.some(r=>r.id===id))requestAnimationFrame(()=>document.getElementById(id)?.scrollIntoView({block:'start'}))}
  window.addEventListener('storage',e=>{if(e.key==='jura68-rotation-feed')refreshStatus()});
- document.addEventListener('visibilitychange',()=>{if(!document.hidden){refreshStatus();void autoFeed()}});
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshOnline()});
  // Re-evaluate local expiry each minute; network refresh is reset-aware, retrying missing supported groups at ten-minute intervals.
- setInterval(()=>{if(!document.hidden){refreshStatus();void autoFeed()}},C.ROTATION_STATUS_MS);
+ setInterval(()=>{if(!document.hidden)refreshOnline()},C.ROTATION_STATUS_MS);
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
