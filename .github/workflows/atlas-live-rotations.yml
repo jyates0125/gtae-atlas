@@ -37,7 +37,7 @@ jobs:
       PROBE_WIDTH: ${{ matrix.width }}
       PROBE_REVISION: ${{ github.event.pull_request.head.sha || github.sha }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
           persist-credentials: false
