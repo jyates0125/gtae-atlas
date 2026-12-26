@@ -36,7 +36,17 @@
      img.src=img.dataset.src;
      if(img.complete&&img.naturalWidth)reveal();
    };
-   if(welcome&&figure.dataset.elarioSeason==='december'&&current&&current.id!=='newyear'){
+   if(figure.dataset.elarioSeason==='december'&&figure.dataset.elarioEdition==='newyear'){
+     const poster=new Image(1448,1086);
+     poster.alt="Happy New Year 2027 from Elario Studios and GTAE Explorer. Crystal ice lettering, violet winter coast and golden fireworks. Many Crews. One Vision.";
+     poster.addEventListener('load',()=>{
+       if(poster.naturalWidth!==1448||poster.naturalHeight!==1086){loadOrdinary();return;}
+       figure.querySelector('.elario-winter-scene').replaceWith(poster);
+       reveal(poster);
+     },{once:true});
+     poster.addEventListener('error',loadOrdinary,{once:true});
+     poster.src="./art/elario-newyear-2027.webp";
+   }else if(welcome&&figure.dataset.elarioSeason==='december'&&current&&current.id!=='newyear'){
      // The approved illustration takes precedence during December 1–26.
      // Missing or unexpected image dimensions retain the tested winter scene.
      const poster=new Image(1672,941);

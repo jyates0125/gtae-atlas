@@ -91,23 +91,23 @@ try:
             expect(page.locator("#j290-vi-ledger")).to_have_js_property("open",True)
             expect(page.locator("#atlasFilterDrawer")).to_have_js_property("open",True)
             expect(page.locator("#j290-count")).to_contain_text(
-                "5,796 records", timeout=25000
+                "7,285 records", timeout=25000
             )
-            expect(page.locator("#j290-count")).to_contain_text("5,672 provisional X/Y")
-            expect(page.locator("#j290-count")).to_contain_text("124 unpositioned")
+            expect(page.locator("#j290-count")).to_contain_text("7,116 provisional X/Y")
+            expect(page.locator("#j290-count")).to_contain_text("169 unpositioned")
             page.locator("#search").fill("Vice Regal")
             expect(page.locator("#j290-search")).to_have_value("Vice Regal")
             page.locator("#search").fill("")
             expect(page.locator("#j290-search")).to_have_value("")
             page.locator("#j290-kind").select_option("search-only")
-            expect(page.locator("#j290-pages")).to_contain_text("124 matching")
+            expect(page.locator("#j290-pages")).to_contain_text("169 matching")
             assert page.locator(".j290-entry").count()==24
             assert page.locator(".j290-entry .j290-not-positioned").count()==24
             assert page.locator(".j290-entry a[href^='./atlas-vi.html?place=']").count()==0
             page.locator("#j290-next").click()
-            expect(page.locator("#j290-pages")).to_contain_text("page 2 of 6")
+            expect(page.locator("#j290-pages")).to_contain_text("page 2 of 8")
             page.locator("#j290-kind").select_option("mapped")
-            expect(page.locator("#j290-pages")).to_contain_text("5,672 matching")
+            expect(page.locator("#j290-pages")).to_contain_text("7,116 matching")
             assert page.locator(".j290-entry a[href^='./atlas-vi.html?place=']").count()==24
             page.locator("#j290-vi-ledger").evaluate("(el) => el.open = false")
             # Switching the embedded world must not expose VI-only records

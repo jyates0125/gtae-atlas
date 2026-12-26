@@ -1218,8 +1218,28 @@ function eligibleSlasherZones(cache){
  const state=C.markerAvailability('slashers',{mode:'online',state:cache.save,hour,now:cache.now,slasherSession:window.JuraSlasherSession});
  return state.status==='active'&&!state.hide?C.SLASHER_ZONES:[];
 }
+// Seasonal reference overlays are opt-in, independent of active rotations.
+function seasonalReferenceZones(active){
+ if(game!=='5'||mode!=='online'||!pinsVisible())return [];
+ const chosen=id=>document.querySelector('[data-seasonal-area="'+id+'"]')?.checked;
+ const out=[];
+ if(chosen('weazel'))out.push({x:-898.064,y:-450.039,radius:400,name:'Weazel Plaza · approx. proximity'});
+ if(chosen('yeti'))out.push({x:-1007.708,y:4964.214,halo:30,name:'Yeti · region reference'});
+ if(chosen('hauler'))out.push({x:200.249,y:-932.407,halo:30,name:'Hauler · historic start'});
+ if(chosen('slashers'))for(const z of window.JuraConditions?.SLASHER_ZONES||[])if(!active.includes(z))out.push({...z,name:z.name+' · archived / approx.'});
+ return out;
+}
+function drawSeasonalReferenceZones(active){
+ for(const z of seasonalReferenceZones(active)){
+  const p=toScreen(z.x,z.y),radius=z.halo||z.radius*scale();
+  if(p.x+radius<0||p.y+radius<0||p.x-radius>width||p.y-radius>height)continue;
+  ctx.save();ctx.beginPath();ctx.arc(p.x,p.y,radius,0,Math.PI*2);ctx.fillStyle='rgba(216,43,60,.18)';ctx.fill();ctx.strokeStyle='#ff5366';ctx.lineWidth=2;ctx.setLineDash([7,5]);ctx.stroke();ctx.setLineDash([]);ctx.fillStyle='#ffe1e4';ctx.font='bold 12px system-ui';ctx.textAlign='center';ctx.shadowColor='#19080e';ctx.shadowBlur=4;ctx.fillText(z.name,p.x,p.y+Math.min(radius+14,40));ctx.restore();
+ }
+}
 function drawActivityZones(){
- for(const z of slasherZones()){
+ const active=slasherZones();
+ drawSeasonalReferenceZones(active);
+ for(const z of active){
   const p=toScreen(z.x,z.y),radius=z.radius*scale();
   if(p.x+radius<0||p.y+radius<0||p.x-radius>width||p.y-radius>height)continue;
   ctx.save();ctx.beginPath();ctx.arc(p.x,p.y,radius,0,Math.PI*2);ctx.fillStyle='rgba(216,43,60,.18)';ctx.fill();ctx.strokeStyle='#ff5366';ctx.lineWidth=2;ctx.setLineDash([7,5]);ctx.stroke();ctx.setLineDash([]);ctx.fillStyle='#ffe1e4';ctx.font='bold 12px system-ui';ctx.textAlign='center';ctx.shadowColor='#19080e';ctx.shadowBlur=4;ctx.fillText(z.name+' · approx.',p.x,p.y+26);ctx.restore();
@@ -1619,6 +1639,11 @@ function init(){
  if($('namedLayerHideAll'))$('namedLayerHideAll').onclick=()=>updateNamedLayerVisibility(layersForRows(records()).map(l=>l.id),false);
  $('hideFound').onchange=e=>{dropEventFocus();onlyUnfound=e.target.checked;page=0;render()};$('favoritesOnly').onchange=e=>{dropEventFocus();onlyFavorites=e.target.checked;page=0;render()};$('showUnverified').onchange=e=>{dropEventFocus();showUnverified=e.target.checked;page=0;render()};
  if($('showCommunityResearch'))$('showCommunityResearch').onchange=e=>{dropEventFocus();researchOverlays[filterScope()]=e.target.checked;store('jura99-research-overlays',researchOverlays);page=0;render();announce(e.target.checked?'Licensed community research landmarks shown.':'Community research landmarks hidden; gameplay sources and personal pins remain.');};$('serviceSearch').oninput=renderServices;$('serviceType').onchange=renderServices;for(const t of ['Find','Services','Collections','Vehicles','Route','Pins'])$('tab'+t).onclick=()=>showTab(t);$('prev').onclick=()=>{page--;renderFind()};$('next').onclick=()=>{page++;renderFind()};if($('density')){$('density').value='individual';$('density').disabled=true;}
+ const seasonArea=new URLSearchParams(location.search).get('seasonal-area');
+ for(const input of document.querySelectorAll('[data-seasonal-area]')){
+  if(input.dataset.seasonalArea===seasonArea){input.checked=true;const guide=$('seasonalAreaGuide');if(guide)guide.open=true;}
+  input.addEventListener('change',()=>schedulePaint());
+ }
  $('goCoords').onclick=goToCoordinates;$('coordinateY').addEventListener('keydown',e=>{if(e.key==='Enter')goToCoordinates()});
  if($('sourceLayerSearch'))$('sourceLayerSearch').oninput=filterSourceOptions;
  $('refreshSources').onclick=()=>loadSources(true);$('enableSources').onclick=()=>{for(const id of Object.keys(sourceRecords)){if(!sourceApplies(window.JuraSources.SOURCES[id],game,mode))continue;sourceEnabled[id]=true;revealSourceCategories(sourceRecords[id]);}store('jura55-source-visible',sourceEnabled);renderSources();render();announce('Showing only loaded overlays. Select additional layers to download their records.');};
