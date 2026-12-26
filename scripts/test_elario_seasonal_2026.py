@@ -14,6 +14,8 @@ assert sha256(asset.read_bytes()).hexdigest()=="f2b05e2913e80b8f670c34d2718f44fd
 poster=root/"art/elario-christmas-2026.webp"
 assert poster.is_file(), "Approved illustrated Christmas WebP upload is required before release"
 assert sha256(poster.read_bytes()).hexdigest()=="137650191810988d431ae7b8a4ab99d698debb81cb3a670be2a791f37d0a3d88", "Christmas illustration differs from approved optimized edition"
+newyear=root/"art/elario-newyear-2027.webp"
+assert sha256(newyear.read_bytes()).hexdigest()=="e04c01ef016f3714dc89db51d1a3911113b081b05c6bf5662822ec4a5cd1be42", "New Year illustration differs from reviewed WebP"
 class Quiet(SimpleHTTPRequestHandler):
     def log_message(self,*args): pass
 server=ThreadingHTTPServer(("127.0.0.1",0),partial(Quiet,directory=str(root)))
@@ -30,6 +32,7 @@ try:
                 ("2026-12-01T00:00:00-06:00","december","poster"),
                 ("2026-12-12T00:00:00-06:00","december","poster"),
                 ("2026-12-27T00:00:00-06:00","december",False),
+                ("2026-12-27T00:00:00-06:00","december","newyear"),
                 ("2026-12-25T12:00:00-06:00","december",False),
                 ("2026-12-25T12:00:00-06:00","december","poster"),
                 ("2026-12-31T23:59:59-06:00","december",False),
@@ -39,7 +42,7 @@ try:
                 ("2026-12-10T12:00:00-06:00","december",True)]:
                 ctx=browser.new_context(viewport={"width":width,"height":height})
                 ctx.route("https://**/*",lambda route:route.abort())
-                if missing: ctx.route("**/art/"+("elario-christmas-2026.webp" if missing=="poster" else "elario-thanksgiving-2026.webp" if "-11-" in stamp else "elario-crest.svg"),lambda route:route.fulfill(status=404,body=""))
+                if missing: ctx.route("**/art/"+("elario-christmas-2026.webp" if missing=="poster" else "elario-newyear-2027.webp" if missing=="newyear" else "elario-thanksgiving-2026.webp" if "-11-" in stamp else "elario-crest.svg"),lambda route:route.fulfill(status=404,body=""))
                 page=ctx.new_page()
                 page.clock.set_fixed_time(datetime.fromisoformat(stamp))
                 page.goto(base+"index.html",wait_until="load")
@@ -61,6 +64,11 @@ try:
                             expect(card.locator("img")).to_have_attribute("src","./art/elario-christmas-2026.webp")
                             assert card.locator("img").evaluate("(img)=>img.naturalWidth===1672&&img.naturalHeight===941")
                             expect(card.locator("img")).to_have_attribute("alt", "Merry Christmas from Elario Studios. An original illuminated winter valley and festive village under a violet night sky. Many Crews. One Vision.")
+                        elif expected[0]=="newyear" and missing!="newyear":
+                            expect(card.locator("img")).to_have_attribute("src","./art/elario-newyear-2027.webp")
+                            assert card.locator("img").evaluate("(img)=>img.naturalWidth===1448&&img.naturalHeight===1086")
+                            expect(card.locator("img")).to_have_attribute("alt","Happy New Year 2027 from Elario Studios and GTAE Explorer. Crystal ice lettering, violet winter coast and golden fireworks. Many Crews. One Vision.")
+                            assert card.locator("img").evaluate("""e=>{const r=e.getBoundingClientRect();return Math.abs(r.width/r.height-e.naturalWidth/e.naturalHeight)<.02}"""),"New Year poster must retain full aspect ratio"
                         else:
                             expect(card).to_contain_text(expected[1])
                         assert card.locator("img").evaluate("(img)=>img.naturalWidth>0")
@@ -117,6 +125,9 @@ try:
                     archived_poster=page.locator('[data-elario-seasonal-card="archive"][data-elario-season="christmas-art"] img')
                     expect(archived_poster).to_be_visible()
                     assert archived_poster.evaluate("(img)=>img.naturalWidth===1672&&img.naturalHeight===941")
+                    archived_newyear=page.locator('[data-elario-seasonal-card="archive"][data-elario-edition="newyear"] img')
+                    expect(archived_newyear).to_have_attribute("src","./art/elario-newyear-2027.webp")
+                    assert archived_newyear.evaluate("(img)=>img.naturalWidth===1448&&img.naturalHeight===1086")
                     for archived in page.locator('[data-elario-seasonal-card="archive"][data-elario-season="december"]').all():
                         expect(archived).to_be_visible()
                     assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+2")

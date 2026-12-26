@@ -30,9 +30,9 @@ rows=data['records']
 valid=lambda p:isinstance(p,list) and len(p)==2 and all(isinstance(n,(float,int)) and not isinstance(n,bool) and abs(n)<=16384 for n in p)
 located=sum(valid(r[1]) for r in rows.values())
 assert data['schema']==2 and data['game']=='6'
-assert len(rows)==data['count']==5796 and located==data['mappedCount']==5672
-assert data['searchOnlyCount']==len(rows)-located==124
-assert len(data['heldForReviewIds'])==27 and all(rows[k][1]==[] for k in data['heldForReviewIds'])
+assert len(rows)==data['count']==7285 and located==data['mappedCount']==7116
+assert data['searchOnlyCount']==len(rows)-located==169
+assert len(data['heldForReviewIds'])==71 and all(rows[k][1]==[] for k in data['heldForReviewIds'])
 assert "styles={'5':'radar','6':'day'}" in engine
 for key in ('j290-vi-ledger','j290-search','j290-kind','j290-tag','j290-list','j290-prev','j290-next'):
     assert 'id="'+key+'"' in vi,('Missing source index control',key)

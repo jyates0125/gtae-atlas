@@ -55,6 +55,7 @@ jobs:
           check python scripts/test_atlas143_official_view.py
           check node --check atlas143-official-map-view.js
           check python scripts/test_atlas290_poster_source.py
+          check node scripts/test_seasonal_reference_2027.cjs
           check python scripts/test_atlas291_dual_leonida.py
           check node --check atlas290-official-landmarks.js
           check node --check atlas131-account.js
@@ -453,6 +454,8 @@ jobs:
         run: python scripts/test_atlas4724_navigation_journeys.py
       - name: Verify filters, layer search and directions
         run: python scripts/test_atlas4732_player_map_browser.py
+      - name: Verify intelligence panel world isolation
+        run: python scripts/test_atlas_world_intelligence.py
       - name: Verify local profiles and guest backup recovery
         run: python scripts/test_atlas140_crew_profiles_browser.py
       - name: Verify Leonida hunt, scoped progress and journal draft recovery

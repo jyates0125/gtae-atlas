@@ -46,13 +46,13 @@ function prepare(base,proposal,now=Date.now(),{engine=C}={}){
  // including when every rotation is expired. Never compute max([]).
  if(catalogOnly){
   requireThat(equal(base.rotations,candidate.rotations),'Catalog-only batch changed rotations');
-  requireThat(Buffer.byteLength(JSON.stringify(candidate,null,2)+'\n','utf8')<=100000,'Candidate exceeds size cap');
+  requireThat(Buffer.byteLength(JSON.stringify(candidate)+'\n','utf8')<=100000,'Candidate exceeds size cap');
   return {changed:true,candidate,audit:result,touched};
  }
  candidate.checkedAtUtc=new Date(Math.max(...Object.entries(candidate.rotations).filter(([id])=>result.groups[id]?.state==='current').map(([,r])=>Date.parse(r.checkedAtUtc)))).toISOString();
  candidate.status=result.currentGroups===result.expectedGroups?'all-nine-groups-calculated-not-gameplay-verified':'partial-calculated-not-gameplay-verified';
  candidate.notes=result.currentGroups+'/'+result.expectedGroups+' current groups, '+result.selected+' selected locations; calculated, not gameplay verified. Expired groups retained as history. Existing catalog coverage may be partial.';
- requireThat(Buffer.byteLength(JSON.stringify(candidate,null,2)+'\n','utf8')<=100000,'Candidate exceeds size cap');
+ requireThat(Buffer.byteLength(JSON.stringify(candidate)+'\n','utf8')<=100000,'Candidate exceeds size cap');
  return {changed:true,candidate,audit:result,touched};
 }
 module.exports={prepare};

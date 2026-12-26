@@ -14,7 +14,9 @@
 <script defer src="./atlas-3d.js?v=4744"></script>
 <script defer src="./atlas-navigation.js?v=47301"></script>
 <script defer src="./atlas-conditions.js?v=4749&season=1212&layers=1213&guide=1213"></script>
-<script defer src="./atlas.js?v=4751&pinpicker=2&reviewcache=1&icons=1212&collectibles=1212&zones=1&season=1212&points=2&layers=1213&guide=1213"></script>
+<script defer src="./atlas.js?v=4751&pinpicker=2&reviewcache=2&icons=1212&collectibles=1212&zones=1&season=1212&points=2&layers=1213&guide=1213"></script>
+<link rel="stylesheet" href="./atlas87-daily.css?v=447&worldintel=1">
+<script defer src="./atlas87-daily.js?v=4722&guide=1213&panel=3"></script>
 
 <link rel="stylesheet" href="./atlas-layout-71.css?v=71">
 <script defer src="./atlas-layout-71.js?v=71"></script>
@@ -51,6 +53,7 @@
     <div class="atlas-explorer-head"><div class="atlas-eyebrow">ELARIO STUDIOS / TEAM JURA</div><h1>World Explorer</h1><p>Find places. Follow the map. Make your own route.</p></div>
     <div class="dataset"><span class="dot" id="dataDot"></span><span id="dataStatus" role="status">Loading local locations…</span></div>
     <p class="hint"><a id="activityModeLink" href="./atlas-activities.html?mode=story">◷ Story Mode Challenges · no Online events</a></p>
+    <details hidden id="seasonalAreaGuide" class="atlas-filter-drawer"><summary>Seasonal search areas · reference</summary><p class="hint">Optional translucent red overlays. These are planning references, not live spawns or daily rotations. Region and start halos are symbols, not measured boundaries.</p><label><input type="checkbox" data-seasonal-area="weazel"> Weazel Plaza · proximity</label><br><label><input type="checkbox" data-seasonal-area="yeti"> Yeti · wilderness reference</label><br><label><input type="checkbox" data-seasonal-area="hauler"> Holiday Hauler · historic start</label><br><label><input type="checkbox" data-seasonal-area="slashers"> Halloween Slasher · archived areas</label><p class="hint"><a href="./atlas-activities.html?mode=online#holiday-guide">Event requirements &amp; how to play</a></p></details>
     <label class="field-label" for="search">Search locations</label>
     <input id="search" type="search" placeholder="Find landmarks, vehicles, collections…" autocomplete="off">
     <label class="field-label" for="districtFilter">Area / neighborhood (optional)</label>

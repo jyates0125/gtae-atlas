@@ -87,7 +87,7 @@ async function load(){
  if(loaded||loading)return;
  loading=true;status.textContent='Loading complete, attributed Leonida source index…';
  try{
-  const response=await fetch('./data/gtadb-6.json',{cache:'no-cache'});
+  const response=await fetch('./data/gtadb-6.json?review=b0bf84bfd9f77da9be665712249f40a4d614d99f',{cache:'no-cache'});
   if(!response.ok)throw Error('HTTP '+response.status);
   const data=await response.json();indexRows(data);
  }catch{
