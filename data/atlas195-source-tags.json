@@ -266,79 +266,79 @@
       "title": "GTA VI · Leonida research",
       "scope": "provisional/unverified game placement",
       "source": "GTADB.ORG and contributors",
-      "sourceUrl": "https://github.com/rolux/gtadb.org/tree/d24c2e687b8b605ca5f11693baca96fdba3554d9/map/data/6",
+      "sourceUrl": "https://github.com/rolux/gtadb.org/tree/b0bf84bfd9f77da9be665712249f40a4d614d99f/map/data/6",
       "license": "CC BY 4.0",
-      "sourceUpdated": "2026-12-11T23:01:19Z",
-      "sourceCommit": "d24c2e687b8b605ca5f11693baca96fdba3554d9",
-      "records": 5796,
-      "mapped": 5672,
-      "searchOnly": 124,
+      "sourceUpdated": "2026-12-23T20:58:54Z",
+      "sourceCommit": "b0bf84bfd9f77da9be665712249f40a4d614d99f",
+      "records": 7285,
+      "mapped": 7116,
+      "searchOnly": 169,
       "tags": [
         {
           "label": "unclassified",
-          "tagged": 3173,
-          "mapped": 3126,
-          "searchOnly": 47
+          "tagged": 4205,
+          "mapped": 4142,
+          "searchOnly": 63
         },
         {
           "label": "l4",
-          "tagged": 693,
-          "mapped": 692,
-          "searchOnly": 1
-        },
-        {
-          "label": "enterable",
-          "tagged": 388,
-          "mapped": 385,
-          "searchOnly": 3
+          "tagged": 612,
+          "mapped": 610,
+          "searchOnly": 2
         },
         {
           "label": "residential",
-          "tagged": 351,
-          "mapped": 344,
+          "tagged": 513,
+          "mapped": 506,
           "searchOnly": 7
         },
         {
+          "label": "enterable",
+          "tagged": 392,
+          "mapped": 389,
+          "searchOnly": 3
+        },
+        {
           "label": "unconfirmed",
-          "tagged": 314,
-          "mapped": 293,
-          "searchOnly": 21
+          "tagged": 290,
+          "mapped": 270,
+          "searchOnly": 20
         },
         {
           "label": "retail",
-          "tagged": 179,
-          "mapped": 174,
+          "tagged": 194,
+          "mapped": 189,
           "searchOnly": 5
         },
         {
           "label": "l1",
-          "tagged": 174,
-          "mapped": 167,
-          "searchOnly": 7
+          "tagged": 147,
+          "mapped": 141,
+          "searchOnly": 6
         },
         {
           "label": "transportation",
-          "tagged": 158,
-          "mapped": 156,
-          "searchOnly": 2
-        },
-        {
-          "label": "l6",
-          "tagged": 105,
-          "mapped": 104,
-          "searchOnly": 1
+          "tagged": 146,
+          "mapped": 143,
+          "searchOnly": 3
         },
         {
           "label": "demolished",
-          "tagged": 103,
-          "mapped": 101,
+          "tagged": 108,
+          "mapped": 106,
           "searchOnly": 2
         },
         {
           "label": "natural",
-          "tagged": 102,
-          "mapped": 99,
+          "tagged": 104,
+          "mapped": 101,
           "searchOnly": 3
+        },
+        {
+          "label": "l6",
+          "tagged": 96,
+          "mapped": 95,
+          "searchOnly": 1
         },
         {
           "label": "industrial",
@@ -347,63 +347,69 @@
           "searchOnly": 1
         },
         {
-          "label": "l7",
-          "tagged": 90,
-          "mapped": 88,
-          "searchOnly": 2
-        },
-        {
           "label": "hotel",
-          "tagged": 75,
-          "mapped": 73,
+          "tagged": 85,
+          "mapped": 83,
           "searchOnly": 2
         },
         {
-          "label": "leisure",
+          "label": "reused",
+          "tagged": 75,
+          "mapped": 75,
+          "searchOnly": 0
+        },
+        {
+          "label": "l7",
           "tagged": 72,
           "mapped": 69,
           "searchOnly": 3
         },
         {
-          "label": "//pink",
-          "tagged": 69,
-          "mapped": 69,
-          "searchOnly": 0
-        },
-        {
-          "label": "reused",
-          "tagged": 61,
+          "label": "leisure",
+          "tagged": 64,
           "mapped": 61,
-          "searchOnly": 0
+          "searchOnly": 3
         },
         {
           "label": "government",
-          "tagged": 57,
-          "mapped": 56,
+          "tagged": 58,
+          "mapped": 57,
+          "searchOnly": 1
+        },
+        {
+          "label": "#bar",
+          "tagged": 56,
+          "mapped": 55,
           "searchOnly": 1
         },
         {
           "label": "events",
           "tagged": 52,
-          "mapped": 24,
-          "searchOnly": 28
+          "mapped": 25,
+          "searchOnly": 27
         },
         {
-          "label": "l8",
+          "label": "closed",
           "tagged": 51,
           "mapped": 51,
           "searchOnly": 0
         },
         {
-          "label": "#bar",
-          "tagged": 47,
-          "mapped": 46,
+          "label": "l8",
+          "tagged": 51,
+          "mapped": 50,
           "searchOnly": 1
         },
         {
-          "label": "closed",
+          "label": "//pink",
           "tagged": 47,
           "mapped": 47,
+          "searchOnly": 0
+        },
+        {
+          "label": "#food",
+          "tagged": 46,
+          "mapped": 46,
           "searchOnly": 0
         },
         {
@@ -413,27 +419,45 @@
           "searchOnly": 1
         },
         {
-          "label": "landmark",
-          "tagged": 38,
-          "mapped": 34,
-          "searchOnly": 4
+          "label": "#convenience",
+          "tagged": 44,
+          "mapped": 42,
+          "searchOnly": 2
         },
         {
-          "label": "#bus",
-          "tagged": 34,
-          "mapped": 34,
+          "label": "landmark",
+          "tagged": 44,
+          "mapped": 38,
+          "searchOnly": 6
+        },
+        {
+          "label": "food",
+          "tagged": 43,
+          "mapped": 43,
           "searchOnly": 0
         },
         {
-          "label": "public",
-          "tagged": 34,
-          "mapped": 31,
-          "searchOnly": 3
+          "label": "#gas",
+          "tagged": 35,
+          "mapped": 35,
+          "searchOnly": 0
         },
         {
-          "label": "#food",
+          "label": "property",
           "tagged": 33,
           "mapped": 33,
+          "searchOnly": 0
+        },
+        {
+          "label": "clothes",
+          "tagged": 30,
+          "mapped": 30,
+          "searchOnly": 0
+        },
+        {
+          "label": "#fastfood",
+          "tagged": 29,
+          "mapped": 29,
           "searchOnly": 0
         },
         {
@@ -444,27 +468,15 @@
         },
         {
           "label": "construction",
-          "tagged": 27,
+          "tagged": 28,
           "mapped": 27,
-          "searchOnly": 0
-        },
-        {
-          "label": "#convenience",
-          "tagged": 24,
-          "mapped": 23,
           "searchOnly": 1
         },
         {
-          "label": "#gas",
-          "tagged": 24,
+          "label": "public",
+          "tagged": 27,
           "mapped": 24,
-          "searchOnly": 0
-        },
-        {
-          "label": "#hair",
-          "tagged": 23,
-          "mapped": 23,
-          "searchOnly": 0
+          "searchOnly": 3
         },
         {
           "label": "#bank",
@@ -473,9 +485,87 @@
           "searchOnly": 0
         },
         {
-          "label": "#clothes",
+          "label": "#hair",
           "tagged": 22,
           "mapped": 22,
+          "searchOnly": 0
+        },
+        {
+          "label": "#streetfood",
+          "tagged": 22,
+          "mapped": 22,
+          "searchOnly": 0
+        },
+        {
+          "label": "#bus",
+          "tagged": 21,
+          "mapped": 0,
+          "searchOnly": 21
+        },
+        {
+          "label": "#electronics",
+          "tagged": 20,
+          "mapped": 19,
+          "searchOnly": 1
+        },
+        {
+          "label": "#jewels",
+          "tagged": 19,
+          "mapped": 19,
+          "searchOnly": 0
+        },
+        {
+          "label": "#landmark",
+          "tagged": 18,
+          "mapped": 18,
+          "searchOnly": 0
+        },
+        {
+          "label": "//fixme",
+          "tagged": 18,
+          "mapped": 17,
+          "searchOnly": 1
+        },
+        {
+          "label": "mirrored",
+          "tagged": 18,
+          "mapped": 18,
+          "searchOnly": 0
+        },
+        {
+          "label": "park",
+          "tagged": 18,
+          "mapped": 18,
+          "searchOnly": 0
+        },
+        {
+          "label": "sports",
+          "tagged": 17,
+          "mapped": 17,
+          "searchOnly": 0
+        },
+        {
+          "label": "#garage",
+          "tagged": 15,
+          "mapped": 14,
+          "searchOnly": 1
+        },
+        {
+          "label": "marina",
+          "tagged": 15,
+          "mapped": 15,
+          "searchOnly": 0
+        },
+        {
+          "label": "#curiosity",
+          "tagged": 14,
+          "mapped": 13,
+          "searchOnly": 1
+        },
+        {
+          "label": "#guns",
+          "tagged": 14,
+          "mapped": 14,
           "searchOnly": 0
         },
         {
@@ -491,22 +581,28 @@
           "searchOnly": 0
         },
         {
-          "label": "#garage",
-          "tagged": 13,
-          "mapped": 13,
+          "label": "#pawn",
+          "tagged": 14,
+          "mapped": 14,
           "searchOnly": 0
         },
         {
           "label": "#shoes",
+          "tagged": 14,
+          "mapped": 14,
+          "searchOnly": 0
+        },
+        {
+          "label": "#sculpture",
           "tagged": 13,
           "mapped": 13,
           "searchOnly": 0
         },
         {
-          "label": "mirrored",
-          "tagged": 13,
-          "mapped": 13,
-          "searchOnly": 0
+          "label": "#paynspray",
+          "tagged": 12,
+          "mapped": 11,
+          "searchOnly": 1
         },
         {
           "label": "//todo",
@@ -515,19 +611,7 @@
           "searchOnly": 3
         },
         {
-          "label": "#fastfood",
-          "tagged": 11,
-          "mapped": 11,
-          "searchOnly": 0
-        },
-        {
-          "label": "#guns",
-          "tagged": 11,
-          "mapped": 11,
-          "searchOnly": 0
-        },
-        {
-          "label": "#train",
+          "label": "sculpture",
           "tagged": 11,
           "mapped": 11,
           "searchOnly": 0
@@ -539,7 +623,13 @@
           "searchOnly": 0
         },
         {
-          "label": "#marina",
+          "label": "#casual",
+          "tagged": 10,
+          "mapped": 10,
+          "searchOnly": 0
+        },
+        {
+          "label": "#formal",
           "tagged": 10,
           "mapped": 10,
           "searchOnly": 0
@@ -551,43 +641,43 @@
           "searchOnly": 1
         },
         {
-          "label": "#electronics",
-          "tagged": 9,
-          "mapped": 9,
-          "searchOnly": 0
-        },
-        {
           "label": "#gym",
           "tagged": 9,
           "mapped": 9,
           "searchOnly": 0
         },
         {
-          "label": "#sculpture",
+          "label": "#police",
           "tagged": 9,
           "mapped": 9,
           "searchOnly": 0
         },
         {
-          "label": "//green",
-          "tagged": 8,
-          "mapped": 8,
+          "label": "#tattoos",
+          "tagged": 9,
+          "mapped": 9,
           "searchOnly": 0
         },
         {
-          "label": "#landmark",
-          "tagged": 8,
-          "mapped": 8,
+          "label": "#train",
+          "tagged": 9,
+          "mapped": 9,
           "searchOnly": 0
         },
         {
-          "label": "#streetfood",
-          "tagged": 8,
-          "mapped": 8,
+          "label": "shoes",
+          "tagged": 9,
+          "mapped": 9,
           "searchOnly": 0
         },
         {
-          "label": "#metromover",
+          "label": "#loans",
+          "tagged": 7,
+          "mapped": 7,
+          "searchOnly": 0
+        },
+        {
+          "label": "#souvenirs",
           "tagged": 7,
           "mapped": 7,
           "searchOnly": 0
@@ -599,55 +689,67 @@
           "searchOnly": 0
         },
         {
-          "label": "#curiosity",
-          "tagged": 6,
-          "mapped": 5,
-          "searchOnly": 1
-        },
-        {
-          "label": "#fence",
+          "label": "#deli",
           "tagged": 6,
           "mapped": 6,
           "searchOnly": 0
         },
         {
-          "label": "#loans",
+          "label": "#ice",
           "tagged": 6,
           "mapped": 6,
-          "searchOnly": 0
-        },
-        {
-          "label": "#paynspray",
-          "tagged": 6,
-          "mapped": 6,
-          "searchOnly": 0
-        },
-        {
-          "label": "#tattoos",
-          "tagged": 6,
-          "mapped": 6,
-          "searchOnly": 0
-        },
-        {
-          "label": "//may-not-exist",
-          "tagged": 5,
-          "mapped": 4,
-          "searchOnly": 1
-        },
-        {
-          "label": "#jewels",
-          "tagged": 5,
-          "mapped": 5,
           "searchOnly": 0
         },
         {
           "label": "#metro",
+          "tagged": 6,
+          "mapped": 6,
+          "searchOnly": 0
+        },
+        {
+          "label": "#metromover",
+          "tagged": 6,
+          "mapped": 6,
+          "searchOnly": 0
+        },
+        {
+          "label": "//streetview",
+          "tagged": 6,
+          "mapped": 6,
+          "searchOnly": 0
+        },
+        {
+          "label": "convenience",
+          "tagged": 6,
+          "mapped": 6,
+          "searchOnly": 0
+        },
+        {
+          "label": "fastfood",
+          "tagged": 6,
+          "mapped": 6,
+          "searchOnly": 0
+        },
+        {
+          "label": "#beer",
           "tagged": 5,
           "mapped": 5,
           "searchOnly": 0
         },
         {
-          "label": "#tennis",
+          "label": "abandoned",
+          "tagged": 5,
+          "mapped": 5,
+          "searchOnly": 0
+        },
+        {
+          "label": "casual",
+          "tagged": 5,
+          "mapped": 5,
+          "searchOnly": 0
+        },
+        {
+          "label": "formal",
           "tagged": 5,
           "mapped": 5,
           "searchOnly": 0
@@ -656,24 +758,6 @@
           "label": "gtav",
           "tagged": 5,
           "mapped": 5,
-          "searchOnly": 0
-        },
-        {
-          "label": "//fixme",
-          "tagged": 4,
-          "mapped": 4,
-          "searchOnly": 0
-        },
-        {
-          "label": "#ice",
-          "tagged": 4,
-          "mapped": 4,
-          "searchOnly": 0
-        },
-        {
-          "label": "#police",
-          "tagged": 4,
-          "mapped": 4,
           "searchOnly": 0
         },
         {
@@ -689,13 +773,61 @@
           "searchOnly": 0
         },
         {
-          "label": "l2",
+          "label": "#thrift",
           "tagged": 4,
           "mapped": 4,
           "searchOnly": 0
         },
         {
+          "label": "//may-not-exist",
+          "tagged": 4,
+          "mapped": 3,
+          "searchOnly": 1
+        },
+        {
+          "label": "bar",
+          "tagged": 4,
+          "mapped": 4,
+          "searchOnly": 0
+        },
+        {
+          "label": "electronics",
+          "tagged": 4,
+          "mapped": 4,
+          "searchOnly": 0
+        },
+        {
+          "label": "ice",
+          "tagged": 4,
+          "mapped": 3,
+          "searchOnly": 1
+        },
+        {
+          "label": "paynspray",
+          "tagged": 4,
+          "mapped": 4,
+          "searchOnly": 0
+        },
+        {
+          "label": "tattoos",
+          "tagged": 4,
+          "mapped": 4,
+          "searchOnly": 0
+        },
+        {
+          "label": "#sportswear",
+          "tagged": 3,
+          "mapped": 3,
+          "searchOnly": 0
+        },
+        {
           "label": "//address-ambiguous",
+          "tagged": 3,
+          "mapped": 3,
+          "searchOnly": 0
+        },
+        {
+          "label": "//green",
           "tagged": 3,
           "mapped": 3,
           "searchOnly": 0
@@ -707,43 +839,37 @@
           "searchOnly": 0
         },
         {
-          "label": "#beer",
+          "label": "hospital",
           "tagged": 3,
           "mapped": 3,
           "searchOnly": 0
         },
         {
-          "label": "#hospital",
+          "label": "jewels",
           "tagged": 3,
           "mapped": 3,
           "searchOnly": 0
         },
         {
-          "label": "supermarket",
+          "label": "statepark",
           "tagged": 3,
           "mapped": 3,
           "searchOnly": 0
         },
         {
-          "label": "//also-in-l8-2",
+          "label": "uncomfirmed",
+          "tagged": 3,
+          "mapped": 3,
+          "searchOnly": 0
+        },
+        {
+          "label": "#bargain",
           "tagged": 2,
           "mapped": 2,
           "searchOnly": 0
         },
         {
-          "label": "//bikes",
-          "tagged": 2,
-          "mapped": 2,
-          "searchOnly": 0
-        },
-        {
-          "label": "//liveries",
-          "tagged": 2,
-          "mapped": 2,
-          "searchOnly": 0
-        },
-        {
-          "label": "//make-more-specific-later",
+          "label": "#golf",
           "tagged": 2,
           "mapped": 2,
           "searchOnly": 0
@@ -767,19 +893,25 @@
           "searchOnly": 1
         },
         {
-          "label": "#souvenirs",
-          "tagged": 2,
-          "mapped": 2,
-          "searchOnly": 0
-        },
-        {
           "label": "#stripclub",
           "tagged": 2,
           "mapped": 2,
           "searchOnly": 0
         },
         {
-          "label": "#thrift",
+          "label": "//also-in-l8-2",
+          "tagged": 2,
+          "mapped": 2,
+          "searchOnly": 0
+        },
+        {
+          "label": "//liveries",
+          "tagged": 2,
+          "mapped": 2,
+          "searchOnly": 0
+        },
+        {
+          "label": "//make-more-specific-later",
           "tagged": 2,
           "mapped": 2,
           "searchOnly": 0
@@ -791,13 +923,19 @@
           "searchOnly": 0
         },
         {
-          "label": "fastfood",
+          "label": "ferry",
           "tagged": 2,
           "mapped": 2,
           "searchOnly": 0
         },
         {
-          "label": "food",
+          "label": "hair",
+          "tagged": 2,
+          "mapped": 2,
+          "searchOnly": 0
+        },
+        {
+          "label": "l2",
           "tagged": 2,
           "mapped": 2,
           "searchOnly": 0
@@ -809,9 +947,267 @@
           "searchOnly": 0
         },
         {
-          "label": "uncomfirmed",
+          "label": "modshop",
           "tagged": 2,
           "mapped": 2,
+          "searchOnly": 0
+        },
+        {
+          "label": "pawn",
+          "tagged": 2,
+          "mapped": 1,
+          "searchOnly": 1
+        },
+        {
+          "label": "supermarket",
+          "tagged": 2,
+          "mapped": 2,
+          "searchOnly": 0
+        },
+        {
+          "label": "utility",
+          "tagged": 2,
+          "mapped": 2,
+          "searchOnly": 0
+        },
+        {
+          "label": "#airbase",
+          "tagged": 1,
+          "mapped": 1,
+          "searchOnly": 0
+        },
+        {
+          "label": "#blimp",
+          "tagged": 1,
+          "mapped": 1,
+          "searchOnly": 0
+        },
+        {
+          "label": "#clothing",
+          "tagged": 1,
+          "mapped": 1,
+          "searchOnly": 0
+        },
+        {
+          "label": "#construction",
+          "tagged": 1,
+          "mapped": 1,
+          "searchOnly": 0
+        },
+        {
+          "label": "#curiosities",
+          "tagged": 1,
+          "mapped": 1,
+          "searchOnly": 0
+        },
+        {
+          "label": "#delit",
+          "tagged": 1,
+          "mapped": 1,
+          "searchOnly": 0
+        },
+        {
+          "label": "#drinks",
+          "tagged": 1,
+          "mapped": 1,
+          "searchOnly": 0
+        },
+        {
+          "label": "#drivethru",
+          "tagged": 1,
+          "mapped": 1,
+          "searchOnly": 0
+        },
+        {
+          "label": "#gunrange",
+          "tagged": 1,
+          "mapped": 1,
+          "searchOnly": 0
+        },
+        {
+          "label": "#hospital",
+          "tagged": 1,
+          "mapped": 1,
+          "searchOnly": 0
+        },
+        {
+          "label": "#juice",
+          "tagged": 1,
+          "mapped": 1,
+          "searchOnly": 0
+        },
+        {
+          "label": "#pharmacy",
+          "tagged": 1,
+          "mapped": 1,
+          "searchOnly": 0
+        },
+        {
+          "label": "#streetwear",
+          "tagged": 1,
+          "mapped": 1,
+          "searchOnly": 0
+        },
+        {
+          "label": "#volleyball",
+          "tagged": 1,
+          "mapped": 1,
+          "searchOnly": 0
+        },
+        {
+          "label": "//583q+3q2",
+          "tagged": 1,
+          "mapped": 1,
+          "searchOnly": 0
+        },
+        {
+          "label": "//bikes",
+          "tagged": 1,
+          "mapped": 1,
+          "searchOnly": 0
+        },
+        {
+          "label": "//classic",
+          "tagged": 1,
+          "mapped": 1,
+          "searchOnly": 0
+        },
+        {
+          "label": "//dirtbikes",
+          "tagged": 1,
+          "mapped": 1,
+          "searchOnly": 0
+        },
+        {
+          "label": "//doesnt-exist?",
+          "tagged": 1,
+          "mapped": 1,
+          "searchOnly": 0
+        },
+        {
+          "label": "//doesnt_exist",
+          "tagged": 1,
+          "mapped": 1,
+          "searchOnly": 0
+        },
+        {
+          "label": "//duplicate-of-1142",
+          "tagged": 1,
+          "mapped": 1,
+          "searchOnly": 0
+        },
+        {
+          "label": "//duplicate-of-823",
+          "tagged": 1,
+          "mapped": 0,
+          "searchOnly": 1
+        },
+        {
+          "label": "//fixme-duplicate?",
+          "tagged": 1,
+          "mapped": 1,
+          "searchOnly": 0
+        },
+        {
+          "label": "//fixme-payline?",
+          "tagged": 1,
+          "mapped": 1,
+          "searchOnly": 0
+        },
+        {
+          "label": "//fixme-wrong",
+          "tagged": 1,
+          "mapped": 1,
+          "searchOnly": 0
+        },
+        {
+          "label": "//highend",
+          "tagged": 1,
+          "mapped": 1,
+          "searchOnly": 0
+        },
+        {
+          "label": "//motorcycles",
+          "tagged": 1,
+          "mapped": 1,
+          "searchOnly": 0
+        },
+        {
+          "label": "//muscle",
+          "tagged": 1,
+          "mapped": 1,
+          "searchOnly": 0
+        },
+        {
+          "label": "//offroad",
+          "tagged": 1,
+          "mapped": 1,
+          "searchOnly": 0
+        },
+        {
+          "label": "//oldschool",
+          "tagged": 1,
+          "mapped": 1,
+          "searchOnly": 0
+        },
+        {
+          "label": "//pink.#tattoos",
+          "tagged": 1,
+          "mapped": 1,
+          "searchOnly": 0
+        },
+        {
+          "label": "//possibly_reused_l712",
+          "tagged": 1,
+          "mapped": 1,
+          "searchOnly": 0
+        },
+        {
+          "label": "//qrf3+f8",
+          "tagged": 1,
+          "mapped": 1,
+          "searchOnly": 0
+        },
+        {
+          "label": "//qrm5+cgh",
+          "tagged": 1,
+          "mapped": 1,
+          "searchOnly": 0
+        },
+        {
+          "label": "//racing",
+          "tagged": 1,
+          "mapped": 1,
+          "searchOnly": 0
+        },
+        {
+          "label": "//retro",
+          "tagged": 1,
+          "mapped": 1,
+          "searchOnly": 0
+        },
+        {
+          "label": "//road-under-construction",
+          "tagged": 1,
+          "mapped": 1,
+          "searchOnly": 0
+        },
+        {
+          "label": "//streetracing",
+          "tagged": 1,
+          "mapped": 1,
+          "searchOnly": 0
+        },
+        {
+          "label": "//todo_not_here?",
+          "tagged": 1,
+          "mapped": 1,
+          "searchOnly": 0
+        },
+        {
+          "label": "/possibly_reused_l3284",
+          "tagged": 1,
+          "mapped": 1,
           "searchOnly": 0
         },
         {
@@ -911,271 +1307,25 @@
           "searchOnly": 0
         },
         {
-          "label": "//583q+3q2",
-          "tagged": 1,
-          "mapped": 1,
-          "searchOnly": 0
-        },
-        {
-          "label": "//blue",
-          "tagged": 1,
-          "mapped": 1,
-          "searchOnly": 0
-        },
-        {
-          "label": "//classic",
-          "tagged": 1,
-          "mapped": 1,
-          "searchOnly": 0
-        },
-        {
-          "label": "//doesnt_exist",
-          "tagged": 1,
-          "mapped": 1,
-          "searchOnly": 0
-        },
-        {
-          "label": "//doesnt-exist?",
-          "tagged": 1,
-          "mapped": 1,
-          "searchOnly": 0
-        },
-        {
-          "label": "//duplicate-of-1142",
-          "tagged": 1,
-          "mapped": 1,
-          "searchOnly": 0
-        },
-        {
-          "label": "//duplicate-of-823",
-          "tagged": 1,
-          "mapped": 0,
-          "searchOnly": 1
-        },
-        {
-          "label": "//fixme-duplicate?",
-          "tagged": 1,
-          "mapped": 1,
-          "searchOnly": 0
-        },
-        {
-          "label": "//fixme-payline?",
-          "tagged": 1,
-          "mapped": 1,
-          "searchOnly": 0
-        },
-        {
-          "label": "//highend",
-          "tagged": 1,
-          "mapped": 1,
-          "searchOnly": 0
-        },
-        {
-          "label": "//interiors",
-          "tagged": 1,
-          "mapped": 1,
-          "searchOnly": 0
-        },
-        {
-          "label": "//m4/1",
-          "tagged": 1,
-          "mapped": 1,
-          "searchOnly": 0
-        },
-        {
-          "label": "//motorcycles",
-          "tagged": 1,
-          "mapped": 1,
-          "searchOnly": 0
-        },
-        {
-          "label": "//muscle",
-          "tagged": 1,
-          "mapped": 1,
-          "searchOnly": 0
-        },
-        {
-          "label": "//offroad",
-          "tagged": 1,
-          "mapped": 1,
-          "searchOnly": 0
-        },
-        {
-          "label": "//oldschool",
-          "tagged": 1,
-          "mapped": 1,
-          "searchOnly": 0
-        },
-        {
-          "label": "//pink.#tattoos",
-          "tagged": 1,
-          "mapped": 1,
-          "searchOnly": 0
-        },
-        {
-          "label": "//possibly_reused_l712",
-          "tagged": 1,
-          "mapped": 1,
-          "searchOnly": 0
-        },
-        {
-          "label": "//qrf3+f8",
-          "tagged": 1,
-          "mapped": 1,
-          "searchOnly": 0
-        },
-        {
-          "label": "//qrm5+cgh",
-          "tagged": 1,
-          "mapped": 1,
-          "searchOnly": 0
-        },
-        {
-          "label": "//racing",
-          "tagged": 1,
-          "mapped": 1,
-          "searchOnly": 0
-        },
-        {
-          "label": "//retro",
-          "tagged": 1,
-          "mapped": 1,
-          "searchOnly": 0
-        },
-        {
-          "label": "//road-under-construction",
-          "tagged": 1,
-          "mapped": 1,
-          "searchOnly": 0
-        },
-        {
-          "label": "//streetracing",
-          "tagged": 1,
-          "mapped": 1,
-          "searchOnly": 0
-        },
-        {
-          "label": "//todo_not_here?",
-          "tagged": 1,
-          "mapped": 1,
-          "searchOnly": 0
-        },
-        {
-          "label": "/possibly_reused_l3284",
-          "tagged": 1,
-          "mapped": 1,
-          "searchOnly": 0
-        },
-        {
-          "label": "#airbase",
-          "tagged": 1,
-          "mapped": 1,
-          "searchOnly": 0
-        },
-        {
-          "label": "#bargain",
-          "tagged": 1,
-          "mapped": 1,
-          "searchOnly": 0
-        },
-        {
-          "label": "#blimp",
-          "tagged": 1,
-          "mapped": 1,
-          "searchOnly": 0
-        },
-        {
-          "label": "#clothing",
-          "tagged": 1,
-          "mapped": 1,
-          "searchOnly": 0
-        },
-        {
-          "label": "#construction",
-          "tagged": 1,
-          "mapped": 1,
-          "searchOnly": 0
-        },
-        {
-          "label": "#curiosities",
-          "tagged": 1,
-          "mapped": 1,
-          "searchOnly": 0
-        },
-        {
-          "label": "#deli",
-          "tagged": 1,
-          "mapped": 1,
-          "searchOnly": 0
-        },
-        {
-          "label": "#diamonds",
-          "tagged": 1,
-          "mapped": 1,
-          "searchOnly": 0
-        },
-        {
-          "label": "#drinks",
-          "tagged": 1,
-          "mapped": 1,
-          "searchOnly": 0
-        },
-        {
-          "label": "#ferriswheel",
-          "tagged": 1,
-          "mapped": 1,
-          "searchOnly": 0
-        },
-        {
-          "label": "#formal",
-          "tagged": 1,
-          "mapped": 1,
-          "searchOnly": 0
-        },
-        {
-          "label": "#golf",
-          "tagged": 1,
-          "mapped": 1,
-          "searchOnly": 0
-        },
-        {
-          "label": "#juice",
-          "tagged": 1,
-          "mapped": 1,
-          "searchOnly": 0
-        },
-        {
-          "label": "#landmarks",
-          "tagged": 1,
-          "mapped": 1,
-          "searchOnly": 0
-        },
-        {
-          "label": "#pharmacy",
-          "tagged": 1,
-          "mapped": 1,
-          "searchOnly": 0
-        },
-        {
-          "label": "#volleyball",
-          "tagged": 1,
-          "mapped": 1,
-          "searchOnly": 0
-        },
-        {
           "label": "badboys",
           "tagged": 1,
           "mapped": 1,
           "searchOnly": 0
         },
         {
-          "label": "church",
+          "label": "bank",
           "tagged": 1,
           "mapped": 1,
           "searchOnly": 0
         },
         {
-          "label": "clothes",
+          "label": "beer",
+          "tagged": 1,
+          "mapped": 1,
+          "searchOnly": 0
+        },
+        {
+          "label": "church",
           "tagged": 1,
           "mapped": 1,
           "searchOnly": 0
@@ -1199,13 +1349,55 @@
           "searchOnly": 0
         },
         {
+          "label": "gas",
+          "tagged": 1,
+          "mapped": 1,
+          "searchOnly": 0
+        },
+        {
+          "label": "golf",
+          "tagged": 1,
+          "mapped": 1,
+          "searchOnly": 0
+        },
+        {
           "label": "l3",
           "tagged": 1,
           "mapped": 0,
           "searchOnly": 1
         },
         {
+          "label": "liquor",
+          "tagged": 1,
+          "mapped": 1,
+          "searchOnly": 0
+        },
+        {
+          "label": "naturalfeature",
+          "tagged": 1,
+          "mapped": 1,
+          "searchOnly": 0
+        },
+        {
           "label": "point-of-interest",
+          "tagged": 1,
+          "mapped": 1,
+          "searchOnly": 0
+        },
+        {
+          "label": "police",
+          "tagged": 1,
+          "mapped": 1,
+          "searchOnly": 0
+        },
+        {
+          "label": "prison",
+          "tagged": 1,
+          "mapped": 1,
+          "searchOnly": 0
+        },
+        {
+          "label": "racing",
           "tagged": 1,
           "mapped": 1,
           "searchOnly": 0
@@ -1229,7 +1421,25 @@
           "searchOnly": 0
         },
         {
-          "label": "shoes",
+          "label": "souvenirs",
+          "tagged": 1,
+          "mapped": 1,
+          "searchOnly": 0
+        },
+        {
+          "label": "sportswear",
+          "tagged": 1,
+          "mapped": 1,
+          "searchOnly": 0
+        },
+        {
+          "label": "storage",
+          "tagged": 1,
+          "mapped": 1,
+          "searchOnly": 0
+        },
+        {
+          "label": "thrift",
           "tagged": 1,
           "mapped": 1,
           "searchOnly": 0
