@@ -3,7 +3,7 @@
  * The official image stays in the player's browser; this code stores only private map-relative pins.
  */
 (()=>{'use strict';
-const ROOT='./data/gtadb-6.json?v=290';
+const ROOT='./data/gtadb-6.json?review=b0bf84bfd9f77da9be665712249f40a4d614d99f';
 const MAX_PINS=500, MAX_RESULTS=30, KEY='team-jura-vi-official-poster-pins-v1:';
 const ID=/^L[1-9]\d{0,6}$/i, SHA=/^[a-f0-9]{64}$/i, $=(x)=>document.querySelector(x);
 if(document.body && document.body.dataset.startWorld!=='6')return;
