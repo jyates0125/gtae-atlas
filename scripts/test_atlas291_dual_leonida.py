@@ -11,8 +11,8 @@ official=(R/'atlas143-official-map-view.js').read_text(encoding='utf-8')
 worker=(R/'atlas-sw.js').read_text(encoding='utf-8')
 workflow=(R/'.github/workflows/team-jura-release.yml').read_text(encoding='utf-8')
 pack=json.loads((R/'data/gtadb-6.json').read_text(encoding='utf-8'))
-assert len(pack['records'])==pack['count']==5796
-assert pack['mappedCount']==5672 and pack['searchOnlyCount']==124
+assert len(pack['records'])==pack['count']==7285
+assert pack['mappedCount']==7116 and pack['searchOnlyCount']==169
 assert "styles={'5':'radar','6':'day'}" in mapjs, 'Owner-approved Day artwork default; all VI coordinates remain provisional'
 assert "['day','In-game Map']" in mapjs
 for name in ('atlas290-vi-source-ledger.js','atlas290-vi-source-ledger.css', 'atlas290-official-landmarks.js','atlas290-official-landmarks.css'):
@@ -35,4 +35,4 @@ assert workflow.count('python scripts/test_atlas290_vi_day_browser.py')==2
 for name in ('atlas290-official-landmarks.js','atlas290-vi-source-ledger.js','atlas143-official-map-view.js'):
  check=subprocess.run(['node','--check',str(R/name)],capture_output=True,text=True)
  assert check.returncode==0,(name,check.stderr)
-print('PASS Atlas 29.1: Day default, existing map fallback, 5796 sources, manual poster deep links, private saves, offline and game isolation')
+print('PASS Atlas 29.1: Day default, existing map fallback, 7285 sources, manual poster deep links, private saves, offline and game isolation')
