@@ -5,7 +5,7 @@ vm.runInNewContext(s.slice(s.indexOf('let seasonalPoints='),s.indexOf('function 
 const rows=ctx.parseSeasonalPoints(data)
 assert.equal(rows.length,225)
 assert.equal(new Set(rows.map(r=>r.id)).size,225)
-assert(s.includes('if(online)seasonalControls(group,query)')&&s.includes('void loadSeasonalPoints()')&&s.includes('?seasonalPoints:[]')&&s.includes('&&!seasonalPreview(r)'))
+assert(s.includes("if(online&&seasonalLoad==='failed')seasonalControls(group,query)")&&s.includes('void loadSeasonalPoints()')&&s.includes('?seasonalPoints.concat(extraSeasonalRows):[]')&&s.includes('&&!seasonalPreview(r)'))
 for(const r of rows){
  assert(r.scope==='online'&&r.uncertain&&!r.rotationMarkerId&&r.address.includes('XYZ'))
  ctx.onlineSelectedLayers.add('collection-type:'+r.activityId)
