@@ -1,0 +1,100 @@
+name: GTAE - protected preview service authentication check
+on:
+  pull_request:
+    branches: [development]
+    paths: ['.github/workflows/atlas-preview-service-auth-check.yml']
+permissions:
+  contents: read
+jobs:
+  check:
+    if: github.repository == 'jyates0125/gtae-atlas' && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'ops/preview-service-auth-check-dec01'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Read-only Pages and preview authentication probe
+        env:
+          CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CF_ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          ACCESS_ID: ${{ secrets.CF_ACCESS_CLIENT_ID }}
+          ACCESS_SECRET: ${{ secrets.CF_ACCESS_CLIENT_SECRET }}
+        run: |
+          python - <<'PY'
+          import os, json, re, urllib.request, urllib.error
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,*a,**kw): return None
+          opener=urllib.request.build_opener(NoRedirect())
+          account=os.getenv('CF_ACCOUNT','')
+          token=os.getenv('CF_TOKEN','')
+          aid=os.getenv('ACCESS_ID','').strip()
+          secret=os.getenv('ACCESS_SECRET','').strip()
+          print('PREVIEW_CREDENTIAL_PAIR_PRESENT', bool(aid and secret))
+          def get(url,headers):
+              try:
+                  with opener.open(urllib.request.Request(url,headers=headers),timeout=20) as response:
+                      return response.status,json.loads(response.read(4000000))
+              except urllib.error.HTTPError as e: return e.code,{}
+              except (ValueError,OSError): return 0,{}
+          def page(url,headers):
+              headers={'User-Agent':'Mozilla/5.0 (compatible; GTAE authorized preview verification/1.0)','Accept':'application/json',**headers}
+              try:
+                  with opener.open(urllib.request.Request(url,headers=headers),timeout=20) as response:
+                      return response.status,json.loads(response.read(100000))
+              except urllib.error.HTTPError as e:
+                  location=e.headers.get('Location','').lower()
+                  raw=e.read(16000).decode('utf-8','replace').lower()
+                  print('PAGE_HTTP_CLASSIFICATION',json.dumps({'status':e.code,'access_login_hint':'cloudflareaccess.com' in location or '/cdn-cgi/access/' in location or 'cloudflare access' in raw,'challenge':e.headers.get('cf-mitigated','').lower()=='challenge','error_1020':'error 1020' in raw}))
+                  return e.code,{}
+              except (ValueError,OSError): return 0,{}
+          if not token or not re.fullmatch('[a-fA-F0-9]{32}',account):
+              raise SystemExit('Management credentials unavailable')
+          api='https://api.cloudflare.com/client/v4/accounts/'+account
+          h={'Authorization':'Bearer '+token,'Accept':'application/json'}
+          status,doc=get(api+'/pages/projects',h)
+          print('PAGES_INVENTORY_HTTP',status)
+          if status==200 and doc.get('success'):
+              print('PAGES_PROJECTS',json.dumps([{'name':p.get('name'),'production_branch':p.get('production_branch')} for p in doc.get('result',[])]))
+          status,doc=get(api+'/access/service_tokens?per_page=100',h)
+          print('SERVICE_TOKEN_INVENTORY_HTTP',status)
+          if status==200 and doc.get('success'):
+              print('SERVICE_TOKEN_COUNT',len(doc.get('result',[])))
+              print('TEAM_JURA_NAMED_TOKEN_EXISTS',any('team jura' in str(t.get('name','')).lower() for t in doc.get('result',[])))
+              print('CONFIGURED_CLIENT_ID_MATCH',any(t.get('client_id')==aid for t in doc.get('result',[])))
+          status,doc=get(api+'/access/apps?per_page=100',h)
+          print('ACCESS_APPLICATIONS_HTTP',status)
+          if status==200 and doc.get('success'):
+              apps=[a for a in doc.get('result',[]) if a.get('domain')=='*.gtae-online.pages.dev' or a.get('name')=='gtae-online - Cloudflare Pages']
+              print('PREVIEW_APP_COUNT',len(apps))
+              for a in apps:
+                  app_id=a.get('id','')
+                  if not re.fullmatch(r'[a-fA-F0-9-]{36}',app_id): continue
+                  ps,pd=get(api+'/access/apps/'+app_id+'/policies',h)
+                  print('PREVIEW_POLICIES_HTTP',ps)
+                  if ps==200 and pd.get('success'):
+                      print('POLICY_ACTIONS',json.dumps([{'name':p.get('name'),'decision':p.get('decision')} for p in pd.get('result',[])]))
+          status,doc=get(api+'/pages/projects/gtae-online',h)
+          if status!=200 or not doc.get('success'): raise SystemExit('Pages project not verified')
+          p=doc['result']
+          if p.get('name')!='gtae-online' or p.get('production_branch')!='main': raise SystemExit('Unexpected project topology')
+          canonical=p.get('canonical_deployment') or {}
+          expected=((canonical.get('deployment_trigger') or {}).get('metadata') or {}).get('commit_hash')
+          status,doc=page('https://gtae-online.pages.dev/atlas-build-identity.json',{})
+          print('PRODUCTION_IDENTITY',json.dumps({'status':status,'revision':doc.get('revision'),'matches_project':bool(expected and doc.get('revision')==expected)}))
+          status,doc=get(api+'/pages/projects/gtae-online/deployments?env=preview&per_page=25',h)
+          if status!=200 or not doc.get('success'): raise SystemExit('Preview deployment inventory unavailable')
+          selected=None
+          for d in doc.get('result',[]):
+              meta=((d.get('deployment_trigger') or {}).get('metadata') or {})
+              url=d.get('url') or ''
+              sha=meta.get('commit_hash') or ''
+              if meta.get('branch')=='development' and (d.get('latest_stage') or {}).get('status')=='success' and re.fullmatch(r'https://[a-z0-9-]+\.gtae-online\.pages\.dev',url) and re.fullmatch('[a-f0-9]{40}',sha):
+                  selected=(url,sha);break
+          if not selected: raise SystemExit('No verified successful development preview in recent records')
+          url,sha=selected
+          status,doc=page(url+'/atlas-build-identity.json',{})
+          print('ANONYMOUS_PREVIEW_HTTP',status)
+          if not aid or not secret: raise SystemExit('Preview service credentials missing; no authenticated probe attempted')
+          status,doc=page(url+'/atlas-build-identity.json',{'CF-Access-Client-Id':aid,'CF-Access-Client-Secret':secret})
+          valid=status==200 and doc.get('schema')==1 and doc.get('revision')==sha
+          print('AUTHENTICATED_PREVIEW',json.dumps({'status':status,'expected':sha,'revision':doc.get('revision'),'verified':valid}))
+          if not valid: raise SystemExit('Preview authentication or exact identity verification failed')
+          PY
