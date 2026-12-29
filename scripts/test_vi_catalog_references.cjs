@@ -1,0 +1,14 @@
+const fs = require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const s=fs.readFileSync('atlas100-universe.js','utf8');
+const fn=s.slice(s.indexOf('function withVICatalogReferences('),s.indexOf('function badge('));
+const run=vm.runInNewContext(fn+';withVICatalogReferences');
+const data=JSON.parse(fs.readFileSync('data/vi-catalog-references.json','utf8'));
+const seed=[{id:'canonical',name:'Canonical'}], out=run(seed,data);
+assert.equal(out.length,330);
+assert.equal(out.filter(r=>r.catalogReferenceOnly&&r.scope==='vi'&&!r.key&&!r.model&&!r.coordinates).length,329);
+assert.deepEqual(JSON.parse(JSON.stringify(run(seed,{...data,license:'invalid'}))),seed);
+assert.equal(run(seed,{...data,records:[{...data.records[0],coordinates:[1,2]}]}).length,1);
+assert.equal(run(seed,{...data,records:[data.records[0],data.records[0]]}).length,2);
+assert.ok(s.includes('if(r.catalogReferenceOnly)return null;'));
+assert.ok(s.includes('if(r.catalogReferenceOnly){box.append(link("Source reference",r.sourceUrl));return;}'));
+console.log('PASS 329 provisional VI catalog references; scope, provenance, duplicates and coordinates guarded');

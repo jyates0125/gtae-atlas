@@ -86,6 +86,16 @@ function index(profile,seed,catalog,sets,viWeapons){
  if(!old||(!old.image&&r.image)||(!old.key&&r.key)||r.id.startsWith('vi:weapon:')||r.viVehicleVisual)uniq.set(k,{...old,...r,sourceUrl:r.sourceUrl||old?.sourceUrl,attributes:r.attributes||old?.attributes});}
  return [...uniq.values()].sort((a,b)=>a.name.localeCompare(b.name));
 }
+// Licensed research references: no new canonical ownership, gallery or spawn IDs.
+function withVICatalogReferences(existing, data){
+ if(!data||data.schema!==1||data.license!=='CC BY-SA 4.0'||data.credit!=='GTA Atlas (https://atlasgta.com), CC BY-SA 4.0'||!Array.isArray(data.records))return existing;
+ const kinds={vehicles:'vehicle',weapons:'weapon',animals:'animal'},ids=new Set(existing.map(r=>r.id)),out=[...existing];
+ for(const r of data.records){
+  if(!Object.hasOwn(kinds,r.category)||!/^atlasgta-vi:(vehicles|weapons|animals):[a-z0-9-]+$/.test(r.id)||ids.has(r.id)||r.referenceOnly!==true||r.routeEligible!==false||r.coordinates!==null||r.state!=='new-name-candidate'||r.sourceUrl!=='https://atlasgta.com/data/'+r.category+'.json'||r.license!=='CC BY-SA 4.0'||typeof r.name!=='string'||!r.name.trim()||!Array.isArray(r.canonicalMatches)||r.canonicalMatches.length)continue;
+  ids.add(r.id);out.push({id:r.id,name:r.name,kind:kinds[r.category],scope:'vi',game:'GTA VI Story',group:r.group||'Reference',sourceUrl:r.sourceUrl,summary:'GTA Atlas (https://atlasgta.com), CC BY-SA 4.0. Unmatched source name; may be an existing variant or alias. No spawn, ownership or statistics implied.',verification:'Provisional / unverified catalog review',catalogReferenceOnly:true});
+ }
+ return out.sort((a,b)=>a.name.localeCompare(b.name));
+}
 function badge(r){const id=r.id.split(':').pop().replace(/-vi|-v$/,'');if(r.kind==='animal')return WILDLIFE[id]||'✿';if(r.kind==='character')return r.name.split(' ').slice(0,2).map(x=>x[0]).join('');if(r.kind==='collectible')return /pumpkin/i.test(r.name)?'🎃':/snow/i.test(r.name)?'☃':/cards?/i.test(r.name)?'🃏':'◈';return SYMBOLS[r.kind]||'✦'}
 function elarioCharacterPortrait(r,area,allowConcept=true){
  if(allowConcept && typeof r.conceptPortrait==='string' && /^art\/[a-z0-9-]+\.(?:webp|png|jpe?g)$/i.test(r.conceptPortrait)){
@@ -151,6 +161,7 @@ function artwork(r){
  fallback();next();return area;
 }
 function galleryHref(r){
+ if(r.catalogReferenceOnly)return null;
  if(r.kind!=='vehicle'&&r.kind!=='weapon')return null;
  const q=encodeQuery(r.kind==='vehicle'&&r.galleryName?r.name:r.model||r.name);
  if(r.scope==='vi')return r.kind==='vehicle'?'atlas90-vehicles6.html?q='+q:'atlas90-weapons6.html?q='+encodeQuery(r.name);
@@ -230,6 +241,7 @@ function draw(){document.body.dataset.activeWorld=game;document.body.dataset.act
 }
 function field(list,label,value){const d=make('div','u-field');d.append(make('dt','',label),make('dd','',value===null||value===undefined||value===''?'Not provided / unverified':String(value)));list.append(d)}
 function actionsFor(r,box){
+ if(r.catalogReferenceOnly){box.append(link("Source reference",r.sourceUrl));return;}
  const target=galleryHref(r);if(target)box.append(link(r.kind==='vehicle'?'Open vehicle gallery':'Open game-specific Armory',target));
  if(r.kind==='vehicle'&&r.scope==='online'&&r.model)box.append(link('▣ Add to My Garage','atlas93-garage.html?addModel='+encodeURIComponent(r.model)));
  if(r.kind==='vehicle'&&r.scope==='vi'&&r.forgeId)box.append(link('Open Leonida Forge','atlas-vehicle-configurator.html?world=vi&model='+encodeQuery(r.forgeId)));
@@ -281,7 +293,7 @@ async function init(){const args=new URLSearchParams(location.search);kind=MODE=
  $('researchOnly').checked=researchOnly;
  view=args.get('view')==='list'?'list':'grid';
  document.querySelectorAll('[data-world]').forEach(b=>b.addEventListener('click',()=>{game=b.dataset.world;group='all';page=0;$('filterGame').value=game;updateGroups();draw()}));
- const [profile,seed,catalog,sets,viWeapons]=await Promise.all(['data/atlas-universe-profiles.json?v=222','atlas90-seed.json','atlas-catalog.json','atlas-collections.json','data/atlas192-vi-weapons.json?v=4713'].map(loadJSON));all=index(profile,seed,catalog,sets,viWeapons);updateGroups();
+ const [profile,seed,catalog,sets,viWeapons]=await Promise.all(['data/atlas-universe-profiles.json?v=222','atlas90-seed.json','atlas-catalog.json','atlas-collections.json','data/atlas192-vi-weapons.json?v=4713'].map(loadJSON));all=withVICatalogReferences(index(profile,seed,catalog,sets,viWeapons),await loadJSON("data/vi-catalog-references.json"));updateGroups();
  $('universeSearch').addEventListener('input',e=>{query=e.target.value.trim();page=0;draw()});paramsKind.addEventListener('change',e=>{kind=e.target.value;page=0;group='all';updateGroups();draw()});$('filterGame').addEventListener('change',e=>{game=e.target.value;group='all';page=0;updateGroups();draw()});
  $('filterGroup').addEventListener('change',e=>{group=e.target.value;page=0;draw()});$('sortBy').addEventListener('change',e=>{order=e.target.value;draw()});$('researchOnly').addEventListener('change',e=>{researchOnly=e.target.checked;page=0;draw()});
  $('gridView').onclick=()=>{view='grid';draw()};$('listView').onclick=()=>{view='list';draw()};$('clearFilters').onclick=()=>{kind=DEFAULT_KIND;game=DEFAULT_GAME;group='all';query='';researchOnly=false;page=0;order='name';$('universeSearch').value='';paramsKind.value=kind;$('filterGame').value=game;$('researchOnly').checked=false;$('sortBy').value='name';updateGroups();draw()};
