@@ -147,3 +147,6 @@ body[data-atlas-kind=all][data-active-kind=all]{--u-header-art:url('./art/jura15
 .u-world-armories a:nth-child(2){background-image:linear-gradient(0deg,#190d2afa,#190d2a60),url('./art/jura155-online.webp')}
 .u-world-armories a strong{font-size:18px}.u-world-armories a small{font-size:12px;color:#fbd5a0}
 @media(max-width:650px){.u-world-armories{grid-template-columns:1fr}.u-world-armories a{min-height:95px}.u-visual-stage,.u-image .u-scene-art{min-height:116px}}
+
+/* Source names without individual media have no reserved artwork slot. */
+.u-source-reference .u-card-copy{padding:16px}.u-reference-detail{grid-template-columns:minmax(0,1fr)}
