@@ -39,6 +39,7 @@ const RULES=[
  {id:'pumpkins',name:'Jack O’Lanterns',kind:'seasonal',group:'Weekly & seasonal',event:'halloween',pool:200,source:'https://gtadb.net/gta-online-map/interactive/',detail:'Show every known pumpkin position. Track the current collection run independently from lifetime discoveries.'},
  {id:'ufo',name:'UFO sightings',kind:'seasonal',group:'Weekly & seasonal',event:'halloween',source:'https://gtadb.net/gta-online-map/interactive/',detail:'Needs a dated schedule plus hour/visibility rules; do not infer active sightings from season alone.'},
  {id:'snowmen',name:'Snowmen',kind:'seasonal',group:'Weekly & seasonal',event:'holiday',source:'https://gtadb.net/gta-online-map/interactive/',detail:'Seasonal only; track progress separately from current game availability.'},
+ {id:'yeti-clues',name:'Yeti clues',kind:'seasonal',group:'Weekly & seasonal',event:'holiday',source:'https://gtadb.net/gta-online-map/interactive/?category=yeti-search-area',detail:'Five fixed clue references. Encounter is session-dependent; no fight-spawn pin or confirmed reset time.'},
  {id:'ghosts-exposed',name:'Ghosts Exposed 2026',kind:'clock-parent',group:'In-game clock',event:'halloween',source:'https://gtadb.net/gta-online-map/ghosts-exposed-2026/',detail:'Ten distinct in-game-hour windows. Ghost #10 at midnight requires photos of first nine.'},
  ...GH.map(([id,name,hour,detail],i)=>({id,name,kind:'clock',group:'In-game clock',event:'halloween',hour,ghostNumber:i+1,requires:i===9?['ghosts-nine']:[],source:'https://gtadb.net/gta-online-map/ghosts-exposed-2026/',detail})),
  {id:'cayo-heist-access',name:'Cayo access & scoped points',kind:'prerequisite',group:'Cayo Perico',requires:['cayo-intel'],source:'https://gtadb.net/articles/gta-online-cayo-perico-buried-stashes/',detail:'Access, scoping, discovered exits and approach availability vary by player and heist setup.'}
@@ -246,11 +247,13 @@ function evaluate(id,ctx={}){
  // The 2026 Halloween event ended November 4 UTC. Preserve access to archived rules
  // and previous completion records, but never highlight closed spawns as live.
  const halloween2026=r.event==='halloween'&&now>=Date.parse('2026-11-05T00:00:00Z');
- const guarded=halloween2026||(id==='snowmen'&&now>=Date.UTC(2026,11,12));
+ const guarded=halloween2026||(id==='snowmen'&&now>=Date.UTC(2026,11,12))||id==='yeti-clues';
  const phase=guarded?seasonPhase(id,now):'open';
  if(phase==='ended')return {status:'closed',seasonEnded:true,reason:'The reviewed event window ended. Saved progress is preserved.'};
  if(phase==='upcoming')return {status:'closed',seasonUpcoming:true,reason:'The next reviewed event window has not started.'};
  if(halloween2026&&phase!=='open')return{status:'closed',seasonEnded:true,reason:'Halloween 2026 ended November 4. Archived locations and your progress remain accessible; not active now.'};
+ // Date-only reporting is not an exact UTC availability window. Keep clue references selectable without claiming live eligibility.
+ if(id==='yeti-clues'&&phase!=='open'&&!completed[id]&&events.holiday!==false)return {status:'unknown',awaitingSeason:true,reason:'Holiday hunt reported; exact calendar and session availability not confirmed. Five mapped clues are reference only.'};
  // A saved holiday preference cannot establish a new Snowmen season.
  if(r.id==='snowmen'&&phase!=='open'&&!completed[id]&&events.holiday!==false)return {status:'unknown',awaitingSeason:true,reason:'Snowmen are hidden pending a confirmed winter event window. Saved progress is preserved.'};
  if(completed[id])return{status:'complete',reason:'Marked collected / completed on this device'};

@@ -15,7 +15,7 @@ assert.equal(get(zones).length,3,'No duplicate active Slasher area');
 context.game='6';assert.equal(get().length,0);context.game='5';context.mode='story';assert.equal(get().length,0);
 for(const id of checked)assert.ok(read('atlas-online.html').includes('data-seasonal-area="'+id+'"'));
 assert.ok(source.includes("rgba(216,43,60,.18)"));
-assert.ok(read('atlas-activities.html').includes('Current 2026 activation is unconfirmed'));
+assert.ok(read('atlas-activities.html').includes('December 30 reports indicate the event continues; no live truck position is available.'));assert.ok(read('atlas-activities.html').includes('former start, not the truck or its route'));assert.ok(read('atlas-online.html').includes('seasonal-clues=yeti'));
 const image=fs.readFileSync(path.join(root,'art/elario-newyear-2027.webp'));assert.equal(image.toString('ascii',0,4),'RIFF');assert.equal(image.toString('ascii',8,12),'WEBP');
 assert.ok(read('elario-seasonal-2026.js').includes("2026-12-27T06:00:00Z"));
 assert.ok(read('elario-seasonal-2026.js').includes("poster.naturalWidth!==1448||poster.naturalHeight!==1086"));
