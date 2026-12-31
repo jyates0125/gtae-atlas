@@ -44,7 +44,7 @@ function stashIcon(){
 }
 const stashToggle=btn('','j4740-stash-toggle',()=>{stashShown=!stashShown;paintStashes()});
 stashToggle.setAttribute('aria-label','Toggle buried stash search areas');stashToggle.setAttribute('aria-pressed','true');
-stashToggle.append(stashIcon(),el('span','','Buried stash search areas'));legend.append(stashToggle);
+stashToggle.append(stashIcon(),el('span','','Metal Detector · Buried stashes'));legend.append(stashToggle);
 const legendEntries=[
 ['Infiltration point','📍','entry','Access and landing areas'],['Exit point','▲','exit','Finale extraction choices'],
 ['Drainage tunnel','⊞','entry','Underwater compound approach'],['Secondary target','●','loot','Possible loot locations; verify in-game'],
@@ -225,7 +225,7 @@ function paintStashes(view=stashView()){
   const selected=active.has(row.id),inactive=!!feed&&!selected,display=!feed||stashAll||selected;
   const [x,y]=project({worldX:row.x,worldY:row.y});
   const describe=()=>{showInfo(row.name,(selected?'Current source-reported search area. ':inactive?'Not active this cycle; reference only. ':'Possible search area; current selection unconfirmed. ')+'Approximate projection, not an exact dig point. Metal Detector and Gather Intel required.');const link=el('a','','Source reference ↗');link.href=row.sourceUrl;link.target='_blank';link.rel='noopener noreferrer';info.append(link)};
-  const pin=btn('','j4740-stash-pin'+(selected?' is-current':inactive?' is-inactive':''),describe);pin.dataset.stashId=row.id;pin.dataset.stashName=row.name;pin.style.left=x+'%';pin.style.top=y+'%';pin.hidden=!display;pin.append(stashIcon());pin.setAttribute('aria-label',row.name+' · '+(selected?'current search area':inactive?'not active this cycle':'unconfirmed search area'));stashLayer.append(pin);
+  const pin=btn('','j4740-stash-pin'+(selected?' is-current':inactive?' is-inactive':''),describe);pin.dataset.stashId=row.id;pin.dataset.stashName=row.name;pin.style.left=x+'%';pin.style.top=y+'%';pin.hidden=!display;pin.append(stashIcon());if(selected){pin.style.setProperty('color','#24ffe1','important');pin.style.setProperty('border-color','#24ffe1','important');pin.style.setProperty('box-shadow','0 0 0 2px #14252d,0 0 12px #24ffe1','important');pin.style.setProperty('z-index','21','important');}pin.setAttribute('aria-label',row.name+' · '+(selected?'current search area':inactive?'not active this cycle':'unconfirmed search area'));stashLayer.append(pin);
   const item=btn('','j4740-stash-row',()=>{if(!display){stashStatus.textContent=row.name+' is not selected today. Use Show all known search areas for reference.';return}stashShown=true;activate('original');stashLayer.hidden=false;stashToggle.setAttribute('aria-pressed','true');mapFrame.scrollIntoView({block:'start',behavior:'instant'});requestAnimationFrame(()=>{const current=Array.from(stashLayer.querySelectorAll('.j4740-stash-pin')).find(node=>node.dataset.stashId===row.id);if(current&&!current.hidden&&!stashLayer.hidden){current.focus({preventScroll:true});current.click()}})});
   const name=el('span','j4740-stash-name',row.name);name.style.textDecorationLine=inactive?'line-through':'none';item.append(stashIcon(),name,el('small','',selected?'TODAY':inactive?'NOT ACTIVE':'UNCONFIRMED'));item.dataset.availability=selected?'active':inactive?'inactive':'unconfirmed';item.classList.toggle('j393-inactive',inactive);stashList.append(item);
  }
@@ -235,7 +235,7 @@ function paintChests(){
  for(const s of chestData.spawns){
   const [x,y]=project(s);const active=activeIds.includes(s.id),inactive=activeIds.length===2&&!active;
   const b=btn('','j180-chest'+(active?' j180-chest-active':inactive?' j4740-chest-inactive':''),()=>showInfo('Treasure chest #'+s.id+(active?' · today’s '+activeLabel:''),s.landmark+' · '+(s.kind==='land'?'Land':'Underwater')+'. '+(inactive?'Not selected this cycle; reference only. ':active?'Current selection. ':'Current selection unconfirmed. ')+'Only one chest of this type appears daily.',s.id));
-  b.dataset.chest=String(s.id);b.style.left=x+'%';b.style.top=y+'%';b.textContent=active?'✦':'•';b.title='Chest #'+s.id+' · '+s.kind+(active?' · '+activeLabel:' · possible only');
+  b.dataset.chest=String(s.id);b.style.left=x+'%';b.style.top=y+'%';b.textContent=active?'▣ '+s.id:'•';if(active)b.dataset.kind=s.kind;if(active){b.style.setProperty('background','#ffd34e','important');b.style.setProperty('color','#24182c','important');b.style.setProperty('border','2px solid #fff3c2','important');b.style.setProperty('width','36px','important');b.style.setProperty('height','30px','important');b.style.setProperty('font-size','12px','important');b.style.setProperty('font-weight','800','important');b.style.setProperty('z-index','20','important');b.style.setProperty('box-shadow','0 0 0 2px #24182c,0 0 10px #ffd34e','important');}b.title='Chest #'+s.id+' · '+s.kind+(active?' · '+activeLabel:' · possible only');
   b.setAttribute('aria-label','Treasure chest '+s.id+', '+s.kind+', '+(active?'calculated or personally selected for current day':inactive?'not active this cycle':'possible spawn; current selection unconfirmed'));
   chestLayer.append(b);
  }
@@ -261,12 +261,12 @@ function renderDaily(){
  const now=new Date();dailyList.replaceChildren();
  if(!chestData){dailyStatus.textContent='Reference locations unavailable. Check the source map for today’s two chests.';return;}
  const current=activeIds.length===2;
- dailyStatus.textContent=current?('Current 06:00 UTC cycle · land #'+activeIds[0]+' + underwater #'+activeIds[1]+' highlighted in cyan · '+activeLabel+'. Other locations are dimmed and unavailable this cycle; Today’s two hides reference pins. Check gameplay if a location differs.'):
+ dailyStatus.textContent=current?('Current 06:00 UTC cycle · land #'+activeIds[0]+' + underwater #'+activeIds[1]+' highlighted in gold · '+activeLabel+'. Other locations are dimmed and unavailable this cycle; Today’s two hides reference pins. Check gameplay if a location differs.'):
   'No current dated chest selection available. All 19 possible locations are shown in yellow; none is falsely marked active. Check the live source or enter your own two.';
  todayBtn.disabled=!current;todayBtn.title=current?'Show only the two current selections':'Current daily selection unavailable; all 19 remain visible';
  const list=chestData.spawns; // retain every numbered legend/reference entry
  const chestLegend=legendRows.querySelector('[data-cat="chest"] .j180-legend-copy small');
- if(chestLegend)chestLegend.textContent=current?'2 active (cyan) · 17 unavailable today':'19 possible · current pair unconfirmed';
+ if(chestLegend)chestLegend.textContent=current?'2 active (gold) · 17 unavailable today':'19 possible · current pair unconfirmed';
  for(const s of list){
   const inactive=current&&!activeIds.includes(s.id);
   const row=btn('','j180-chest-row',()=>{
