@@ -1232,7 +1232,8 @@ function seasonalReferenceZones(active){
  const chosen=id=>document.querySelector('[data-seasonal-area="'+id+'"]')?.checked;
  const out=[];
  if(chosen('weazel'))out.push({x:-898.064,y:-450.039,radius:400,name:'Weazel Plaza · approx. proximity'});
- if(chosen('yeti'))out.push({x:-1007.708,y:4964.214,halo:30,name:'Yeti · region reference'});
+ // Bounding disc derived from the five verified clue references, not Rockstar's hunt perimeter.
+ if(chosen('yeti'))out.push({x:-1498.789,y:4605.957,radius:350,name:'Yeti · approx. clue area'});
  if(chosen('hauler'))out.push({x:200.249,y:-932.407,halo:30,name:'Hauler · historic start'});
  if(chosen('slashers'))for(const z of window.JuraConditions?.SLASHER_ZONES||[])if(!active.includes(z))out.push({...z,name:z.name+' · archived / approx.'});
  return out;
