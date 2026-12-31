@@ -10,7 +10,7 @@ const get=active=>context.seasonalReferenceZones(active||[]);
 assert.equal(get().length,0);
 for(const id of ['weazel','hauler','yeti','slashers'])checked.add(id);
 assert.equal(get().length,4);assert.equal(get()[0].radius,400);
-assert.ok(get()[1].halo&&!get()[1].radius);assert.ok(get()[2].halo&&!get()[2].radius);
+const yeti=get().find(z=>z.name.startsWith('Yeti')),hauler=get().find(z=>z.name.startsWith('Hauler'));assert.ok(hauler.halo&&!hauler.radius);assert.equal(yeti.radius,350);assert.ok(!yeti.halo);const pack=JSON.parse(read('data/atlas-seasonal-points.json'));assert.equal(pack.groups['yeti-clues'].length,5);for(const [x,y] of pack.groups['yeti-clues'])assert(Math.hypot(x-yeti.x,y-yeti.y)<yeti.radius,'clue inside approximate reference area');
 assert.equal(get(zones).length,3,'No duplicate active Slasher area');
 context.game='6';assert.equal(get().length,0);context.game='5';context.mode='story';assert.equal(get().length,0);
 for(const id of checked)assert.ok(read('atlas-online.html').includes('data-seasonal-area="'+id+'"'));
