@@ -213,8 +213,10 @@ let seasonalPoints=[],seasonalLoad='loading';
 function parseSeasonalPoints(pack){
  if(pack?.schema!==1||pack.license!=='GPL-3.0'||pack.sourceBlob!=='8d8a39a7ec3d04a83f4683cefaf0c5c6ca8c44e4')throw Error('Seasonal source mismatch');
  const seen=new Set(),out=[];
- for(const [activityId,total,title] of [['snowmen',25,'Snowman'],['pumpkins',200,'Jack O’Lantern']]){
+ for(const [activityId,total,title] of [['snowmen',25,'Snowman'],['pumpkins',200,'Jack O’Lantern'],['yeti-clues',5,'Yeti clue']]){
   const entries=pack.groups?.[activityId];
+  // Gracefully retain older cached packs; reject malformed newly supplied groups.
+  if(activityId==='yeti-clues'&&entries===undefined)continue;
   if(!Array.isArray(entries)||entries.length!==total)throw Error('Seasonal count mismatch');
   entries.forEach((xyz,i)=>{
    if(!Array.isArray(xyz)||xyz.length!==3||!xyz.every(Number.isFinite))throw Error('Invalid XYZ');
@@ -230,12 +232,15 @@ function parseSeasonalPoints(pack){
 async function loadSeasonalPoints(){
  seasonalLoad='loading';
  try{
-  const response=await fetch('./data/atlas-seasonal-points.json');
+  const response=await fetch('./data/atlas-seasonal-points.json?winter=20261231');
   if(!response.ok)throw Error('Locations unavailable');
   seasonalPoints=parseSeasonalPoints(await response.json());
   seasonalLoad='loaded';
  }catch{seasonalLoad='failed'}
- if(game==='5'&&mode==='online')render();
+ if(game==='5'&&mode==='online'){
+  render();
+  if(new URLSearchParams(location.search).get('seasonal-clues')==='yeti'&&seasonalPoints.some(r=>r.activityId==='yeti-clues'))setOnlineLayers(['collection-type:yeti-clues'],true,true);
+ }
 }
 const extraSeasonalRows=Object.entries({"peyote":[["online-peyote-001",171.4769,-1925.586],["online-peyote-002",-234.541,-1516.663],["online-peyote-003",-213.5869,6455.24],["online-peyote-004",327.064,6430.808],["online-peyote-005",2268.018,4597.53],["online-peyote-006",3102.362,6034.412],["online-peyote-007",-35.2434,2868.4],["online-peyote-008",1733.005,3850.126],["online-peyote-009",340.023,3565.621],["online-peyote-010",-1858.733,4806.635],["online-peyote-011",490.588,5530.081],["online-peyote-012",-2792.443,1432.48],["online-peyote-013",-2999.09,769.195],["online-peyote-014",-855.473,572.053],["online-peyote-015",1021.663,2910.82],["online-peyote-016",-3078.123,3202.819],["online-peyote-017",-1557.408,2581.642],["online-peyote-018",2578.658,5548.083],["online-peyote-019",2573.032,1250.679],["online-peyote-020",-922.265,4583.207],["online-peyote-021",2820.144,-759.318],["online-peyote-022",2385.41,3335.046],["online-peyote-023",-1275.095,1895.234],["online-peyote-024",1545.851,1685.537],["online-peyote-025",727.608,-235.347],["online-peyote-026",-111.254,-413.31],["online-peyote-027",-1881.692,-607.578],["online-peyote-028",1071.716,-686.215],["online-peyote-029",2066.84,1940.29],["online-peyote-030",1614.594,6611.073],["online-peyote-031",-1179.712,3854.412],["online-peyote-032",2940.191,2745.018],["online-peyote-033",1288.918,-1059.638],["online-peyote-034",-1678.225,357.721],["online-peyote-035",-778.6017,117.243],["online-peyote-036",-794.2935,-727.5123],["online-peyote-037",330.147,440.902],["online-peyote-038",-1314.857,-424.843],["online-peyote-039",224.4638,49.089],["online-peyote-040",1276.405,-1720.52],["online-peyote-041",-960.924,-2034.23],["online-peyote-042",-838.726,-1216.943],["online-peyote-043",2029.585,498.1133],["online-peyote-044",2764.432,-1600.286],["online-peyote-045",1498.68,-2722.499],["online-peyote-046",217.1979,-980.8727],["online-peyote-047",686.64,-1109.484],["online-peyote-048",-220.848,1006.557],["online-peyote-049",493.725,1439.799],["online-peyote-050",-995.688,6258.749],["online-peyote-051",-2871.632,2605.268],["online-peyote-052",56.2666,7365.265],["online-peyote-053",-2861.12,3900.557],["online-peyote-054",-1588.691,5312.984],["online-peyote-055",475.3864,6946.059],["online-peyote-056",2453.258,6692.051],["online-peyote-057",4235.621,4105.97],["online-peyote-058",-138.1969,4060.704],["online-peyote-059",3395.229,2252.51],["online-peyote-060",2946.109,812.0292],["online-peyote-061",3194.644,-356.9405],["online-peyote-062",-1745.945,-1277.373],["online-peyote-063",-3320.881,1335.263],["online-peyote-064",2183.961,-2714.103],["online-peyote-065",-169.7448,-2890.406],["online-peyote-066",-164.6574,-2309.281],["online-peyote-067",618.835,-2192.552],["online-peyote-068",649.5286,-3232.574],["online-peyote-069",-3078.018,-104.2799],["online-peyote-070",-2205.006,-681.4622],["online-peyote-071",825.2657,-2790.566],["online-peyote-072",3415.271,5253.468],["online-peyote-073",1219.192,4119.479],["online-peyote-074",-1014.588,-1707.169],["online-peyote-075",1674.983,5141.897],["online-peyote-076",-21.0273,-1424.168]],"ghosts-exposed":[["ghosts-exposed-2026-01",-134,6559],["ghosts-exposed-2026-02",115,-1280],["ghosts-exposed-2026-03",1903,4914],["ghosts-exposed-2026-04",-401,-2336],["ghosts-exposed-2026-05",3439,5162],["ghosts-exposed-2026-06",944,-2224],["ghosts-exposed-2026-07",255,3168],["ghosts-exposed-2026-08",-589,-719],["ghosts-exposed-2026-09",-1577,2094],["ghosts-exposed-2026-10",-1605,5245]],"ufo":[["1",-983.0557,6242.934],["2",759.73,7392.77],["3",451.1,5571.43],["4",3431.02,5174.17],["5",-1005.79,4852],["6",2489.052,3759.906],["7",2047.26,2948.65],["8",-2399.7,2740.85],["9",150.86,2290.67],["10",1377.52,2182.52],["11",-99.2962,1910.271],["12",2722.53,1540.781],["13",-417.31,1153.42],["14",1664.93,-27.97],["15",748.13,1187.96],["16",-2302.893,218.3809],["17",2500.61,-383.81],["18",-75.1,-819.01],["19",44.14,213.47],["20",131.26,-636.26],["21",-197.69,-740.22],["22",472.29,-100.08],["23",-1685.41,-1136.18],["24",198.0263,-935.7628],["25",-915.6,-2519.98],["26",-472.16,-1445.08]]}).flatMap(([activityId,points])=>points.map(([key,x,y],i)=>({id:'atlas-season-'+activityId+'-'+key,game:'5',scope:'online',category:'collectible',activityId,x,y,uncertain:true,name:({'peyote':'Online peyote plant','ghosts-exposed':'Ghost sighting','ufo':'UFO sighting'})[activityId]+' #'+(i+1),source:activityId==='ufo'?'GTA Boss · community reference':'GTADB · community reference',sourceUrl:activityId==='ufo'?'https://www.gtaboss.gg/gta-5-online/collectibles/ufos':'https://gtadb.net/gta-online-map/'+(activityId==='peyote'?'peyote-plants/':'ghosts-exposed-2026/'),detail:'Seasonal reference. Event currently inactive or unconfirmed. Check Rockstar availability before visiting.'})));
 function seasonalPreview(r){
@@ -243,7 +248,7 @@ function seasonalPreview(r){
 }
 function seasonalControls(group,query){
  if(seasonalLoad==='failed'){group.append(btn('Retry seasonal locations',()=>{loadSeasonalPoints();renderLegend()}));return}
- for(const [key,label] of [['snowmen','Snowmen'],['pumpkins','Jack O’Lanterns']]){
+ for(const [key,label] of [['snowmen','Snowmen'],['pumpkins','Jack O’Lanterns'],['yeti-clues','Yeti clues']]){
   if(query&&!(label+' '+key+' seasonal').toLowerCase().includes(query))continue;
   const n=seasonalPoints.filter(r=>r.activityId===key).length;
   if(!n)continue;
@@ -504,6 +509,7 @@ function renderServices(){
 // Atlas 22.0: original, hand-drawn SVG silhouettes. Icons map only to the
 // existing category keys; no new records, scope changes or source claims.
 const ELARIO_LEGEND_SHAPES=Object.freeze({
+ "yeti-clues":"M12 2L19 8L17 16L12 22L7 16L5 8Z M9 10h.1 M15 10h.1 M9 15l3 2 3-2",
  "lucky-golden-clovers":"M12 12C-5 5 7 -3 12 8C17 -3 29 5 12 12C28 19 15 23 12 14C6 23 -3 14 12 12L9 22",
  "yuanbao":"M1 7Q12 14 23 7L19 18Q12 22 5 18ZM6 8Q12 -2 18 8",
  "radio-antennas":"M7 22L12 6L17 22M9 17H15M7 2Q1 7 7 12M17 2Q23 7 17 12",
@@ -603,8 +609,8 @@ function elarioLegendGlyph(cat){
 window.TeamJuraAtlasGlyph22=Object.freeze({create:elarioLegendGlyph});
 
 const GAMEPLAY_BUSINESSES=['ceo-offices','nightclubs-business','bunkers-business','clubhouses-business','mc-business','cargo-warehouses','vehicle-warehouses','hangars-business','facilities-business','agencies-business','auto-shops-business','arcades-business','salvage-yards','bail-offices','casino'];
-const GAMEPLAY_EVENTS=['gun-van','street-dealers','shipwreck','ls-tags','hidden-caches','smoke-products','junk-skydives','cayo-chests','cayo-stashes','ufo','ghosts-exposed','slashers','pumpkins','peyote','snowmen'];
-const GAMEPLAY_EVENT_COLORS={'gun-van':'#52657d','street-dealers':'#bf8aff','shipwreck':'#75baff','ls-tags':'#f66aa8','hidden-caches':'#70e4e5','smoke-products':'#57d881','junk-skydives':'#ff9050','ufo':'#d7e997','ghosts-exposed':'#e6e5ff','slashers':'#ff8f97','pumpkins':'#ffae71','peyote':'#b9e68d','snowmen':'#c7ecff','cayo-chests':'#efd08a','cayo-stashes':'#e2b886'};
+const GAMEPLAY_EVENTS=['gun-van','street-dealers','shipwreck','ls-tags','hidden-caches','smoke-products','junk-skydives','cayo-chests','cayo-stashes','ufo','ghosts-exposed','slashers','pumpkins','peyote','snowmen','yeti-clues'];
+const GAMEPLAY_EVENT_COLORS={'gun-van':'#52657d','street-dealers':'#bf8aff','shipwreck':'#75baff','ls-tags':'#f66aa8','hidden-caches':'#70e4e5','smoke-products':'#57d881','junk-skydives':'#ff9050','ufo':'#d7e997','ghosts-exposed':'#e6e5ff','slashers':'#ff8f97','pumpkins':'#ffae71','peyote':'#b9e68d','snowmen':'#c7ecff','yeti-clues':'#e0c9ff','cayo-chests':'#efd08a','cayo-stashes':'#e2b886'};
 const GAMEPLAY_COLLECTIONS=[["spaceship-parts","Spaceship parts",/spaceship parts?/i],["letter-scraps","Letter scraps",/letter scraps?/i],["nuclear-waste","Nuclear waste",/nuclear waste/i],["submarine-pieces","Submarine pieces",/submarine pieces?/i],["stunt-jumps","Stunt jumps",/stunt jumps?/i],["under-bridge","Under the bridge",/under the bridge|bridge challenges?/i],["knife-flights","Knife flights",/knife flights?/i],["epsilon-tracts","Epsilon tracts",/epsilon tracts?/i],["hidden-packages","Hidden packages",/hidden (?:underwater )?packages?/i],["monkey-mosaics","Monkey mosaics",/monkey mosaics?/i],["peyote","Story peyote plants",/peyote plants?/i],["playing-cards","Playing cards",/playing cards?/i],["action-figures","Action figures",/action figures?/i],["signal-jammers","Signal jammers",/signal jammers?/i],["media-sticks","Media sticks",/media sticks?/i],["ld-organics","LD Organics",/ld organics/i],["movie-props","Movie props",/movie props?/i]];
 const ONLINE_COLLECTION_KEYS=new Set(['stunt-jumps','playing-cards','action-figures','signal-jammers','media-sticks','ld-organics','movie-props']);
 // Checklist slots and map references have independent identities and counts.
@@ -678,7 +684,8 @@ for(const layer of NAMED_LAYERS){
  }
 }
 function seasonalLegendDetail(id,count,eligible,status){
- const slots=id==='snowmen'?25:200;
+ const slots=id==='yeti-clues'?5:id==='snowmen'?25:200;
+ if(id==='yeti-clues')return count+' mapped refs · 5 clues · check session';
  const state=status.seasonUpcoming?'Upcoming':status.seasonEnded?'Season ended':status.awaitingSeason?'Winter dates pending':status.status==='closed'?'Off on this device':status.status==='complete'?'Completed':status.status==='possible'?'Season selected · '+eligible+' eligible':'Season unconfirmed';
  return count+' mapped refs · '+slots+' checklist slots · '+state;
 }
@@ -763,10 +770,10 @@ function renderGameplayLegend(root,rows,query){
    const island=id==='cayo-chests'||id==='cayo-stashes',feed=C.rotationFeed(cache?.feed,id,cache?.now),found=rows.filter(r=>matchesEventResearch(rule,r));
    const eligible=found.filter(r=>!conditionForRecord(r,cache)?.hide),status=C.evaluate(id,{mode:'online',state:cache?.save||{},snapshot:cache?.feed,now:cache?.now});
    const approximate=eligible.filter(isApproximateRotationReference).length;
-   const detail=['peyote','ufo','ghosts-exposed'].includes(id)&&found.length?found.length+' mapped refs · Inactive / dates unconfirmed':id==='slashers'?(status.seasonUpcoming?'Upcoming':status.seasonEnded?'Season ended':eligibleSlasherZones(cache).length+' eligible search areas · approximate'):(id==='pumpkins'||id==='snowmen')?seasonalLegendDetail(id,found.length,eligible.length,status):feed?(island?feed.active.size+' dated · Cayo island map':eligible.length+'/'+rule.today+' mapped · calculated'+(approximate?' · '+approximate+' approximate':'')):status.status==='closed'?'Inactive':rule.kind==='rotation'?'Unconfirmed · '+rule.today+' expected':found.length?'Not confirmed active':'No current mapped evidence';
+   const detail=['peyote','ufo','ghosts-exposed'].includes(id)&&found.length?found.length+' mapped refs · Inactive / dates unconfirmed':id==='slashers'?(status.seasonUpcoming?'Upcoming':status.seasonEnded?'Season ended':eligibleSlasherZones(cache).length+' eligible search areas · approximate'):(id==='pumpkins'||id==='snowmen'||id==='yeti-clues')?seasonalLegendDetail(id,found.length,eligible.length,status):feed?(island?feed.active.size+' dated · Cayo island map':eligible.length+'/'+rule.today+' mapped · calculated'+(approximate?' · '+approximate+' approximate':'')):status.status==='closed'?'Inactive':rule.kind==='rotation'?'Unconfirmed · '+rule.today+' expected':found.length?'Not confirmed active':'No current mapped evidence';
    const on=isOnlineCleanView()?(onlineSelectedLayers.has('collection-type:'+id)||onlineSelectedLayers.has('event:'+id)||(automaticDailyLayers&&found.some(r=>defaultDailyRecord(r,cache)))):!eventHidden.has(id)&&(id==='slashers'||found.some(r=>enabled().has(r.category)));
-   const focus=(['pumpkins','snowmen','peyote','ufo','ghosts-exposed'].includes(id))&&found.length?()=>setOnlineLayers(['collection-type:'+id],true,true):island?()=>{location.href=id==='cayo-chests'?'./heist-cayo-perico.html#j4740-chests':'./heist-cayo-perico.html#j4740-stashes'}:()=>{const result=bridge?.focus(rule,{center:true});if(result?.available)returnToAtlasMap();else if(result?.filtered)toast("No pins match your filters. Check Favorites, Hide found and unverified locations.");else toast(id==='slashers'?'Check Halloween, game time and session conditions.':'No current eligible map pins. See activity details for evidence.');};
-   group.append(quickLegendRow(id,id==='hidden-caches'?'Hidden Caches · Los Santos underwater':rule.name,detail,on,()=>{if((['pumpkins','snowmen','peyote','ufo','ghosts-exposed'].includes(id))&&found.length){setOnlineLayers(['collection-type:'+id],!onlineSelectedLayers.has('collection-type:'+id));return}if(island){focus();return}if(onlineCleanView){setOnlineLayers(['event:'+id],!on);return}dropEventFocus();if(on)eventHidden.add(id);else{const cats=active[filterScope()];if(cats)for(const r of found)cats.add(r.category);const hidden=namedHidden();for(const r of found)for(const [key,,pred] of NAMED_LAYERS)if(pred(r))hidden.delete(key);hiddenNamed[namedScope()]=[...hidden];store('jura62-named-layers',hiddenNamed)}page=0;render()},focus,gameplayGlyphColor(id)));
+   const focus=(['pumpkins','snowmen','peyote','ufo','ghosts-exposed','yeti-clues'].includes(id))&&found.length?()=>setOnlineLayers(['collection-type:'+id],true,true):island?()=>{location.href=id==='cayo-chests'?'./heist-cayo-perico.html#j4740-chests':'./heist-cayo-perico.html#j4740-stashes'}:()=>{const result=bridge?.focus(rule,{center:true});if(result?.available)returnToAtlasMap();else if(result?.filtered)toast("No pins match your filters. Check Favorites, Hide found and unverified locations.");else toast(id==='slashers'?'Check Halloween, game time and session conditions.':'No current eligible map pins. See activity details for evidence.');};
+   group.append(quickLegendRow(id,id==='hidden-caches'?'Hidden Caches · Los Santos underwater':rule.name,detail,on,()=>{if((['pumpkins','snowmen','peyote','ufo','ghosts-exposed','yeti-clues'].includes(id))&&found.length){setOnlineLayers(['collection-type:'+id],!onlineSelectedLayers.has('collection-type:'+id));return}if(island){focus();return}if(onlineCleanView){setOnlineLayers(['event:'+id],!on);return}dropEventFocus();if(on)eventHidden.add(id);else{const cats=active[filterScope()];if(cats)for(const r of found)cats.add(r.category);const hidden=namedHidden();for(const r of found)for(const [key,,pred] of NAMED_LAYERS)if(pred(r))hidden.delete(key);hiddenNamed[namedScope()]=[...hidden];store('jura62-named-layers',hiddenNamed)}page=0;render()},focus,gameplayGlyphColor(id)));
   }
   if(group.childElementCount>1)root.append(group);
  }
