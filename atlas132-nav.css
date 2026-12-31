@@ -120,5 +120,5 @@ body.j98-maps:has(#j132-nav-toggle) > header.topbar > #primaryNav{
 
 /* Mobile map: shared directory replaces overflowing legacy header navigation. */
 @media(max-width:820px){
- body.j117-map-world:has(#j132-nav-toggle) > header.topbar > nav{display:none!important}
+ body.j117-map-world[data-start-world="5"]:has(#j132-nav-toggle) > header.topbar > nav[aria-label="Atlas pages"]{display:none!important}
 }
