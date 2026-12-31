@@ -738,6 +738,7 @@ function renderLeonidaPlaces(root,rows,query){
 }
 function renderGameplayLegend(root,rows,query){
  const C=window.JuraConditions;if(!C)return;
+ if(!query||/cache|stash|madrazo|exotic|export|time trial|daily|random/.test(query)){const link=document.createElement('a');link.href='./atlas-activities.html#additional-v-activities';link.className='hint';link.textContent='More activity guides · G’s Cache, Stash Houses, Madrazo, Exports & Time Trials';root.append(link);}
  if(!query||/simeon|export|vehicle|auto shop|sms/.test(query)){
   const exportsPanel=document.createElement('details');
   exportsPanel.className='legend-group';exportsPanel.dataset.group='Vehicle exports';
