@@ -243,6 +243,19 @@ try:
             page.locator("#allOff").click()
             expect(cards.locator(".legend-choice")).to_have_attribute("aria-pressed","false")
             expect(page.locator("#resultCount")).to_have_text("0 locations")
+            search.fill("")
+            finder=legend.locator('details[data-group="VI named collectible finder"]')
+            finder.locator("summary").click()
+            expect(finder).to_contain_text("321 / 480 card identities")
+            sets=finder.get_by_label("Collectible set or type")
+            titles=finder.get_by_label("Specific collectible")
+            sets.select_option(label="Reading titles · 27/27 named")
+            titles.select_option(value="Orca: A Whole Different Animal")
+            finder.get_by_role("button",name="Map selected collectible").click()
+            expect(page.locator("#resultCount")).to_have_text("5 locations")
+            if not page.locator("#allOff").is_visible():
+                page.locator("#j4731-filters-map").click()
+            page.locator("#allOff").click()
             search.fill("Hotels & homes")
             expect(row.locator(".legend-choice")).to_have_attribute("aria-pressed","false")
             row.locator(".legend-choice").click()
@@ -284,3 +297,4 @@ try:
         browser.close()
 finally:
     server.shutdown()
+

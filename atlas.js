@@ -296,20 +296,25 @@ const VI_DISCOVERY_URL='https://github.com/fbritoferreira/gta6/tree/32f9e9e1b8ee
 const VI_DISCOVERY_PREF='jura-vi-discovery-layers-v1';
 const viDiscoveryPrefs=loadStore(VI_DISCOVERY_PREF,[]);
 const viDiscoveryEnabled=new Set(Array.isArray(viDiscoveryPrefs)?viDiscoveryPrefs.filter(k=>Object.hasOwn(VI_DISCOVERY_GROUPS,k)):[]);
-let viDiscoveryRows=[],viDiscoveryState='idle';
+let viDiscoveryRows=[],viDiscoveryState='idle',viCollectibleIndex=null;
 function parseViDiscoveries(pack){
  if(pack?.schema!==1||pack.source!=='fbritoferreira/gta6'||pack.revision!=='32f9e9e1b8ee8b47d18e18d5a0369f989e968343'||pack.license!=='CC-BY-4.0'||pack.transform!=='X=32*x-16384; Y=16384-32*y'||!Array.isArray(pack.rows))throw Error('GTA VI discovery source mismatch');
  const seen=new Set(),counts={};
+ const ix=pack.collectibleIndex;
+ if(!ix||ix.schema!==1||ix.readingExpected!==27||ix.swapExpected!==7||!ix.cardExpected||Object.keys(ix.cardExpected).length!==18||Object.values(ix.cardExpected).some(n=>!Number.isInteger(n)||n<1)||Object.values(ix.cardExpected).reduce((a,b)=>a+b,0)!==480||!ix.records||typeof ix.records!=='object'||Array.isArray(ix.records))throw Error('Invalid collectible identity index');
  if(!pack.chapters||typeof pack.chapters!=='object'||Array.isArray(pack.chapters))throw Error('Invalid chapter index');
  const records=pack.rows.map(row=>{
   if(!Array.isArray(row)||row.length!==9)throw Error('Invalid discovery row');
   const [sourceId,key,name,u,v,area,region,variable,note]=row,group=VI_DISCOVERY_GROUPS[key];
   if(!Object.hasOwn(VI_DISCOVERY_GROUPS,key)||typeof sourceId!=='string'||!/^[-a-z0-9]{1,100}$/.test(sourceId)||seen.has(sourceId)||typeof name!=='string'||!name.trim()||!Number.isFinite(u)||!Number.isFinite(v)||u<0||u>1024||v<0||v>1024||![0,1].includes(variable)||![area,region,note].every(x=>typeof x==='string'))throw Error('Invalid discovery coordinate or identity');
   const chapters=pack.chapters[sourceId]||[];if(!Array.isArray(chapters)||chapters.some(n=>!Number.isInteger(n)||n<1||n>5)||new Set(chapters).size!==chapters.length)throw Error('Invalid chapter relationship');
+  const item=Object.hasOwn(ix.records,sourceId)?ix.records[sourceId]:null;
+  if(item&&(!['card','reading','swap','style'].includes(item.kind)||item.kind==='card'&&(key!=='vi-cards'||!Object.hasOwn(ix.cardExpected,item.set))||item.kind!=='card'&&(key!=='vi-books'||typeof item.title!=='string')||['title','family'].some(k=>Object.hasOwn(item,k)&&(typeof item[k]!=='string'||!item[k].trim()||item[k].length>180))))throw Error('Invalid collectible identity');
   seen.add(sourceId);counts[key]=(counts[key]||0)+1;
   const x=32*u-16384,y=16384-32*v;
-  return {id:'vi-open-'+sourceId,game:'6',scope:'story',category:group[3],collectionType:group[0],viDiscovery:key,name,x,y,district:area||region,viChapters:chapters,tags:[area,region,group[0],...chapters.map(n=>'Chapter '+n)].filter(Boolean),source:'Open GTA 6 Map / fbritoferreira · CC BY 4.0 (adapted)',sourceId:'vi-open',sourceUrl:VI_DISCOVERY_URL,uncertain:true,confidence:'provisional',evidence:'Community location transformed to Atlas X/Y; not independently gameplay verified',routeEligible:false,detail:[note,variable?'Reported possible or variable contents; not a guaranteed item.':'Reported spot; alternate copies and access conditions may apply.'].filter(Boolean).join(' ')};
+  return {id:'vi-open-'+sourceId,game:'6',scope:'story',category:group[3],collectionType:group[0],viDiscovery:key,name,x,y,district:area||region,viChapters:chapters,viCollectible:item,tags:[area,region,group[0],item?.set,item?.title,item?.family,...chapters.map(n=>'Chapter '+n)].filter(Boolean),source:'Open GTA 6 Map / fbritoferreira · CC BY 4.0 (adapted)',sourceId:'vi-open',sourceUrl:VI_DISCOVERY_URL,uncertain:true,confidence:'provisional',evidence:'Community location transformed to Atlas X/Y; not independently gameplay verified',routeEligible:false,detail:[note,item?.kind==='card'?(item.title?'Reported '+item.set+' · '+item.title+'; alternate copies may not count again.':'Reported '+item.set+'; exact card / colour not resolved.'):item?.kind==='reading'?'Reading title: '+item.title+'; alternate copies count once.':'',variable?'Reported possible or variable contents; not a guaranteed item.':'Reported spot; alternate copies and access conditions may apply.'].filter(Boolean).join(' ')};
  });
+ if(Object.keys(ix.records).some(id=>!seen.has(id)))throw Error('Orphan collectible index entry');
  if(Object.keys(pack.chapters).some(id=>!seen.has(id)))throw Error('Orphan chapter reference');
  if(Object.entries(VI_DISCOVERY_COUNTS).some(([k,n])=>counts[k]!==n||pack.counts?.[k]!==n))throw Error('Discovery count mismatch');
  return records;
@@ -317,13 +322,37 @@ function parseViDiscoveries(pack){
 async function loadViDiscoveries(){
  if(viDiscoveryState==='loading'||viDiscoveryState==='ready')return;
  viDiscoveryState='loading';
- try{const response=await fetch('./data/vi-discoveries-20270101-v2.json');if(!response.ok)throw Error('Unavailable');viDiscoveryRows=parseViDiscoveries(await response.json());viDiscoveryState='ready';}
+ try{const response=await fetch('./data/vi-discoveries-20270101-v3.json');if(!response.ok)throw Error('Unavailable');const pack=await response.json();viDiscoveryRows=parseViDiscoveries(pack);viCollectibleIndex=pack.collectibleIndex;viDiscoveryState='ready';}
  catch(error){viDiscoveryState='failed';console.warn('GTA VI discovery references unavailable',error);}
  if(game==='6'){render();maybeOpenDeepLink()}
 }
 function viDiscoveryVisible(r,query,district){return viDiscoveryEnabled.has(r.viDiscovery)||!!query||!!district;}
 function clearViDiscoveryLayers(){if(game!=='6')return;viDiscoveryEnabled.clear();store(VI_DISCOVERY_PREF,[]);if(selected?.viDiscovery)selected=null;}
 function viDiscoveryToggle(key){dropEventFocus();if(viDiscoveryEnabled.has(key))viDiscoveryEnabled.delete(key);else viDiscoveryEnabled.add(key);store(VI_DISCOVERY_PREF,[...viDiscoveryEnabled]);showPins=true;page=0;render();announce(VI_DISCOVERY_GROUPS[key][0]+' '+(viDiscoveryEnabled.has(key)?'shown':'hidden'));}
+// Exact identity is separate from a mapped reference and never upgrades coordinate confidence.
+function viCollectibleItems(rows,kind,set){
+ const matches=rows.filter(r=>r.viCollectible?.kind===kind&&(kind!=='card'||r.viCollectible.set===set));
+ const items=new Map();
+ for(const r of matches){const name=r.viCollectible.title;if(!name)continue;if(!items.has(name))items.set(name,[]);items.get(name).push(r)}
+ return {matches,items:[...items.entries()].sort(([x],[y])=>x.localeCompare(y))};
+}
+function renderViCollectibleFinder(root,rows){
+ if(!viCollectibleIndex)return;
+ const d=document.createElement('details');d.className='legend-group j4730-gameplay-group';d.dataset.group='VI named collectible finder';d.open=legendOpenStates.get(legendDisclosureKey(d.dataset.group))??false;
+ const heading=document.createElement('summary');heading.textContent='Find specific cards & books';d.append(heading);
+ const n=document.createElement('p');n.className='hint';const cards=rows.filter(r=>r.viCollectible?.kind==='card'&&r.viCollectible.title);const unique=new Set(cards.map(r=>r.viCollectible.set+'|'+r.viCollectible.title)).size;
+ n.textContent=unique+' / 480 card identities linked to '+cards.length+' reported spots · 18 sets. Readable titles and book swaps are separate. Identity cross-check is not gameplay coordinate verification.';d.append(n);
+ const groupSelect=document.createElement('select'),itemSelect=document.createElement('select');
+ groupSelect.setAttribute('aria-label','Collectible set or type');itemSelect.setAttribute('aria-label','Specific collectible');
+ const options=[...Object.entries(viCollectibleIndex.cardExpected).map(([set,total])=>({kind:'card',set,total,label:set})),{kind:'reading',total:27,label:'Reading titles'},{kind:'swap',total:7,label:'Book swap boxes'},{kind:'style',total:null,label:'Style magazines'}];
+ const addOption=(select,value,label)=>{const o=document.createElement('option');o.value=value;o.textContent=label;select.append(o)};
+ options.forEach((o,i)=>{const result=viCollectibleItems(rows,o.kind,o.set);addOption(groupSelect,String(i),o.label+' · '+result.items.length+(o.total?'/'+o.total:'')+' named')});
+ const info=document.createElement('p');info.className='hint';
+ const current=()=>{const o=options[Number(groupSelect.value)]||options[0];return {...viCollectibleItems(rows,o.kind,o.set),label:o.label}};
+ const refresh=()=>{const c=current();itemSelect.replaceChildren();addOption(itemSelect,'','All reported '+c.label+' spots');c.items.forEach(([title,refs])=>addOption(itemSelect,title,title+' · '+refs.length+' spot'+(refs.length===1?'':'s')));info.textContent=c.matches.length+' community reference spots · '+c.items.length+' named identities. Unresolved variants are not counted as named cards.'};
+ const mapBtn=btn('Map selected collectible',()=>{const c=current();const selected=itemSelect.value;const found=selected?c.items.find(([title])=>title===selected)?.[1]||[]:c.matches;if(found.length)focusMappedPlaces(found,selected||c.label);else toast('No mapped references for this selection.');},'legend-only');
+ groupSelect.addEventListener('change',refresh);d.append(groupSelect,itemSelect,mapBtn,info);refresh();root.append(d);
+}
 function renderViDiscoveries(root,rows,query){
  const group=document.createElement('details');group.className='legend-group j4730-gameplay-group';group.dataset.group='VI collectibles & challenges';group.open=!!query||(legendOpenStates.get(legendDisclosureKey(group.dataset.group))??false);
  const heading=document.createElement('summary');heading.textContent='GTA VI · Collectibles & challenges';group.append(heading);
@@ -340,6 +369,7 @@ function renderViDiscoveries(root,rows,query){
  }
  root.append(group,world);
  if(query)return;
+ renderViCollectibleFinder(root,rows);
  const guide=document.createElement('details');guide.className='legend-group j4730-gameplay-group';guide.dataset.group='VI Chapters 1–2';guide.open=legendOpenStates.get(legendDisclosureKey(guide.dataset.group))??false;
  const summary=document.createElement('summary');summary.textContent='Story chapters · Discovery guide';guide.append(summary);
  const section=(title,text,ids,source)=>{const h=document.createElement('strong');h.textContent=title;const n=document.createElement('p');n.className='hint';n.textContent=text;const a=document.createElement('a');a.href=source;a.target='_blank';a.rel='noopener noreferrer';a.textContent='Guide source';const chapter=Number(title.match(/Chapter (\d)/)?.[1]);const found=rows.filter(r=>ids.includes(r.id)||r.viChapters?.includes(chapter));guide.append(h,n);if(found.length)guide.append(btn('Map '+found.length+' reported references',()=>focusMappedPlaces(found,title),'legend-only'));guide.append(a);};
