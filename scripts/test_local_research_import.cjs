@@ -13,5 +13,10 @@ test('VI excludes all 298',()=>{run("game='6'");a.equal(run('records().length'),
 test('no activity is marked active or confused with daily categories',()=>{a.equal(run('records().filter(r=>conditionForRecord(r)!==null).length'),0);for(const id of ['gun-van','hidden-caches','junk-skydives','smoke-products','cayo-stashes'])a.equal(run('records()').filter(r=>{ctx.r=r;ctx.id=id;return run('matchesEventResearch({id},r)')}).length,0)});
 test('all 298 route adds rejected before persist',()=>run('records().forEach(r=>toggleRoute(r))'));
 for(const [label,modify] of [['wrong world',d=>d.records[0].world='gta-v-story'],['duplicate id',d=>d.records[1].id=d.records[0].id],['route enabled',d=>d.records[0].routeEligible=true],['production enabled',d=>d.records[0].productionEligible=true],['wrong date state',d=>d.records[0].activeStatus='active'],['wrong source',d=>d.records[0].sourceUrl='https://example.com/'],['invalid coordinate',d=>d.records[0].x=Infinity]])test('reject '+label,()=>{ctx.bad=structuredClone(data);modify(ctx.bad);a.throws(()=>run('normalizePrivateActivities(bad)'))});
-test('loader does not fetch, store, or upload the private file',()=>{const loader=piece('async function loadPrivateActivities','function records(){');a.ok(loader.includes('await file.text()'));a.ok(!/fetch\(|localStorage|sessionStorage|store\(/.test(loader));a.ok(fs.readFileSync('atlas-online.html','utf8').includes('id="privateActivityFile"'))});
+test('loader does not fetch, store, or upload the private file',()=>{const loader=piece('async function loadPrivateActivities','function records(){');a.ok(loader.includes('await file.text()'));a.ok(!/fetch\(|localStorage|sessionStorage|store\(/.test(loader));a.ok(!fs.readFileSync('atlas-online.html','utf8').includes('id="privateActivityFile"'))});
 console.log(n+' focused checks passed using actual Atlas map consumer functions');
+
+
+// The private importer remains an engineering reference; no player-facing import is advertised.
+a.ok(!code.includes("Local research activities ·")&&!code.includes("Optional private snapshot")&&!code.includes("Import private snapshot"));
+a.ok(!fs.readFileSync('atlas-online.html','utf8').includes('id="privateActivityFile"'));
