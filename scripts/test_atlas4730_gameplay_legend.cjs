@@ -170,3 +170,5 @@ require('./test_gta_v_icon_parity.cjs');
  assert(map.includes("drawGameplayGlyph({id:'area-slashers'"));
  console.log('PASS Slasher layer visibility, session, time, mode, and event boundaries');
 }
+
+require('./test_vi_discoveries.cjs');

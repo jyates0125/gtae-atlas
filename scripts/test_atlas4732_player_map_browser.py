@@ -230,6 +230,19 @@ try:
             search.fill("")
             assert legend.locator("details[open]").count()<=1
             page.locator("#allOff").click()
+            # Real deployed discovery payload, isolated from broad/named layers and routes.
+            search.fill("Trading cards")
+            discoveries=legend.locator('details[data-group="VI collectibles & challenges"]')
+            cards=discoveries.locator('[data-legend-key="vi-cards"]')
+            expect(cards).to_contain_text("597 reported spots",timeout=30000)
+            expect(cards.locator(".legend-choice")).to_have_attribute("aria-pressed","false")
+            expect(cards.locator("svg path")).to_have_attribute("d",__import__('re').compile(".+"))
+            cards.locator(".legend-choice").click()
+            expect(cards.locator(".legend-choice")).to_have_attribute("aria-pressed","true")
+            expect(page.locator("#resultCount")).to_have_text("597 locations")
+            page.locator("#allOff").click()
+            expect(cards.locator(".legend-choice")).to_have_attribute("aria-pressed","false")
+            expect(page.locator("#resultCount")).to_have_text("0 locations")
             search.fill("Hotels & homes")
             expect(row.locator(".legend-choice")).to_have_attribute("aria-pressed","false")
             row.locator(".legend-choice").click()
@@ -243,7 +256,14 @@ try:
             start.fill("Vice Regal")
             expect(planner.get_by_role("option",name=__import__('re').compile("Vice Regal"))).to_be_visible(timeout=15000)
             assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+2")
-            print(f"PASS {engine} {width}px VI searchable categories, collapsed defaults, matching color and VI-only route search",flush=True)
+            # Select a real source-reported card by its stable ID: no route buttons.
+            page.evaluate("window.JuraDualLegendAPI.selectPlace('vi-open-collectible-card-082')")
+            expect(page.locator("#selectedInfo")).to_contain_text("PROVISIONAL")
+            expect(page.locator("#selectedInfo")).to_contain_text("X ")
+            expect(page.locator("#selectedRoute")).to_be_disabled()
+            expect(page.locator("#selectedNavigate")).to_be_disabled()
+            expect(page.locator("#selectedSource")).to_have_attribute("href",__import__('re').compile("github.com/fbritoferreira/gta6"))
+            print(f"PASS {engine} {width}px VI searchable categories, collapsed defaults, 597 card layer, provisional details and route isolation",flush=True)
             ctx.close()
         # Confirm that the packaged provisional source reaches the real Story legend.
         for width,height in [(390,844),(1440,900)]:
