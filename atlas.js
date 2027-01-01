@@ -911,10 +911,7 @@ function renderLegend(){
  const query=($('j4730-legend-search')?.value||'').trim().toLowerCase(),online=game==='5'&&mode==='online';root.dataset.scope=filterScope();root.dataset.searching=String(!!query);
  if(game==='6'){renderViDiscoveries(root,rows,query);renderLeonidaPlaces(root,rows,query);}
  if(online){renderTodayFocusControl(root,rows);renderGameplayLegend(root,rows,query);
-  if($('privateActivityFile')){const group=document.createElement('details');group.className='legend-group j4730-gameplay-group';group.dataset.group='Private activity references';group.open=!!query||(legendOpenStates.get(legendDisclosureKey('Private activity references'))??false);const s=document.createElement('summary');s.textContent='Local research activities · '+privateActivityRows.length+' / 298';group.append(s);
-  if(!query){const note=document.createElement('p');note.className='hint';note.textContent='Optional private snapshot. References stay in this tab; not live selections or routes.';group.append(note,btn('Import private snapshot',()=>$('privateActivityFile')?.click()));if(privateActivityRows.length)group.append(btn('Remove local snapshot',clearPrivateActivities));}
-  for(const [id,label] of Object.entries(privateActivityLabels)){if(query&&!(label+' '+id).toLowerCase().includes(query))continue;const found=rows.filter(r=>r.privateActivity&&r.activityId===id);const focus=()=>found.length?focusMappedPlaces(found,label+' · private references'):$('privateActivityFile')?.click();const detail=found.length?(id==='gs-cache'?'15 search areas · 75 possible item spots · not active':found.length+' references · not active'):privateActivityExpected[id]+' possible references · import locally';group.append(quickLegendRow(id,label,detail,eventFocusName===label+' · private references',focus,found.length?focus:null,gameplayGlyphColor(id)));}
-  if(group.childElementCount>1)root.append(group);}
+
  }
  if(game==='5'){
  const group=document.createElement('details');group.className='legend-group j4730-gameplay-group';group.dataset.group='Collectible types';group.open=!!query||(legendOpenStates.get(legendDisclosureKey('Collectible types'))??false);const summary=document.createElement('summary');summary.textContent='Collectible types';group.append(summary);

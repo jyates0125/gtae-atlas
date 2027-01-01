@@ -27,3 +27,6 @@ Chapter reference counts: 1: 33; 2: 38; 3: 32; 4: 10; 5: 5. Prologue guide linke
 - Car meets: 7
 - Safehouses & garages: 27
 - Fences & contacts: 14
+
+## GTA Online legend cleanup
+Remove the redundant public-facing local research snapshot disclosure and import input at the owner's request. Keep private normalizer, repository research, activity guide links, and individual public layers unchanged. The 298 private candidate coordinates remain unverified and are not promoted to public production data.
