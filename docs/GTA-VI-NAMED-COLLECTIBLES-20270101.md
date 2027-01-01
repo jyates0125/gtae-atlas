@@ -15,3 +15,5 @@ Sources:
 - https://gtaplaybook.com/gta6/answers/magazines/
 
 UI: opt-in finder with set selector and individual title/variant map focus; existing search uses canonical tags. Browser test covers selection and map focus. Parent rollback path: retain v2 pack and exact #556 commit.
+
+Source attribution: consolidated on atlas-credits.html#vi-discovery-sources; no external research links in the VI discovery legend. Record-level provenance and provisional status retained.
