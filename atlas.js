@@ -318,15 +318,16 @@ async function loadViDiscoveries(){
  if(game==='6'){render();maybeOpenDeepLink()}
 }
 function viDiscoveryVisible(r,query,district){return viDiscoveryEnabled.has(r.viDiscovery)||!!query||!!district;}
+function clearViDiscoveryLayers(){if(game!=='6')return;viDiscoveryEnabled.clear();store(VI_DISCOVERY_PREF,[]);if(selected?.viDiscovery)selected=null;}
 function viDiscoveryToggle(key){dropEventFocus();if(viDiscoveryEnabled.has(key))viDiscoveryEnabled.delete(key);else viDiscoveryEnabled.add(key);store(VI_DISCOVERY_PREF,[...viDiscoveryEnabled]);showPins=true;page=0;render();announce(VI_DISCOVERY_GROUPS[key][0]+' '+(viDiscoveryEnabled.has(key)?'shown':'hidden'));}
 function renderViDiscoveries(root,rows,query){
- const group=document.createElement('details');group.className='legend-group j4730-gameplay-group';group.dataset.group='VI collectibles & challenges';group.open=!!query||(legendOpenStates.get(legendDisclosureKey(group.dataset.group))??true);
+ const group=document.createElement('details');group.className='legend-group j4730-gameplay-group';group.dataset.group='VI collectibles & challenges';group.open=!!query||(legendOpenStates.get(legendDisclosureKey(group.dataset.group))??false);
  const heading=document.createElement('summary');heading.textContent='GTA VI · Collectibles & challenges';group.append(heading);
  const note=document.createElement('p');note.className='hint';note.textContent=viDiscoveryState==='failed'?'Reference pack unavailable. Other map layers are unaffected.':viDiscoveryState!=='ready'?'Loading discovery references…':'Community-reported X/Y references, not verified spawns or completion totals. Layers are off until selected; use Map to isolate a set. Later-story locations may contain spoilers.';group.append(note);
  if(viDiscoveryState==='failed'){group.append(btn('Retry',loadViDiscoveries));root.append(group);return;}
  if(viDiscoveryState!=='ready'){root.append(group);return;}
  const credit=document.createElement('a');credit.href=VI_DISCOVERY_URL;credit.target='_blank';credit.rel='noopener noreferrer';credit.textContent='Open GTA 6 Map / fbritoferreira · CC BY 4.0';const licence=document.createElement('a');licence.href='https://creativecommons.org/licenses/by/4.0/';licence.target='_blank';licence.rel='noopener noreferrer';licence.textContent='License';const p=document.createElement('p');p.className='hint';p.append(credit,' · ',licence,' · adapted coordinates and categories');group.append(p);
- if(!query)group.append(btn('Hide all discovery layers',()=>{dropEventFocus();viDiscoveryEnabled.clear();store(VI_DISCOVERY_PREF,[]);if(selected?.viDiscovery)selected=null;page=0;render();},'legend-only'));
+ if(!query)group.append(btn('Hide all discovery layers',()=>{dropEventFocus();clearViDiscoveryLayers();page=0;render();},'legend-only'));
  for(const [key,[title,color]] of Object.entries(VI_DISCOVERY_GROUPS)){
   const found=rows.filter(r=>r.viDiscovery===key);if(!found.length||query&&!(title+' '+key).toLowerCase().includes(query)&&!found.some(r=>r.name.toLowerCase().includes(query)))continue;
   group.append(quickLegendRow(key,title,found.length.toLocaleString()+' reported spots',viDiscoveryEnabled.has(key),()=>viDiscoveryToggle(key),()=>focusMappedPlaces(found,title),color));
@@ -532,10 +533,11 @@ function namedScope(){return game==='6'?'6':mode==='online'?'5-online':'5-story'
 function namedHidden(){return new Set(Array.isArray(hiddenNamed[namedScope()])?hiddenNamed[namedScope()]:[])}
 function collectionLayerId(name){return 'collection:'+name.toLowerCase().trim()}
 function layersForRows(rows){
- const result=NAMED_LAYERS.map(([id,title,predicate])=>({id,title,predicate,count:rows.filter(predicate).length})).filter(v=>v.count);
+ rows=rows.filter(r=>!r.viDiscovery);
+ const result=NAMED_LAYERS.map(([id,title,predicate])=>({id,title,predicate:r=>!r.viDiscovery&&predicate(r),count:rows.filter(predicate).length})).filter(v=>v.count);
  const kinds=new Map();for(const r of rows){const name=typeof r.collectionType==='string'?r.collectionType.trim():'';if(name&&name.length<80)kinds.set(name,(kinds.get(name)||0)+1)}
  for(const [name,count]of [...kinds].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])).slice(0,32)){
-  result.push({id:collectionLayerId(name),title:'🗂 '+name,count,predicate:r=>r.collectionType===name});
+  result.push({id:collectionLayerId(name),title:'🗂 '+name,count,predicate:r=>!r.viDiscovery&&r.collectionType===name});
  }
  return result;
 }
@@ -1089,7 +1091,7 @@ function renderSpecial(which){
   }
   for(const [key,items] of buckets){
    const section=document.createElement('details'),heading=document.createElement('summary');
-   const title=VI_DISCOVERY_GROUPS[key]?.[0]||GAMEPLAY_COLLECTIONS.find(v=>v[0]===key)?.[1]||window.JuraConditions?.BY_ID?.[key]?.name||'Other collectibles';
+   const title=(game==='6'?VI_DISCOVERY_GROUPS[key]?.[0]:null)||GAMEPLAY_COLLECTIONS.find(v=>v[0]===key)?.[1]||window.JuraConditions?.BY_ID?.[key]?.name||'Other collectibles';
    const found=items.filter(r=>progress[doneKey(r)]).length;
    section.dataset.collection=key;heading.textContent=title+' · '+found+'/'+items.length+(game==='6'&&VI_DISCOVERY_GROUPS[key]?' checked references':' found');section.append(heading);
    section.addEventListener('toggle',()=>{if(section.open&&section.childElementCount===1){
@@ -1680,16 +1682,16 @@ window.JuraAtlasEventLocations=Object.freeze({
 
 window.JuraDualLegendAPI=Object.freeze({
  state:()=>({game,style:styles[game],mode}),
- categories:()=>Object.entries(CATEGORIES).map(([id,[label,color]])=>({id,label,color,enabled:isOnlineCleanView()?onlineSelectedLayers.has('category:'+id):enabled().has(id),count:records().filter(r=>r.category===id).length})),
+ categories:()=>Object.entries(CATEGORIES).map(([id,[label,color]])=>({id,label,color,enabled:isOnlineCleanView()?onlineSelectedLayers.has('category:'+id):enabled().has(id),count:records().filter(r=>r.category===id&&!r.viDiscovery).length})),
  namedLayers:()=>layersForRows(records()).map(l=>({id:l.id,label:l.title,count:l.count,enabled:isOnlineCleanView()?onlineSelectedLayers.has('named:'+l.id):!namedHidden().has(l.id)})),
  toggleLayer:id=>{const l=layersForRows(records()).find(v=>v.id===id);if(l)updateNamedLayerVisibility([id],isOnlineCleanView()?!onlineSelectedLayers.has('named:'+id):namedHidden().has(id))},
  onlyLayer:id=>{const l=layersForRows(records()).find(v=>v.id===id);if(!l)return;if(game==='5'&&mode==='online'&&onlineCleanView){setOnlineLayers(['named:'+id],true,true);return}dropEventFocus();active[filterScope()]=null;hiddenNamed[namedScope()]=layersForRows(records()).filter(v=>v.id!==id).map(v=>v.id);store('jura62-named-layers',hiddenNamed);page=0;render()},
  trailerRecords:()=>game==='6'?records().filter(r=>/\btrailer\b|\bfootage\b|\bscene\b/i.test([r.name,r.district||'',r.collectionType||'',r.source||'',r.evidence||'',...(r.tags||[])].join(' '))).slice(0,750):[],
  toggleCategory:id=>{if(!CATEGORIES[id])return;if(game==='5'&&mode==='online'&&onlineCleanView){setOnlineLayers(['category:'+id],!onlineSelectedLayers.has('category:'+id));return}dropEventFocus();showPins=true;const chosen=new Set(enabled());if(chosen.has(id))chosen.delete(id);else chosen.add(id);active[filterScope()]=chosen;page=0;render()},
  onlyCategory:id=>{if(!CATEGORIES[id])return;if(game==='5'&&mode==='online'&&onlineCleanView){setOnlineLayers(['category:'+id],true,true);return}dropEventFocus();showPins=true;active[filterScope()]=new Set([id]);page=0;render()},
- allCategories:on=>{if(game==='5'&&mode==='online'){setOnlineLayers(on?Object.keys(CATEGORIES).map(id=>'category:'+id):[],on,true);return}dropEventFocus();if(on){showPins=true;eventHidden.clear();}active[filterScope()]=on?null:new Set();page=0;render()},
+ allCategories:on=>{if(game==='5'&&mode==='online'){setOnlineLayers(on?Object.keys(CATEGORIES).map(id=>'category:'+id):[],on,true);return}dropEventFocus();if(on){showPins=true;eventHidden.clear();}else clearViDiscoveryLayers();active[filterScope()]=on?null:new Set();page=0;render()},
  selectPlace:id=>{const place=records().find(r=>r.id===id);if(place)choosePlace(place)},
- addRouteStop:id=>{const place=records().find(r=>r.id===id);if(place)window.teamJuraNav?.setRoutePoint(place)},
+ addRouteStop:id=>{const place=records().find(r=>r.id===id);if(place&&place.routeEligible!==false)window.teamJuraNav?.setRoutePoint(place)},
  openNavigation:()=>window.teamJuraNav?.open(),
  setQuery:q=>{const el=$('search');if(!el)return;el.value=q;page=0;render()}
 });
@@ -1727,7 +1729,7 @@ function init(){
  const photo=$('selectedPhoto'),figure=$('selectedPhotoFigure');if(photo&&figure){photo.onload=()=>{figure.hidden=false};photo.onerror=()=>{figure.hidden=true}};
 
  $('districtFilter').oninput=()=>{dropEventFocus();page=0;render()};$('findNearby').onclick=()=>{nearbyActive=true;renderNearby()};$('nearbyToRoute').onclick=addNearbyToRoute;$('nearbyRadius').onchange=()=>{if(nearbyActive)renderNearby()};$('nearbyOrigin').onchange=()=>{if(nearbyActive)renderNearby()};$('shareCoords').onclick=shareCoordinateLocation;$('useMapCenter').onclick=centerToCoordinates;
- $('game5').onclick=()=>switchGame('5');$('game6').onclick=()=>switchGame('6');$('gameOnline').onclick=()=>switchGame('online');$('search').oninput=()=>{dropEventFocus();page=0;render()};$('allOn').onclick=()=>{if(game==='5'&&mode==='online'&&onlineCleanView){setOnlineLayers(Object.keys(CATEGORIES).map(id=>'category:'+id),true,true);return}dropEventFocus();if(game==='5'&&mode==='online')onlineCleanView=false;eventHidden.clear();showPins=true;active[filterScope()]=null;hiddenNamed[namedScope()]=[];store('jura62-named-layers',hiddenNamed);page=0;render();toast('All available categories and named layers on.')};$('allOff').onclick=()=>{if(game==='5'&&mode==='online'){setOnlineLayers([],false,true);return}dropEventFocus();active[filterScope()]=new Set();page=0;render();toast('All categories off. Select one to show it.')};
+ $('game5').onclick=()=>switchGame('5');$('game6').onclick=()=>switchGame('6');$('gameOnline').onclick=()=>switchGame('online');$('search').oninput=()=>{dropEventFocus();page=0;render()};$('allOn').onclick=()=>{if(game==='5'&&mode==='online'&&onlineCleanView){setOnlineLayers(Object.keys(CATEGORIES).map(id=>'category:'+id),true,true);return}dropEventFocus();if(game==='5'&&mode==='online')onlineCleanView=false;eventHidden.clear();showPins=true;active[filterScope()]=null;hiddenNamed[namedScope()]=[];store('jura62-named-layers',hiddenNamed);page=0;render();toast('All available categories and named layers on.')};$('allOff').onclick=()=>{if(game==='5'&&mode==='online'){setOnlineLayers([],false,true);return}dropEventFocus();clearViDiscoveryLayers();active[filterScope()]=new Set();page=0;render();toast('All categories off. Select one to show it.')};
  if($('j4730-legend-search'))$('j4730-legend-search').oninput=renderLegend;
  if($('namedLayerSearch'))$('namedLayerSearch').oninput=renderNamedLayers;
  if($('namedLayerShowAll'))$('namedLayerShowAll').onclick=()=>updateNamedLayerVisibility(layersForRows(records()).map(l=>l.id),true);
