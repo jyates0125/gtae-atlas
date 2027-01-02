@@ -319,10 +319,25 @@ function parseViDiscoveries(pack){
  if(Object.entries(VI_DISCOVERY_COUNTS).some(([k,n])=>counts[k]!==n||pack.counts?.[k]!==n))throw Error('Discovery count mismatch');
  return records;
 }
+// Named roster is independent of reported map spots. Only explicit reviewed links upgrade a record.
+function applyViCardRoster(pack,overlay){
+ const ix=pack.collectibleIndex;
+ if(overlay?.schema!==1||overlay.baseRevision!==pack.revision||!overlay.roster||!overlay.links)throw Error('Invalid card roster revision');
+ const expected=ix.cardExpected,roster=overlay.roster;
+ if(Object.keys(roster).length!==Object.keys(expected).length||Object.entries(expected).some(([set,count])=>!Array.isArray(roster[set])||roster[set].length!==count||new Set(roster[set]).size!==count||roster[set].some(t=>typeof t!=='string'||!t.trim()||t.length>180)))throw Error('Invalid complete card roster');
+ const records={...ix.records},rows=new Map(pack.rows.map(r=>[r[0],r]));
+ for(const [id,link] of Object.entries(overlay.links)){
+  const old=records[id],row=rows.get(id);
+  if(!row||row[1]!=='vi-cards'||old?.kind!=='card'||old.title||old.set!==link.set||!roster[link.set]?.includes(link.title)||typeof link.basis!=='string'||!link.basis.trim())throw Error('Invalid card crosswalk');
+  records[id]={...old,title:link.title};
+ }
+ for(const item of Object.values(records))if(item.kind==='card'&&item.title&&!roster[item.set]?.includes(item.title))throw Error('Mapped card not in roster');
+ return {...pack,collectibleIndex:{...ix,records,cardRoster:roster}};
+}
 async function loadViDiscoveries(){
  if(viDiscoveryState==='loading'||viDiscoveryState==='ready')return;
  viDiscoveryState='loading';
- try{const response=await fetch('./data/vi-discoveries-20270101-v3.json');if(!response.ok)throw Error('Unavailable');const pack=await response.json();viDiscoveryRows=parseViDiscoveries(pack);viCollectibleIndex=pack.collectibleIndex;viDiscoveryState='ready';}
+ try{const response=await fetch('./data/vi-discoveries-20270101-v3.json');if(!response.ok)throw Error('Unavailable');let pack=await response.json();try{const rr=await fetch('./data/vi-card-roster-20270102.json');if(!rr.ok)throw Error('Roster unavailable');pack=applyViCardRoster(pack,await rr.json());}catch(error){console.warn('Full card roster unavailable; retaining original mapped identities',error);}viDiscoveryRows=parseViDiscoveries(pack);viCollectibleIndex=pack.collectibleIndex;viDiscoveryState='ready';}
  catch(error){viDiscoveryState='failed';console.warn('GTA VI discovery references unavailable',error);}
  if(game==='6'){render();maybeOpenDeepLink()}
 }
@@ -334,6 +349,7 @@ function viCollectibleItems(rows,kind,set){
  const matches=rows.filter(r=>r.viCollectible?.kind===kind&&(kind!=='card'||r.viCollectible.set===set));
  const items=new Map();
  for(const r of matches){const name=r.viCollectible.title;if(!name)continue;if(!items.has(name))items.set(name,[]);items.get(name).push(r)}
+ if(kind==='card')for(const title of viCollectibleIndex?.cardRoster?.[set]||[])if(!items.has(title))items.set(title,[]);
  return {matches,items:[...items.entries()].sort(([x],[y])=>x.localeCompare(y))};
 }
 function renderViCollectibleFinder(root,rows){
@@ -341,7 +357,8 @@ function renderViCollectibleFinder(root,rows){
  const d=document.createElement('details');d.className='legend-group j4730-gameplay-group';d.dataset.group='VI named collectible finder';d.open=legendOpenStates.get(legendDisclosureKey(d.dataset.group))??false;
  const heading=document.createElement('summary');heading.textContent='Find specific cards & books';d.append(heading);
  const n=document.createElement('p');n.className='hint';const cards=rows.filter(r=>r.viCollectible?.kind==='card'&&r.viCollectible.title);const unique=new Set(cards.map(r=>r.viCollectible.set+'|'+r.viCollectible.title)).size;
- n.textContent=unique+' / 480 card identities linked to '+cards.length+' reported spots · 18 sets. Readable titles and book swaps are separate. Identity cross-check is not gameplay coordinate verification.';d.append(n);
+ const named=viCollectibleIndex.cardRoster?Object.values(viCollectibleIndex.cardRoster).reduce((sum,titles)=>sum+titles.length,0):unique;
+ n.textContent=named+' / 480 card identities named · '+unique+' linked to '+cards.length+' reported spots · '+(named-unique)+' without linked map spots. Locations remain provisional.';d.append(n);
  const groupSelect=document.createElement('select'),itemSelect=document.createElement('select');
  groupSelect.setAttribute('aria-label','Collectible set or type');itemSelect.setAttribute('aria-label','Specific collectible');
  const options=[...Object.entries(viCollectibleIndex.cardExpected).map(([set,total])=>({kind:'card',set,total,label:set})),{kind:'reading',total:27,label:'Reading titles'},{kind:'swap',total:7,label:'Book swap boxes'},{kind:'style',total:null,label:'Style magazines'}];
@@ -349,8 +366,8 @@ function renderViCollectibleFinder(root,rows){
  options.forEach((o,i)=>{const result=viCollectibleItems(rows,o.kind,o.set);addOption(groupSelect,String(i),o.label+' · '+result.items.length+(o.total?'/'+o.total:'')+' named')});
  const info=document.createElement('p');info.className='hint';
  const current=()=>{const o=options[Number(groupSelect.value)]||options[0];return {...viCollectibleItems(rows,o.kind,o.set),label:o.label}};
- const refresh=()=>{const c=current();itemSelect.replaceChildren();addOption(itemSelect,'','All reported '+c.label+' spots');c.items.forEach(([title,refs])=>addOption(itemSelect,title,title+' · '+refs.length+' spot'+(refs.length===1?'':'s')));info.textContent=c.matches.length+' community reference spots · '+c.items.length+' named identities. Unresolved variants are not counted as named cards.'};
- const mapBtn=btn('Map selected collectible',()=>{const c=current();const selected=itemSelect.value;const found=selected?c.items.find(([title])=>title===selected)?.[1]||[]:c.matches;if(found.length)focusMappedPlaces(found,selected||c.label);else toast('No mapped references for this selection.');},'legend-only');
+ const refresh=()=>{const c=current();itemSelect.replaceChildren();addOption(itemSelect,'','All reported '+c.label+' spots');c.items.forEach(([title,refs])=>addOption(itemSelect,title,title+(refs.length?' · '+refs.length+' spot'+(refs.length===1?'':'s'):' · location pending')));info.textContent=c.matches.length+' community reference spots · '+c.items.length+' named identities · '+c.items.filter(([,refs])=>!refs.length).length+' locations pending. No pin is invented.'};
+ const mapBtn=btn('Map selected collectible',()=>{const c=current();const selected=itemSelect.value;const found=selected?c.items.find(([title])=>title===selected)?.[1]||[]:c.matches;if(found.length)focusMappedPlaces(found,selected||c.label);else toast('Identity listed; location not yet linked.');},'legend-only');
  groupSelect.addEventListener('change',refresh);d.append(groupSelect,itemSelect,mapBtn,info);refresh();root.append(d);
 }
 function renderViDiscoveries(root,rows,query){
