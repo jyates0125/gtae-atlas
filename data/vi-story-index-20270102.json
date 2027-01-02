@@ -1,0 +1,1539 @@
+{
+  "schema": 1,
+  "reviewed": "2027-01-02",
+  "sources": {
+    "powerpyx": "https://www.powerpyx.com/gta-6-full-walkthrough-all-missions/",
+    "gtadb": "https://gtadb.net/articles/gta-6-story-missions-chapters-list/",
+    "sixshore": "https://sixshore.com/gta-6/guides/missions/"
+  },
+  "missions": [
+    {
+      "id": "0-prologue",
+      "stage": 0,
+      "title": "Prologue",
+      "type": "story",
+      "guide": "vi-mission-prologue",
+      "evidence": [
+        "powerpyx",
+        "gtadb"
+      ]
+    },
+    {
+      "id": "1-buckme",
+      "stage": 1,
+      "title": "Buck Me",
+      "type": "story",
+      "evidence": [
+        "powerpyx",
+        "gtadb"
+      ]
+    },
+    {
+      "id": "1-buildingalife",
+      "stage": 1,
+      "title": "Building a Life",
+      "type": "reported",
+      "evidence": [
+        "powerpyx"
+      ]
+    },
+    {
+      "id": "1-buyflowers",
+      "stage": 1,
+      "title": "Buy Flowers",
+      "type": "optional",
+      "evidence": [
+        "powerpyx"
+      ]
+    },
+    {
+      "id": "1-buyluciaanecklace",
+      "stage": 1,
+      "title": "Buy Lucia a Necklace",
+      "type": "optional",
+      "evidence": [
+        "powerpyx"
+      ]
+    },
+    {
+      "id": "1-cleanupafterdonnie",
+      "stage": 1,
+      "title": "Clean Up After Donnie",
+      "type": "story",
+      "evidence": [
+        "powerpyx",
+        "gtadb"
+      ]
+    },
+    {
+      "id": "1-clearskies",
+      "stage": 1,
+      "title": "Clear Skies",
+      "type": "story",
+      "evidence": [
+        "powerpyx",
+        "gtadb"
+      ]
+    },
+    {
+      "id": "1-clockout",
+      "stage": 1,
+      "title": "Clock Out",
+      "type": "optional",
+      "evidence": [
+        "powerpyx"
+      ]
+    },
+    {
+      "id": "1-cominghome",
+      "stage": 1,
+      "title": "Coming Home",
+      "type": "story",
+      "evidence": [
+        "powerpyx",
+        "gtadb"
+      ]
+    },
+    {
+      "id": "1-dayrelease",
+      "stage": 1,
+      "title": "Day Release",
+      "type": "story",
+      "evidence": [
+        "powerpyx",
+        "gtadb"
+      ]
+    },
+    {
+      "id": "1-depositcashintobuckme",
+      "stage": 1,
+      "title": "Deposit Cash Into BuckMe",
+      "type": "reported",
+      "evidence": [
+        "powerpyx"
+      ]
+    },
+    {
+      "id": "1-dischargetime",
+      "stage": 1,
+      "title": "Discharge Time",
+      "type": "story",
+      "guide": "vi-mission-discharge-time",
+      "evidence": [
+        "powerpyx",
+        "gtadb"
+      ]
+    },
+    {
+      "id": "1-dongone",
+      "stage": 1,
+      "title": "Don Gone",
+      "type": "story",
+      "evidence": [
+        "powerpyx",
+        "gtadb"
+      ]
+    },
+    {
+      "id": "1-donnieslostdrugs",
+      "stage": 1,
+      "title": "Donnie’s Lost Drugs",
+      "type": "disputed",
+      "evidence": [
+        "powerpyx"
+      ]
+    },
+    {
+      "id": "1-downtoearth",
+      "stage": 1,
+      "title": "Down to Earth",
+      "type": "story",
+      "evidence": [
+        "powerpyx",
+        "gtadb"
+      ]
+    },
+    {
+      "id": "1-fengshui",
+      "stage": 1,
+      "title": "Feng Shui",
+      "type": "story",
+      "evidence": [
+        "powerpyx",
+        "gtadb"
+      ]
+    },
+    {
+      "id": "1-findthelostdrugs",
+      "stage": 1,
+      "title": "Find the Lost Drugs",
+      "type": "optional",
+      "evidence": [
+        "powerpyx"
+      ]
+    },
+    {
+      "id": "1-gearup",
+      "stage": 1,
+      "title": "Gear Up",
+      "type": "story",
+      "guide": "vi-mission-gear-up",
+      "evidence": [
+        "powerpyx",
+        "gtadb"
+      ]
+    },
+    {
+      "id": "1-getluciasclothes",
+      "stage": 1,
+      "title": "Get Lucia’s Clothes",
+      "type": "optional",
+      "evidence": [
+        "powerpyx"
+      ]
+    },
+    {
+      "id": "1-getshirleysrum",
+      "stage": 1,
+      "title": "Get Shirley’s Rum",
+      "type": "optional",
+      "timeSensitive": true,
+      "evidence": [
+        "powerpyx"
+      ]
+    },
+    {
+      "id": "1-getthechop",
+      "stage": 1,
+      "title": "Get The Chop",
+      "type": "optional",
+      "evidence": [
+        "powerpyx"
+      ]
+    },
+    {
+      "id": "1-gonefishing",
+      "stage": 1,
+      "title": "Gone Fishing",
+      "type": "story",
+      "guide": "vi-mission-gone-fishing",
+      "evidence": [
+        "powerpyx",
+        "gtadb"
+      ]
+    },
+    {
+      "id": "1-heyarnold",
+      "stage": 1,
+      "title": "Hey Arnold!",
+      "type": "story",
+      "evidence": [
+        "powerpyx",
+        "gtadb"
+      ]
+    },
+    {
+      "id": "1-homesweethome",
+      "stage": 1,
+      "title": "Home Sweet Home",
+      "type": "story",
+      "evidence": [
+        "powerpyx",
+        "gtadb"
+      ]
+    },
+    {
+      "id": "1-islanddreams",
+      "stage": 1,
+      "title": "Island Dreams",
+      "type": "story",
+      "guide": "vi-mission-island-dreams",
+      "evidence": [
+        "powerpyx",
+        "gtadb"
+      ]
+    },
+    {
+      "id": "1-justascratch",
+      "stage": 1,
+      "title": "Just a Scratch",
+      "type": "story",
+      "evidence": [
+        "powerpyx",
+        "gtadb"
+      ]
+    },
+    {
+      "id": "1-labfees",
+      "stage": 1,
+      "title": "Lab Fees",
+      "type": "story",
+      "evidence": [
+        "powerpyx",
+        "gtadb"
+      ]
+    },
+    {
+      "id": "1-meditatewithlucia",
+      "stage": 1,
+      "title": "Meditate with Lucia",
+      "type": "optional",
+      "timeSensitive": true,
+      "evidence": [
+        "sixshore"
+      ]
+    },
+    {
+      "id": "1-pickupgroceriesdropoffgroceries",
+      "stage": 1,
+      "title": "Pick up Groceries & Drop Off Groceries",
+      "type": "optional",
+      "evidence": [
+        "powerpyx"
+      ]
+    },
+    {
+      "id": "1-pipework",
+      "stage": 1,
+      "title": "Pipework",
+      "type": "story",
+      "evidence": [
+        "powerpyx",
+        "gtadb"
+      ]
+    },
+    {
+      "id": "1-recalibration",
+      "stage": 1,
+      "title": "Recalibration",
+      "type": "story",
+      "evidence": [
+        "powerpyx",
+        "gtadb"
+      ]
+    },
+    {
+      "id": "1-ringthebell",
+      "stage": 1,
+      "title": "Ring the Bell!",
+      "type": "optional",
+      "timeSensitive": true,
+      "evidence": [
+        "sixshore"
+      ]
+    },
+    {
+      "id": "1-saveforthefuture",
+      "stage": 1,
+      "title": "Save for the Future",
+      "type": "reported",
+      "evidence": [
+        "powerpyx"
+      ]
+    },
+    {
+      "id": "1-stealthescooter",
+      "stage": 1,
+      "title": "Steal the Scooter",
+      "type": "optional",
+      "timeSensitive": true,
+      "evidence": [
+        "powerpyx"
+      ]
+    },
+    {
+      "id": "1-swamped",
+      "stage": 1,
+      "title": "Swamped",
+      "type": "story",
+      "evidence": [
+        "powerpyx",
+        "gtadb"
+      ]
+    },
+    {
+      "id": "1-touristtrap",
+      "stage": 1,
+      "title": "Tourist Trap",
+      "type": "story",
+      "evidence": [
+        "powerpyx",
+        "gtadb"
+      ],
+      "transition": true
+    },
+    {
+      "id": "1-unwantedattention",
+      "stage": 1,
+      "title": "Unwanted Attention",
+      "type": "story",
+      "evidence": [
+        "powerpyx",
+        "gtadb"
+      ]
+    },
+    {
+      "id": "2-afternoondelight",
+      "stage": 2,
+      "title": "Afternoon Delight",
+      "type": "story",
+      "evidence": [
+        "powerpyx",
+        "gtadb"
+      ]
+    },
+    {
+      "id": "2-ambulancechaser",
+      "stage": 2,
+      "title": "Ambulance Chaser",
+      "type": "story",
+      "evidence": [
+        "powerpyx",
+        "gtadb"
+      ]
+    },
+    {
+      "id": "2-behindonpayments",
+      "stage": 2,
+      "title": "Behind on Payments",
+      "type": "reported",
+      "evidence": [
+        "powerpyx"
+      ]
+    },
+    {
+      "id": "2-breakfastrun",
+      "stage": 2,
+      "title": "Breakfast Run",
+      "type": "story",
+      "guide": "vi-mission-breakfast-run",
+      "evidence": [
+        "powerpyx",
+        "gtadb"
+      ]
+    },
+    {
+      "id": "2-checkoutmckittrickfarm",
+      "stage": 2,
+      "title": "Check Out McKittrick Farm",
+      "type": "optional",
+      "evidence": [
+        "powerpyx"
+      ]
+    },
+    {
+      "id": "2-checkingout",
+      "stage": 2,
+      "title": "Checking Out",
+      "type": "story",
+      "evidence": [
+        "powerpyx",
+        "gtadb"
+      ],
+      "transition": true
+    },
+    {
+      "id": "2-coffeebreak",
+      "stage": 2,
+      "title": "Coffee Break",
+      "type": "story",
+      "guide": "vi-mission-coffee-break",
+      "evidence": [
+        "powerpyx",
+        "gtadb"
+      ]
+    },
+    {
+      "id": "2-collectchemicalsforkyle",
+      "stage": 2,
+      "title": "Collect Chemicals for Kyle",
+      "type": "optional",
+      "evidence": [
+        "powerpyx"
+      ]
+    },
+    {
+      "id": "2-dailydriver",
+      "stage": 2,
+      "title": "Daily Driver",
+      "type": "story",
+      "guide": "vi-mission-daily-driver",
+      "evidence": [
+        "powerpyx",
+        "gtadb"
+      ]
+    },
+    {
+      "id": "2-girlstrip",
+      "stage": 2,
+      "title": "Girl’s Trip",
+      "type": "story",
+      "guide": "vi-mission-girls-trip",
+      "evidence": [
+        "powerpyx",
+        "gtadb"
+      ]
+    },
+    {
+      "id": "2-hitaverypawn",
+      "stage": 2,
+      "title": "Hit Avery Pawn",
+      "type": "optional",
+      "evidence": [
+        "powerpyx"
+      ]
+    },
+    {
+      "id": "2-hitkingpinbowling",
+      "stage": 2,
+      "title": "Hit Kingpin Bowling",
+      "type": "optional",
+      "evidence": [
+        "powerpyx"
+      ]
+    },
+    {
+      "id": "2-howdoilook",
+      "stage": 2,
+      "title": "How Do I Look?",
+      "type": "reported",
+      "guide": "vi-mission-how-do-i-look",
+      "evidence": [
+        "powerpyx"
+      ]
+    },
+    {
+      "id": "2-impoundedvehicle",
+      "stage": 2,
+      "title": "Impounded Vehicle",
+      "type": "optional",
+      "evidence": [
+        "powerpyx"
+      ]
+    },
+    {
+      "id": "2-justmovedin",
+      "stage": 2,
+      "title": "Just Moved In",
+      "type": "story",
+      "evidence": [
+        "powerpyx",
+        "gtadb"
+      ]
+    },
+    {
+      "id": "2-moses",
+      "stage": 2,
+      "title": "Moses",
+      "type": "story",
+      "guide": "vi-mission-moses",
+      "evidence": [
+        "powerpyx",
+        "gtadb"
+      ]
+    },
+    {
+      "id": "2-newlook",
+      "stage": 2,
+      "title": "New Look",
+      "type": "reported",
+      "guide": "vi-mission-new-look",
+      "evidence": [
+        "powerpyx"
+      ]
+    },
+    {
+      "id": "2-overnightcharges",
+      "stage": 2,
+      "title": "Overnight Charges",
+      "type": "reported",
+      "evidence": [
+        "powerpyx"
+      ]
+    },
+    {
+      "id": "2-painkillersupplier",
+      "stage": 2,
+      "title": "Painkiller Supplier",
+      "type": "reported",
+      "evidence": [
+        "powerpyx"
+      ]
+    },
+    {
+      "id": "2-pickupagun",
+      "stage": 2,
+      "title": "Pick Up A Gun",
+      "type": "optional",
+      "evidence": [
+        "powerpyx"
+      ]
+    },
+    {
+      "id": "2-prepareforvicecity",
+      "stage": 2,
+      "title": "Prepare for Vice City",
+      "type": "reported",
+      "evidence": [
+        "powerpyx"
+      ]
+    },
+    {
+      "id": "2-slamdunk",
+      "stage": 2,
+      "title": "Slam Dunk",
+      "type": "story",
+      "evidence": [
+        "powerpyx",
+        "gtadb"
+      ]
+    },
+    {
+      "id": "2-takecareofjasonplaynurse",
+      "stage": 2,
+      "title": "Take Care of Jason (Play Nurse)",
+      "type": "reported",
+      "evidence": [
+        "powerpyx"
+      ]
+    },
+    {
+      "id": "2-thrillbillies",
+      "stage": 2,
+      "title": "Thrillbillies",
+      "type": "optional",
+      "evidence": [
+        "powerpyx"
+      ]
+    },
+    {
+      "id": "2-twistwristsmashgrab",
+      "stage": 2,
+      "title": "Twist Wrist, Smash, Grab",
+      "type": "optional",
+      "evidence": [
+        "powerpyx"
+      ]
+    },
+    {
+      "id": "2-veteranhunted",
+      "stage": 2,
+      "title": "Veteran Hunted",
+      "type": "optional",
+      "character": "Jason",
+      "evidence": [
+        "powerpyx"
+      ]
+    },
+    {
+      "id": "2-whatsinthebag",
+      "stage": 2,
+      "title": "What’s in the Bag?",
+      "type": "story",
+      "guide": "vi-mission-whats-in-the-bag",
+      "evidence": [
+        "powerpyx",
+        "gtadb"
+      ]
+    },
+    {
+      "id": "3-boobietime",
+      "stage": 3,
+      "title": "Boobie Time",
+      "type": "story",
+      "character": "Jason",
+      "evidence": [
+        "powerpyx",
+        "gtadb"
+      ]
+    },
+    {
+      "id": "3-brickedup",
+      "stage": 3,
+      "title": "Bricked Up",
+      "type": "story",
+      "evidence": [
+        "powerpyx",
+        "gtadb"
+      ]
+    },
+    {
+      "id": "3-brothertobrother",
+      "stage": 3,
+      "title": "Brother To Brother",
+      "type": "optional",
+      "evidence": [
+        "powerpyx"
+      ]
+    },
+    {
+      "id": "3-buddy",
+      "stage": 3,
+      "title": "Buddy?",
+      "type": "optional",
+      "evidence": [
+        "powerpyx"
+      ]
+    },
+    {
+      "id": "3-bumpertobumper",
+      "stage": 3,
+      "title": "Bumper to Bumper",
+      "type": "optional",
+      "character": "Jason",
+      "evidence": [
+        "powerpyx"
+      ]
+    },
+    {
+      "id": "3-carservice",
+      "stage": 3,
+      "title": "Car Service",
+      "type": "story",
+      "character": "Lucia",
+      "evidence": [
+        "powerpyx",
+        "gtadb"
+      ]
+    },
+    {
+      "id": "3-caughtslipping",
+      "stage": 3,
+      "title": "Caught Slipping",
+      "type": "story",
+      "evidence": [
+        "powerpyx",
+        "gtadb"
+      ]
+    },
+    {
+      "id": "3-cloninkeysmakings",
+      "stage": 3,
+      "title": "Clonin’ Keys, Makin’ GS",
+      "type": "reported",
+      "evidence": [
+        "powerpyx"
+      ]
+    },
+    {
+      "id": "3-companyproperty",
+      "stage": 3,
+      "title": "Company Property",
+      "type": "story",
+      "evidence": [
+        "powerpyx",
+        "gtadb"
+      ]
+    },
+    {
+      "id": "3-cooties",
+      "stage": 3,
+      "title": "Cooties",
+      "type": "story",
+      "evidence": [
+        "powerpyx",
+        "gtadb"
+      ]
+    },
+    {
+      "id": "3-creditcheck",
+      "stage": 3,
+      "title": "Credit Check",
+      "type": "story",
+      "evidence": [
+        "powerpyx",
+        "gtadb"
+      ]
+    },
+    {
+      "id": "3-crosstowntraffic",
+      "stage": 3,
+      "title": "Crosstown Traffic",
+      "type": "story",
+      "character": "Both",
+      "evidence": [
+        "powerpyx",
+        "gtadb"
+      ]
+    },
+    {
+      "id": "3-dealerschoice",
+      "stage": 3,
+      "title": "Dealer’s Choice",
+      "type": "story",
+      "character": "Jason",
+      "evidence": [
+        "powerpyx",
+        "gtadb"
+      ]
+    },
+    {
+      "id": "3-dubiousprovenance",
+      "stage": 3,
+      "title": "Dubious Provenance",
+      "type": "story",
+      "evidence": [
+        "powerpyx",
+        "gtadb"
+      ]
+    },
+    {
+      "id": "3-encryptedharddrive",
+      "stage": 3,
+      "title": "Encrypted Hard Drive",
+      "type": "reported",
+      "evidence": [
+        "powerpyx"
+      ]
+    },
+    {
+      "id": "3-firstimpressions",
+      "stage": 3,
+      "title": "First Impressions",
+      "type": "story",
+      "evidence": [
+        "powerpyx",
+        "gtadb"
+      ]
+    },
+    {
+      "id": "3-getyourwheels",
+      "stage": 3,
+      "title": "Get Your Wheels",
+      "type": "optional",
+      "evidence": [
+        "powerpyx"
+      ]
+    },
+    {
+      "id": "3-heistplanning",
+      "stage": 3,
+      "title": "Heist Planning",
+      "type": "reported",
+      "evidence": [
+        "powerpyx"
+      ]
+    },
+    {
+      "id": "3-herekittykitty",
+      "stage": 3,
+      "title": "Here, Kitty Kitty",
+      "type": "story",
+      "character": "Jason",
+      "evidence": [
+        "powerpyx",
+        "gtadb"
+      ]
+    },
+    {
+      "id": "3-hiddencharges",
+      "stage": 3,
+      "title": "Hidden Charges",
+      "type": "story",
+      "evidence": [
+        "powerpyx",
+        "gtadb"
+      ]
+    },
+    {
+      "id": "3-joinastreetrace",
+      "stage": 3,
+      "title": "Join a Street Race",
+      "type": "optional",
+      "evidence": [
+        "powerpyx"
+      ]
+    },
+    {
+      "id": "3-mallrats",
+      "stage": 3,
+      "title": "Mall Rats",
+      "type": "optional",
+      "character": "Solo",
+      "evidence": [
+        "powerpyx"
+      ]
+    },
+    {
+      "id": "3-mamiknowsbest",
+      "stage": 3,
+      "title": "Mami Knows Best",
+      "type": "story",
+      "character": "Lucia",
+      "evidence": [
+        "powerpyx",
+        "gtadb"
+      ]
+    },
+    {
+      "id": "3-meettheheders",
+      "stage": 3,
+      "title": "Meet the Heders",
+      "type": "story",
+      "evidence": [
+        "powerpyx",
+        "gtadb"
+      ]
+    },
+    {
+      "id": "3-raceagainstyago",
+      "stage": 3,
+      "title": "Race Against Yago",
+      "type": "optional",
+      "timeSensitive": true,
+      "evidence": [
+        "powerpyx"
+      ]
+    },
+    {
+      "id": "3-raulsnextjob",
+      "stage": 3,
+      "title": "Raul’s Next Job",
+      "type": "reported",
+      "evidence": [
+        "powerpyx"
+      ]
+    },
+    {
+      "id": "3-rideordie",
+      "stage": 3,
+      "title": "Ride Or Die",
+      "type": "story",
+      "character": "Jason",
+      "evidence": [
+        "powerpyx",
+        "gtadb"
+      ]
+    },
+    {
+      "id": "3-safeword",
+      "stage": 3,
+      "title": "Safe Word",
+      "type": "story",
+      "evidence": [
+        "powerpyx",
+        "gtadb"
+      ]
+    },
+    {
+      "id": "3-securityexpert",
+      "stage": 3,
+      "title": "Security Expert",
+      "type": "story",
+      "evidence": [
+        "powerpyx",
+        "gtadb"
+      ]
+    },
+    {
+      "id": "3-sendmoneytolorena",
+      "stage": 3,
+      "title": "Send Money to Lorena",
+      "type": "reported",
+      "evidence": [
+        "powerpyx"
+      ]
+    },
+    {
+      "id": "3-sendmoremoneytolorena",
+      "stage": 3,
+      "title": "Send More Money to Lorena",
+      "type": "reported",
+      "evidence": [
+        "powerpyx"
+      ]
+    },
+    {
+      "id": "3-sinfronteranationalbank",
+      "stage": 3,
+      "title": "Sinfrontera National Bank",
+      "type": "story",
+      "evidence": [
+        "powerpyx",
+        "gtadb"
+      ]
+    },
+    {
+      "id": "3-southleonidarealestate",
+      "stage": 3,
+      "title": "South Leonida Real Estate",
+      "type": "story",
+      "character": "Lucia",
+      "evidence": [
+        "powerpyx",
+        "gtadb"
+      ]
+    },
+    {
+      "id": "3-thecartelheist",
+      "stage": 3,
+      "title": "The Cartel Heist",
+      "type": "story",
+      "guide": "vi-mission-the-cartel-heist",
+      "evidence": [
+        "powerpyx",
+        "gtadb"
+      ]
+    },
+    {
+      "id": "3-themissinglink",
+      "stage": 3,
+      "title": "The Missing Link",
+      "type": "story",
+      "character": "Lucia",
+      "evidence": [
+        "powerpyx",
+        "gtadb"
+      ]
+    },
+    {
+      "id": "3-topbilling",
+      "stage": 3,
+      "title": "Top Billing",
+      "type": "story",
+      "evidence": [
+        "powerpyx",
+        "gtadb"
+      ]
+    },
+    {
+      "id": "3-tyrone",
+      "stage": 3,
+      "title": "Tyrone",
+      "type": "reported",
+      "evidence": [
+        "gtadb",
+        "sixshore"
+      ]
+    },
+    {
+      "id": "3-welcometovicecity",
+      "stage": 3,
+      "title": "Welcome to Vice City",
+      "type": "story",
+      "guide": "vi-mission-welcome-to-vice-city",
+      "evidence": [
+        "powerpyx",
+        "gtadb"
+      ]
+    },
+    {
+      "id": "3-yasmanisjewelryjobs",
+      "stage": 3,
+      "title": "Yasmani’s Jewelry Jobs",
+      "type": "reported",
+      "evidence": [
+        "powerpyx"
+      ]
+    },
+    {
+      "id": "4-adventuresinbabysitting",
+      "stage": 4,
+      "title": "Adventures in Babysitting",
+      "type": "story",
+      "character": "Jason",
+      "evidence": [
+        "powerpyx",
+        "gtadb"
+      ]
+    },
+    {
+      "id": "4-amateurhour",
+      "stage": 4,
+      "title": "Amateur Hour",
+      "type": "story",
+      "character": "Lucia",
+      "evidence": [
+        "powerpyx",
+        "gtadb"
+      ]
+    },
+    {
+      "id": "4-anotherlife",
+      "stage": 4,
+      "title": "Another Life",
+      "type": "story",
+      "evidence": [
+        "powerpyx",
+        "gtadb"
+      ]
+    },
+    {
+      "id": "4-attendeddieacostasparty",
+      "stage": 4,
+      "title": "Attend Eddie Acosta’s Party",
+      "type": "optional",
+      "character": "Solo",
+      "evidence": [
+        "powerpyx"
+      ]
+    },
+    {
+      "id": "4-baddriver",
+      "stage": 4,
+      "title": "Bad Driver!",
+      "type": "optional",
+      "evidence": [
+        "powerpyx",
+        "sixshore"
+      ],
+      "timeSensitive": true
+    },
+    {
+      "id": "4-bloodsweatandgear",
+      "stage": 4,
+      "title": "Blood Sweat and Gear",
+      "type": "reported",
+      "character": "Lucia",
+      "evidence": [
+        "powerpyx"
+      ]
+    },
+    {
+      "id": "4-callnate",
+      "stage": 4,
+      "title": "Call Nate",
+      "type": "reported",
+      "character": "Lucia",
+      "evidence": [
+        "powerpyx"
+      ]
+    },
+    {
+      "id": "4-callvalentinaback",
+      "stage": 4,
+      "title": "Call Valentina Back",
+      "type": "reported",
+      "evidence": [
+        "powerpyx"
+      ]
+    },
+    {
+      "id": "4-cashinjections",
+      "stage": 4,
+      "title": "Cash Injections",
+      "type": "story",
+      "character": "Lucia",
+      "evidence": [
+        "powerpyx",
+        "gtadb"
+      ]
+    },
+    {
+      "id": "4-childsplay",
+      "stage": 4,
+      "title": "Child’s Play",
+      "type": "story",
+      "evidence": [
+        "powerpyx",
+        "gtadb"
+      ]
+    },
+    {
+      "id": "4-closesurveillance",
+      "stage": 4,
+      "title": "Close Surveillance",
+      "type": "story",
+      "character": "Jason",
+      "evidence": [
+        "powerpyx",
+        "gtadb"
+      ]
+    },
+    {
+      "id": "4-companycars",
+      "stage": 4,
+      "title": "Company Cars",
+      "type": "story",
+      "evidence": [
+        "powerpyx",
+        "gtadb"
+      ]
+    },
+    {
+      "id": "4-deliverymethod",
+      "stage": 4,
+      "title": "Delivery Method",
+      "type": "story",
+      "character": "Jason",
+      "evidence": [
+        "powerpyx",
+        "gtadb"
+      ]
+    },
+    {
+      "id": "4-dirtywork",
+      "stage": 4,
+      "title": "Dirty Work",
+      "type": "story",
+      "evidence": [
+        "powerpyx",
+        "gtadb"
+      ]
+    },
+    {
+      "id": "4-drequansgift",
+      "stage": 4,
+      "title": "Dre’Quan’s Gift",
+      "type": "optional",
+      "evidence": [
+        "powerpyx"
+      ]
+    },
+    {
+      "id": "4-freshevidence",
+      "stage": 4,
+      "title": "Fresh Evidence",
+      "type": "story",
+      "character": "Jason",
+      "evidence": [
+        "powerpyx",
+        "gtadb"
+      ]
+    },
+    {
+      "id": "4-fullycatered",
+      "stage": 4,
+      "title": "Fully Catered",
+      "type": "story",
+      "evidence": [
+        "powerpyx",
+        "gtadb"
+      ]
+    },
+    {
+      "id": "4-headliners",
+      "stage": 4,
+      "title": "Headliners",
+      "type": "story",
+      "evidence": [
+        "powerpyx",
+        "gtadb"
+      ]
+    },
+    {
+      "id": "4-heavylifting",
+      "stage": 4,
+      "title": "Heavy Lifting",
+      "type": "story",
+      "evidence": [
+        "powerpyx",
+        "gtadb"
+      ]
+    },
+    {
+      "id": "4-heistplansinplace",
+      "stage": 4,
+      "title": "Heist Plans in Place",
+      "type": "reported",
+      "evidence": [
+        "powerpyx"
+      ]
+    },
+    {
+      "id": "4-itsadate",
+      "stage": 4,
+      "title": "It’s A Date!",
+      "type": "optional",
+      "evidence": [
+        "powerpyx"
+      ]
+    },
+    {
+      "id": "4-lawyerup",
+      "stage": 4,
+      "title": "Lawyer Up",
+      "type": "story",
+      "evidence": [
+        "powerpyx",
+        "gtadb"
+      ]
+    },
+    {
+      "id": "4-makinggainz",
+      "stage": 4,
+      "title": "Making Gainz",
+      "type": "story",
+      "character": "Lucia",
+      "evidence": [
+        "powerpyx",
+        "gtadb"
+      ]
+    },
+    {
+      "id": "4-natewillbeintouch",
+      "stage": 4,
+      "title": "Nate Will Be in Touch",
+      "type": "reported",
+      "evidence": [
+        "powerpyx"
+      ]
+    },
+    {
+      "id": "4-oceanbeach",
+      "stage": 4,
+      "title": "Ocean Beach",
+      "type": "story",
+      "guide": "vi-mission-ocean-beach",
+      "evidence": [
+        "powerpyx",
+        "gtadb"
+      ]
+    },
+    {
+      "id": "4-partyhard",
+      "stage": 4,
+      "title": "Party Hard",
+      "type": "story",
+      "evidence": [
+        "powerpyx",
+        "gtadb"
+      ]
+    },
+    {
+      "id": "4-payabesfee",
+      "stage": 4,
+      "title": "Pay Abe’s Fee",
+      "type": "reported",
+      "evidence": [
+        "powerpyx"
+      ]
+    },
+    {
+      "id": "4-photoshoot",
+      "stage": 4,
+      "title": "Photo/Shoot",
+      "type": "story",
+      "evidence": [
+        "powerpyx",
+        "gtadb"
+      ]
+    },
+    {
+      "id": "4-poolday",
+      "stage": 4,
+      "title": "Pool Day",
+      "type": "disputed",
+      "timeSensitive": true,
+      "evidence": [
+        "powerpyx"
+      ]
+    },
+    {
+      "id": "4-powerplay",
+      "stage": 4,
+      "title": "Power Play",
+      "type": "story",
+      "character": "Lucia",
+      "evidence": [
+        "powerpyx",
+        "gtadb"
+      ]
+    },
+    {
+      "id": "4-rafaskidnapping",
+      "stage": 4,
+      "title": "Rafa’s Kidnapping",
+      "type": "reported",
+      "character": "Jason",
+      "evidence": [
+        "powerpyx"
+      ]
+    },
+    {
+      "id": "4-startingfromzero",
+      "stage": 4,
+      "title": "Starting From Zero",
+      "type": "reported",
+      "evidence": [
+        "powerpyx"
+      ]
+    },
+    {
+      "id": "4-sunset",
+      "stage": 4,
+      "title": "Sunset",
+      "type": "story",
+      "evidence": [
+        "powerpyx",
+        "gtadb"
+      ],
+      "transition": true
+    },
+    {
+      "id": "4-teambuilding",
+      "stage": 4,
+      "title": "Team Building",
+      "type": "story",
+      "character": "Lucia",
+      "evidence": [
+        "powerpyx",
+        "gtadb"
+      ]
+    },
+    {
+      "id": "4-thatswherethemoneyis",
+      "stage": 4,
+      "title": "That’s Where The Money Is…",
+      "type": "optional",
+      "evidence": [
+        "powerpyx"
+      ]
+    },
+    {
+      "id": "4-thisisafreecallfrom",
+      "stage": 4,
+      "title": "This is a Free Call From…",
+      "type": "optional",
+      "character": "Lucia",
+      "timeSensitive": true,
+      "evidence": [
+        "powerpyx"
+      ]
+    },
+    {
+      "id": "4-tieuplooseends",
+      "stage": 4,
+      "title": "Tie Up Loose Ends",
+      "type": "reported",
+      "evidence": [
+        "powerpyx"
+      ]
+    },
+    {
+      "id": "4-toomuchbaggage",
+      "stage": 4,
+      "title": "Too Much Baggage",
+      "type": "story",
+      "character": "Jason",
+      "evidence": [
+        "powerpyx",
+        "gtadb"
+      ]
+    },
+    {
+      "id": "4-vciatakedown",
+      "stage": 4,
+      "title": "VCIA Takedown",
+      "type": "story",
+      "guide": "vi-mission-vcia-takedown",
+      "evidence": [
+        "powerpyx",
+        "gtadb"
+      ]
+    },
+    {
+      "id": "4-watchit",
+      "stage": 4,
+      "title": "Watch It",
+      "type": "story",
+      "character": "Jason",
+      "evidence": [
+        "powerpyx",
+        "gtadb"
+      ]
+    },
+    {
+      "id": "5-birdinthehand",
+      "stage": 5,
+      "title": "Bird in the Hand",
+      "type": "story",
+      "guide": "vi-mission-bird-in-the-hand",
+      "evidence": [
+        "powerpyx",
+        "gtadb"
+      ]
+    },
+    {
+      "id": "5-doggiebag",
+      "stage": 5,
+      "title": "Doggie Bag",
+      "type": "story",
+      "evidence": [
+        "powerpyx",
+        "gtadb"
+      ]
+    },
+    {
+      "id": "5-honestabe",
+      "stage": 5,
+      "title": "Honest Abe",
+      "type": "reported",
+      "evidence": [
+        "powerpyx"
+      ]
+    },
+    {
+      "id": "5-operationsavageglory",
+      "stage": 5,
+      "title": "Operation Savage Glory",
+      "type": "story",
+      "evidence": [
+        "powerpyx",
+        "gtadb"
+      ]
+    },
+    {
+      "id": "5-payabesfee",
+      "stage": 5,
+      "title": "Pay Abe’s Fee",
+      "type": "reported",
+      "evidence": [
+        "powerpyx"
+      ]
+    },
+    {
+      "id": "5-protectivecustody",
+      "stage": 5,
+      "title": "Protective Custody",
+      "type": "story",
+      "evidence": [
+        "powerpyx",
+        "gtadb"
+      ]
+    },
+    {
+      "id": "5-takingliberties",
+      "stage": 5,
+      "title": "Taking Liberties",
+      "type": "story",
+      "evidence": [
+        "powerpyx",
+        "gtadb"
+      ]
+    },
+    {
+      "id": "5-theendoftheroad",
+      "stage": 5,
+      "title": "The End of the Road",
+      "type": "reported",
+      "evidence": [
+        "powerpyx"
+      ]
+    },
+    {
+      "id": "5-unfinishedbusiness",
+      "stage": 5,
+      "title": "Unfinished Business",
+      "type": "reported",
+      "evidence": [
+        "powerpyx"
+      ],
+      "transition": true
+    },
+    {
+      "id": "5-vcbaby",
+      "stage": 5,
+      "title": "VC Baby",
+      "type": "story",
+      "evidence": [
+        "powerpyx",
+        "gtadb"
+      ]
+    }
+  ],
+  "notes": {
+    "coverage": "Chapter-associated mission and task names, alphabetical within chapter; classifications vary, not official order or count.",
+    "sourcesCompared": "2027-01-02"
+  }
+}
